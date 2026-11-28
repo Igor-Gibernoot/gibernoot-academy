@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-11-28 two lessons added to built levels: ch12-phenomenology and ch02-feyerabend
+Igor asked for philosophy-of-science and phenomenology coverage. `ch12/phenomenology.yaml` (20 cards, first lesson of Level 12: Husserl, intentionality, epoché, Merleau-Ponty embodiment, objections from introspection and tradition; describe/explain/evaluate; images husserl, merleau-ponty; no widget: nothing to manipulate) and `ch02/feyerabend.yaml` (16 cards, after underdetermination: tower objection with a numeric card, Galileo's reply, limited validity, "anything goes", pluralism, incommensurability, science and state, objections; image feyerabend, Galileo portrait already in the course; no widget). Level 2 and Level 12 maps each gained a box; Level 2 and 12 references gained Against Method, Husserl, Merleau-Ponty. Web checks logged in VERIFIED.md with items dropped when not read on a page (heterophenomenology, Varela, cane, phantom limb, natural interpretations, counterinduction by name). Traps, intuition and challenge lessons of Levels 2 and 12 were not edited (a small traps or intuition addition is optional). Exams partial1 and partial2 unchanged (they were built before; their coverage of the new lessons is not tested).
+Conventions fixed here: describe, explain, evaluate as three separate questions; "anything goes" as a claim about rules.
+
 ## 2026-11-27 exam-final built
 `exams/final.yaml`: 19 cards (setting + 18), 5 questions x 2 points, 90 minutes, no widgets (partial3 precedent). Q1 evidence for mediums (binomial false-positive, LR, shared source), Q2 Drake, Gott, Great Filter, Q3 Frege, Austin, James break-even, pooled odds, Q4 Epictetus, Pyrrhonist order, Nietzsche, James genuine option, Q5 k^q, Street, Nagel vs Epicurus, Buddhist four steps. Choices made: no dates or new external facts, only attributions already logged; headless exam run not performed (no tool named in repo). Conventions fixed here: none.
 

@@ -36,6 +36,7 @@ Read only the section you need: `grep -n '^## ' courses/science-faith-mind/CONVE
 - Intuition lesson: mnemonic B-V-R-E for the four replies to Hume; numerics give data only (two positives at 1% prior, LR 10 each, 100:99 = 50.3%; RMS 1.71; 7 results for 95%); layers card marks metaphysical naturalism and strong scientism as layer 3, realism vs instrumentalism as live debate.
 - Challenge (part 1): patch example is Uranus/Neptune 1846 (Vulcan the failed twin); patched theory prior 20%, LR 16 (0.8 vs 0.05) gives 80%; clinic points (1,0.8),(2,1.9),(4,2.0),(6,3.3),(8,3.4),(9,4.6), holdout 10 (line 4.7, degree 5 10.6), held-out gaps 0.3/0.4/0.5 give RMS 0.41. Part 2 covers problems 4 (realism) and 5 (limits, NOMA).
 - Challenge (part 2): realism example is Fresnel/Maxwell, $R=\big(\frac{n-1}{n+1}\big)^2$ at normal incidence (water $n=1.33$ gives 2.0%); limits example is "prayer is pointless, so stop funding chaplains" split into empirical / metaphysical / normative; method order: testable, bundle, support, held-out, layers.
+- Feyerabend lesson (16 cards, 2026-11-28, after underdetermination): running example is the tower objection (equator 40 000 km per 24 h, h = 50 m, g = 9.8 m/s^2: t = 3.19 s, lag about 1480 m); "anything goes" read as a claim about the scope of rules of method, not about the worth of claims. Level 2 map gained a "Limits of method rules" box (row 4, limits/layers/realism moved to row 5).
 
 ## Chapter 3
 
@@ -176,6 +177,7 @@ Read only the section you need: `grep -n '^## ' courses/science-faith-mind/CONVE
 - Challenge part 1: sham base rate 32.5% as P(E|not X), P(E|X)=0.65, LR 2, prior 0.1 -> 0.18, ceiling LR 3.08 (<=0.25); sleep-deprived R=3.75; feature sets A-G, S∩K=4, three-way core 3.
 - Map (12 boxes in 4 rows): marks, tests, numinous, traditions, core, constructivism, PCE, credulity, odds, neuro, transformation, layers.
 - Challenge part 2: invented retreat follow-up 42/60 vs 24/60 (0.70 vs 0.40, LR 1.75), prior 0.2 gives 0.30; R=18/14=1.29 for mystical-type group; blind guesses 0.90 vs 0.27 (3.4x).
+- Phenomenology lesson (20 cards, 2026-11-28, first lesson of Level 12): three questions about a report in order, describe / explain / evaluate; epoché = bracketing the existence question, not denying it; limits: Merleau-Ponty's incomplete reduction, Nisbett and Wilson on causes versus how things seem. Level 12 map gained a "Describe first" box (rows shifted down by one).
 
 ## Chapter 13
 - Origins lesson (19 cards): Göbekli Tepe c.9500-8000 calBC, T-pillars 3-5.5 m, UNESCO 2018, Schmidt 1953-2014 (ritual centre) vs settlement with ritual component; ladder of three rungs: deliberate, not merely practical, belief-kind meaning; Shanidar 4 (Solecki 1960, Leroi-Gourhan 1975, Hunt 2023 bees); La Chapelle (Rendu 2014 vs Dibble 2015); Lion-man c.40,000 y, Chauvet c.36,000 y, gap to Göbekli 28,500 y; Tylor 1871 vs Bird-David 1999; Peoples-Duda-Marlowe 2016 N=33, active high gods 15% (about 5).
