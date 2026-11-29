@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-11-28 exams cover ch02-feyerabend and ch12-phenomenology
+`exam-partial1` Q1 gained card q1d ("anything goes": limited validity of every rule, not equal claims; mcq, 0.4); q1a/q1b/q1c now 0.5/0.5/0.6 (Q1 still 2.0). `exam-partial2` Q3 gained card q3-describe (epoché: which follow-ups are descriptive; multi-select, 0.4); q3 cards now 0.4/0.3/0.4/0.3/0.2/0.4 (Q3 still 2.0). Both exams 65 minutes (was 60), 10 points; rules and debrief text updated; no other question changed. Facts reused from VERIFIED.md (Feyerabend: limited validity, "anything goes" as "useless" suggestion, reviewers misread, Laudan and Musgrave as critics; Husserl: epoché sets existence question aside, does not deny the world); no new external fact. Validate 0 errors, shots 0 problems (21 and 23 cards). Conventions fixed here: none.
+
 ## 2026-11-28 traps and intuition cover ch02-feyerabend and ch12-phenomenology
 Added cards only. `ch02/traps` +3 (anything-equal, tower-refuted, limited-none; 21 cards), `ch02/intuition` +2 (anything-goes, tower-lag numeric h = 80 m gives 1870 m, script-checked; 23 cards), `ch12/traps` +3 (epoche-denies, describes-causes, nisbett-all; 24 cards), `ch12/intuition` +2 (dee-sort, epoche-act-object). Summaries gained one line each. No new external facts; all reuse VERIFIED lines of the two lessons.
 Conventions fixed here: none new.
