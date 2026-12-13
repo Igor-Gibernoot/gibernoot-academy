@@ -1,0 +1,370 @@
+id: ch06-intuition
+title: "Intuition: Oscillator Formulas"
+kind: intuition
+own: |
+  Setting: a mass $m$ moves along $x$, measured from equilibrium, on a spring of force constant $k$. It may feel a linear drag force $-b\dot x$ and an outside force $mf(t)$. Then $\omega_0=\sqrt{k/m}$ is the natural angular frequency, $\beta=b/2m$ the damping constant, and $f$ the outside force per unit mass.
+  - **Free motion.** With no drag and no outside force, $\tau_0$ is the period, $x_0$ and $v_0$ the initial position and velocity, $A$ the amplitude and $\delta$ the phase shift:
+    $$\tau_0=2\pi\sqrt{m/k}$$
+    $$\begin{aligned}x&=x_0\cos\omega_0t\\ &\quad+\frac{v_0}{\omega_0}\sin\omega_0t\\ &=A\cos(\omega_0t-\delta)\end{aligned}$$
+  - **Two dimensions.** With the same spring constant in every direction of the plane, $x=A_x\cos\omega_0t$ and $y=A_y\cos(\omega_0t-\delta)$, where $\delta$ is the lag of $y$ behind $x$. The path is a line or an ellipse, and its angular momentum about the origin is
+    {{ $$L=m\omega_0A_xA_y\sin\delta$$ }}
+    If the two directions have frequencies $\omega_x$ and $\omega_y$, the path closes when $\omega_x/\omega_y$ is a ratio of whole numbers.
+  - **Damping.** For $\beta<\omega_0$ the motion oscillates inside a shrinking envelope,
+    {{ $$x=Ae^{-\beta t}\cos(\omega_1t-\delta)$$ }}
+    $$\omega_1=\sqrt{\omega_0^2-\beta^2}$$
+    For $\beta=\omega_0$ (critical) it returns fastest without oscillating. For $\beta>\omega_0$ the slowest part decays at the rate
+    $$\beta-\sqrt{\beta^2-\omega_0^2}$$
+  - **Steady driven motion.** For $f=f_0\cos\omega t$ the motion left after the transient is $x=A\cos(\omega t-\delta)$, with $\delta$ the lag behind the force:
+    {{ $$A=\frac{f_0}{\sqrt{D}}$$ }}
+    $$D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$$
+    $$\tan\delta=\frac{2\beta\omega}{\omega_0^2-\omega^2}$$
+  - **Width and quality factor.** For $\beta\ll\omega_0$ the peak of $A^2$ against $\omega$ has full width about $2\beta$ at half its height, and the sharpness is
+    {{ $$Q=\frac{\omega_0}{2\beta}$$ }}
+  - **Periodic drive.** If $f$ repeats with period $\tau$, set $\omega=2\pi/\tau$. It is a sum of harmonics of frequencies $n\omega$, and its cosine coefficients for $n\ge1$ are
+    {{ $$a_n=\frac{2}{\tau}\int_{-\tau/2}^{\tau/2}f\cos n\omega t\,dt$$ }}
+    Each harmonic drives the oscillator on its own, and the responses add.
+
+cards:
+  - type: text
+    id: hook
+    title: Can you rebuild it in seconds?
+    body: |
+      A car bouncing on its springs, a swing, a ringing wine glass. Before any formula, ask three questions of each one: how fast does it swing, how quickly does it die, and how strongly does it answer a push?
+
+      This lesson derives nothing. You rebuild the main results from tiles, test them on limits, and then solve problems that give only data, so you have to pick the law yourself.
+
+  - type: build
+    id: period-build
+    prompt: |
+      A cart of mass $m$ moves on a spring of force constant $k$ with no drag. Build the period $\tau_0$ of its oscillation.
+    prefix: '\tau_0 ='
+    tiles: ['2\pi', '\dfrac{1}{2\pi}', '\sqrt{\dfrac{m}{k}}', '\sqrt{\dfrac{k}{m}}']
+    answers:
+      - ['2\pi', '\sqrt{\dfrac{m}{k}}']
+      - ['\sqrt{\dfrac{m}{k}}', '2\pi']
+    wrong:
+      - answer: ['2\pi', '\sqrt{\dfrac{k}{m}}']
+        feedback: 'A heavier cart is slower and a stiffer spring is faster, so $m$ goes upstairs in a time. This root is a rate.'
+      - answer: ['\dfrac{1}{2\pi}', '\sqrt{\dfrac{k}{m}}']
+        feedback: 'This is the number of oscillations per unit time, the inverse of the period.'
+    hint: A period is a time. Ask what should happen to it when the cart gets heavier.
+    explanation: |
+      $\tau_0=2\pi\sqrt{m/k}=2\pi/\omega_0$, where $\omega_0=\sqrt{k/m}$. The amplitude does not appear.
+
+  - type: build
+    id: start-build
+    prompt: |
+      An undamped oscillator of angular frequency $\omega_0$ is at position $x_0$ with velocity $v_0$ at $t=0$. Build $x(t)$.
+    prefix: 'x ='
+    tiles: ['x_0\cos\omega_0t', '+\,\dfrac{v_0}{\omega_0}\sin\omega_0t', '+\,v_0\sin\omega_0t', 'x_0\sin\omega_0t']
+    answers:
+      - ['x_0\cos\omega_0t', '+\,\dfrac{v_0}{\omega_0}\sin\omega_0t']
+    wrong:
+      - answer: ['x_0\cos\omega_0t', '+\,v_0\sin\omega_0t']
+        feedback: 'Check the units: $v_0$ is a speed, and a position needs a length. Differentiating the sine brings down $\omega_0$, which must be divided out.'
+      - answer: ['x_0\sin\omega_0t', '+\,\dfrac{v_0}{\omega_0}\sin\omega_0t']
+        feedback: 'At $t=0$ every sine vanishes, so this motion would start at $x=0$ instead of $x_0$.'
+    hint: Test your answer at $t=0$, both the position and its time derivative.
+    explanation: |
+      $x=x_0\cos\omega_0t+(v_0/\omega_0)\sin\omega_0t$. At $t=0$ it gives $x_0$, and its derivative gives $v_0$.
+
+  - type: mcq
+    id: forms
+    multiple: true
+    prompt: |
+      Let $x(t)=B_1\cos\omega_0t+B_2\sin\omega_0t$ with real constants $B_1,B_2$. Set $A=\sqrt{B_1^2+B_2^2}$ and choose the angle $\delta$ with $\cos\delta=B_1/A$ and $\sin\delta=B_2/A$. Which expressions equal $x(t)$? Re means the real part.
+    options:
+      - text: '$A\cos(\omega_0t-\delta)$'
+        correct: true
+      - text: '$\mathrm{Re}\,\big[(B_1-iB_2)e^{i\omega_0t}\big]$'
+        correct: true
+      - text: '$\mathrm{Re}\,\big[Ae^{i(\omega_0t-\delta)}\big]$'
+        correct: true
+      - text: '$A\cos(\omega_0t+\delta)$'
+        feedback: 'Expanding gives $B_1\cos\omega_0t-B_2\sin\omega_0t$. With this definition of $\delta$ the motion lags the plain cosine, which is a minus sign.'
+      - text: '$\mathrm{Re}\,\big[(B_1+iB_2)e^{i\omega_0t}\big]$'
+        feedback: 'The real part is $B_1\cos\omega_0t-B_2\sin\omega_0t$, because $i\cdot i=-1$. The complex amplitude is $B_1-iB_2=Ae^{-i\delta}$.'
+    explanation: |
+      $A\cos(\omega_0t-\delta)=A\cos\delta\cos\omega_0t+A\sin\delta\sin\omega_0t$, and the complex amplitude is $Ae^{-i\delta}=B_1-iB_2$.
+
+  - type: mcq
+    id: paths
+    multiple: true
+    prompt: |
+      A particle in a plane obeys $x=A_x\cos\omega_0t$ and $y=A_y\cos(\omega_0t-\delta)$, the same angular frequency in both directions, with positive amplitudes. Which statements are true?
+    options:
+      - text: '$\delta=0$ gives a straight segment of slope $A_y/A_x$'
+        correct: true
+      - text: '$\delta=\pi$ gives a straight segment of slope $-A_y/A_x$'
+        correct: true
+      - text: '$\delta=\pi/2$ with $A_x=A_y$ gives a circle traced counterclockwise'
+        correct: true
+      - text: With the same spring constant in both directions, changing $\delta$ changes the total energy
+        feedback: 'The energy is the sum of one oscillator energy along $x$ and one along $y$. Each depends on its own amplitude, not on the timing between them.'
+      - text: If $y$ is given the frequency $\sqrt2\,\omega_0$ instead, the path closes after a long enough time
+        feedback: 'Closing needs both directions to finish whole numbers of cycles at the same instant, so the frequency ratio must be rational. $\sqrt2$ is not.'
+    explanation: |
+      $\delta=0$ gives $y=(A_y/A_x)x$, $\delta=\pi$ gives $y=-(A_y/A_x)x$, and $\delta=\pi/2$ gives $y=A_y\sin\omega_0t$.
+
+  - type: build
+    id: ang-mom-build
+    prompt: |
+      A particle of mass $m$ moves with $x=A_x\cos\omega_0t$ and $y=A_y\cos(\omega_0t-\delta)$. Build its angular momentum $L$ about the origin (the component perpendicular to the plane).
+    prefix: 'L ='
+    tiles: ['m\omega_0', 'm\omega_0^2', 'A_xA_y', 'A_x^2+A_y^2', '\sin\delta', '\cos\delta']
+    answers:
+      - ['m\omega_0', 'A_xA_y', '\sin\delta']
+      - ['m\omega_0', '\sin\delta', 'A_xA_y']
+    wrong:
+      - answer: ['m\omega_0', 'A_xA_y', '\cos\delta']
+        feedback: 'Test $\delta=0$: the motion runs along a straight line through the origin, so it has no angular momentum. $\cos\delta$ would make it largest there.'
+      - answer: ['m\omega_0^2', 'A_xA_y', '\sin\delta']
+        feedback: 'Check the units. Angular momentum is mass times length times velocity, with one power of frequency.'
+    hint: Test it on a line ($\delta=0$) and on a circle, where the speed is $\omega_0$ times the radius.
+    explanation: |
+      $L=m(x\dot y-y\dot x)=m\omega_0A_xA_y\sin\delta$. Its sign says which way the ellipse is traced.
+
+  - type: build
+    id: under-build
+    prompt: |
+      An oscillator of natural angular frequency $\omega_0$ has damping constant $\beta<\omega_0$ (equation $\ddot x+2\beta\dot x+\omega_0^2x=0$). Build its motion, with constants $A$ and $\delta$.
+    prefix: 'x = A\,'
+    tiles: ['e^{-\beta t}', 'e^{-2\beta t}', '\cos(\sqrt{\omega_0^2-\beta^2}\,t-\delta)', '\cos(\sqrt{\omega_0^2+\beta^2}\,t-\delta)', '\cos(\omega_0t-\delta)']
+    answers:
+      - ['e^{-\beta t}', '\cos(\sqrt{\omega_0^2-\beta^2}\,t-\delta)']
+      - ['\cos(\sqrt{\omega_0^2-\beta^2}\,t-\delta)', 'e^{-\beta t}']
+    wrong:
+      - answer: ['e^{-2\beta t}', '\cos(\sqrt{\omega_0^2-\beta^2}\,t-\delta)']
+        feedback: 'The rate $2\beta$ is roughly the one for the energy, which goes as the square of the displacement. The displacement itself decays at $\beta$.'
+      - answer: ['e^{-\beta t}', '\cos(\omega_0t-\delta)']
+        feedback: 'Drag delays each swing, so the frequency drops a little below $\omega_0$.'
+      - answer: ['e^{-\beta t}', '\cos(\sqrt{\omega_0^2+\beta^2}\,t-\delta)']
+        feedback: 'This would make drag speed the oscillation up. The frequency must fall, and reach zero at $\beta=\omega_0$.'
+    hint: Two effects of weak drag, a shrinking envelope and a slightly changed rhythm.
+    explanation: |
+      $x=Ae^{-\beta t}\cos(\omega_1t-\delta)$ with $\omega_1=\sqrt{\omega_0^2-\beta^2}$.
+
+  - type: build
+    id: over-rate
+    prompt: |
+      An overdamped oscillator ($\beta>\omega_0$, equation $\ddot x+2\beta\dot x+\omega_0^2x=0$) is a sum of two decaying exponentials. Build the decay rate of the slower one, which survives at late times.
+    prefix: '\text{rate} ='
+    tiles: ['\beta', '+', '-', '\sqrt{\beta^2-\omega_0^2}']
+    answers:
+      - ['\beta', '-', '\sqrt{\beta^2-\omega_0^2}']
+    wrong:
+      - answer: ['\beta', '+', '\sqrt{\beta^2-\omega_0^2}']
+        feedback: 'This is the larger rate. That exponential dies first, so it does not control the late motion.'
+      - answer: ['\beta']
+        feedback: 'This is the rate at critical damping and the envelope rate when underdamped. Above critical damping the two roots split around it.'
+    hint: Two rates lie on either side of $\beta$. The late motion belongs to the smaller one.
+    explanation: |
+      The slow rate is $\beta-\sqrt{\beta^2-\omega_0^2}$, about $\omega_0^2/2\beta$ for very strong drag. More drag then means a slower return.
+
+  - type: build
+    id: d-build
+    prompt: |
+      A damped oscillator ($\omega_0$, $\beta$) is driven by a force per unit mass $f_0\cos\omega t$. Its steady amplitude is $A=f_0/\sqrt{D}$. Build $D$.
+    prefix: 'D ='
+    tiles: ['(\omega_0^2-\omega^2)^2', '(\omega_0-\omega)^2', '+\,4\beta^2\omega^2', '+\,2\beta\omega']
+    answers:
+      - ['(\omega_0^2-\omega^2)^2', '+\,4\beta^2\omega^2']
+    wrong:
+      - answer: ['(\omega_0-\omega)^2', '+\,4\beta^2\omega^2']
+        feedback: 'The two terms must have the same units. $4\beta^2\omega^2$ is a frequency to the fourth power, so the first term needs the squares of the frequencies.'
+      - answer: ['(\omega_0^2-\omega^2)^2', '+\,2\beta\omega']
+        feedback: '$A$ is the size of a complex number, so the drag part $2\beta\omega$ enters squared.'
+    hint: $D$ is the squared size of a complex number with a spring part and a drag part.
+    explanation: |
+      $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$. At $\omega=0$ it gives $A=f_0/\omega_0^2$.
+
+  - type: mcq
+    id: phase
+    prompt: |
+      A damped oscillator ($\omega_0$, $\beta$) driven by $f_0\cos\omega t$ settles into $x=A\cos(\omega t-\delta)$, with $0<\delta<\pi$. Which formula fixes the lag $\delta$?
+    options:
+      - text: '$\tan\delta=\dfrac{2\beta\omega}{\omega_0^2-\omega^2}$'
+        correct: true
+      - text: '$\tan\delta=\dfrac{\omega_0^2-\omega^2}{2\beta\omega}$'
+        feedback: 'This gives no lag at $\omega=\omega_0$, where the motion is in fact a quarter period behind the force.'
+      - text: '$\tan\delta=\dfrac{2\beta\omega}{\omega^2-\omega_0^2}$'
+        feedback: 'For slow driving this makes $\tan\delta$ negative, which puts $\delta$ near $\pi$. A very slow push is followed in step, with $\delta$ near $0$.'
+      - text: '$\tan\delta=\dfrac{2\beta f_0}{\omega_0^2-\omega^2}$'
+        feedback: 'The strength of the force cannot change the timing, because the equation is linear.'
+    explanation: |
+      $\delta$ goes from $0$ (slow drive) through $\pi/2$ (at $\omega_0$) toward $\pi$ (fast drive).
+
+  - type: mcq
+    id: q-ways
+    multiple: true
+    prompt: |
+      A weakly damped oscillator has natural angular frequency $\omega_0$, damping constant $\beta$, and quality factor $Q$. The curve meant below is the squared steady amplitude against drive frequency. Which of these equal $Q$, at least to a good approximation?
+    options:
+      - text: '$\omega_0/2\beta$'
+        correct: true
+      - text: Peak position divided by the full width of the curve at half maximum
+        correct: true
+      - text: '$\pi$ times (the time for the free amplitude to fall to $1/e$) divided by the period'
+        correct: true
+      - text: Amplitude at the peak divided by the amplitude for a very slow drive of the same strength
+        correct: true
+      - text: Peak position divided by the half width, measured from the peak to one half-height point
+        feedback: 'That half width is about $\beta$, so this gives $\omega_0/\beta=2Q$. $Q$ uses the full width, about $2\beta$.'
+      - text: The number of periods it takes the free amplitude to fall to $1/e$
+        feedback: 'That number is $(1/\beta)/(2\pi/\omega_0)=Q/\pi$. A factor of $\pi$ is missing.'
+    explanation: |
+      $Q=\omega_0/2\beta$. The width is about $2\beta$, the decay time $1/\beta$, and the peak height $f_0/(2\beta\omega_0)$ against the static $f_0/\omega_0^2$.
+
+  - type: build
+    id: an-build
+    prompt: |
+      A force per unit mass $f(t)$ repeats with period $\tau$, and $\omega=2\pi/\tau$. Build the coefficient $a_n$ of $\cos n\omega t$ in its Fourier series, for $n\ge1$.
+    prefix: 'a_n ='
+    tiles: ['\dfrac{2}{\tau}', '\dfrac{1}{\tau}', '\int_{-\tau/2}^{\tau/2}', 'f\cos n\omega t\,dt', 'f\sin n\omega t\,dt']
+    answers:
+      - ['\dfrac{2}{\tau}', '\int_{-\tau/2}^{\tau/2}', 'f\cos n\omega t\,dt']
+    wrong:
+      - answer: ['\dfrac{1}{\tau}', '\int_{-\tau/2}^{\tau/2}', 'f\cos n\omega t\,dt']
+        feedback: 'The average of $\cos^2$ over a period is $\tfrac12$. A factor of $2$ is needed to recover $a_n$. The factor $1/\tau$ alone belongs to the constant term $a_0$.'
+      - answer: ['\dfrac{2}{\tau}', '\int_{-\tau/2}^{\tau/2}', 'f\sin n\omega t\,dt']
+        feedback: 'Multiplying by a sine picks out the sine coefficient $b_n$.'
+    hint: Test it on $f=\cos\omega t$, which must give $a_1=1$.
+    explanation: |
+      $a_n=\dfrac{2}{\tau}\displaystyle\int_{-\tau/2}^{\tau/2}f\cos n\omega t\,dt$. Multiplying by $\cos n\omega t$ and integrating removes every other term.
+
+  - type: mcq
+    id: limits
+    multiple: true
+    prompt: |
+      Limit checks for a mass $m$ on a spring of force constant $k$ with damping constant $\beta$ (natural angular frequency $\omega_0=\sqrt{k/m}$), driven by $mf_0\cos\omega t$. Which statements are true?
+    options:
+      - text: For a very slow drive the amplitude is the stretch that a constant force $mf_0$ would give
+        correct: true
+      - text: Far above $\omega_0$, doubling $\omega$ divides the amplitude by about four
+        correct: true
+      - text: Far above $\omega_0$, the mass moves almost opposite to the force
+        correct: true
+      - text: At $\omega=\omega_0$ the steady amplitude is infinite even with drag
+        feedback: 'The spring term vanishes there but the drag term does not, so the amplitude is $f_0/(2\beta\omega_0)$. It is infinite only in the limit of no drag.'
+      - text: Far above $\omega_0$, a stiffer spring changes the amplitude a lot
+        feedback: 'At high frequency the inertia of the mass dominates, and the amplitude is about $f_0/\omega^2$, with no $k$ in it.'
+    explanation: |
+      Slow: $A\approx f_0/\omega_0^2=mf_0/k$. Fast: $A\approx f_0/\omega^2$ and $\delta$ close to $\pi$.
+
+  - type: text
+    id: numbers-intro
+    title: Now with data only
+    body: |
+      The next problems give numbers and no formula. Decide which result applies, check the units, and compute.
+
+  - type: numeric
+    id: stretch-period
+    prompt: |
+      A mass hung on a vertical spring stretches it by $4.9\ \mathrm{cm}$ at rest. It is then pulled down a little and released. Take $g=9.8\ \mathrm{m/s^2}$ and ignore drag. What is the period of the oscillation, in seconds?
+    answer: 0.4443
+    tolerance: 0.002
+    answerText: '0.444'
+    wrong:
+      - { value: 0.0707, tolerance: 0.001, feedback: 'This is one over the angular frequency. A full oscillation covers $2\pi$ radians.' }
+      - { value: 4.443, tolerance: 0.01, feedback: 'Check the units of the stretch. It must be in metres.' }
+    hint: The mass and the spring constant are not given, but the rest position fixes their ratio.
+    explanation: |
+      At rest $mg=kd$ with $d=0.049\ \mathrm{m}$, so $m/k=d/g=0.005\ \mathrm{s^2}$. The period is $2\pi\sqrt{0.005}\approx0.444\ \mathrm{s}$.
+
+  - type: numeric
+    id: ang-mom-data
+    prompt: |
+      A $0.5\ \mathrm{kg}$ particle moves in a plane with
+      $$x=0.3\cos 4t$$
+      $$y=0.2\cos(4t-\pi/6)$$
+      (metres and seconds). What is its angular momentum about the origin, component perpendicular to the plane, in $\mathrm{kg\,m^2/s}$?
+    answer: 0.06
+    tolerance: 0.001
+    answerText: '0.06'
+    wrong:
+      - { value: 0.104, tolerance: 0.001, feedback: 'You used the cosine of the phase difference. A motion with no phase difference runs along a line and has no angular momentum.' }
+      - { value: 0.12, feedback: 'The sine of the phase difference $\pi/6$ is a half, and it has been left out.' }
+      - { value: 0.015, feedback: 'The frequency is missing. The velocities carry one factor of $4\ \mathrm{s^{-1}}$.' }
+    hint: The motion comes from a central force, so this quantity is constant. The two amplitudes and the phase difference decide it.
+    explanation: |
+      $L=m\omega_0A_xA_y\sin\delta=0.5\cdot4\cdot0.3\cdot0.2\cdot\tfrac12=0.06\ \mathrm{kg\,m^2/s}$.
+
+  - type: numeric
+    id: repeat-time
+    prompt: |
+      A particle in a plane oscillates along $x$ with angular frequency $6\ \mathrm{s^{-1}}$ and along $y$ with angular frequency $4\ \mathrm{s^{-1}}$. After how long, at the earliest, does the whole motion (positions and velocities) repeat, whatever the start? Answer in seconds.
+    answer: 3.1416
+    tolerance: 0.01
+    answerText: '3.14'
+    wrong:
+      - { value: 1.047, tolerance: 0.005, feedback: 'That is the period of $x$ alone. At that time $y$ has done only two thirds of a cycle.' }
+      - { value: 1.571, tolerance: 0.005, feedback: 'That is the period of $y$ alone. At that time $x$ has done one and a half cycles.' }
+      - { value: 6.283, feedback: 'This is a repeat time but not the earliest one. The two directions already meet at half of it.' }
+    hint: Each direction must finish a whole number of its own cycles.
+    explanation: |
+      The periods are $\pi/3$ and $\pi/2$ seconds. After $\pi\ \mathrm{s}$, $x$ has done three cycles and $y$ two.
+
+  - type: numeric
+    id: damped-period
+    prompt: |
+      A $0.5\ \mathrm{kg}$ mass on a spring of force constant $50\ \mathrm{N/m}$ feels a drag force of $8\ \mathrm{N}$ for each $\mathrm{m/s}$ of speed. What is the time between one maximum of its displacement and the next, in seconds?
+    answer: 1.047
+    tolerance: 0.005
+    answerText: '1.05'
+    wrong:
+      - { value: 0.628, tolerance: 0.003, feedback: 'This is the period without drag. Drag makes the oscillation slower.' }
+      - { value: 6, feedback: 'That is the angular frequency of the damped oscillation in $\mathrm{s^{-1}}$. Turn it into a time.' }
+      - { value: 0.524, tolerance: 0.002, feedback: 'This is half a cycle, from a maximum to the next minimum.' }
+    hint: Find the natural frequency and the damping constant first, and decide which regime this is.
+    explanation: |
+      $\omega_0=10\ \mathrm{s^{-1}}$ and $\beta=b/2m=8\ \mathrm{s^{-1}}$, underdamped. Then $\omega_1=\sqrt{100-64}=6\ \mathrm{s^{-1}}$ and the maxima are $2\pi/6\approx1.05\ \mathrm{s}$ apart.
+
+  - type: numeric
+    id: driven-amplitude
+    prompt: |
+      A $0.2\ \mathrm{kg}$ mass is on a spring of force constant $20\ \mathrm{N/m}$, with a drag force of $1.2\ \mathrm{N}$ for each $\mathrm{m/s}$ of speed. A force $(2.4\ \mathrm{N})\cos\omega t$ with $\omega=8\ \mathrm{s^{-1}}$ pushes it. What is the amplitude of the motion long after the start, in metres?
+    answer: 0.2
+    tolerance: 0.002
+    answerText: '0.2'
+    wrong:
+      - { value: 0.12, feedback: 'This is $2.4\ \mathrm{N}$ divided by the spring constant, the answer for a very slow push. The frequency of the push matters here.' }
+      - { value: 0.04, feedback: 'The force has to be divided by the mass before it enters the amplitude formula.' }
+      - { value: 0.333, tolerance: 0.003, feedback: 'The drag has been left out. It adds to what the push must overcome.' }
+    hint: Turn the data into natural frequency, damping constant and force per unit mass.
+    explanation: |
+      $\omega_0=10$, $\beta=3$, $f_0=12\ \mathrm{m/s^2}$. Then $D=(100-64)^2+4\cdot9\cdot64=3600$ and $A=12/60=0.2\ \mathrm{m}$.
+
+  - type: numeric
+    id: ring-from-width
+    prompt: |
+      A weakly damped resonator is driven at different frequencies with the same force strength. Its squared amplitude is largest near $500\ \mathrm{Hz}$ (cycles per second) and is at least half of that maximum from $499$ to $501\ \mathrm{Hz}$. The drive is switched off. How long does the amplitude take to fall to $1/e$ of its value, in seconds?
+    answer: 0.1592
+    tolerance: 0.002
+    answerText: '0.159'
+    wrong:
+      - { value: 1, feedback: 'The frequencies are in cycles per second, and the damping constant goes with angular frequencies. A factor of $2\pi$ is missing.' }
+      - { value: 0.5, feedback: 'This is one over the full width in Hz. Convert the width to angular frequency and halve it to get the damping constant.' }
+      - { value: 0.0796, tolerance: 0.001, feedback: 'You took the damping constant to be the full width. It is half of it.' }
+    hint: The width of the peak and the ring-down are set by the same constant. Watch the units of frequency.
+    explanation: |
+      The width is $2\ \mathrm{Hz}$, or $4\pi\ \mathrm{s^{-1}}$, which equals $2\beta$. So $\beta=2\pi\ \mathrm{s^{-1}}$ and the decay time is $1/\beta\approx0.159\ \mathrm{s}$.
+
+  - type: numeric
+    id: first-harmonic
+    prompt: |
+      A force per unit mass equals $6\ \mathrm{m/s^2}$ for half of each period and zero for the other half, with one of the "on" intervals centred on $t=0$. What is the amplitude of the cosine of lowest (nonzero) frequency contained in it, in $\mathrm{m/s^2}$?
+    answer: 3.8197
+    tolerance: 0.01
+    answerText: '3.82'
+    wrong:
+      - { value: 3, feedback: 'That is the average of the force, its constant term. The question asks for the first oscillating term.' }
+      - { value: 1.91, tolerance: 0.01, feedback: 'The factor in front of a cosine coefficient is $2/\tau$, not $1/\tau$.' }
+      - { value: 6, feedback: 'The pulse is not a single cosine. Project it onto the lowest cosine by integrating over one period.' }
+    hint: This is a Fourier coefficient of a rectangular pulse. Integrate only where the force is on.
+    explanation: |
+      $a_1=\dfrac{2}{\tau}\displaystyle\int_{-\tau/4}^{\tau/4}6\cos\dfrac{2\pi t}{\tau}\,dt=\dfrac{12}{\pi}\approx3.82\ \mathrm{m/s^2}$.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** the content map of the level, where you place simple harmonic motion, damping, driving, resonance and Fourier series in their boxes.

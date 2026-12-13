@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-13: lesson `ch06-intuition`
+Intuition round for Level 6, 22 cards (period, start values, forms, 2D paths and L, damping, driven D and phase, Q, a_n, limits; 7 data-only numerics). Autonomous choices: summary keeps the two-dimensional result; no images (recall round, nothing to show).
+Conventions fixed here: in recall cards the natural period is $\tau_0$ and the natural angular frequency $\omega_0$; the steady-amplitude denominator is written $D$, $A=f_0/\sqrt D$.
+
 ## 2026-12-13: lesson `ch06-traps`
 Traps round for Level 6, 20 cards (frequency, mass, gravity, amplitude, damping, resonance, Q, Fourier).
 Conventions fixed here: in summaries the natural period is $\tau_0=2\pi/\omega_0$ and the peak frequency is $\omega_2$; a constant force $a_0$ (per unit mass) shifts the centre by $a_0/\omega_0^2$.

@@ -18,14 +18,7 @@
 - **Widget `curl-loop` built (2026-11-27)** (docs/widgets/curl-loop.md): rectangle loop (draggable corner, width/height/size sliders, shrink), fields swirl / shear / spring / central / push / bend, work on each of the four edges, circulation, curl x area, ratio.
 - **Built:** `ch05-curl-proof` (Level 5, guided proof, 25 cards, curl-loop x2, no image). Closed-road equivalence, rectangle edges to curl, tiling, hole counterexample, F = -grad V gives curl 0, central forces.
 - **Widget `energy-diagram` built (2026-11-27)** (docs/widgets/energy-diagram.md): V(x) presets (well, hill, double well, spring, Lennard-Jones, slope, polynomial), draggable E line, allowed region, turning points, equilibria stable / unstable / flat, RK4 ball, bars T, V, E, force arrow, tangent, period and small-oscillation period readouts, x(t) trace.
-- **Built:** `ch05-one-dimension` (Level 5, concept, 25 cards, energy-diagram x5, no image). 1D forces always conservative, graph as track, speed from E - V, turning points, stability, small oscillations, time-dependent V.
-- **Built:** `ch05-time-from-energy` (Level 5, guided problem, 24 cards, energy-diagram x3, no image). t = integral dx/xdot, free fall, spring as inverse sine, kx^4 scaling.
-- **Built:** `ch05-many-bodies` (Level 5, concept, 23 cards, no widget, no image). Pair potential V(r1 - r2), E = T1 + T2 + V, N particles V_int + V_ext, Goldstein 1/2 sum, rigid body, sticky loss (Taylor 4.9-4.10).
-- **Built:** `ch05-traps` (Level 5, traps, 16 cards, no widget, no image).
-- **Built:** `ch05-intuition` (Level 5, intuition, 21 cards, no widget, no image). 9 build cards, curl and checks MCQs, 7 data-only numeric cards.
-- **Built:** `ch05-map` (Level 5, map, 7 boxes: work, potential energy, force and curl, energy diagram, stability, time, many particles).
-- **Built:** `ch05-challenge` part 1 (21 cards: bead on a wire with curl test and friction, double well (energy-diagram), two carts and a spring; see part 2).
-- **Built:** `ch05-challenge` part 2 (30 cards in all: problem 4 poly well V = 3x^2 - 2x^3 (energy-diagram), small and true period, escape speed; problem 5 block, string and hanging mass with friction; closing card with teaser to Oscillations). Level 5 content is built.
+- **Level 5 content built** (one-dimension, time-from-energy, many-bodies, traps, intuition, map, challenge 30 cards; plus the lessons above).
 - **Level 5 audited (2026-11-27):** Taylor 4.1-4.6, 4.9-4.10 already render-checked; cross-references by title; terminology consistent (V, "conservative", work-kinetic-energy theorem); validate clean.
 - **Built:** `ch06-sho` (Level 6, concept, 20 cards, energy-diagram x2, no image). Hooke, every minimum is a spring, x'' = -omega^2 x, sin/cos solution, period, energy. Split: phase form, complex form and the bottle go to new node `ch06-sho-forms` (Taylor 5.2 rest, 5.4-5.5 ahead).
 - **Widget `phasor-wheel` built (2026-11-27)** (docs/widgets/phasor-wheel.md): rotating arrow A e^{i(wt+phi)}, Re (and Im) traces, sliders A, w, phi, sum mode (z1 + z2 tip to tail, resultant amplitude and phase readout), everything hideable.
@@ -40,7 +33,8 @@
 - **Widget `fourier-drive` built (2026-12-13)** (docs/widgets/fourier-drive.md): pulse / square / triangle / saw drive, partial sum, a_n bars, |A_n| bars, steady x(t); sliders N, duty, w0 tau/2pi, beta/w0; presets for the four lesson stages in the doc.
 - **Built:** `ch06-fourier` (Level 6, concept, 24 cards, fourier-drive x4, Fourier portrait). Fourier series, coefficients, pulse a_n, response harmonic by harmonic, Table 5.1.
 - **Built:** `ch06-traps` (Level 6, traps, 20 cards, no widget, no image).
-- **Next unit:** `ch06-intuition`. The exam (`exam-partial1`) comes only after Level 6.
+- **Built:** `ch06-intuition` (Level 6, intuition, 22 cards, no widget, no image).
+- **Next unit:** `ch06-map`, then the Level 6 challenge; the exam (`exam-partial1`) comes only after Level 6.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
