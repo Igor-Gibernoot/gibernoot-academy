@@ -1,0 +1,366 @@
+id: ch06-resonance-proof
+title: "Guided Proof: Width of Resonance and Q"
+kind: guided
+proof: true
+own: |
+  Setting: a mass on a spring with linear drag, pushed by a sinusoidal force, obeys $\ddot x+2\beta\dot x+\omega_0^2x=f_0\cos\omega t$. Here $x$ is the displacement from equilibrium, $\omega_0$ the natural angular frequency, $\beta$ the damping constant and $f_0$ the force per unit mass. After the transients die out, $x=A\cos(\omega t-\delta)$, where $\delta$ is the lag behind the force and the amplitude $A$ obeys
+  $$A^2=\frac{f_0^2}{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}$$
+  We vary the drive frequency $\omega$ and keep $\omega_0$, $\beta$ and $f_0$ fixed. Weak damping means $\beta\ll\omega_0$.
+  - **Width.** The full width at half maximum (FWHM) is the distance between the two frequencies where $A^2$ is half its largest value. Half of that distance is the HWHM.
+  - **Half-maximum points.** For weak damping the denominator near the peak is $4\omega_0^2[(\omega_0-\omega)^2+\beta^2]$, and doubling its smallest value gives
+    {{ $$\omega\approx\omega_0\pm\beta$$ }}
+    so that
+    {{ $$\text{FWHM}\approx2\beta,\qquad\text{HWHM}\approx\beta$$ }}
+  - **Exact half-maximum points.** With $\omega_1=\sqrt{\omega_0^2-\beta^2}$ (the frequency of the undriven damped oscillator), and $\beta$ small enough that both points exist,
+    $$\omega_\pm^2=\omega_0^2-2\beta^2\pm2\beta\omega_1$$
+    which reduces to $\omega_0\pm\beta$ for weak damping.
+  - **Quality factor.** $Q$ is the position of the peak divided by its width:
+    {{ $$Q=\frac{\omega_0}{2\beta}$$ }}
+    A large $Q$ means a narrow peak.
+  - **Ring-down.** With the drive off, the amplitude falls to $1/e$ of its value in the decay time $1/\beta$, and one period is about $2\pi/\omega_0$. Therefore
+    {{ $$Q=\pi\,\frac{\text{decay time}}{\text{period}}$$ }}
+cards:
+  - type: text
+    id: hook
+    title: How picky is a resonance?
+    body: |
+      A damped oscillator driven at frequency $\omega$ swings with a large amplitude only when $\omega$ is close to its natural frequency $\omega_0$. How close is "close"? A radio tuner must pick one station and ignore its neighbours, and a clock must hold one rhythm, so the answer matters.
+
+      Before computing anything, guess. The drag on an oscillator is cut in half. Its resonance peak gets taller. Does the range of drive frequencies with a strong response get **wider**, **narrower**, or stay **the same**? By this lesson's end you will have a one-line answer and a proof of it.
+
+  - type: text
+    id: fwhm
+    title: Measuring the width of a peak
+    body: |
+      A sinusoidal force per unit mass $f_0\cos\omega t$ drives an oscillator with natural frequency $\omega_0$ and damping constant $\beta$, so that $\ddot x+2\beta\dot x+\omega_0^2x=f_0\cos\omega t$. The steady motion has amplitude $A$ with
+
+      $$A^2=\frac{f_0^2}{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}$$
+
+      We plot $A^2$ and not $A$, because the energy of the oscillator grows as the amplitude squared. A peak has no sharp edges, so we need a convention for its width. Take the two frequencies where $A^2$ has fallen to **half** its largest value. The distance between them is the **full width at half maximum**, or FWHM.
+
+  - type: widget
+    id: measure
+    widget: resonance-width
+    config:
+      f0: 1
+      w0: 1
+      ratio: 0.1
+      wMin: 0.4
+      wMax: 1.6
+      yMax: 110
+      ranges: { ratio: [0.05, 0.3, 0.01] }
+      readouts: [beta, width, peak]
+      show: { halfLine: true, bracket: true, w0Slider: false }
+      presets:
+        - { label: 'β/ω₀ = 0.1', ratio: 0.1 }
+        - { label: 'β/ω₀ = 0.05', ratio: 0.05 }
+    body: |
+      Here $\omega_0=1$ and $f_0=1$. The dashed horizontal line marks half the peak height, and the bracket on it is the FWHM.
+
+      **Try:** switch between $\beta/\omega_0=0.1$ and $0.05$ and write down the peak height and the width each time. Then look at how the width compares with $\beta$.
+
+  - type: mcq
+    id: halving
+    prompt: |
+      A driven oscillator has weak damping. At $\beta=0.1\,\omega_0$ the peak of $A^2$ has height about $25$ and full width about $0.2$ (units with $\omega_0=f_0=1$). The damping is halved to $\beta=0.05\,\omega_0$. What happens to the peak of $A^2$?
+    options:
+      - text: It becomes about 4 times taller and half as wide
+        correct: true
+      - text: It becomes about 2 times taller and half as wide
+        feedback: |
+          The **amplitude** $A$ doubles when $\beta$ is halved. The plot shows $A^2$, which grows by a factor of $4$.
+      - text: It becomes about 4 times taller and keeps the same width
+        feedback: |
+          The width is set by the damping too. A lightly damped oscillator is choosier about the drive frequency, not equally choosy with a bigger response.
+      - text: It becomes about 4 times taller and twice as wide
+        feedback: |
+          A taller peak does not bring a broader base with it here. Less drag means the response drops off sooner as $\omega$ leaves $\omega_0$.
+    explanation: |
+      The height goes from about $25$ to about $100$ and the width from about $0.2$ to about $0.1$. The width looks like $2\beta$ in both cases. A reading from a graph is evidence, so next we prove it.
+
+  - type: mcq
+    id: half-means
+    prompt: |
+      Write $A^2=f_0^2/D$, where $D(\omega)=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$ and $D_{\min}$ is its smallest value. Which condition picks out the two half-maximum frequencies?
+    options:
+      - text: '$D(\omega)=2D_{\min}$'
+        correct: true
+      - text: '$D(\omega)=\tfrac12 D_{\min}$'
+        feedback: |
+          $D$ is in the denominator, so half of $A^2$ needs **twice** the denominator. A value below $D_{\min}$ does not occur.
+      - text: '$D(\omega)=4D_{\min}$'
+        feedback: |
+          That gives $A^2$ a quarter of its peak value, or $A$ half of its peak value. The width is defined with $A^2$, and at its two ends $A$ is $1/\sqrt2$ of the peak amplitude.
+      - text: '$D(\omega)=\sqrt2\,D_{\min}$'
+        feedback: |
+          The factor $\sqrt2$ belongs to the amplitude: $A$ is $1/\sqrt2$ of its peak. Squaring gives $A^2$ equal to half, so $D$ is doubled.
+    explanation: |
+      $A^2=f_0^2/D$ is largest where $D$ is smallest, and it is half as large where $D$ is twice as large.
+
+  - type: mcq
+    id: first-term
+    prompt: |
+      Take weak damping, $\beta\ll\omega_0$, and a drive frequency $\omega$ near $\omega_0$. The first term of $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$ contains
+      $$\omega_0^2-\omega^2=(\omega_0-\omega)(\omega_0+\omega)$$
+      Which approximation is the safe one?
+    options:
+      - text: '$\omega_0^2-\omega^2\approx2\omega_0(\omega_0-\omega)$'
+        correct: true
+      - text: '$\omega_0^2-\omega^2\approx0$'
+        feedback: |
+          This throws away the whole dependence on $\omega$ near the peak, and with it the shape we want. The difference $\omega_0-\omega$ is small, but it is compared with $\beta$, which is small too.
+      - text: '$\omega_0^2-\omega^2\approx(\omega_0-\omega)^2$'
+        feedback: |
+          That is a different expression. The difference of squares has one small factor, $\omega_0-\omega$, and one large factor, $\omega_0+\omega\approx2\omega_0$.
+      - text: '$\omega_0^2-\omega^2\approx\omega_0(\omega_0-\omega)$'
+        feedback: |
+          The sum $\omega_0+\omega$ is close to $2\omega_0$, not to $\omega_0$. Losing this $2$ would double the width you find.
+    explanation: |
+      Replace the **sum** by $2\omega_0$, since a small error in it matters little. Keep the **difference** $\omega_0-\omega$ exactly as it is, since it carries all the variation.
+
+  - type: build
+    id: build-d
+    prompt: |
+      Near the peak and for weak damping, use $\omega_0^2-\omega^2\approx2\omega_0(\omega_0-\omega)$ in the first term and $\omega\approx\omega_0$ in the second term of $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$. Build the result.
+    prefix: 'D\approx'
+    tiles: ['4\omega_0^2', '\big[', '(\omega_0-\omega)^2', '+', '\beta^2', '\big]', '2\omega_0', '\beta', '(\omega_0-\omega)']
+    answers:
+      - ['4\omega_0^2', '\big[', '(\omega_0-\omega)^2', '+', '\beta^2', '\big]']
+      - ['4\omega_0^2', '\big[', '\beta^2', '+', '(\omega_0-\omega)^2', '\big]']
+    hint: Square $2\omega_0(\omega_0-\omega)$ and compare with $4\beta^2\omega_0^2$. Both share a factor.
+    explanation: |
+      The first term becomes $4\omega_0^2(\omega_0-\omega)^2$ and the second $4\beta^2\omega_0^2$, so
+
+      $$D\approx4\omega_0^2\big[(\omega_0-\omega)^2+\beta^2\big]$$
+
+      The whole frequency dependence sits in one square.
+
+  - type: mcq
+    id: solve-half
+    prompt: |
+      Near the peak $D\approx4\omega_0^2\big[(\omega_0-\omega)^2+\beta^2\big]$. Solve $D(\omega)=2D_{\min}$. Where are the half-maximum points?
+    options:
+      - text: '$\omega\approx\omega_0\pm\beta$'
+        correct: true
+      - text: '$\omega\approx\omega_0\pm\sqrt2\,\beta$'
+        feedback: |
+          This solves $(\omega_0-\omega)^2=2\beta^2$. The bracket already contains one $\beta^2$, so doubling it means $(\omega_0-\omega)^2+\beta^2=2\beta^2$.
+      - text: '$\omega\approx\omega_0\pm\beta^2$'
+        feedback: |
+          Take the square root: $(\omega_0-\omega)^2=\beta^2$. Units also rule this out, since $\beta^2$ is not a frequency.
+      - text: '$\omega\approx\omega_0\pm\beta/2$'
+        feedback: |
+          Then $(\omega_0-\omega)^2=\beta^2/4$, and the bracket is $\tfrac54\beta^2$, short of $2\beta^2$.
+    explanation: |
+      $D_{\min}$ is at $\omega=\omega_0$, where the bracket is $\beta^2$. Twice that is $2\beta^2$, so $(\omega_0-\omega)^2=\beta^2$ and $\omega_0-\omega=\pm\beta$.
+
+  - type: text
+    id: result
+    title: The width
+    body: |
+      The two half-maximum points sit a distance $\beta$ on each side of $\omega_0$:
+
+      $$\omega\approx\omega_0\pm\beta$$
+
+      So the full width at half maximum, and the half width at half maximum (HWHM), are
+
+      $$\text{FWHM}\approx2\beta$$
+
+      $$\text{HWHM}\approx\beta$$
+
+      The damping constant, which sets how fast a free oscillation dies, also sets how wide the resonance is. Near the peak the whole curve has a simple shape,
+
+      $$A^2\approx\frac{f_0^2}{4\omega_0^2\big[(\omega_0-\omega)^2+\beta^2\big]}$$
+
+      which depends on the distance from $\omega_0$ measured in units of $\beta$.
+
+  - type: widget
+    id: overlay
+    widget: resonance-width
+    config:
+      f0: 1
+      w0: 1
+      ratio: 0.1
+      wMin: 0
+      wMax: 2
+      ranges: { ratio: [0.02, 0.35, 0.01] }
+      readouts: [widthRatio]
+      labels: { lorentzian: 'near-peak formula', widthRatio: 'True width / 2β' }
+      show: { lorentzian: true, halfLine: true, bracket: true, w0Slider: false }
+    body: |
+      The solid curve is the full $A^2$. The dashed one is the near-peak formula $f_0^2/(4\omega_0^2[(\omega_0-\omega)^2+\beta^2])$, with $\omega_0=f_0=1$. The readout divides the true width, measured on the solid curve, by $2\beta$.
+
+      **Try:** start at $\beta/\omega_0=0.02$, then raise it to $0.35$. Watch where the two curves separate and how far the readout moves from $1$.
+
+  - type: mcq
+    id: validity
+    prompt: |
+      The formulas $\text{FWHM}\approx2\beta$ and $A^2\approx f_0^2/(4\omega_0^2[(\omega_0-\omega)^2+\beta^2])$ describe a driven damped oscillator. When can they be trusted?
+    options:
+      - text: For weak damping $\beta\ll\omega_0$, at drive frequencies near $\omega_0$
+        correct: true
+      - text: For any damping, as long as the drive is near $\omega_0$
+        feedback: |
+          "Near" has to cover the whole peak, whose width grows with $\beta$. For large $\beta$ the peak spreads far from $\omega_0$, and replacing $\omega_0+\omega$ by $2\omega_0$ fails.
+      - text: For weak damping, at every drive frequency
+        feedback: |
+          At $\omega=0$ the true value is $f_0^2/\omega_0^4$, while the near-peak formula gives about a quarter of that. It was built near $\omega_0$ only.
+      - text: For strong damping, where the peak is broad and smooth
+        feedback: |
+          With strong damping the maximum moves well below $\omega_0$ or disappears, and both approximations fail.
+    explanation: |
+      Two replacements were made, $\omega_0+\omega\approx2\omega_0$ and $\omega\approx\omega_0$. Both ask that the drive stay close to $\omega_0$ compared with $\omega_0$ itself, which covers the peak only if $\beta\ll\omega_0$.
+
+  - type: text
+    id: square
+    title: A second road without approximation
+    body: |
+      The result can be checked exactly, with no assumption about $\omega$. Put $u=\omega^2$. Then
+
+      $$D=(\omega_0^2-u)^2+4\beta^2u$$
+
+      is a quadratic in $u$. Expand it and complete the square around $m=\omega_0^2-2\beta^2$:
+
+      $$D=(u-m)^2+4\beta^2(\omega_0^2-\beta^2)$$
+
+      You can verify this by expanding the right side. The square cannot be negative, so the smallest value of $D$ is read off at once, provided $m>0$.
+
+  - type: mcq
+    id: dmin
+    prompt: |
+      For a driven damped oscillator write $u=\omega^2$, $m=\omega_0^2-2\beta^2>0$, and
+      $$D=(u-m)^2+4\beta^2(\omega_0^2-\beta^2)$$
+      with $A^2=f_0^2/D$. Where is the peak, and what is $D_{\min}$?
+    options:
+      - text: 'At $\omega^2=m$, with $D_{\min}=4\beta^2(\omega_0^2-\beta^2)$'
+        correct: true
+      - text: 'At $\omega^2=\omega_0^2$, with $D_{\min}=4\beta^2\omega_0^2$'
+        feedback: |
+          That is the weak-damping approximation. The exact minimum is where the square vanishes, at $u=\omega_0^2-2\beta^2$.
+      - text: 'At $\omega^2=\omega_0^2-\beta^2$, with $D_{\min}=4\beta^4$'
+        feedback: |
+          $\sqrt{\omega_0^2-\beta^2}$ is the frequency of the **undriven** damped oscillator. The square in $D$ vanishes at $u=m$, which has $2\beta^2$.
+      - text: 'At $\omega=m$, with $D_{\min}=0$'
+        feedback: |
+          The variable in the square is $u=\omega^2$. And the constant term stays when the square vanishes, so $D$ is never zero for $0<\beta<\omega_0$.
+    explanation: |
+      The square is zero at $\omega^2=\omega_0^2-2\beta^2$, the frequency of maximum response. What is left is $D_{\min}=4\beta^2\omega_1^2$, where $\omega_1=\sqrt{\omega_0^2-\beta^2}$.
+
+  - type: build
+    id: build-exact
+    prompt: |
+      With $u=\omega^2$, $\omega_1=\sqrt{\omega_0^2-\beta^2}$ and $D=(u-\omega_0^2+2\beta^2)^2+4\beta^2\omega_1^2$, the minimum is $D_{\min}=4\beta^2\omega_1^2$. Solve $D=2D_{\min}$ exactly. Build the two solutions.
+    prefix: '\omega_\pm^2='
+    tiles: ['\omega_0^2', '-\,2\beta^2', '\pm', '2\beta\omega_1', '4\beta^2\omega_1^2', '-\,\beta^2', '\beta\omega_1']
+    answers:
+      - ['\omega_0^2', '-\,2\beta^2', '\pm', '2\beta\omega_1']
+    hint: The condition says the square equals $D_{\min}$. Take the square root.
+    explanation: |
+      $D=2D_{\min}$ means $(u-\omega_0^2+2\beta^2)^2=4\beta^2\omega_1^2$. Taking the root,
+
+      $$\omega_\pm^2=\omega_0^2-2\beta^2\pm2\beta\omega_1$$
+
+      If $\beta\ll\omega_0$, then $\omega_1\approx\omega_0$ and the $\beta^2$ term is tiny, so $\omega_\pm^2\approx\omega_0^2\pm2\beta\omega_0$. Taking the square root to first order gives $\omega_\pm\approx\omega_0\pm\beta$, the same as before.
+
+  - type: numeric
+    id: exact-width
+    prompt: |
+      How good is $2\beta$ when the damping is not so weak? Take $\omega_0=1$ and $\beta=0.3$. The half-maximum frequencies obey
+      $$\omega_\pm^2=\omega_0^2-2\beta^2\pm2\beta\omega_1$$
+      with $\omega_1=\sqrt{\omega_0^2-\beta^2}$. What is the exact width $\omega_+-\omega_-$?
+    answer: 0.682
+    tolerance: 0.005
+    wrong:
+      - { value: 0.6, feedback: 'That is the weak-damping value $2\beta$. Here use the exact expression for $\omega_\pm^2$ and take square roots.' }
+      - { value: 1.145, feedback: 'That is $\omega_+^2-\omega_-^2=4\beta\omega_1$. Take the square root of each value before subtracting.' }
+    hint: $\omega_1\approx0.954$, so $\omega_+^2\approx1.392$ and $\omega_-^2\approx0.248$.
+    explanation: |
+      $\omega_1=\sqrt{0.91}=0.954$ and $m=1-0.18=0.82$, so $\omega_\pm^2=0.82\pm0.572$. Then $\omega_+=1.180$, $\omega_-=0.498$, and the width is $0.682$. That is about $14\%$ above $2\beta=0.6$. At $\beta=0.05$ the same formula gives $0.1003$, against $2\beta=0.1$.
+
+  - type: text
+    id: q-def
+    title: Sharpness as a pure number
+    body: |
+      A width of $2\beta$ is sharp or blunt only in comparison with where the peak sits. A width of $1$ s$^{-1}$ is broad for an oscillator at $\omega_0=2$ s$^{-1}$ and narrow for one at $10^6$ s$^{-1}$. The ratio of width to position is $2\beta/\omega_0$, and its reciprocal is the **quality factor**
+
+      $$Q=\frac{\omega_0}{2\beta}$$
+
+      It has no units. A large $Q$ means a narrow resonance. The same $Q$ is the ratio of the peak amplitude to the static response $f_0/\omega_0^2$, so for weak damping one number gives both the sharpness and the height.
+
+  - type: numeric
+    id: q-from-width
+    prompt: |
+      A resonance curve of $A^2$ is measured. Its peak is at $\omega_0\approx50$ s$^{-1}$, and $A^2$ is half the peak value at $49.75$ and $50.25$ s$^{-1}$. What is the quality factor $Q$?
+    answer: 100
+    tolerance: 0.001
+    wrong:
+      - { value: 200, feedback: 'You divided by the half width $0.25$. $Q$ is the position divided by the **full** width, $50.25-49.75=0.5$.' }
+      - { value: 0.01, feedback: 'That is width over position. $Q$ is its reciprocal, so a narrow peak has a large $Q$.' }
+    hint: Find the full width first, then divide the position of the peak by it.
+    explanation: |
+      The width is $0.5$ s$^{-1}$, so $Q=50/0.5=100$. The damping constant is half the width, $\beta=0.25$ s$^{-1}$.
+
+  - type: mcq
+    id: clocks
+    image:
+      src: img/quartz-fork.webp
+      place: bottom
+      alt: A tiny clear quartz tuning fork with two prongs and metal electrodes, standing on its base beside a ruler
+      caption: The timekeeper of a quartz clock or watch is a quartz tuning fork, shown here without its metal case, whose prongs vibrate 32768 times per second.
+      credit: "Alain Le Rille, CC BY-SA 2.5, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:QuartzDiapason.JPG"
+    prompt: |
+      A clock counts the swings of an oscillator kept going by a drive near resonance. Typical quality factors are about $100$ for a pendulum and about $10\,000$ for a quartz crystal. Why does the higher $Q$ help to keep time?
+    options:
+      - text: The range of frequencies with a strong response is narrower compared with $\omega_0$
+        correct: true
+      - text: A higher $Q$ means a higher natural frequency
+        feedback: |
+          $Q=\omega_0/2\beta$ is a ratio. A slow oscillator with very little damping can have a larger $Q$ than a fast, strongly damped one.
+      - text: A higher $Q$ means the oscillation dies out after fewer swings
+        feedback: |
+          It is the other way round. High $Q$ means weak damping for its frequency, so a free oscillation lasts for many swings.
+      - text: A higher $Q$ means the resonance curve is broader, so the clock tolerates errors
+        feedback: |
+          A broad curve lets the clock run well at many different frequencies, which is the opposite of keeping one.
+    explanation: |
+      The relative width is $2\beta/\omega_0=1/Q$, about $1\%$ for $Q=100$ and $0.01\%$ for $Q=10\,000$. The oscillator responds well only inside this narrow range, which holds the rhythm close to $\omega_0$.
+
+  - type: mcq
+    id: ring-down
+    prompt: |
+      Switch off the drive of a weakly damped oscillator ($\beta\ll\omega_0$). Its amplitude decays as $e^{-\beta t}$, so the **decay time** (to reach $1/e$) is $1/\beta$, and its period is about $2\pi/\omega_0$. Which expression equals $Q=\omega_0/2\beta$?
+    options:
+      - text: '$\pi\times\dfrac{\text{decay time}}{\text{period}}$'
+        correct: true
+      - text: '$\dfrac{\text{decay time}}{\text{period}}$'
+        feedback: |
+          Compute it: $(1/\beta)/(2\pi/\omega_0)=\omega_0/2\pi\beta$. A factor $\pi$ is missing to reach $\omega_0/2\beta$.
+      - text: '$\pi\times\dfrac{\text{period}}{\text{decay time}}$'
+        feedback: |
+          This ratio falls as the damping gets weaker, while $Q$ grows.
+      - text: '$2\pi\times\dfrac{\text{decay time}}{\text{period}}$'
+        feedback: |
+          This gives $\omega_0/\beta$, which is $2Q$. It would be right if the width were $\beta$ instead of $2\beta$.
+    explanation: |
+      $$\frac{\text{decay time}}{\text{period}}=\frac{\omega_0}{2\pi\beta}$$
+      Multiplying by $\pi$ gives $\omega_0/2\beta=Q$. So $Q$ is $\pi$ times the number of cycles in one decay time, and you can find the width of a resonance by watching a free oscillation die, without driving it at all.
+
+  - type: numeric
+    id: pendulum-q
+    prompt: |
+      A long museum pendulum, $30$ m long, swings with a period $2\pi\sqrt{L/g}$, where $L$ is its length and $g=9.8$ m/s$^2$. Its decay time, for the amplitude to fall to $1/e$, is about $8$ hours. Using $Q=\pi\times(\text{decay time})/(\text{period})$, what is $Q$?
+    answer: 8230
+    tolerance: 100
+    answerText: 'about 8200'
+    wrong:
+      - { value: 2620, tolerance: 30, feedback: 'That is the number of periods in the decay time. $Q$ is $\pi$ times this number.' }
+      - { value: 2.29, tolerance: 0.05, feedback: 'The decay time was left in hours. Convert $8$ hours to seconds before dividing by the period.' }
+    hint: The period is about $11.0$ s and $8$ hours is $28\,800$ s.
+    explanation: |
+      The period is $2\pi\sqrt{30/9.8}=10.99$ s and the decay time is $28\,800$ s, so $Q=\pi\times28\,800/10.99\approx8200$. Its resonance is therefore very narrow, with $2\beta/\omega_0$ about $0.012\%$.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a periodic push need not be a pure cosine. A square wave is a sum of many cosines and sines, and because the equation is linear the responses add. An oscillator with a narrow resonance then picks out the terms near its own frequency. That is the subject of Fourier series.

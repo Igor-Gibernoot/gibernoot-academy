@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-13 ch06-resonance-proof (autonomous)
+Guided proof, 21 cards, resonance-width x2 (first use of its presets), Taylor 5.6 (PDF 201-203 and 224 rendered). Choices: width measured on A^2; near-peak curve labelled "near-peak formula" (no name, not in the source); exact half-maximum points added as the second road (own algebra, numbers checked by script); overlay slider capped at beta/w0 = 0.35 so both half-maximum points exist. Image: quartz tuning fork (Commons description read). Validate and shots clean.
+Conventions fixed here: FWHM ~ 2 beta, HWHM ~ beta; D = (w0^2 - w^2)^2 + 4 beta^2 w^2; exact w±^2 = w0^2 - 2 beta^2 ± 2 beta w1; Q = w0/2 beta = pi (decay time 1/beta)/(period).
+
 ## 2026-11-28 widget resonance-width (autonomous)
 New shared widget `resonance-width` (js/widgets/resonance-width.js, docs/widgets/resonance-width.md, registry and README lines). A^2 = f0^2/((w0^2 - w^2)^2 + 4 beta^2 w^2) (Taylor 5.6, already render-checked in ch06-driven). Choices: half-maximum points are exact (quadratic in w^2), so `width` is the true FWHM (script check: A^2 = peak/2 at both points to 1e-13; width 0.02000 at beta = 0.01, 0.1003 at 0.05, 0.682 at 0.3 versus 2 beta; no lower point for beta/w0 >= about 0.55, readout shows none); Lorentzian f0^2/(4 w0^2((w0 - w)^2 + beta^2)) has width exactly 2 beta and height f0^2/(4 w0^2 beta^2); y scale automatic by default (`yMax` fixes), axis `wMin`/`wMax` for zoom; halfLine, bracket, Lorentzian and marker default off. Conventions fixed here: lessons say "width" for the FWHM, "2 beta" for its small-damping value, Q = omega_0/(2 beta).
 

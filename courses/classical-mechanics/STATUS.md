@@ -36,7 +36,8 @@
 - **Built:** `ch06-damped` (Level 6, concept, 23 cards, damped-regimes x4, no image). beta = b/2m, three regimes from r = -beta +- sqrt(beta^2 - w0^2), w1, decay time 1/beta, overdamped creep, critical (C1 + C2 t) e^{-beta t}, door closer.
 - **Built:** `ch06-driven` (Level 6, concept, 24 cards, oscillator-lab x3 in Taylor notation, no image). Steady state, A, delta, omega_2, Q.
 - **Widget `resonance-width` built (2026-11-28)** (docs/widgets/resonance-width.md): A^2 against omega for x'' + 2 beta x' + w0^2 x = f0 cos wt, sliders beta/w0 and w0, half-maximum line, FWHM bracket (exact half-max points), Lorentzian overlay, marker (drag or slider), readouts width, 2 beta, Q, peak; everything hideable.
-- **Next unit:** `ch06-resonance-proof` (guided proof `proof: true`, Taylor 5.6 width and Q, uses `resonance-width`). The exam (`exam-partial1`) comes only after Level 6.
+- **Built:** `ch06-resonance-proof` (Level 6, guided proof, 21 cards, resonance-width x2, quartz-fork image). FWHM ~ 2 beta, exact half-maximum points, Q = w0/2 beta = pi (decay time)/period.
+- **Next unit:** new widget for Fourier series (Taylor 5.7-5.8), before the lesson `ch06-fourier`. The exam (`exam-partial1`) comes only after Level 6.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
