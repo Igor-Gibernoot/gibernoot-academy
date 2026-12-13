@@ -1,0 +1,329 @@
+id: ch06-traps
+title: Oscillation Traps
+kind: traps
+cards:
+  - type: text
+    id: hook
+    title: Fast questions about oscillators
+    body: |
+      Oscillators look familiar, and that is the danger. Swings, springs and pushes invite quick answers about how fast something oscillates, how quickly it dies down and what makes it respond strongly.
+
+      Answer quickly, then read the feedback. A wrong choice is useful: it says why the belief tempts and where it breaks.
+
+  - type: numeric
+    id: cycles
+    prompt: |
+      A cart of mass $0.5\ \mathrm{kg}$ moves on a spring of force constant $k=200\ \mathrm{N/m}$, with no drag. How many complete oscillations does it make in one second?
+    answer: 3.183
+    tolerance: 0.01
+    answerText: '3.18'
+    wrong:
+      - { value: 20, feedback: 'That is $\omega=\sqrt{k/m}=20\ \mathrm{s^{-1}}$, the angular frequency, counted in radians per second. One complete oscillation takes $2\pi$ radians, so divide by $2\pi$.' }
+      - { value: 0.314, feedback: 'That is the period $\tau=2\pi/\omega$ in seconds, the time for one oscillation. The number of oscillations per second is its inverse.' }
+    hint: |
+      The angular frequency $\sqrt{k/m}$ counts radians per second.
+    explanation: |
+      $\omega=\sqrt{200/0.5}=20\ \mathrm{s^{-1}}$, so the number of cycles per second is $\omega/2\pi\approx3.18$. The angular frequency $\omega$ is about six times larger than the frequency in cycles.
+
+  - type: numeric
+    id: heavier
+    prompt: |
+      A cart on a spring, with no drag, has period $0.6\ \mathrm{s}$. The cart is replaced by one with four times the mass, on the same spring. What is the new period, in seconds?
+    answer: 1.2
+    tolerance: 0.01
+    answerText: '1.2'
+    wrong:
+      - { value: 2.4, feedback: 'You took the period to be proportional to the mass. The equation $m\ddot x=-kx$ gives $\tau=2\pi\sqrt{m/k}$, so the mass enters under a square root.' }
+      - { value: 0.3, feedback: 'The factor of two is right but it goes the other way. A heavier cart has more inertia for the same spring force, so it is slower and its period is longer.' }
+      - { value: 0.6, feedback: 'The period does not depend on the amplitude, but it does depend on the mass. Mass independence belongs to the pendulum and the floating bottle, where the restoring force itself grows with the mass. A spring''s force does not.' }
+    hint: |
+      How does $2\pi\sqrt{m/k}$ change when $m$ is multiplied by $4$?
+    explanation: |
+      $\tau=2\pi\sqrt{m/k}$ is multiplied by $\sqrt4=2$, giving $1.2\ \mathrm{s}$.
+
+  - type: mcq
+    id: hanging
+    prompt: |
+      A mass $m$ hangs from a vertical spring of force constant $k$. At rest the spring is stretched by $d$. The mass is pulled a little further down and released. Ignoring drag, how does its period compare with that of the same mass and spring sliding on a frictionless horizontal table?
+    options:
+      - text: It is the same. Gravity moves the equilibrium down by $d$ and leaves the restoring force per unit displacement equal to $k$
+        correct: true
+      - text: It is shorter, because gravity is an extra force that speeds the motion up
+        feedback: |
+          Gravity speeds the mass on the way down and slows it on the way up. It is a constant force, and the spring already cancels it at the new equilibrium.
+      - text: It is longer, because on the way up the spring has to work against gravity
+        feedback: |
+          The stretched spring already carries the weight at rest. Only the extra spring force, $-kx$, is left to move the mass, both up and down.
+      - text: It depends on how far down the mass is pulled
+        feedback: |
+          The net force measured from the hanging equilibrium is linear in the displacement, so the period does not depend on the amplitude (as long as the spring obeys Hooke's law).
+    explanation: |
+      Let $x$ be measured downward from the hanging equilibrium, where $mg=kd$. The net force is
+      $$mg-k(d+x)=-kx$$
+      so $m\ddot x=-kx$, with the same period $2\pi\sqrt{m/k}$.
+
+  - type: numeric
+    id: amplitude
+    prompt: |
+      A cart on a spring with angular frequency $\omega=20\ \mathrm{s^{-1}}$ and no drag is at $x_0=0.06\ \mathrm{m}$ from equilibrium, moving outward with speed $v_0=1.6\ \mathrm{m/s}$. What is the amplitude of the motion, in metres?
+    answer: 0.1
+    tolerance: 0.001
+    answerText: '0.1'
+    wrong:
+      - { value: 0.06, feedback: 'The starting point is the farthest point only if the cart starts at rest. Here it is still moving outward, so it goes further.' }
+      - { value: 0.14, feedback: 'You added $x_0=0.06$ and $v_0/\omega=0.08$. They multiply a cosine and a sine, which do not peak at the same time, so they add as the legs of a right triangle.' }
+      - { value: 1.601, feedback: 'You combined $x_0$ with $v_0$ itself, which is a speed. Divide it by $\omega$ first, to get a length.' }
+    hint: |
+      Write $x=x_0\cos\omega t+(v_0/\omega)\sin\omega t$ and find the largest value.
+    explanation: |
+      The two lengths are $B_1=x_0=0.06\ \mathrm{m}$ and $B_2=v_0/\omega=0.08\ \mathrm{m}$, so $A=\sqrt{B_1^2+B_2^2}=0.1\ \mathrm{m}$.
+
+  - type: numeric
+    id: halfway
+    prompt: |
+      A cart on a spring oscillates with no drag and amplitude $A$. When it is at $x=A/2$, halfway to the turning point, what fraction of its total energy is kinetic?
+    answer: 0.75
+    tolerance: 0.005
+    answerText: '0.75'
+    wrong:
+      - { value: 0.5, feedback: 'Halfway in distance is not halfway in energy. The potential energy $\tfrac12kx^2$ grows as the square of the distance, so at $A/2$ it holds only a quarter of the total.' }
+      - { value: 0.25, feedback: 'That is the potential fraction, $(1/2)^2$. The kinetic energy is what remains.' }
+    hint: |
+      The total is $\tfrac12kA^2$ and the potential energy is $\tfrac12kx^2$.
+    explanation: |
+      $V=\tfrac12k(A/2)^2$ is a quarter of $E=\tfrac12kA^2$, so $T=E-V$ is three quarters.
+
+  - type: numeric
+    id: damped-frequency
+    prompt: |
+      An oscillator obeys $\ddot x+2\beta\dot x+\omega_0^2x=0$ with $\omega_0=13\ \mathrm{s^{-1}}$ (its angular frequency without drag) and damping constant $\beta=5\ \mathrm{s^{-1}}$. At what angular frequency does it oscillate, in $\mathrm{s^{-1}}$?
+    answer: 12
+    tolerance: 0.05
+    answerText: '12'
+    wrong:
+      - { value: 13, feedback: 'Drag does change the frequency. The force $-b\dot x$ opposes the motion and delays each swing, so the oscillation is slower than without drag.' }
+      - { value: 8, feedback: 'You subtracted the two rates. They combine under a square root, as the squares $\omega_0^2-\beta^2$.' }
+      - { value: 13.93, feedback: 'The sign under the root is wrong. Drag slows the oscillation, so the frequency is below $\omega_0$.' }
+    hint: |
+      Try $x=e^{rt}$ and look at the imaginary part of $r$.
+    explanation: |
+      $r=-\beta\pm i\sqrt{\omega_0^2-\beta^2}$, so $\omega_1=\sqrt{169-25}=12\ \mathrm{s^{-1}}$.
+
+  - type: numeric
+    id: decay-mass
+    prompt: |
+      A mass on a spring feels a drag force $-b\dot x$ with $b=4\ \mathrm{kg/s}$, and the motion is underdamped. With a $1\ \mathrm{kg}$ mass the amplitude falls to $1/e$ of its value in $0.5\ \mathrm{s}$. The mass is changed to $3\ \mathrm{kg}$, keeping $b$. How long does the fall to $1/e$ take now, in seconds?
+    answer: 1.5
+    tolerance: 0.01
+    answerText: '1.5'
+    wrong:
+      - { value: 0.5, feedback: 'The drag force is the same at the same speed, but the damping constant is $\beta=b/2m$, not $b$. More mass means the same drag has more inertia to stop.' }
+      - { value: 0.1667, feedback: 'You made the heavier mass die out three times faster. The decay time is $1/\beta=2m/b$, which grows with the mass.' }
+    hint: |
+      The amplitude goes as $e^{-\beta t}$ with $\beta=b/2m$.
+    explanation: |
+      The decay time is $1/\beta=2m/b=6/4=1.5\ \mathrm{s}$, three times the value for $1\ \mathrm{kg}$.
+
+  - type: numeric
+    id: decay-energy
+    prompt: |
+      A weakly damped mass on a spring is released from rest at $x=8\ \mathrm{cm}$. Some swings later it comes to rest for an instant at $x=4\ \mathrm{cm}$, before turning back. What fraction of the initial energy does it still have at that instant?
+    answer: 0.25
+    tolerance: 0.005
+    answerText: '0.25'
+    wrong:
+      - { value: 0.5, feedback: 'You took the energy to shrink at the same rate as the swing. At a turning point the energy is all potential, $\tfrac12kx^2$, which goes as the square of the distance.' }
+      - { value: 0.75, feedback: 'That is the fraction lost to the drag. The question asks for what remains.' }
+    hint: |
+      At an instant of rest there is no kinetic energy.
+    explanation: |
+      The energy at a turning point is $\tfrac12kx^2$, so the ratio is $(4/8)^2=1/4$. For weak damping the amplitude shrinks as $e^{-\beta t}$, so the energy shrinks about as $e^{-2\beta t}$, twice as fast.
+
+  - type: mcq
+    id: more-drag
+    prompt: |
+      A mass on a spring is overdamped: the drag is so strong that it creeps back to equilibrium without oscillating. It is released from rest away from equilibrium. To get it back sooner, what should be done to the drag constant $b$, keeping the mass and spring?
+    options:
+      - text: Lower it, toward the critical value
+        correct: true
+      - text: Raise it, because stronger damping removes the motion faster
+        feedback: |
+          Drag removes energy from a moving mass, but it also resists the return. In the overdamped regime the late motion follows a slow exponential with rate about $\omega_0^2/2\beta$, which gets smaller as the drag grows.
+      - text: Nothing, because the return time is set by the spring and mass alone
+        feedback: |
+          The spring and mass set $\omega_0$. The damping constant $\beta=b/2m$ also enters the roots $r=-\beta\pm\sqrt{\beta^2-\omega_0^2}$, and so it changes how fast the mass returns.
+    explanation: |
+      The fastest return without overshoot is critical damping, $\beta=\omega_0$. Above it, more drag makes the mass more sluggish.
+
+  - type: mcq
+    id: double-push
+    prompt: |
+      A damped oscillator is driven by a force per unit mass $f_0\cos\omega t$ and has settled into its steady motion $A\cos(\omega t-\delta)$. The strength $f_0$ is doubled, keeping $\omega$, and we wait for the new steady motion. Which statements are true? Select all that apply.
+    multiple: true
+    options:
+      - text: The amplitude $A$ doubles
+        correct: true
+      - text: The largest speed doubles
+        correct: true
+      - text: The phase lag $\delta$ doubles
+        feedback: |
+          The lag obeys $\tan\delta=2\beta\omega/(\omega_0^2-\omega^2)$, which does not contain $f_0$. A stronger push makes a larger motion with the same timing.
+      - text: The drive frequency at which the amplitude is largest goes up
+        feedback: |
+          The peak sits at $\sqrt{\omega_0^2-2\beta^2}$, set by the spring, mass and drag. The strength of the push scales the whole resonance curve without moving it.
+    explanation: |
+      The equation is linear, so doubling the force doubles the solution: $A$ and the largest speed $\omega A$ double. Timing and resonance frequency are unchanged.
+
+  - type: numeric
+    id: peak-place
+    prompt: |
+      A damped oscillator with natural angular frequency $\omega_0=5\ \mathrm{s^{-1}}$ and damping constant $\beta=1\ \mathrm{s^{-1}}$ is driven with a fixed force strength. At which drive angular frequency is the steady amplitude largest, in $\mathrm{s^{-1}}$?
+    answer: 4.796
+    tolerance: 0.005
+    answerText: '4.80'
+    wrong:
+      - { value: 5, feedback: 'The peak is near $\omega_0$ only for weak damping, and it lies a little below it. The amplitude is $f_0/\sqrt D$, so minimize $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$, where the drag term also depends on $\omega$.' }
+      - { value: 4.899, feedback: 'That is $\omega_1=\sqrt{\omega_0^2-\beta^2}$, the frequency of the free damped oscillation. The driven peak sits lower, with $2\beta^2$ under the root.' }
+    hint: |
+      Minimize $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$ with respect to $\omega^2$.
+    explanation: |
+      The minimum of $D$ is at $\omega^2=\omega_0^2-2\beta^2=23$, so $\omega\approx4.80\ \mathrm{s^{-1}}$.
+
+  - type: mcq
+    id: phase-at-resonance
+    prompt: |
+      A damped oscillator is driven by $f_0\cos\omega t$ at its natural angular frequency, $\omega=\omega_0$, and has settled into its steady motion. Where is the mass at an instant when the force is at its largest, pointing to $+x$?
+    options:
+      - text: Passing through equilibrium, moving toward $+x$
+        correct: true
+      - text: At its farthest point on the $+x$ side
+        feedback: |
+          That is motion in step with the force, which happens for very slow driving. At $\omega=\omega_0$ the motion lags the force by a quarter of a period.
+      - text: At its farthest point on the $-x$ side
+        feedback: |
+          That is motion opposite to the force, which happens for driving far above $\omega_0$, where the lag approaches $\pi$.
+      - text: Passing through equilibrium, moving toward $-x$
+        feedback: |
+          That would mean the force pushes against the velocity at its strongest, removing energy. The motion lags the force, so the force pushes along the velocity.
+    explanation: |
+      At $\omega=\omega_0$ the lag is $\delta=\pi/2$, so $x=A\cos(\omega t-\pi/2)=A\sin\omega t$. At $t=0$ the force is largest, $x=0$ and $\dot x>0$. The force stays along the velocity, which feeds energy in to replace what the drag takes.
+
+  - type: numeric
+    id: width
+    prompt: |
+      A weakly damped oscillator has $\omega_0=100\ \mathrm{s^{-1}}$ and damping constant $\beta=0.5\ \mathrm{s^{-1}}$. Its resonance curve is $A^2$ against the drive angular frequency. What is the full width of the peak at half its maximum height, in $\mathrm{s^{-1}}$?
+    answer: 1
+    tolerance: 0.01
+    answerText: '1'
+    wrong:
+      - { value: 0.5, feedback: 'That is $\beta$, the half width: the distance from the peak to one of the half-height points. There is one on each side.' }
+      - { value: 100, feedback: 'That is $Q=\omega_0/2\beta$, the sharpness of the peak. It is a pure number. The width is the peak position divided by $Q$.' }
+    hint: |
+      The half-height points are near $\omega_0\pm\beta$.
+    explanation: |
+      $A^2$ falls to half at about $\omega_0\pm\beta$, so the full width is $2\beta=1\ \mathrm{s^{-1}}$.
+
+  - type: numeric
+    id: q-ring
+    prompt: |
+      A weakly damped oscillator has period $0.5\ \mathrm{s}$. With no drive, its amplitude falls to $1/e$ of its value in $4\ \mathrm{s}$. What is its quality factor $Q=\omega_0/2\beta$, where $\omega_0$ is the natural angular frequency and $\beta$ the damping constant?
+    answer: 25.13
+    tolerance: 0.1
+    answerText: '25.1'
+    wrong:
+      - { value: 8, feedback: 'That is the number of swings in one decay time. $Q$ is $\pi$ times that number, because $\omega_0$ counts radians and there is a factor of $2$ in the denominator.' }
+      - { value: 50.27, feedback: 'You used $\omega_0\times$ decay time $=2\pi\times8$. The definition of $Q$ has $2\beta$ in the denominator, which halves this.' }
+    hint: |
+      $\omega_0=2\pi/\text{period}$ and $\beta=1/\text{decay time}$.
+    explanation: |
+      $Q=\dfrac{\omega_0}{2\beta}=\pi\,\dfrac{4}{0.5}=8\pi\approx25.1$.
+
+  - type: mcq
+    id: slow-pulses
+    prompt: |
+      A weakly damped oscillator has natural period $1\ \mathrm{s}$. It gets a push lasting $0.75\ \mathrm{s}$, of constant strength $f_{\max}$, once every $3\ \mathrm{s}$, with one push centred on $t=0$. For $n\ge1$ the cosine coefficients of such a force are
+      $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n}{4}$$
+      Can the oscillator resonate with it?
+    options:
+      - text: Yes. The force contains the frequency of period $1\ \mathrm{s}$ as its third harmonic, with a nonzero coefficient
+        correct: true
+      - text: No. The pushes repeat three times too slowly to match the oscillator
+        feedback: |
+          The repeat period sets the lowest frequency, $\omega=2\pi/3\ \mathrm{s^{-1}}$. A force that is not a pure sinusoid also contains $2\omega$, $3\omega$ and higher, and $3\omega$ equals $\omega_0=2\pi\ \mathrm{s^{-1}}$.
+      - text: No. Resonance needs a sinusoidal force, and this one is a train of pulses
+        feedback: |
+          The equation is linear, so the response to the pulses is the sum of the responses to their sinusoidal parts. Any one of those parts can be on resonance.
+    explanation: |
+      $3\omega=\omega_0$ and $a_3=\dfrac{2f_{\max}}{3\pi}\sin\dfrac{3\pi}{4}\approx0.150\,f_{\max}$, so the third harmonic is amplified strongly.
+
+  - type: mcq
+    id: missing-harmonic
+    prompt: |
+      A weakly damped oscillator has natural period $1\ \mathrm{s}$. It gets a push lasting $1\ \mathrm{s}$, of constant strength $f_{\max}$, once every $4\ \mathrm{s}$, with one push centred on $t=0$. For $n\ge1$ the cosine coefficients of such a force are
+      $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n}{4}$$
+      The fourth harmonic has the natural frequency. What happens?
+    options:
+      - text: There is no resonant peak, because the force has no fourth harmonic
+        correct: true
+      - text: A large resonant response, because a harmonic sits at the natural frequency
+        feedback: |
+          A matching frequency is half of the condition. The force must also contain it, and here $a_4=(f_{\max}/2\pi)\sin\pi=0$.
+      - text: The mass does not move at all
+        feedback: |
+          Only the harmonics $n=4,8,\dots$ vanish. The constant term and the harmonics $1,2,3,5,\dots$ still push the mass, though none of them is on resonance.
+    explanation: |
+      $a_4=0$, so nothing drives the oscillator at $\omega_0$. Its motion is the sum of the off-resonance responses, which stay modest.
+
+  - type: numeric
+    id: average-push
+    prompt: |
+      A damped oscillator with $\omega_0=5\ \mathrm{s^{-1}}$ is driven by a periodic force per unit mass that equals $8\ \mathrm{m/s^2}$ for a quarter of each period and zero for the rest. After the transient has died, around which value of $x$ does the mass oscillate on average, in metres? ($x=0$ is the equilibrium without the force.)
+    answer: 0.08
+    tolerance: 0.001
+    answerText: '0.08'
+    wrong:
+      - { value: 0, feedback: 'The pushes all point the same way, so their average is not zero. That average shifts the centre of the motion.' }
+      - { value: 0.32, feedback: 'That is the shift if the $8\ \mathrm{m/s^2}$ acted all the time. It acts for a quarter of the period.' }
+      - { value: 2, feedback: 'That is the average force per unit mass, $a_0=2\ \mathrm{m/s^2}$. A constant force $a_0$ holds the mass at $a_0/\omega_0^2$.' }
+    hint: |
+      The constant term of the force is its average over a period. What displacement does a constant force produce?
+    explanation: |
+      The average is $a_0=8/4=2\ \mathrm{m/s^2}$. For a constant force $\dot x=\ddot x=0$, so $\omega_0^2x=a_0$ and $x=2/25=0.08\ \mathrm{m}$. The other harmonics average to zero.
+
+  - type: mcq
+    id: shape
+    prompt: |
+      A damped oscillator is driven by a periodic force that is not sinusoidal, a train of flat pulses. Once the transient has died, what is true of the motion $x(t)$?
+    options:
+      - text: It repeats with the period of the pulses, but its shape differs from that of the force
+        correct: true
+      - text: It has the shape of the force, scaled by a constant factor
+        feedback: |
+          Each harmonic of the force is multiplied by its own factor $1/\sqrt{D_n}$ and delayed by its own lag $\delta_n$. Harmonics near $\omega_0$ are favoured, so the mixture changes.
+      - text: It repeats with the natural period of the oscillator, whatever the period of the pulses
+        feedback: |
+          The natural frequency appears in the transient, which dies out. What remains is built from the frequencies of the force, $n\omega$. A harmonic near $\omega_0$ can dominate the look of the curve, but the whole sum repeats with the period of the pulses.
+    explanation: |
+      The steady motion is $x=\sum A_n\cos(n\omega t-\delta_n)$. Every term repeats after one period of the force, and the oscillator reweights and shifts the terms, so the shape changes.
+
+  - type: text
+    id: summary
+    title: What you now own
+    body: |
+      The facts that replace the tempting beliefs, for a mass $m$ on a spring of force constant $k$, with drag force $-b\dot x$.
+
+      - **Frequency.** $\omega_0=\sqrt{k/m}$ counts radians per second, and the period is
+      $$\tau_0=2\pi/\omega_0$$
+      A constant force such as gravity moves the equilibrium and leaves $\tau_0$ unchanged.
+      - **Damping.** With $\beta=b/2m$ the underdamped motion decays as $e^{-\beta t}$ (energy about twice as fast) and oscillates at
+      $$\omega_1=\sqrt{\omega_0^2-\beta^2}$$
+      Past critical damping, more drag makes the return slower.
+      - **Peak.** Under a drive $f_0\cos\omega t$ (force per unit mass) the amplitude is largest at
+      $$\omega_2=\sqrt{\omega_0^2-2\beta^2}$$
+      At $\omega=\omega_0$ the motion lags the force by $\pi/2$.
+      - **Sharpness.** For weak damping the width of $A^2$ at half maximum is about $2\beta$, and
+      $$Q=\omega_0/2\beta$$
+      - **Periodic drive.** A force of period $\tau$ contains the frequencies $2\pi n/\tau$. One of them resonates only if it is near $\omega_0$ and its coefficient is not zero. The average force $a_0$ shifts the centre by
+      $$a_0/\omega_0^2$$
+
+      **Next:** a round of quick recall, where you build the oscillator formulas and test them on limits.

@@ -39,7 +39,8 @@
 - **Built:** `ch06-resonance-proof` (Level 6, guided proof, 21 cards, resonance-width x2, quartz-fork image). FWHM ~ 2 beta, exact half-maximum points, Q = w0/2 beta = pi (decay time)/period.
 - **Widget `fourier-drive` built (2026-12-13)** (docs/widgets/fourier-drive.md): pulse / square / triangle / saw drive, partial sum, a_n bars, |A_n| bars, steady x(t); sliders N, duty, w0 tau/2pi, beta/w0; presets for the four lesson stages in the doc.
 - **Built:** `ch06-fourier` (Level 6, concept, 24 cards, fourier-drive x4, Fourier portrait). Fourier series, coefficients, pulse a_n, response harmonic by harmonic, Table 5.1.
-- **Next unit:** `ch06-traps`. The exam (`exam-partial1`) comes only after Level 6.
+- **Built:** `ch06-traps` (Level 6, traps, 20 cards, no widget, no image).
+- **Next unit:** `ch06-intuition`. The exam (`exam-partial1`) comes only after Level 6.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.

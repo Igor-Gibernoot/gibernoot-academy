@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-13: lesson `ch06-traps`
+Traps round for Level 6, 20 cards (frequency, mass, gravity, amplitude, damping, resonance, Q, Fourier).
+Conventions fixed here: in summaries the natural period is $\tau_0=2\pi/\omega_0$ and the peak frequency is $\omega_2$; a constant force $a_0$ (per unit mass) shifts the centre by $a_0/\omega_0^2$.
+
 ## 2026-12-13: lesson `ch06-fourier`
 Concept lesson, Taylor 5.7-5.8, 24 cards, `fourier-drive` x4, Fourier portrait; kept as one lesson (under 25).
 Conventions fixed here: $D_n$, signed $A_n=a_n/\sqrt{D_n}$, harmonics $n\omega$, resonant $n=\tau/\tau_0$; Taylor's printed (5.89) coefficients are not used.
