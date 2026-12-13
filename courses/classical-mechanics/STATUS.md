@@ -37,7 +37,8 @@
 - **Built:** `ch06-driven` (Level 6, concept, 24 cards, oscillator-lab x3 in Taylor notation, no image). Steady state, A, delta, omega_2, Q.
 - **Widget `resonance-width` built (2026-11-28)** (docs/widgets/resonance-width.md): A^2 against omega for x'' + 2 beta x' + w0^2 x = f0 cos wt, sliders beta/w0 and w0, half-maximum line, FWHM bracket (exact half-max points), Lorentzian overlay, marker (drag or slider), readouts width, 2 beta, Q, peak; everything hideable.
 - **Built:** `ch06-resonance-proof` (Level 6, guided proof, 21 cards, resonance-width x2, quartz-fork image). FWHM ~ 2 beta, exact half-maximum points, Q = w0/2 beta = pi (decay time)/period.
-- **Next unit:** new widget for Fourier series (Taylor 5.7-5.8), before the lesson `ch06-fourier`. The exam (`exam-partial1`) comes only after Level 6.
+- **Widget `fourier-drive` built (2026-12-13)** (docs/widgets/fourier-drive.md): pulse / square / triangle / saw drive, partial sum, a_n bars, |A_n| bars, steady x(t); sliders N, duty, w0 tau/2pi, beta/w0; presets for the four lesson stages in the doc.
+- **Next unit:** lesson `ch06-fourier` (Taylor 5.7-5.8, uses `fourier-drive`). The exam (`exam-partial1`) comes only after Level 6.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.

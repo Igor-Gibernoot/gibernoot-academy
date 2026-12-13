@@ -1,5 +1,10 @@
 # Status log
 
+## 2026-12-13: widget `fourier-drive`
+New shared widget for Taylor 5.7-5.8 (render-checked, PDF 204-214, book pp. 192-202). Coefficients checked against quadrature, x(t) against RK4, |A_n| against Table 5.1 (all four rows match). No lesson.
+Conventions fixed here: $\omega=2\pi/\tau$ drive, $\tau_0=2\pi/\omega_0$; $f=\sum_{n\ge0}[a_n\cos n\omega t+b_n\sin n\omega t]$; $f_n$ = coefficient used as drive in $x_n=A_n\cos(n\omega t-\delta_n)$; pulse height $f_{\max}$, duration $\Delta\tau$, period $\tau$; widget keeps $\tau_0=1$ ($\omega_0=2\pi$), so Taylor's $\beta=0.2$ is $\beta/\omega_0=0.0318$; $N$ = highest harmonic (Taylor's "3 terms" is $N=2$).
+
+
 ## 2026-12-13 ch06-resonance-proof (autonomous)
 Guided proof, 21 cards, resonance-width x2 (first use of its presets), Taylor 5.6 (PDF 201-203 and 224 rendered). Choices: width measured on A^2; near-peak curve labelled "near-peak formula" (no name, not in the source); exact half-maximum points added as the second road (own algebra, numbers checked by script); overlay slider capped at beta/w0 = 0.35 so both half-maximum points exist. Image: quartz tuning fork (Commons description read). Validate and shots clean.
 Conventions fixed here: FWHM ~ 2 beta, HWHM ~ beta; D = (w0^2 - w^2)^2 + 4 beta^2 w^2; exact w±^2 = w0^2 - 2 beta^2 ± 2 beta w1; Q = w0/2 beta = pi (decay time 1/beta)/(period).

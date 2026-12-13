@@ -70,6 +70,7 @@ const WIDGETS = {
   'lissajous-lab': ['lissajous-lab', 'lissajousLab'],
   'damped-regimes': ['damped-regimes', 'dampedRegimes'],
   'resonance-width': ['resonance-width', 'resonanceWidth'],
+  'fourier-drive': ['fourier-drive', 'fourierDrive'],
   'flutter-lab': ['flutter-lab', 'flutterLab'],
   'arch-thrust': ['arch-thrust', 'archThrust'],
   'truss-frame': ['truss-frame', 'trussFrame'],
