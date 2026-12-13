@@ -1,0 +1,416 @@
+id: ch06-fourier
+title: Fourier Series and Any Periodic Drive
+kind: concept
+own: |
+  Setting: a damped oscillator with natural angular frequency $\omega_0$ and damping constant $\beta$ is pushed by a force per unit mass $f(t)$ that repeats with period $\tau$:
+  $$\ddot x+2\beta\dot x+\omega_0^2x=f(t)$$
+  The drive has the angular frequency $\omega=2\pi/\tau$, and its **harmonics** have the frequencies $n\omega$ for whole numbers $n$.
+  - **Fourier series.** A reasonably behaved $f$ of period $\tau$ is a sum of cosines and sines of those frequencies:
+    {{ $$\begin{aligned}f(t)=\sum_{n=0}^{\infty}\big[&a_n\cos n\omega t\\ &+b_n\sin n\omega t\big]\end{aligned}$$ }}
+  - **Coefficients.** $a_0$ is the average of $f$ over one period, $b_0$ is zero, and for $n\ge1$
+    {{ $$a_n=\frac2\tau\int_{-\tau/2}^{\tau/2}f\cos n\omega t\,dt$$ }}
+    with the same formula with a sine for $b_n$. An even $f$, with $f(-t)=f(t)$, has all $b_n=0$.
+  - **Rectangular pulses** of height $f_{\max}$ and duration $\Delta\tau$, one centred on $t=0$ in each period:
+    $$a_0=f_{\max}\,\frac{\Delta\tau}{\tau}$$
+    $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n\,\Delta\tau}{\tau}$$
+  - **Response of an even drive.** The equation is linear, so each term $a_n\cos n\omega t$ can be solved alone and the solutions added:
+    {{ $$x(t)=\sum_{n=0}^{\infty}A_n\cos(n\omega t-\delta_n)$$ }}
+    This is the long-term motion, after the transient has died.
+  - **Each harmonic** is a sinusoidal drive of frequency $n\omega$, with lag $\delta_n$ between $0$ and $\pi$ and amplitude $A_n$ (negative when $a_n$ is, and its size is $|A_n|$):
+    $$D_n=(\omega_0^2-n^2\omega^2)^2+4\beta^2n^2\omega^2$$
+    {{ $$A_n=\frac{a_n}{\sqrt{D_n}}$$ }}
+    $$\tan\delta_n=\frac{2\beta n\omega}{\omega_0^2-n^2\omega^2}$$
+  - **Resonance by a harmonic.** With weak damping, the response is large when some harmonic with a nonzero $a_n$ sits near the natural frequency:
+    {{ $$n\omega\approx\omega_0$$ }}
+    In periods, with $\tau_0=2\pi/\omega_0$, this reads $\tau\approx n\,\tau_0$.
+cards:
+  - type: text
+    id: hook
+    title: A tap every other swing
+    body: |
+      A mass on a spring swings once per second when left alone, and friction damps it only weakly. Every **two** seconds it receives a short push, upward, lasting a quarter of a second, with the same strength each time. Between pushes nothing acts on it but the spring and the friction.
+
+      Guess before any theory. After a long while, does it swing once every two seconds, following the pushes? Does it swing once per second, its own rhythm? Or does it barely move, since the rhythms disagree?
+
+      The lesson on driven oscillations solved only a smooth drive $f_0\cos\omega t$. A train of short pushes is not a cosine, so we first need a way to build it out of cosines.
+
+  - type: mcq
+    id: which-periodic
+    prompt: |
+      A function has **period** $\tau$ if $f(t+\tau)=f(t)$ for all $t$. Let $\omega=2\pi/\tau$. Which of these have period $\tau$? Select all that apply.
+    multiple: true
+    options:
+      - text: $\cos(\omega t)$
+        correct: true
+      - text: $\sin(3\omega t)$
+        correct: true
+      - text: A constant, such as $f(t)=2$
+        correct: true
+      - text: $\cos(\omega t/2)$
+        feedback: |
+          Advance $t$ by $\tau$ and the angle $\omega t/2$ grows by $\pi$, half a turn, so the cosine changes sign. Its period is $2\tau$.
+      - text: $\cos(2.5\,\omega t)$
+        feedback: |
+          Advancing $t$ by $\tau$ adds $2.5$ full turns to the angle, which is not a whole number of turns, so the value flips sign.
+    explanation: |
+      $\cos(n\omega t)$ and $\sin(n\omega t)$ have period $\tau$ for every whole number $n\ge0$: advancing $t$ by $\tau$ adds $n$ full turns. They also repeat sooner when $n>1$, which does not spoil the period $\tau$. The constant is the case $n=0$. These are the **harmonics** of the frequency $\omega$.
+
+  - type: text
+    id: theorem
+    title: Fourier's theorem
+    image:
+      src: img/fourier.webp
+      alt: Engraved portrait of Joseph Fourier in a high-collared coat
+      caption: Jean Baptiste Joseph Fourier (1768–1830), French mathematician; in 1807 he realised that periodic functions can be built from sines and cosines.
+      credit: "Amédée Félix Barthélemy Geille, after Julien-Léopold Boilly, Public domain, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:Joseph_Fourier.jpg"
+    body: |
+      Fourier's claim is that the harmonics are enough to build **any** function of period $\tau$ (with mild conditions that every drive we meet satisfies). With $\omega=2\pi/\tau$,
+
+      $$f(t)=\sum_{n=0}^{\infty}f_n(t)$$
+
+      where the term number $n$ is
+
+      $$f_n(t)=a_n\cos n\omega t+b_n\sin n\omega t$$
+
+      This sum is the **Fourier series** of $f$, and the constants $a_n$, $b_n$ are its **Fourier coefficients**. It is a surprising claim, since smooth waves are supposed to add up to a function with sudden jumps. The proof is hard and we accept the theorem. Our job is to find the coefficients and use them.
+
+  - type: widget
+    id: build-up
+    title: Smooth waves against sharp pulses
+    widget: fourier-drive
+    config:
+      N: 2
+      show: { coeffPlot: false, respPlot: false, xPlot: false, dutySlider: false, tuneSlider: false, ratioSlider: false }
+    body: |
+      The grey curve is a drive $f(t)$ of rectangular pulses with height $1$, each lasting a quarter of the period. The purple curve is its Fourier series cut off after the harmonic $N$. Time is measured in periods.
+
+      **Try:** start at $N=0$, then raise $N$ one step at a time. See how few terms are needed for the general shape, and what happens near the jumps when $N$ is large.
+
+  - type: numeric
+    id: average
+    prompt: |
+      The $n=0$ term of a Fourier series is the constant $a_0$, which equals the **average of $f$ over one period** (every other harmonic averages to zero). A drive is $6\ \mathrm{m/s^2}$ during a fraction $0.2$ of each period and zero the rest of the time. What is $a_0$, in $\mathrm{m/s^2}$?
+    answer: 1.2
+    tolerance: 0.001
+    wrong:
+      - { value: 6, feedback: 'That is the height of the pulse. The average is over the whole period, and the force is zero for most of it.' }
+      - { value: 3, feedback: 'That is the midpoint between $0$ and $6$, which would be the average if the drive were on half of the time. It is on for a fraction $0.2$.' }
+    hint: Height times the fraction of time it acts.
+    explanation: |
+      $a_0=6\times0.2=1.2\ \mathrm{m/s^2}$. In formulas,
+      $$a_0=\frac1\tau\int_{-\tau/2}^{\tau/2}f(t)\,dt$$
+
+  - type: mcq
+    id: pick-out
+    prompt: |
+      To find one coefficient, say $a_3$, multiply the Fourier series of $f$ by $\cos 3\omega t$ and average over one period. The averages of the products are: $\cos n\omega t\cos 3\omega t$ gives $\tfrac12$ if $n=3$ and $0$ otherwise; $\sin n\omega t\cos 3\omega t$ gives $0$ for every $n$. What is the average of $f(t)\cos 3\omega t$?
+    options:
+      - text: $\dfrac{a_3}{2}$
+        correct: true
+      - text: $a_3$
+        feedback: |
+          Only the term $a_3\cos3\omega t$ survives, but the average of $\cos^2 3\omega t$ is $\tfrac12$, not $1$.
+      - text: $\dfrac{a_0+a_1+a_2+a_3}{2}$
+        feedback: |
+          The products with $n=0,1,2$ average to zero. Each of them oscillates, with as much positive as negative over a period.
+      - text: $\dfrac{a_3+b_3}{2}$
+        feedback: |
+          The sine term times $\cos3\omega t$ averages to zero, including $n=3$: $\sin3\omega t\cos3\omega t=\tfrac12\sin6\omega t$.
+    explanation: |
+      Multiplying by $\cos3\omega t$ and averaging filters out every term but one. The facts used come from
+      $$\cos\alpha\cos\beta=\tfrac12\cos(\alpha-\beta)+\tfrac12\cos(\alpha+\beta)$$
+      A cosine with a nonzero whole number of turns per period averages to zero, and only $\alpha=\beta$ leaves the constant $\tfrac12$. So $a_3$ is twice this average.
+
+  - type: text
+    id: coefficients
+    title: The coefficient formulas
+    body: |
+      The same filter works for every $n\ge1$, with a cosine for $a_n$ and a sine for $b_n$. An average over a period is $1/\tau$ times the integral, and the factor $2$ undoes the $\tfrac12$:
+
+      $$a_n=\frac2\tau\int_{-\tau/2}^{\tau/2}f(t)\cos n\omega t\,dt$$
+
+      $$b_n=\frac2\tau\int_{-\tau/2}^{\tau/2}f(t)\sin n\omega t\,dt$$
+
+      The constant term has no factor $2$, since the average of $1$ is $1$:
+
+      $$a_0=\frac1\tau\int_{-\tau/2}^{\tau/2}f(t)\,dt$$
+
+      Since $\sin 0=0$, there is no $b_0$ term and we set $b_0=0$.
+
+  - type: mcq
+    id: even
+    prompt: |
+      A train of pulses $f(t)$ of period $\tau$ has one pulse centred on $t=0$, so it is **even**: $f(-t)=f(t)$. What follows for its coefficients $a_n$ (cosines) and $b_n$ (sines)?
+    options:
+      - text: All $b_n$ vanish, so the series has only cosines
+        correct: true
+      - text: All $a_n$ vanish, so the series has only sines
+        feedback: |
+          Sines are odd, $\sin(-\theta)=-\sin\theta$, so a sum of sines is odd. An even function cannot be built from them.
+      - text: The odd-numbered $a_n$ and $b_n$ vanish
+        feedback: |
+          "Even function" refers to the symmetry $t\to-t$, not to the parity of the number $n$.
+      - text: 'Nothing: the symmetry of $f$ does not affect the integrals'
+        feedback: |
+          It does: $f(t)\sin n\omega t$ is odd, and its integrals over the two halves of the period cancel.
+    explanation: |
+      In $b_n$ the integrand $f(t)\sin n\omega t$ is even times odd, so it is odd, and the integral from $-\tau/2$ to $\tau/2$ cancels. An even $f$ is a sum of cosines, $a_0+\sum a_n\cos n\omega t$.
+
+  - type: build
+    id: pulse-an
+    prompt: |
+      Pulses of height $f_{\max}$ and duration $\Delta\tau$, one centred on $t=0$ in each period $\tau$. The integrand is zero outside the pulse and even, so for $n\ge1$
+      $$a_n=\frac{4f_{\max}}{\tau}\int_0^{\Delta\tau/2}\cos\frac{2\pi nt}{\tau}\,dt$$
+      Do the integral and build $a_n$.
+    prefix: 'a_n ='
+    tiles: ['\dfrac{2f_{\max}}{\pi n}', '\sin\dfrac{\pi n\,\Delta\tau}{\tau}', '\dfrac{f_{\max}}{\pi n}', '\sin\dfrac{2\pi n\,\Delta\tau}{\tau}', '\cos\dfrac{\pi n\,\Delta\tau}{\tau}']
+    answers:
+      - ['\dfrac{2f_{\max}}{\pi n}', '\sin\dfrac{\pi n\,\Delta\tau}{\tau}']
+    wrong:
+      - { answer: ['\dfrac{2f_{\max}}{\pi n}', '\sin\dfrac{2\pi n\,\Delta\tau}{\tau}'], feedback: 'The upper limit is $\Delta\tau/2$, so the angle $2\pi nt/\tau$ there is $\pi n\Delta\tau/\tau$.' }
+      - { answer: ['\dfrac{f_{\max}}{\pi n}', '\sin\dfrac{\pi n\,\Delta\tau}{\tau}'], feedback: 'The antiderivative brings down $\tau/2\pi n$, and $\frac{4f_{\max}}{\tau}\cdot\frac{\tau}{2\pi n}=\frac{2f_{\max}}{\pi n}$.' }
+    hint: The antiderivative of $\cos(2\pi nt/\tau)$ is $\frac{\tau}{2\pi n}\sin(2\pi nt/\tau)$.
+    explanation: |
+      The integral is $\frac{\tau}{2\pi n}\sin(\pi n\Delta\tau/\tau)$, and multiplying by $4f_{\max}/\tau$ gives
+      $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n\,\Delta\tau}{\tau}$$
+      The constant term is the average of the pulses, $a_0=f_{\max}\Delta\tau/\tau$.
+
+  - type: numeric
+    id: a-one
+    prompt: |
+      A train of rectangular pulses has height $f_{\max}=1$ and lasts a quarter of each period, $\Delta\tau/\tau=0.25$. Its cosine coefficients for $n\ge1$ are $a_n=\dfrac{2f_{\max}}{\pi n}\sin\dfrac{\pi n\,\Delta\tau}{\tau}$. What is $a_1$?
+    answer: 0.4502
+    tolerance: 0.002
+    wrong:
+      - { value: 0.2251, feedback: 'The factor is $2f_{\max}/\pi n$, so for $n=1$ it is $2/\pi$, not $1/\pi$.' }
+      - { value: 0.00873, feedback: 'Your calculator is in degrees. The angle $\pi/4$ is in radians.' }
+    hint: The angle is $\pi/4$.
+    explanation: |
+      $a_1=\frac{2}{\pi}\sin\frac\pi4=0.637\times0.707=0.450$. The next ones are $a_2=0.318$, $a_3=0.150$ and $a_4=0$.
+
+  - type: widget
+    id: coefficient-bars
+    title: The coefficients of the pulses
+    widget: fourier-drive
+    config:
+      N: 10
+      show: { respPlot: false, xPlot: false, tuneSlider: false, ratioSlider: false }
+      readouts: [a0, coeffs]
+    body: |
+      Below the drive, each bar is one coefficient $a_n$; a bar below the line is a negative coefficient. The pulse height is $1$, and the slider $\Delta\tau/\tau$ sets the fraction of each period that the pulse lasts.
+
+      **Try:** at $\Delta\tau/\tau=0.25$ compare the readouts with the pulse average and the first coefficient. Then make the pulse shorter and longer, and watch which bars vanish and how fast the bars shrink as $n$ grows.
+
+  - type: mcq
+    id: narrow
+    prompt: |
+      Pulses of fixed height have cosine coefficients $a_n=\dfrac{2f_{\max}}{\pi n}\sin\dfrac{\pi n\,\Delta\tau}{\tau}$. The fraction $\Delta\tau/\tau$ is made very small, say $0.05$. What happens to the coefficients $a_1,a_2,a_3,\dots$?
+    options:
+      - text: They are smaller, and many of them are of similar size before they start to fall
+        correct: true
+      - text: Only $a_1$ survives, since a short pulse is simple
+        feedback: |
+          It is the opposite: a sharp feature needs many harmonics, because each one is smooth on the scale of its own wavelength.
+      - text: They grow, since the pulse is sharper
+        feedback: |
+          Each coefficient is an integral of $f\cos n\omega t$ over the pulse. A shorter pulse of the same height gives a smaller integral.
+      - text: Only the large-$n$ ones shrink
+        feedback: |
+          For small $n$ the angle $\pi n\Delta\tau/\tau$ is small, $\sin\theta\approx\theta$, and $a_n\approx2f_{\max}\Delta\tau/\tau$, which shrinks with $\Delta\tau$ too.
+    explanation: |
+      While $\pi n\Delta\tau/\tau$ is small, $a_n\approx 2f_{\max}\Delta\tau/\tau$, about the same for all these $n$. The bars only start to drop near $n\approx\tau/\Delta\tau=20$. A short pulse has a small but wide set of harmonics.
+
+  - type: mcq
+    id: linear
+    prompt: |
+      Write the driven damped equation as $Dx=f$, where $Dx=\ddot x+2\beta\dot x+\omega_0^2x$. The operation $D$ is linear. You know solutions with $Dx_1=f_1$ and $Dx_2=f_2$. Which function solves $Dx=3f_1+f_2$?
+    options:
+      - text: $x=3x_1+x_2$
+        correct: true
+      - text: $x=3x_1\,x_2$
+        feedback: |
+          Linearity is about sums and constant multiples. $D$ of a product is not built from $Dx_1$ and $Dx_2$.
+      - text: $x=x_1+x_2$
+        feedback: |
+          Then $Dx=f_1+f_2$. The force $f_1$ is three times stronger here, so its response is too.
+      - text: None, since a new force needs a new differential equation to be solved
+        feedback: |
+          Linearity lets you reuse old solutions: $D(3x_1+x_2)=3Dx_1+Dx_2$.
+    explanation: |
+      $D(3x_1+x_2)=3Dx_1+Dx_2=3f_1+f_2$. The same works for any number of terms: if the drive is a sum $\sum f_n$, the response is the sum $\sum x_n$ of the responses to each term alone. Combined with Fourier's theorem, this solves **every** periodic drive.
+
+  - type: text
+    id: one-harmonic
+    title: One harmonic is an old problem
+    body: |
+      Take an even drive, so that $f(t)=\sum a_n\cos n\omega t$. One term $a_n\cos n\omega t$ is a sinusoidal drive with amplitude $a_n$ and frequency $n\omega$. Recall the steady state for the drive $f_0\cos\omega t$: it is $A\cos(\omega t-\delta)$ with
+
+      $$D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$$
+
+      $$A=\frac{f_0}{\sqrt D}$$
+
+      $$\tan\delta=\frac{2\beta\omega}{\omega_0^2-\omega^2}$$
+
+      and $\delta$ between $0$ and $\pi$. So the term number $n$ needs no new work, only two substitutions.
+
+  - type: build
+    id: build-dn
+    prompt: |
+      A drive $f_0\cos\omega t$ gives the steady amplitude $f_0/\sqrt D$ with $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$. For the harmonic $a_n\cos n\omega t$ the amplitude is $a_n/\sqrt{D_n}$. Build $D_n$.
+    prefix: 'D_n ='
+    tiles: ['(\omega_0^2-n^2\omega^2)^2', '+', '4\beta^2n^2\omega^2', '(\omega_0^2-n\omega^2)^2', '4\beta^2\omega^2']
+    answers:
+      - ['(\omega_0^2-n^2\omega^2)^2', '+', '4\beta^2n^2\omega^2']
+      - ['4\beta^2n^2\omega^2', '+', '(\omega_0^2-n^2\omega^2)^2']
+    wrong:
+      - { answer: ['(\omega_0^2-n^2\omega^2)^2', '+', '4\beta^2\omega^2'], feedback: 'The damping term contains the drive frequency too, which is now $n\omega$.' }
+      - { answer: ['(\omega_0^2-n\omega^2)^2', '+', '4\beta^2n^2\omega^2'], feedback: 'The frequency $\omega$ becomes $n\omega$, so $\omega^2$ becomes $(n\omega)^2=n^2\omega^2$.' }
+    hint: Replace $\omega$ by $n\omega$ everywhere.
+    explanation: |
+      $D_n=(\omega_0^2-n^2\omega^2)^2+4\beta^2n^2\omega^2$, and the lag is $\tan\delta_n=2\beta n\omega/(\omega_0^2-n^2\omega^2)$. The natural frequency $\omega_0$ and the damping stay the same for every harmonic.
+
+  - type: text
+    id: series-solution
+    title: The motion under any periodic drive
+    body: |
+      Adding the responses gives the long-term motion (after the transient has died):
+
+      $$x(t)=\sum_{n=0}^{\infty}A_n\cos(n\omega t-\delta_n)$$
+
+      with $A_n=a_n/\sqrt{D_n}$. The recipe has three steps: find the coefficients $a_n$ of the drive, compute $A_n$ and $\delta_n$ for each, then add. The term $n=0$ is a constant push $a_0$, and the formulas give $\delta_0=0$ and $A_0=a_0/\omega_0^2$, a static stretch of the spring.
+
+      Sine terms $b_n\sin n\omega t$, for drives that are not even, work the same way with a sine in place of the cosine.
+
+  - type: mcq
+    id: which-resonates
+    prompt: |
+      A weakly damped oscillator with natural period $\tau_0$ is driven by pulses with period $\tau=2\tau_0$. All coefficients $a_1,a_2,a_3$ are nonzero. Which harmonic $n$ is at resonance?
+    options:
+      - text: $n=2$
+        correct: true
+      - text: $n=1$, the fundamental is the strongest part of any drive
+        feedback: |
+          The harmonic $n=1$ has $n\omega=\omega_0/2$, far from $\omega_0$. Its coefficient may be the largest, but the oscillator responds weakly to it.
+      - text: $n=4$
+        feedback: |
+          $4\omega=2\omega_0$, twice the natural frequency.
+      - text: None, since the pushes are slower than the oscillator
+        feedback: |
+          The pulse train contains harmonics faster than its own repetition rate, and one of them matches $\omega_0$.
+    explanation: |
+      $\tau=2\tau_0$ means $\omega=2\pi/\tau=\omega_0/2$, so $2\omega=\omega_0$. In general the harmonic $n=\tau/\tau_0$ is on resonance.
+
+  - type: numeric
+    id: a-two
+    prompt: |
+      An oscillator has $\tau_0=1$ s ($\omega_0=2\pi\ \mathrm{s^{-1}}$) and $\beta=0.2\ \mathrm{s^{-1}}$. Pulses of height $1\ \mathrm{m/s^2}$ come every $\tau=2$ s, so that $a_2=0.2251\ \mathrm{m/s^2}$. The harmonic $n=2$ has $2\omega=\omega_0$. With $A_n=a_n/\sqrt{D_n}$ and $D_n=(\omega_0^2-n^2\omega^2)^2+4\beta^2n^2\omega^2$, what is $A_2$ in metres?
+    answer: 0.0896
+    tolerance: 0.001
+    wrong:
+      - { value: 0.179, feedback: 'The damping term is $4\beta^2n^2\omega^2$, so its root is $2\beta n\omega=2\beta\omega_0$. Do not drop the factor $2$.' }
+      - { value: 0.0057, feedback: 'This is $a_2/\omega_0^2$, the response to a slow push. At resonance the first term of $D_2$ is zero.' }
+    hint: At resonance only the damping term survives, so $\sqrt{D_2}=2\beta\omega_0$.
+    explanation: |
+      The first term of $D_2$ is $(\omega_0^2-4\omega^2)^2=0$, so $\sqrt{D_2}=2\beta\omega_0=2\times0.2\times2\pi=2.51$. Then $A_2=0.2251/2.51=0.0896$ m.
+
+  - type: widget
+    id: four-periods
+    title: The same tap at four periods
+    widget: fourier-drive
+    config:
+      N: 30
+      aMax: 0.2
+      xMax: 0.21
+      show: { drivePlot: false, coeffPlot: false, nSlider: false, dutySlider: false, tuneSlider: false, ratioSlider: false }
+      labels: { tune: 'τ/τ₀' }
+      readouts: [tune, nMax, amps]
+      presets:
+        - { label: 'τ = τ₀', tune: 1, duty: 0.25 }
+        - { label: 'τ = 1.5 τ₀', tune: 1.5, duty: 0.16667 }
+        - { label: 'τ = 2 τ₀', tune: 2, duty: 0.125 }
+        - { label: 'τ = 2.5 τ₀', tune: 2.5, duty: 0.1 }
+    body: |
+      Here $\tau_0=1$ s, $\beta=0.2\ \mathrm{s^{-1}}$, and each pulse lasts $0.25$ s with height $1\ \mathrm{m/s^2}$; the buttons change only the time $\tau$ between pulses. The bars are the response amplitudes $|A_n|$ in metres, the dashed line marks $n=\omega_0/\omega$, and the curve below is $x(t)$, with time in **drive** periods $\tau$.
+
+      **Try:** press the four buttons in turn. Which bar stands on the dashed line, and how tall is the motion? At $\tau=2\tau_0$, which is the two-second tap of the opening puzzle, count the swings between pushes and compare their heights.
+
+  - type: mcq
+    id: feeble
+    prompt: |
+      A weakly damped oscillator with natural frequency $\omega_0$ is driven by short pulses with period $\tau=1.5\,\tau_0$, where $\tau_0=2\pi/\omega_0$. Why is its motion much smaller than with $\tau=\tau_0$?
+    options:
+      - text: No harmonic $n\omega$ falls near $\omega_0$, since the harmonics are $\tfrac23\omega_0$, $\tfrac43\omega_0$, $2\omega_0,\dots$
+        correct: true
+      - text: The pulses come less often, so they deliver two thirds as much motion
+        feedback: |
+          A third fewer pushes would cost about a third. The amplitudes here drop by about a factor of ten, which is a resonance effect.
+      - text: The coefficient $a_1$ of the drive is zero
+        feedback: |
+          $a_1$ is not zero. The response to it is small because its frequency is away from $\omega_0$.
+      - text: The damping is stronger at longer periods
+        feedback: |
+          $\beta$ is a property of the oscillator and does not change with the drive.
+    explanation: |
+      A large response needs a harmonic near resonance. With $\omega=\tfrac23\omega_0$ the harmonics straddle $\omega_0$ and miss it, so every $D_n$ keeps a large first term.
+
+  - type: widget
+    id: less-damping
+    title: Less friction
+    widget: fourier-drive
+    config:
+      N: 30
+      tune: 2
+      duty: 0.125
+      aMax: 0.9
+      xMax: 1
+      show: { drivePlot: false, coeffPlot: false, nSlider: false, dutySlider: false, tuneSlider: false }
+      labels: { ratio: 'β/ω₀' }
+      readouts: [ratio, nMax, aBig, xPeak]
+    body: |
+      The pulses come every $\tau=2\tau_0$, so the harmonic $n=2$ is on resonance. The slider changes the damping $\beta$ relative to $\omega_0$; it starts near $0.032$, which is $\beta=0.2\ \mathrm{s^{-1}}$ with a natural period $\tau_0=1$ s. The pulses last $0.25$ s and have height $1\ \mathrm{m/s^2}$.
+
+      **Try:** lower $\beta/\omega_0$ towards $0.005$. Watch the bar at $n=2$ and the other bars, and how the alternating swing sizes in $x(t)$ change.
+
+  - type: mcq
+    id: lower-beta
+    prompt: |
+      Pulses with period $\tau=2\tau_0$ drive a weakly damped oscillator, so the harmonic $n=2$ is on resonance. The damping constant $\beta$ is cut to a quarter. What happens to the response amplitudes $A_1$ and $A_2$?
+    options:
+      - text: $A_2$ grows about four times, while $A_1$ barely changes
+        correct: true
+      - text: Both grow about four times
+        feedback: |
+          For $n=1$ the first term $(\omega_0^2-\omega^2)^2$ of $D_1$ is large and dominates the damping term, so $\beta$ hardly matters.
+      - text: $A_2$ grows about sixteen times
+        feedback: |
+          At resonance $A_2=a_2/(2\beta\omega_0)$, proportional to $1/\beta$, not $1/\beta^2$. The energy, which goes as $A_2^2$, grows sixteen times.
+      - text: Neither changes, since the drive coefficients are unchanged
+        feedback: |
+          The $a_n$ are unchanged, but $A_n=a_n/\sqrt{D_n}$ depends on $\beta$ through $D_n$.
+    explanation: |
+      On resonance $\sqrt{D_2}=2\beta\omega_0$, so $A_2\propto1/\beta$. Off resonance $D_n$ is dominated by $(\omega_0^2-n^2\omega^2)^2$. With weak damping the motion becomes close to a single cosine at the resonant harmonic.
+
+  - type: mcq
+    id: resolve
+    prompt: |
+      A mass on a spring with natural period $1$ s and weak damping gets a short push of fixed strength every $2$ s. After a long time, how does it move?
+    options:
+      - text: It swings about once per second, clearly, with the two swings after each push slightly unequal
+        correct: true
+      - text: It swings once every two seconds, following the pushes
+        feedback: |
+          The motion does repeat every $2$ s, but the large part of it is the harmonic $n=2$, which swings twice in that time.
+      - text: It barely moves, because the rhythms disagree
+        feedback: |
+          The push rhythm has a harmonic at the natural frequency, so energy goes in efficiently.
+      - text: It moves in a shape that copies the pulses, flat and then sharp
+        feedback: |
+          The oscillator responds strongly to only one of the harmonics, and nearly ignores the others, so the sharp shape is filtered out.
+    explanation: |
+      The response is mainly $A_2\cos(2\omega t-\delta_2)$ at the natural frequency. The smaller terms repeat only every $2$ s, and they make the two swings differ: after each push the second swing is a bit smaller, as damping would suggest. A child on a swing pushed every second time behaves like this.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a fast round of tempting mistakes about frequency, damping and resonance.
