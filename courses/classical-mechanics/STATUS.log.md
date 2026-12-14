@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch08-generalized` (concept, 22 cards: brick and atoms, holonomic constraints, n = 3N - k, generalized coordinates, bead and pendulum L, moving support, natural coordinates, rolling ball; three `linkage-lab` widgets; abacus image). Conventions fixed here: pendulum with y up, x = l sin φ, y = -l cos φ (Taylor has y down); n = degrees of freedom; "natural" = no explicit t in r(q,t) (scleronomous; rheonomous otherwise).
+
 - 2026-12-14: built `ch08-hamilton-principle` (concept, 20 cards: ball to a ledge in `least-action-path`, Hamilton's principle, Newton both ways, polar equations with `polar-motion`; Hamilton portrait). No spring-saddle widget, since Level 1 and ch07-traps already use it. Validate and shots clean. Conventions fixed here: $L=T-V$; $p_j=\partial L/\partial\dot q_j$ is the generalized momentum; $\partial L/\partial q_j$ is not named "generalized force" (kept for d'Alembert's $Q_j$); angular momentum $L_z=mr^2\dot\varphi$, torque $N_z$; rotating angle $\chi=\varphi-\Omega t$.
 
 - 2026-12-14: extended `energy-diagram` with `type: hoop` (V per mR^2 = g(1 - cos θ) - (ω²/2) sin² θ, g = g/R; Taylor Ex. 7.6 render-checked, PDF 272-276), `w` slider, equilibria-against-ω plot; `hoop-*` presets in its doc; numeric equilibria match the closed form. Conventions fixed here: hoop angle θ from the bottom, side equilibria cos θ = g/(ω²R), small oscillations Ω² = g/R - ω² (bottom) and ω² - (g/R)²/ω² (sides).

@@ -95,6 +95,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Widget `linkage-lab`: pendulum angles $\varphi$, hoop angle $\theta$ from the bottom; constraint forces $\lambda\nabla f$, rod/string $f$ = length minus $l$, so $T=-\lambda$.
 - linkage-lab plots signed forces: tension positive when pulling, normals positive along the constraint gradient.
 - Spinning hoop (Taylor 7.6; widget `energy-diagram` `type: hoop`): $\theta$ from the bottom, spin $\omega$, $\ddot\theta=(\omega^2\cos\theta-g/R)\sin\theta$; side equilibria $\cos\theta_0=g/(\omega^2R)$; $\Omega^2=g/R-\omega^2$ (bottom), $\omega^2-(g/R)^2/\omega^2$ (sides).
+- Pendulum with $y$ up: $x=l\sin\varphi$, $y=-l\cos\varphi$ (Taylor has $y$ down). $N$ particles (index $\alpha$), $k$ holonomic constraints $f=0$, $n=3N-k$ degrees of freedom. **Natural** = no explicit $t$ in $\mathbf r_\alpha(q,t)$ (scleronomous; rheonomous otherwise). Moving support: $X(t)$; car $x_s=\tfrac12at^2$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

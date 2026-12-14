@@ -1,0 +1,358 @@
+id: ch08-generalized
+title: Generalized Coordinates and Constraints
+kind: concept
+own: |
+  Setting: $N$ particles, number $\alpha=1,\dots,N$ at position $\mathbf r_\alpha$, so free particles in space need $3N$ cartesian numbers ($2N$ in a plane). $t$ is time and a dot is a rate of change in time. $T$ is the kinetic energy, $V$ the potential energy and $L=T-V$ the Lagrangian. The **plane pendulum** is a bob on a rigid rod of length $l$ from a fixed pivot, with angle $\varphi$ from the downward vertical and $y$ pointing up.
+  - **Holonomic constraint.** A restriction that can be written as an equation between the positions, and possibly the time, such as a rod of fixed length:
+    {{ $$f(\mathbf r_1,\dots,\mathbf r_N,t)=0$$ }}
+    An inequality (gas inside a box) is not of this form.
+  - **Degrees of freedom.** The number of independent directions in which the system can move in a small displacement. With $k$ independent holonomic constraints on $N$ particles in space,
+    {{ $$n=3N-k$$ }}
+  - **Generalized coordinates.** Numbers $q_1,\dots,q_n$, the fewest possible, that give every position, and can be recovered from the positions:
+    {{ $$\mathbf r_\alpha=\mathbf r_\alpha(q_1,\dots,q_n,t)$$ }}
+  - **Pendulum.** With $q=\varphi$, one has $x=l\sin\varphi$ and $y=-l\cos\varphi$, and no rod force appears in
+    {{ $$L=\tfrac12ml^2\dot\varphi^2-mgl(1-\cos\varphi)$$ }}
+  - **Moving constraints.** If $t$ appears explicitly in $\mathbf r_\alpha(q,t)$, as for a pendulum hung in a car that is driven with acceleration $a$,
+    $$x=\tfrac12at^2+l\sin\varphi,$$
+    the coordinates are {{ **not natural** }} (also called rheonomous). The velocity in $T$ is still the one seen from the ground.
+  - **Nonholonomic system.** A ball rolling without slipping or spinning about the vertical has two degrees of freedom but needs {{ five coordinates }}: two for its centre and three for its orientation.
+
+cards:
+  - type: text
+    id: hook
+    title: A brick and its atoms
+    body: |
+      Throw a brick. It contains something like $10^{23}$ atoms, and each atom has three coordinates $x$, $y$, $z$. Newton's law gives one equation for each of those numbers, and it also needs the forces that hold the atoms together, which you are not given.
+
+      The brick is rigid: no atom moves relative to another. **How many numbers do you need to say where all its atoms are?** Make a guess before going on.
+
+      A smaller version of the same puzzle is a bead threaded on a bent wire. It lives in space, yet it cannot go wherever it likes.
+
+  - type: widget
+    id: one-number
+    title: One slider, a whole position
+    widget: linkage-lab
+    config:
+      system: bead
+      toggles: [cartesian, transform, equations]
+      show: {transform: true, cartesian: true, clock: false}
+      presets:
+        - {label: Bead on a wire, system: bead}
+        - {label: Pendulum, system: pendulum}
+        - {label: Double pendulum, system: double}
+    body: |
+      Move the slider of the bead and watch both cartesian coordinates follow from the single number $x$, along the wire $y=cx^2$. Then try the pendulum, where the angle $\varphi$ does the same job, and the double pendulum, which needs two angles.
+
+  - type: numeric
+    id: bead-height
+    prompt: |
+      A bead slides in a vertical plane on a wire of shape $y=cx^2$, with $c=0.5\ \mathrm{m^{-1}}$. You are told only that $x=1.2\ \mathrm{m}$. What is its height $y$, in metres?
+    answer: 0.72
+    tolerance: 0.005
+    wrong:
+      - { value: 0.6, feedback: 'That is $cx$. The wire is a parabola, so $x$ is squared.' }
+      - { value: 0.36, feedback: 'Square only $x$: $(cx)^2$ is not $cx^2$.' }
+    hint: Put $x$ into the equation of the wire.
+    explanation: |
+      $$y=0.5\times1.2^2=0.72\ \mathrm{m}$$
+      The wire leaves no freedom in $y$. One number fixes the whole position.
+
+  - type: text
+    id: holonomic
+    title: A constraint written as an equation
+    image:
+      src: img/abacus-beads.webp
+      alt: Close view of wooden abacus beads threaded on thin metal rods
+      caption: An abacus bead can only slide along its rod, so one number says where it is.
+      credit: D Coetzee, CC0, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Closeup_of_Soda_Hall_abacus_(1).jpg
+    body: |
+      A **constraint** is a restriction on how the particles can move. It is called **holonomic** when it can be written as an equation between the positions $\mathbf r_1,\mathbf r_2,\dots$ of the particles, and possibly the time $t$:
+      $$f(\mathbf r_1,\mathbf r_2,\dots,t)=0.$$
+      A pendulum in a vertical plane, with pivot at the origin and a rod of length $l$, obeys $x^2+y^2-l^2=0$. Two atoms of a rigid body obey
+      $$|\mathbf r_1-\mathbf r_2|^2-d^2=0,$$
+      where $d$ is their fixed distance.
+
+      The force that enforces a constraint (the pull of the rod, the push of the wire) is not given in advance. It takes whatever value keeps the equation true.
+
+  - type: mcq
+    id: which-holonomic
+    prompt: |
+      A constraint is holonomic if it can be written as an equation $f(\mathbf r_1,\dots,\mathbf r_N,t)=0$ between positions and time. Select **all** the holonomic ones.
+    multiple: true
+    options:
+      - text: Two balls joined by a rigid rod
+        correct: true
+      - text: A bead on a wire that a motor moves in a prescribed way
+        correct: true
+      - text: A particle glued to slide on the surface of a fixed sphere
+        correct: true
+      - text: A gas molecule that must stay inside a box
+        feedback: |
+          "Inside" is an inequality such as $0\le x\le a$. It removes no coordinate: inside the box the molecule moves in all three directions.
+      - text: A marble set on top of a ball of radius $R$, free to slide down and fly off
+        feedback: |
+          It obeys $r^2-R^2\ge0$, with $r$ its distance from the centre of the ball. An inequality is not an equation: once it leaves the surface, $r$ is free.
+    explanation: |
+      A moving wire gives an equation that contains $t$, which is allowed in $f$. What fails is a restriction that can only be written as an inequality.
+
+  - type: text
+    id: count
+    title: Degrees of freedom
+    body: |
+      The number of **degrees of freedom** of a system is the number of independent directions in which it can move in a small displacement from where it is. A free particle in space has 3, a bob on a rod in a vertical plane has 1.
+
+      There is a second way to get the number, by counting. $N$ free particles in space need $3N$ coordinates. Each independent holonomic constraint is an equation that lets you solve for one of them in terms of the others. With $k$ constraints, what is left is
+      $$n=3N-k.$$
+      For motion that is kept in one plane, you may start from $2N$ instead. The other route, starting from $3N$, counts $z=0$ as one constraint per particle.
+
+  - type: numeric
+    id: double-space
+    prompt: |
+      A double pendulum: a bob on a rod hangs from a fixed pivot, and a second bob hangs by a rod from the first. Both rods have fixed lengths and both bobs stay in one vertical plane, $z=0$. Count in **space**, $n=3N-k$. How many constraints $k$ are there?
+    answer: 4
+    tolerance: 0.01
+    wrong:
+      - { value: 2, feedback: 'Those are the two rods. Staying in the plane is also a restriction, one equation $z=0$ for each bob.' }
+      - { value: 3, feedback: 'Each of the two bobs has its own equation $z=0$.' }
+    hint: List every equation the two bobs must obey.
+    explanation: |
+      Two rod lengths and two equations $z=0$ give $k=4$, so $n=3\times2-4=2$. In the plane one gets the same from $2N-k=4-2=2$.
+
+  - type: widget
+    id: counting
+    title: Count, then check
+    widget: linkage-lab
+    config:
+      system: pendulum
+      space: 3
+      toggles: [transform, equations, dof]
+      show: {equations: true, clock: false}
+      presets:
+        - {label: Pendulum, system: pendulum}
+        - {label: Bead on a wire, system: bead}
+        - {label: Double pendulum, system: double}
+        - {label: Pendulum on a cart, system: pendulum, support: cart}
+    body: |
+      For each system, predict $n$ first, then press **Count** to check. The last one hangs a pendulum from a cart that rolls freely, so the cart is a second body with its own position to be found.
+
+  - type: numeric
+    id: triangle
+    prompt: |
+      Three particles move in space, and three rigid rods join them into a triangle. How many degrees of freedom does this body have?
+    answer: 6
+    tolerance: 0.01
+    wrong:
+      - { value: 9, feedback: 'That is $3N$ for free particles. The rods remove some of these.' }
+      - { value: 3, feedback: 'That counts where the triangle is. It can also turn, in three independent ways.' }
+      - { value: 0, feedback: 'Each rod is one equation, not three: it fixes a distance, not a vector.' }
+    hint: Each rod fixes one distance.
+    explanation: |
+      $$n=3\times3-3=6$$
+      A fourth particle joined rigidly to all three adds 3 coordinates and 3 constraints, and so does each one after it. So the answer for the brick is also **6**: three numbers for where its centre of mass is and three for how it is turned.
+
+  - type: text
+    id: generalized
+    title: Generalized coordinates
+    body: |
+      We can now name the numbers. $q_1,\dots,q_n$ are **generalized coordinates** of a system if every position can be computed from them (and possibly from $t$),
+      $$\mathbf r_\alpha=\mathbf r_\alpha(q_1,\dots,q_n,t),$$
+      where $\alpha=1,\dots,N$ labels the particles, and if conversely each $q_j$ can be computed from the positions and $t$. We also ask for the smallest $n$ that works.
+
+      They need not be lengths, and they need not come in groups of three like the components of a vector. Angles are common, and so are stranger choices. A system whose number of generalized coordinates equals its number of degrees of freedom is itself called **holonomic**.
+
+  - type: mcq
+    id: valid-q
+    prompt: |
+      A pendulum swings all the way around: a bob on a rigid rod of length $l$, at angle $\varphi$ from the downward vertical. So
+      $$x=l\sin\varphi,\quad y=-l\cos\varphi.$$
+      Which choice gives a good generalized coordinate for every position near any point of the circle?
+    options:
+      - text: 'The arc length $s=l\varphi$ measured from the bottom'
+        correct: true
+      - text: 'The height $y$'
+        feedback: |
+          One value of $y$ belongs to two positions, left and right of the vertical. The position cannot be computed from $y$, and near the bottom the two merge.
+      - text: 'The pair $x$ and $y$'
+        feedback: |
+          They are tied by $x^2+y^2=l^2$, so they are not the fewest possible: the pendulum has one degree of freedom.
+      - text: 'The angular velocity $\dot\varphi$'
+        feedback: |
+          It says how fast the bob moves, not where it is.
+    explanation: |
+      $s$ fixes $\varphi=s/l$ and so the position, and near any position different points have different $s$. The coordinate $x$ would fail too, at $\varphi=\pm90^\circ$, where it cannot tell above from below.
+
+  - type: build
+    id: bead-t
+    prompt: |
+      A bead of mass $m$ on the wire $y=cx^2$ has generalized coordinate $q=x$. Its positions are $x=q$ and $y=cq^2$. Assemble its kinetic energy $T=\tfrac12m(\dot x^2+\dot y^2)$.
+    prefix: 'T=\tfrac12 m\,\dot q^2'
+    tiles: ['\big(', '1', '+', '4c^2q^2', '\big)', '2cq', 'c^2q^4']
+    answers:
+      - ['\big(', '1', '+', '4c^2q^2', '\big)']
+      - ['\big(', '4c^2q^2', '+', '1', '\big)']
+    wrong:
+      - { answer: ['\big(', '1', '+', '2cq', '\big)'], feedback: 'The velocity $\dot y=2cq\,\dot q$ enters squared.' }
+      - { answer: ['\big(', '1', '+', 'c^2q^4', '\big)'], feedback: 'That squares the height $y$. Kinetic energy needs the rate of change $\dot y$.' }
+    hint: Differentiate $y=cq^2$ in time with the chain rule.
+    explanation: |
+      $\dot x=\dot q$ and $\dot y=2cq\,\dot q$, so
+      $$T=\tfrac12m\dot q^2\big(1+4c^2q^2\big).$$
+      The wire is now built into $T$. Note that $T$ depends on $q$ as well as on $\dot q$.
+
+  - type: text
+    id: pendulum-l
+    title: The force that drops out
+    body: |
+      Do the same for the pendulum with $q=\varphi$. Its positions are
+      $$x=l\sin\varphi,\quad y=-l\cos\varphi,$$
+      so its speed is $l\dot\varphi$. Taking $V=0$ at the bottom, $V=mgl(1-\cos\varphi)$, and
+      $$L=\tfrac12ml^2\dot\varphi^2-mgl(1-\cos\varphi).$$
+      The pull of the rod appears nowhere. The claim is that the motion still obeys Lagrange's equation,
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot\varphi}=\frac{\partial L}{\partial\varphi}.$$
+      So far it has been shown only for free particles, where the coordinates can all be varied. Take it on trust here; why a constraint force can be left out is the subject of the guided proof From d'Alembert to Lagrange.
+
+  - type: build
+    id: pendulum-eq
+    prompt: |
+      A plane pendulum has
+      $$L=\tfrac12ml^2\dot\varphi^2-mgl(1-\cos\varphi).$$
+      Assemble its equation of motion, from $\frac{d}{dt}\frac{\partial L}{\partial\dot\varphi}=\frac{\partial L}{\partial\varphi}$.
+    prefix: 'ml^2\ddot\varphi='
+    tiles: ['-', 'mgl', '\sin\varphi', '\cos\varphi', '(1-\cos\varphi)']
+    answers:
+      - ['-', 'mgl', '\sin\varphi']
+    wrong:
+      - { answer: ['mgl', '\sin\varphi'], feedback: 'Gravity pulls the bob back toward the bottom: for $\varphi>0$ the right side is negative.' }
+      - { answer: ['-', 'mgl', '(1-\cos\varphi)'], feedback: 'That is the potential energy itself. The equation needs its derivative with respect to $\varphi$.' }
+    hint: Differentiate $-mgl(1-\cos\varphi)$ with respect to $\varphi$.
+    explanation: |
+      $$ml^2\ddot\varphi=-mgl\sin\varphi$$
+      This is torque equals moment of inertia $ml^2$ times angular acceleration. One equation for one degree of freedom, with no unknown rod force to eliminate.
+
+  - type: widget
+    id: moving
+    title: When the support moves
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: accelerating
+      v0: 0
+      a: 2
+      toggles: [transform, cartesian, equations]
+      show: {transform: true, cartesian: true}
+      presets:
+        - {label: Accelerating, support: accelerating}
+        - {label: Shaken, support: oscillating}
+        - {label: Fixed, support: fixed}
+    body: |
+      The pivot is now driven along a horizontal rail by a motor, in a way fixed in advance. Press play and watch $x$ change while $\varphi$ stays fixed. Compare the formula for $x$ with the fixed pivot.
+
+  - type: mcq
+    id: moving-what
+    prompt: |
+      A pendulum's pivot is driven along the $x$ axis in a prescribed way, at position $X(t)$. The bob is at
+      $$x=X(t)+l\sin\varphi,$$
+      $$y=-l\cos\varphi.$$
+      Which description is right?
+    options:
+      - text: One degree of freedom, $q=\varphi$, and the time appears explicitly in $\mathbf r(q,t)$
+        correct: true
+      - text: Two degrees of freedom, $\varphi$ and $X$
+        feedback: |
+          $X(t)$ is a known function. Nothing about it has to be solved for, so it is not a coordinate.
+      - text: Not holonomic, because the constraint changes with time
+        feedback: |
+          The rod still gives an equation, $(x-X(t))^2+y^2=l^2$. It may contain $t$.
+      - text: No coordinate works, since a given $\varphi$ means different places at different times
+        feedback: |
+          That is allowed: $\mathbf r=\mathbf r(q,t)$. Given $t$ and the position, $\varphi$ is determined.
+    explanation: |
+      In a small displacement taken at a fixed instant, the bob can only move along the circle. That is one direction.
+
+  - type: text
+    id: natural
+    title: Natural coordinates and moving ones
+    body: |
+      Coordinates are called **natural** when $t$ does not appear in $\mathbf r_\alpha(q)$, and not natural when it does. The older names are *scleronomous* (no explicit time) and *rheonomous* (explicit time).
+
+      The time enters when something outside forces a motion. If instead the support is a cart free to react to the swinging bob, its position is not known in advance. It becomes a coordinate, $\mathbf r_\alpha$ has no explicit $t$, and the coordinates are natural.
+
+      One warning goes with a moving support. $T$ must use the velocity seen from an inertial frame, here the ground, and so it includes the motion of the support.
+
+  - type: numeric
+    id: car-t
+    prompt: |
+      A car starts from rest at $t=0$ and is driven with acceleration $a=3\ \mathrm{m/s^2}$. From its roof hangs a pendulum, $m=2\ \mathrm{kg}$, $l=1\ \mathrm{m}$, with
+      $$x=\tfrac12at^2+l\sin\varphi,$$
+      $$y=-l\cos\varphi.$$
+      At $t=1\ \mathrm{s}$ the bob has $\varphi=0$ and $\dot\varphi=2\ \mathrm{rad/s}$. Find its kinetic energy seen from the ground, in joules.
+    answer: 25
+    tolerance: 0.01
+    wrong:
+      - { value: 4, feedback: 'That is $\tfrac12ml^2\dot\varphi^2$, the energy seen from inside the car. The ground sees the car''s speed $at$ too.' }
+      - { value: 13, feedback: 'Add the velocities first and square afterwards. Adding the two energies misses the cross term.' }
+    hint: Differentiate $x$ and $y$ in time, then set $t=1$ and $\varphi=0$.
+    explanation: |
+      $$\dot x=at+l\dot\varphi\cos\varphi=3+2=5,$$
+      $$\dot y=l\dot\varphi\sin\varphi=0.$$
+      So $T=\tfrac12\times2\times5^2=25\ \mathrm{J}$.
+
+  - type: mcq
+    id: forced
+    prompt: |
+      Coordinates are natural when the positions $\mathbf r(q)$ do not contain the time explicitly. Select **all** the systems in which $t$ does appear.
+    multiple: true
+    options:
+      - text: A bead on a hoop that a motor spins at a fixed angular speed $\omega$
+        correct: true
+      - text: A bead on a straight wire that is carried sideways at a fixed speed
+        correct: true
+      - text: A pendulum hung from a cart that rolls freely
+        feedback: |
+          The cart's position $X$ is unknown and is a coordinate: $x=X+l\sin\varphi$ has no explicit $t$.
+      - text: A double pendulum with a fixed pivot
+        feedback: |
+          The two angles give both positions with no reference to the time.
+    explanation: |
+      Ask whether some motion is imposed from outside as a known function of $t$. The motor's hoop has azimuth $\omega t$, and the carried wire sits at a distance proportional to $t$.
+
+  - type: mcq
+    id: ball
+    prompt: |
+      A ball rolls on a table without slipping and without spinning about the vertical. Its centre is at $(x,y)$, and it has a mark on top. Roll it along $x$ by one circumference $c$, then along $y$ by $c$: the mark is on top again each time. Now roll it straight back to the start, a distance $\sqrt2\,c$. The centre is back, but the mark is **not** on top.
+
+      How many degrees of freedom does the ball have, and how many coordinates fix its configuration?
+    options:
+      - text: '2 degrees of freedom, 5 coordinates'
+        correct: true
+      - text: '2 degrees of freedom, 2 coordinates'
+        feedback: |
+          The same $(x,y)$ appeared with two different orientations, so $(x,y)$ does not say how the ball is placed.
+      - text: '5 degrees of freedom, 5 coordinates'
+        feedback: |
+          From a given position the ball can start off in only two independent ways, rolling along $x$ or along $y$. Its turning is dictated by the rolling.
+      - text: '3 degrees of freedom, 5 coordinates'
+        feedback: |
+          The third candidate would be spinning on the spot, which is ruled out here.
+    explanation: |
+      Three numbers give the orientation, plus $x$ and $y$. The rolling condition ties **velocities** together and cannot be turned into an equation between these five coordinates, since the orientation at a given $(x,y)$ depends on the path taken. Such a system is **nonholonomic**. The methods of this level are for holonomic ones.
+
+  - type: order
+    id: recipe
+    prompt: |
+      Put the recipe for a holonomic system with a potential energy in order.
+    steps:
+      - 'Count the degrees of freedom $n$ and choose $q_1,\dots,q_n$'
+      - 'Write each position as $\mathbf r_\alpha(q,t)$, seen from an inertial frame'
+      - 'Differentiate in time to get the velocities'
+      - 'Build $L=T-V$ in terms of $q$, $\dot q$ and $t$'
+      - 'Write one Lagrange equation for each $q_j$'
+    hint: Velocities come from positions, and energies from velocities.
+    explanation: |
+      The constraint forces are not asked for at any step.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a second road to Lagrange's equations shows why the forces of constraint could be left out.
