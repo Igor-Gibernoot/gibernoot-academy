@@ -1,0 +1,354 @@
+id: ch07-brachistochrone
+title: 'Guided Problem: The Brachistochrone'
+kind: guided
+cards:
+  - type: text
+    id: hook
+    title: The fastest slide
+    body: |
+      A bead starts at rest at point A and slides without friction along a wire to point B, which is $\pi\approx3.14$ m to the side and $2$ m lower. Gravity is $g=9.8$ m/s².
+
+      You may bend the wire into any shape you like. Which shape gets the bead to B in the **shortest time**? The straight wire is the shortest route. Is it also the quickest?
+
+      This is called the **brachistochrone** problem, from the Greek for "shortest time". Make a guess before reading on.
+
+  - type: widget
+    id: race
+    title: Race them
+    widget: slide-race
+    config:
+      guess: true
+      end: [3.14159, 2]
+      curves: [line, parabola, circle, cycloid, custom]
+      hidden: [cycloid]
+    body: |
+      Pick your winner and drag the points of your own curve to try to beat the others. Then press Reveal, which adds one more curve, and press Play.
+
+  - type: mcq
+    id: trade-off
+    prompt: |
+      A bead slides from rest, without friction, from A to a lower point B. A wire that drops steeply at first and then flattens is longer than the straight wire, yet it gets there sooner. Why can that happen?
+    options:
+      - text: It gains speed early and then covers most of the distance fast
+        correct: true
+      - text: It arrives at B with a higher speed than on the straight wire
+        feedback: |
+          Both beads drop the same height, so energy conservation gives them the same speed at B. What differs is how early the speed is gained.
+      - text: Gravity does more work along a longer wire
+        feedback: |
+          The work of gravity depends only on the height dropped, not on the route.
+    explanation: |
+      There is a trade-off. A deeper wire is longer, but the bead moves faster along more of it. A wire that is too deep pays too much length. The best shape sits in between, and finding it is a job for the calculus of variations.
+
+  - type: numeric
+    id: speed
+    prompt: |
+      Put A at the origin and measure $y$ **downward**. A bead released at rest at A conserves $\tfrac12mv^2-mgy$. With $g=9.8$ m/s², what is its speed in m/s when it is $y=2$ m below A?
+    answer: 6.261
+    tolerance: 0.01
+    answerText: '6.26'
+    wrong:
+      - { value: 4.427, feedback: 'That is $\sqrt{gy}$. The kinetic energy is $\tfrac12mv^2$, so a factor 2 goes under the root.' }
+      - { value: 39.2, feedback: 'That is $v^2=2gy$. Take the square root.' }
+    hint: Set the kinetic energy equal to $mgy$.
+    explanation: |
+      $$v=\sqrt{2gy}\approx6.26\ \text{m/s}$$
+      The speed depends only on the depth, whatever the shape of the wire.
+
+  - type: mcq
+    id: variable
+    prompt: |
+      A piece of wire of length $ds$ takes a time $dt=ds/v$, with $v=\sqrt{2gy}$ and $y$ the depth below the start. We may describe the wire as $y(x)$, or as $x(y)$, the sideways position at each depth. For $x(y)$, with $x'=dx/dy$, we have $ds=\sqrt{x'^2+1}\,dy$. What is convenient about $x(y)$ here?
+    options:
+      - text: The integrand then contains $x'$ and $y$, but not the unknown $x$ itself
+        correct: true
+      - text: It makes the speed constant along the wire
+        feedback: |
+          The speed still grows with depth, $v=\sqrt{2gy}$. Choosing a variable does not change the physics.
+      - text: It removes the need for fixed end points
+        feedback: |
+          Both ends are still fixed. Now $x(0)=0$ and $x(2)=\pi$.
+    explanation: |
+      The speed depends on $y$, which is now the independent variable. The unknown $x$ enters only through its slope, so one term of the Euler-Lagrange equation will vanish. This works as long as the wire keeps going down, which we assume and check at the end.
+
+  - type: build
+    id: integrand
+    prompt: |
+      The wire is $x(y)$ with $x'=dx/dy$, running from depth $0$ to depth $2$. A piece has length $ds=\sqrt{x'^2+1}\,dy$ and the speed there is $\sqrt{2gy}$. Assemble the integrand of the total time.
+    prefix: 't=\frac{1}{\sqrt{2g}}\int_0^{2}'
+    suffix: 'dy'
+    tiles: ['\sqrt{x''^2+1}', '\dfrac{1}{\sqrt{y}}', '\sqrt{y}', '\sqrt{x^2+1}']
+    answers:
+      - ['\sqrt{x''^2+1}', '\dfrac{1}{\sqrt{y}}']
+      - ['\dfrac{1}{\sqrt{y}}', '\sqrt{x''^2+1}']
+    wrong:
+      - { answer: ['\sqrt{x''^2+1}', '\sqrt{y}'], feedback: 'Time is length **divided** by speed, so $\sqrt{y}$ goes in the denominator.' }
+    hint: Time is length divided by speed.
+    explanation: |
+      The constant $1/\sqrt{2g}$ multiplies the time of every wire alike, so it cannot change which wire is stationary. What remains is
+      $$f=\frac{\sqrt{x'^2+1}}{\sqrt{y}}$$
+
+  - type: build
+    id: partial
+    prompt: |
+      For the integrand $f=\sqrt{x'^2+1}/\sqrt{y}$, where $x'=dx/dy$, assemble the partial derivative with respect to the slope $x'$, holding $y$ fixed.
+    prefix: '\dfrac{\partial f}{\partial x''}='
+    tiles: ['\dfrac{x''}{\sqrt{y}}', '\dfrac{1}{\sqrt{x''^2+1}}', '\sqrt{x''^2+1}', '\dfrac{1}{2\,y^{3/2}}']
+    answers:
+      - ['\dfrac{x''}{\sqrt{y}}', '\dfrac{1}{\sqrt{x''^2+1}}']
+      - ['\dfrac{1}{\sqrt{x''^2+1}}', '\dfrac{x''}{\sqrt{y}}']
+    hint: Differentiate the square root by the chain rule. $y$ is a constant here.
+    explanation: |
+      $$\frac{\partial f}{\partial x'}=\frac{x'}{\sqrt{y}\,\sqrt{x'^2+1}}$$
+
+  - type: mcq
+    id: constant
+    prompt: |
+      With $y$ as the independent variable and $x(y)$ unknown, the Euler-Lagrange equation reads
+      $$\frac{\partial f}{\partial x}=\frac{d}{dy}\frac{\partial f}{\partial x'}$$
+      Here $f=\sqrt{x'^2+1}/\sqrt{y}$. What does it say?
+    options:
+      - text: '$\partial f/\partial x''$ is the same at every depth along the wire'
+        correct: true
+      - text: '$\partial f/\partial x''$ is zero along the wire'
+        feedback: |
+          A vanishing derivative $d/dy$ allows any constant. Zero would force $x'=0$, a vertical wire that never moves sideways.
+      - text: '$x''$ is the same at every depth, so the wire is straight'
+        feedback: |
+          $\partial f/\partial x'$ also contains $y$. To keep it constant while $y$ changes, $x'$ has to change.
+    explanation: |
+      $f$ does not contain $x$, so the left side is zero. One integration comes for free:
+      $$\frac{x'}{\sqrt{y}\,\sqrt{x'^2+1}}=C$$
+      Squaring and naming the constant $C^2=1/2a$,
+      $$\frac{x'^2}{y\,(1+x'^2)}=\frac{1}{2a}$$
+      The new constant $a$ is a length.
+
+  - type: build
+    id: solve
+    prompt: |
+      Solve for the square of the slope $x'=dx/dy$:
+      $$\frac{x'^2}{y\,(1+x'^2)}=\frac{1}{2a}$$
+    prefix: 'x''^2='
+    tiles: ['\dfrac{y}{2a-y}', '\dfrac{y}{2a+y}', '\dfrac{2a-y}{y}', '\dfrac{y}{2a}']
+    answers:
+      - ['\dfrac{y}{2a-y}']
+    wrong:
+      - { answer: ['\dfrac{y}{2a}'], feedback: 'The right side still has $x''^2$ in $1+x''^2$. Collect all the $x''^2$ terms first.' }
+      - { answer: ['\dfrac{2a-y}{y}'], feedback: 'That is upside down. At $y=0$ the equation forces $x''=0$.' }
+    hint: Cross-multiply to $2a\,x'^2=y+y\,x'^2$.
+    explanation: |
+      From $2a\,x'^2=y\,(1+x'^2)$ we get $x'^2\,(2a-y)=y$. The bead moves toward larger $x$, so we take the positive root,
+      $$x'=\sqrt{\frac{y}{2a-y}}$$
+
+  - type: mcq
+    id: start
+    prompt: |
+      The best wire obeys $dx/dy=\sqrt{y/(2a-y)}$, where $y$ is the depth below the start and $a$ a constant. How does it leave the starting point, $y=0$?
+    options:
+      - text: Vertically, dropping straight down
+        correct: true
+      - text: Horizontally
+        feedback: |
+          Here $x'=dx/dy$, sideways motion per depth. $x'=0$ means depth changes with no sideways motion.
+      - text: At $45^\circ$
+        feedback: |
+          That needs $dx/dy=1$, which happens at depth $y=a$.
+    explanation: |
+      The bead first buys speed by falling straight down. At $y=2a$ the slope $dx/dy$ is infinite, so there the wire is horizontal. That is its lowest point.
+
+  - type: mcq
+    id: substitution
+    prompt: |
+      To integrate $dx/dy=\sqrt{y/(2a-y)}$, set $y=a(1-\cos\theta)$, with $\theta$ a new parameter. The square root becomes
+      $$x'=\sqrt{\frac{1-\cos\theta}{1+\cos\theta}}=\frac{\sin\theta}{1+\cos\theta}$$
+      Then $dx=x'\,dy$. What is $dx/d\theta$?
+    options:
+      - text: '$a\,(1-\cos\theta)$'
+        correct: true
+      - text: '$\sin\theta/(1+\cos\theta)$'
+        feedback: |
+          That is $dx/dy$. The chain rule needs one more factor, $dy/d\theta=a\sin\theta$.
+      - text: '$a\sin\theta$'
+        feedback: |
+          That is $dy/d\theta$. Multiply it by $x'=dx/dy$.
+    explanation: |
+      $$\frac{dx}{d\theta}=\frac{a\sin^2\theta}{1+\cos\theta}=a\,(1-\cos\theta)$$
+      since $\sin^2\theta=(1-\cos\theta)(1+\cos\theta)$. Integrating from $x=0$ at $\theta=0$ gives the wire:
+      $$x=a\,(\theta-\sin\theta)$$
+      $$y=a\,(1-\cos\theta)$$
+
+  - type: widget
+    id: wheel
+    title: A curve you have seen on a bicycle
+    widget: slide-race
+    config:
+      mode: wheel
+      r: 1
+      sliders: [r]
+    body: |
+      A wheel rolls along the underside of a ceiling. Follow one point on its rim. It traces $x=a(\theta-\sin\theta)$, $y=a(1-\cos\theta)$, with $a$ the wheel radius, $\theta$ the angle turned and $y$ measured downward. This curve is the **cycloid**.
+
+      The problem was posed in June 1696 by Johann Bernoulli. His analysis of it led to the formal foundation of the calculus of variations. Newton, Leibniz, Jacob Bernoulli and de L'Hôpital also solved it.
+    image:
+      src: img/bernoulli.webp
+      alt: "Mezzotint portrait of Johann Bernoulli holding a sheet with a geometric diagram"
+      caption: "Johann Bernoulli set the fastest-descent problem as a public challenge in 1696."
+      credit: "Johann Jakob Haid after Johann Rudolf Huber, Public domain, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:Johann_Bernoulli.jpg"
+      place: bottom
+
+  - type: numeric
+    id: fit
+    prompt: |
+      The wire is the cycloid $x=a(\theta-\sin\theta)$, $y=a(1-\cos\theta)$, starting at $\theta=0$. It must pass through B, at $x=\pi$ m and depth $y=2$ m. Find the wheel radius $a$ in metres.
+    answer: 1
+    wrong:
+      - { value: 2, feedback: '$2$ m is the depth of B. The lowest point of an arch is at depth $2a$, one diameter.' }
+    hint: Try the lowest point of the arch, $\theta=\pi$.
+    explanation: |
+      At $\theta=\pi$ the point is at $x=\pi a$ and $y=2a$. With $a=1$ m that is B. So B sits at the bottom of the first arch, and the wire keeps going down all the way, as our use of $x(y)$ required.
+
+      For other positions of B one solves for $\theta$ and $a$ numerically. If B lies beyond the bottom, the wire dips and climbs back.
+
+  - type: build
+    id: time-element
+    prompt: |
+      On the cycloid with radius $a$, a step $d\theta$ has length $ds=a\sqrt{2(1-\cos\theta)}\,d\theta$. The depth there is $a(1-\cos\theta)$, so the speed is $v=\sqrt{2ga(1-\cos\theta)}$. Assemble the time $dt=ds/v$.
+    prefix: 'dt='
+    suffix: 'd\theta'
+    tiles: ['\sqrt{\dfrac{a}{g}}', '\sqrt{\dfrac{g}{a}}', '(1-\cos\theta)', '\sqrt{2}']
+    answers:
+      - ['\sqrt{\dfrac{a}{g}}']
+    wrong:
+      - { answer: ['\sqrt{\dfrac{g}{a}}'], feedback: '$\sqrt{g/a}$ is a rate, in 1/s. A time needs $\sqrt{a/g}$.' }
+    hint: Divide, and see what cancels inside the square roots.
+    explanation: |
+      The factor $\sqrt{2(1-\cos\theta)}$ cancels, leaving
+      $$dt=\sqrt{\frac{a}{g}}\,d\theta$$
+      The point runs along the cycloid with $\theta$ growing at a **steady rate**.
+
+  - type: numeric
+    id: best-time
+    prompt: |
+      On the cycloid wire $dt=\sqrt{a/g}\,d\theta$. Here $a=1$ m, $g=9.8$ m/s², and the bead goes from $\theta=0$ to $\theta=\pi$. How many seconds does it take?
+    answer: 1.0035
+    tolerance: 0.006
+    answerText: '1.004'
+    wrong:
+      - { value: 0.319, feedback: 'That is $\sqrt{a/g}$, the time per radian. The bead covers $\pi$ radians.' }
+      - { value: 2.007, feedback: 'That counts a whole arch, $2\pi$. B is at the bottom, $\theta=\pi$.' }
+    hint: Integrate $d\theta$ from $0$ to $\pi$.
+    explanation: |
+      $$t=\pi\sqrt{\frac{a}{g}}\approx1.004\ \text{s}$$
+
+  - type: numeric
+    id: straight-time
+    prompt: |
+      Compare with the straight wire of length $L=\sqrt{\pi^2+2^2}\approx3.72$ m that drops $2$ m. The bead has constant acceleration $g\cdot 2/L$ along it, starting at rest. With $g=9.8$ m/s², how many seconds does it need?
+    answer: 1.19
+    tolerance: 0.006
+    answerText: '1.19'
+    wrong:
+      - { value: 0.639, feedback: 'That is free fall through $2$ m, $\sqrt{2\cdot2/g}$. On the wire the acceleration is smaller and the distance longer.' }
+    hint: Use $L=\tfrac12\,(2g/L)\,t^2$.
+    explanation: |
+      Solving $L=\tfrac12(2g/L)t^2$ gives
+      $$t=\frac{L}{\sqrt{g}}\approx1.19\ \text{s}$$
+      The cycloid is $3.72/\pi\approx1.19$ times as long in **time** shorter: $1.004$ s against $1.190$ s, although its wire is longer.
+
+  - type: mcq
+    id: other-road
+    prompt: |
+      A second road keeps $y(x)$, with $y'=dy/dx$ and $y$ the depth. The integrand is $f=\sqrt{(1+y'^2)/y}$, and its Euler-Lagrange equation simplifies to
+      $$2y\,y''+1+y'^2=0$$
+      Which quantity does this keep constant along the wire?
+    options:
+      - text: '$y\,(1+y''^2)$'
+        correct: true
+      - text: '$y\,y''$'
+        feedback: |
+          Its derivative is $y'^2+y\,y''$, which the equation does not set to zero.
+      - text: '$1+y''^2$'
+        feedback: |
+          A constant $1+y'^2$ would be a straight wire, with $y''=0$. The equation would then need $1+y'^2=0$.
+    explanation: |
+      $$\frac{d}{dx}\big[y(1+y'^2)\big]=y'\,(1+y'^2+2y\,y'')=0$$
+      With $y'=1/x'$, setting $y(1+y'^2)=2a$ is the same equation as
+      $$\frac{x'^2}{y\,(1+x'^2)}=\frac{1}{2a}$$
+      Both choices of variable give the cycloid.
+
+  - type: mcq
+    id: minimum
+    prompt: |
+      We found the cycloid by solving the Euler-Lagrange equation for the descent time. What does that equation alone guarantee?
+    options:
+      - text: The time is stationary, so it does not change to first order under small wiggles of the wire
+        correct: true
+      - text: The time is a minimum
+        feedback: |
+          A maximum or a saddle also has zero first-order change, just as $f'(x)=0$ does not single out a minimum.
+      - text: No other shape can have zero first-order change
+        feedback: |
+          Uniqueness is a separate question. The equation is a condition a curve satisfies.
+    explanation: |
+      That the cycloid is in fact the fastest wire is true, but it takes more work than the Euler-Lagrange equation. The race is evidence, not a proof.
+
+  - type: widget
+    id: release
+    title: A second surprise
+    widget: slide-race
+    config:
+      mode: release
+      guess: true
+      presets:
+        - { label: Cycloid, releaseCurve: cycloid }
+        - { label: Circle arc, releaseCurve: circle }
+        - { label: Straight chute, releaseCurve: line }
+    body: |
+      Now three beads start at rest at different heights and slide to the lowest point. Which arrives first? Guess, press Reveal, then Play. Try all three wire shapes.
+
+  - type: mcq
+    id: why-tie
+    prompt: |
+      Beads released at rest from any height on a cycloid of radius $a$ reach its lowest point together, a fact Huygens had shown in 1659. Let $s$ be the distance along the wire from that point. The height above it is $h=s^2/8a$. Why does the descent time not depend on the start?
+    options:
+      - text: The potential energy $mgs^2/8a$ is quadratic in $s$, so $s$ oscillates harmonically
+        correct: true
+      - text: A bead that starts higher has a shorter way to go
+        feedback: |
+          It has a longer way. It also meets steeper wire and reaches higher speeds.
+      - text: All beads have the same speed at the bottom
+        feedback: |
+          The bottom speed is $\sqrt{2gh}$, larger for a higher start.
+    explanation: |
+      The height comes from $ds=2a\sin(\theta/2)\,d\theta$, which gives $s=4a\cos(\theta/2)$ measured from the bottom, while
+      $$h=a(1+\cos\theta)=2a\cos^2\frac{\theta}{2}$$
+      With $v=ds/dt$, the energy is
+      $$E=\tfrac12m\,v^2+\tfrac12\,\frac{mg}{4a}\,s^2$$
+      This is a spring of angular frequency $\omega=\sqrt{g/4a}$, whose period does not depend on amplitude. The time to the bottom is a quarter period, $\pi/2\omega=\pi\sqrt{a/g}$.
+
+      A pendulum on a circular arc has this property only for small swings. Cycloids were used in the design of some clocks.
+    image:
+      src: img/huygens.webp
+      alt: "Painted portrait of Christiaan Huygens"
+      caption: "Christiaan Huygens found that descent to the bottom of a cycloid takes the same time from every height."
+      credit: "Caspar Netscher, Public domain, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671_(cropped).jpg"
+      place: bottom
+
+  - type: text
+    id: owned
+    title: What you now own
+    body: |
+      **Problem.** A bead slides without friction from rest, and we want the wire with the shortest time. With depth $y$ measured downward, energy gives the speed $v=\sqrt{2gy}$.
+
+      **Method.** Write the time as an integral and describe the wire as $x(y)$, with $x'=dx/dy$:
+      $$t=\int\sqrt{\frac{1+x'^2}{2gy}}\,dy$$
+      The unknown $x$ is absent from the integrand, so Euler-Lagrange gives a constant $\partial f/\partial x'$ at once. The substitution $y=a(1-\cos\theta)$ then yields the **cycloid**:
+      $$x=a\,(\theta-\sin\theta)$$
+      $$y=a\,(1-\cos\theta)$$
+      It is the path of a point on a wheel of radius $a$, and $a$ is fixed by the end point. The bead runs through it with $\theta=t\sqrt{g/a}$.
+
+      **Extra.** Released from any height, a bead reaches the bottom of a cycloid in $\pi\sqrt{a/g}$.
+
+      **Next:** when an integrand ignores one variable we got an integration for free. Is there a second case, when it ignores the independent variable?
