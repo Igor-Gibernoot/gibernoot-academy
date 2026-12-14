@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: ch07-map (content map, 10 cards)
+Eight boxes: functionals, Euler-Lagrange, the two first integrals, several functions, fastest slide, shortest path of any shape, light in layers. Validate and shots clean. Conventions fixed here: none.
+
 - 2026-12-14: built `ch07-intuition` (18 cards: recall builds, variation-lab fastest-slide guess, data-only numerics). Conventions fixed here: none new.
 
 - 2026-12-14: `ch07-traps` built (15 cards), with a `least-action-path` saddle card (k = 1, T = 4). Conventions fixed here: saddle example S = int (ydot^2/2 - y^2/2) dt, y(0) = y(4) = 1: E-L path 2.19, bulge 2.09, S-shaped wiggle 2.63.
