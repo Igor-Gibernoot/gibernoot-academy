@@ -7,9 +7,9 @@
 - **Levels 1-5 built and audited** (last audit 2026-11-27). Images: Kepler portrait (Level 4); Level 3 has none.
 - **Level 6 built and light-audited (2026-12-14):** sho, sho-forms, two-dimensions, damped, driven, resonance-proof, fourier, traps, intuition, map, challenge parts 1 and 2.
 - **Partial Exam 1 built (2026-12-14):** `exams/partial1.yaml`, Levels 2-6, 5 questions, 10 points, 60 min.
-- **Level 7 built (2026-12-14):** shortest-path, euler-lagrange, brachistochrone, first-integrals, traps, intuition, map, challenge parts 1 and 2; light audit pending.
+- **Level 7 built (2026-12-14):** shortest-path, euler-lagrange, brachistochrone, first-integrals, traps, intuition, map, challenge parts 1 and 2; light-audited.
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
-- **Next unit:** Level 7 light audit, then ch08 widget planning.
+- **Next unit:** Level 8 widget planning, then `ch08-hamilton-principle`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
