@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14 Audit of `exam-partial1`: fixed the q3d leak of the q3c answer, fresh numbers in q4d (were a lesson copy), logic fixes in q1b, q2a, q5a, q5c. Conventions fixed here: none.
+
 - 2026-12-14 Open items: web-checked dates logged UNVERIFIED (see VERIFIED). Aquinas is now "c. 1225" everywhere; engraver first name dropped from the two Epictetus captions. Conventions fixed here: Aquinas c. 1225-1274.
 
 ## 2026-11-28 exams cover ch02-feyerabend and ch12-phenomenology
