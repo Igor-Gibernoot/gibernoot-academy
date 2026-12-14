@@ -1,0 +1,331 @@
+id: ch08-challenge-2
+title: 'Level Challenge: Part 2'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Supports that a motor drives
+    body: |
+      Two problems about a pendulum whose pivot is moved **from outside**. In one, the pivot rides on the rim of a turning wheel. In the other, it is shaken up and down. A motor fixes where the pivot is at each time $t$, so the pivot needs no coordinate of its own.
+
+      Recall the toolkit. With one coordinate $\varphi$, write the kinetic energy $T$ using velocities seen from the ground, and the potential energy $V$. With $L=T-V$,
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot\varphi}=\frac{\partial L}{\partial\varphi}.$$
+      The quantity $p_\varphi=\partial L/\partial\dot\varphi$ is the **generalized momentum**, and the overdot means a time derivative. A constraint that depends on $t$ is allowed: $t$ then appears in $L$.
+
+      In both problems $\varphi$ is the angle of a light rod of length $l$ from the downward vertical, positive to the right. The bob has mass $m$, $g=9.8\ \mathrm{m/s^2}$, and nothing has friction.
+
+  # ---------------------------------------------------------------- Problem 4
+  - type: mcq
+    id: p4-guess
+    prompt: |
+      **Problem 4.** The pivot of a pendulum is fixed to the rim of a wheel of radius $R$. A motor turns the wheel counterclockwise at a constant rate $\omega$. At $t=0$ the pivot is level with the centre, on the right. At that instant the rod hangs straight down and $\dot\varphi=0$.
+
+      Guess: which way does the angle $\varphi$ (positive to the right) start to change?
+    options:
+      - text: It grows, so the bob lags to the right of the pivot
+        correct: true
+      - text: It decreases, so the bob swings to the left of the pivot
+        feedback: |
+          A point on a circle accelerates towards the centre, here to the left. The bob does not get that acceleration for free, so it is left behind, on the right.
+      - text: It stays at zero, since the rod is vertical and gravity has no torque
+        feedback: |
+          Gravity has no torque, but the pivot is accelerating. A vertical rod can pull the bob only up, so it cannot give the bob the pivot's sideways acceleration.
+    explanation: |
+      At $t=0$ the pivot's velocity is straight up and its acceleration $\omega^2R$ points left, to the centre. Seen from the pivot, the bob is pushed the opposite way. The Lagrangian will give the size of the effect.
+
+  - type: build
+    id: p4-speed
+    prompt: |
+      A pendulum's pivot rides on a wheel (radius $R$, rate $\omega$), so the bob is at
+      $$x=R\cos\omega t+l\sin\varphi,$$
+      $$y=R\sin\omega t-l\cos\varphi,$$
+      measured from the centre of the wheel, with $y$ up. Assemble the speed squared, $\dot x^2+\dot y^2$.
+    prefix: 'v^2='
+    tiles: ['R^2\omega^2', '+\,l^2\dot\varphi^2', '+\,2Rl\omega\dot\varphi\sin(\varphi-\omega t)', '+\,2Rl\omega\dot\varphi\cos(\varphi-\omega t)', '+\,2Rl\omega\dot\varphi\sin(\varphi+\omega t)']
+    answers:
+      - ['R^2\omega^2', '+\,l^2\dot\varphi^2', '+\,2Rl\omega\dot\varphi\sin(\varphi-\omega t)']
+      - ['R^2\omega^2', '+\,2Rl\omega\dot\varphi\sin(\varphi-\omega t)', '+\,l^2\dot\varphi^2']
+    wrong:
+      - { answer: ['R^2\omega^2', '+\,l^2\dot\varphi^2'], feedback: 'The velocity of the pivot and the swing are not at right angles in general. Squaring their sum leaves a cross term.' }
+      - { answer: ['R^2\omega^2', '+\,l^2\dot\varphi^2', '+\,2Rl\omega\dot\varphi\cos(\varphi-\omega t)'], feedback: 'Test $t=0$ and $\varphi=0$: the pivot moves straight up and the swing is horizontal. The cross term must vanish there.' }
+    hint: |
+      $$\dot x=-R\omega\sin\omega t+l\dot\varphi\cos\varphi,$$
+      $$\dot y=R\omega\cos\omega t+l\dot\varphi\sin\varphi.$$
+    explanation: |
+      Square and add. The cross term is
+      $$2Rl\omega\dot\varphi\,(\sin\varphi\cos\omega t-\cos\varphi\sin\omega t),$$
+      and the bracket is $\sin(\varphi-\omega t)$.
+
+  - type: mcq
+    id: p4-drop
+    prompt: |
+      A pendulum on a driven wheel has
+      $$\begin{aligned} L={}&\tfrac12mR^2\omega^2+\tfrac12ml^2\dot\varphi^2 \\ &+mRl\omega\dot\varphi\sin(\varphi-\omega t) \\ &-mgR\sin\omega t+mgl\cos\varphi, \end{aligned}$$
+      with $\varphi$ the only coordinate. Which terms can be deleted without changing the equation of motion? Select all.
+    multiple: true
+    options:
+      - text: '$\tfrac12mR^2\omega^2$'
+        correct: true
+      - text: '$-mgR\sin\omega t$'
+        correct: true
+      - text: '$mRl\omega\dot\varphi\sin(\varphi-\omega t)$'
+        feedback: |
+          It depends on $\varphi$ and $\dot\varphi$, so both sides of Lagrange's equation see it. It carries the whole effect of the wheel.
+      - text: '$mgl\cos\varphi$'
+        feedback: |
+          This is gravity's pull on the swing. Its derivative in $\varphi$ is $-mgl\sin\varphi$.
+    explanation: |
+      Lagrange's equation takes derivatives in $\varphi$ and $\dot\varphi$. A term that depends on $t$ alone has both equal to zero, even if it varies in time.
+
+  - type: build
+    id: p4-equation
+    prompt: |
+      A pendulum on a driven wheel (radius $R$, rate $\omega$) has, after dropping terms in $t$ alone,
+      $$\begin{aligned} L={}&\tfrac12ml^2\dot\varphi^2+mgl\cos\varphi \\ &+mRl\omega\dot\varphi\sin(\varphi-\omega t). \end{aligned}$$
+      Apply Lagrange's equation and assemble $l\ddot\varphi$.
+    prefix: 'l\ddot\varphi='
+    tiles: ['-g\sin\varphi', '+\,\omega^2R\cos(\varphi-\omega t)', '-\,\omega^2R\cos(\varphi-\omega t)', '+\,\omega R\dot\varphi\cos(\varphi-\omega t)', '+\,\omega^2R\sin(\varphi-\omega t)']
+    answers:
+      - ['-g\sin\varphi', '+\,\omega^2R\cos(\varphi-\omega t)']
+      - ['+\,\omega^2R\cos(\varphi-\omega t)', '-g\sin\varphi']
+    wrong:
+      - { answer: ['-g\sin\varphi', '-\,\omega^2R\cos(\varphi-\omega t)'], feedback: 'At $t=0$ and $\varphi=0$ this makes $\varphi$ decrease. There the pivot accelerates to the left, so the bob lags to the right.' }
+      - { answer: ['-g\sin\varphi', '+\,\omega R\dot\varphi\cos(\varphi-\omega t)'], feedback: 'The terms in $\dot\varphi$ cancel between the two sides. The time derivative of $\sin(\varphi-\omega t)$ brings out $\dot\varphi-\omega$, and only the $-\omega$ part survives.' }
+    hint: |
+      $$p_\varphi=ml^2\dot\varphi+mRl\omega\sin(\varphi-\omega t).$$
+      In its time derivative, the argument changes at the rate $\dot\varphi-\omega$.
+    explanation: |
+      The left side is
+      $$ml^2\ddot\varphi+mRl\omega(\dot\varphi-\omega)\cos(\varphi-\omega t),$$
+      and the right side is
+      $$mRl\omega\dot\varphi\cos(\varphi-\omega t)-mgl\sin\varphi.$$
+      The terms with $\dot\varphi$ cancel. With $\omega=0$ the result is the plain pendulum, $l\ddot\varphi=-g\sin\varphi$.
+
+  - type: numeric
+    id: p4-kick
+    prompt: |
+      A pendulum ($l=1\ \mathrm m$) hangs from a wheel of radius $R=0.1\ \mathrm m$ turning at $\omega=2\ \mathrm{rad/s}$. It obeys
+      $$l\ddot\varphi=-g\sin\varphi+\omega^2R\cos(\varphi-\omega t).$$
+      At $t=0$, $\varphi=0$. What is $\ddot\varphi$ then, in $\mathrm{rad/s^2}$?
+    answer: 0.4
+    tolerance: 0.002
+    wrong:
+      - { value: 0.2, feedback: 'The drive is $\omega^2R$, with the rate squared.' }
+      - { value: 0, feedback: 'Gravity gives nothing at $\varphi=0$, but the wheel term is $\omega^2R\cos0$.' }
+      - { value: -0.4, feedback: '$\cos0=+1$, and the term has a plus sign.' }
+    explanation: |
+      $$\ddot\varphi=\frac{\omega^2R}{l}=\frac{4(0.1)}{1}=0.4\ \mathrm{rad/s^2}.$$
+      It is positive: the bob lags to the right, as the pivot accelerates to the left.
+
+  - type: numeric
+    id: p4-amplitude
+    prompt: |
+      For a small wheel and small swings, the pendulum on a wheel obeys
+      $$\ddot\varphi+\frac gl\varphi=\frac{\omega^2R}{l}\cos\omega t,$$
+      a driven oscillator. Take $l=1\ \mathrm m$, $R=0.1\ \mathrm m$, $\omega=2\ \mathrm{rad/s}$, $g=9.8\ \mathrm{m/s^2}$. Look for a steady swing $\varphi=\Phi_0\cos\omega t$. What is $\Phi_0$, in radians?
+    answer: 0.069
+    tolerance: 0.001
+    wrong:
+      - { value: 0.0408, feedback: 'That is $\omega^2R/g$. The acceleration $\ddot\varphi=-\omega^2\Phi_0\cos\omega t$ is not zero and must be kept.' }
+      - { value: 0.029, feedback: 'Check the sign: $\ddot\varphi=-\omega^2\Phi_0\cos\omega t$, so the factor is $g/l-\omega^2$, not $g/l+\omega^2$.' }
+    hint: |
+      Substitute and cancel $\cos\omega t$.
+    explanation: |
+      $$\Phi_0=\frac{\omega^2R/l}{g/l-\omega^2}=\frac{0.4}{5.8}=0.069\ \mathrm{rad},$$
+      about $4^\circ$. This is the steady part; a free swing at $\sqrt{g/l}$ can ride on top of it.
+
+  - type: mcq
+    id: p4-resonance
+    prompt: |
+      A pendulum (length $l$) on a small wheel (radius $R$, rate $\omega$) has the steady swing $\varphi=\Phi_0\cos\omega t$, with
+      $$\Phi_0=\frac{\omega^2R/l}{g/l-\omega^2}.$$
+      The pivot's horizontal position is $R\cos\omega t$. Now turn the wheel faster than $\sqrt{g/l}$. What happens to the steady swing?
+    options:
+      - text: The bob tilts left when the pivot is on the right
+        correct: true
+      - text: The bob tilts right when the pivot is on the right, with a larger angle
+        feedback: |
+          That is the slow wheel, $\omega<\sqrt{g/l}$, where $\Phi_0>0$. Above $\sqrt{g/l}$ the denominator changes sign.
+      - text: The swing stops, since the bob cannot follow a fast pivot
+        feedback: |
+          For large $\omega$, $\Phi_0$ tends to $-R/l$, not to zero. The bob nearly stays at a fixed horizontal place while the pivot circles.
+    explanation: |
+      $\Phi_0<0$ for $\omega>\sqrt{g/l}$. Near $\omega=\sqrt{g/l}$ the formula blows up: that is resonance, and the small-angle equation stops being valid there.
+
+  # ---------------------------------------------------------------- Problem 5
+  - type: mcq
+    id: p5-guess
+    prompt: |
+      **Problem 5.** Now the pivot of a light rod with a bob is shaken up and down, very fast and by a very small distance. Guess: can the rod then stand **upside down**, returning to the top after a small push?
+    options:
+      - text: Yes, if the shaking is fast enough
+        correct: true
+      - text: No, because the shaking averages to zero over one period
+        feedback: |
+          The force from the shaking does average to zero. But the rod also wobbles in step with it, and the product of the two does not average to zero.
+      - text: No, because a shaken support can only add energy
+        feedback: |
+          A motor can do work, but the energy need not go into toppling the rod. We will find a restoring effect.
+    explanation: |
+      It can. The rest of the problem finds out why, and how fast the shaking must be.
+
+  - type: build
+    id: p5-equation
+    prompt: |
+      A bob on a rod of length $l$ has its pivot at height $y_s(t)$, so
+      $$x=l\sin\varphi,$$
+      $$y=y_s(t)-l\cos\varphi.$$
+      $\varphi$ is measured from the downward vertical. Its Lagrangian, without terms in $t$ alone, is
+      $$\begin{aligned} L={}&\tfrac12ml^2\dot\varphi^2+mgl\cos\varphi \\ &+ml\,\dot y_s\,\dot\varphi\sin\varphi. \end{aligned}$$
+      Assemble $l\ddot\varphi$.
+    prefix: 'l\ddot\varphi='
+    tiles: ['-(', 'g', '+\,\ddot y_s', '-\,\ddot y_s', ')\sin\varphi', ')\cos\varphi']
+    answers:
+      - ['-(', 'g', '+\,\ddot y_s', ')\sin\varphi']
+    wrong:
+      - { answer: ['-(', 'g', '-\,\ddot y_s', ')\sin\varphi'], feedback: 'When the pivot accelerates upward, the bob feels heavier, as in a lift that starts to rise.' }
+    hint: |
+      $p_\varphi=ml^2\dot\varphi+ml\dot y_s\sin\varphi$. Differentiate it in time and subtract $\partial L/\partial\varphi$.
+    explanation: |
+      $$ml^2\ddot\varphi+ml\ddot y_s\sin\varphi=-mgl\sin\varphi.$$
+      The two terms with $\dot y_s\dot\varphi\cos\varphi$ cancel. The pendulum behaves as if gravity were $g+\ddot y_s$.
+
+  - type: numeric
+    id: p5-peak
+    prompt: |
+      A pendulum's pivot is shaken with $y_s=h\cos\Omega t$, where $h=1\ \mathrm{cm}$ and $\Omega=300\ \mathrm{rad/s}$. The pendulum feels an effective gravity $g+\ddot y_s$. What is the largest value of $|\ddot y_s|$, in $\mathrm{m/s^2}$?
+    answer: 900
+    tolerance: 1
+    wrong:
+      - { value: 3, feedback: 'That is the largest speed $h\Omega$. The acceleration has one more factor of $\Omega$.' }
+      - { value: 90000, feedback: '$h$ is $1\ \mathrm{cm}=0.01\ \mathrm m$.' }
+    explanation: |
+      $$\ddot y_s=-h\Omega^2\cos\Omega t,$$
+      with peak $h\Omega^2=0.01(300)^2=900\ \mathrm{m/s^2}$, about $92\,g$. The effective gravity flips direction twice in every period.
+
+  - type: mcq
+    id: p5-wobble
+    prompt: |
+      With pivot height $h\cos\Omega t$, a pendulum of length $l$ obeys
+      $$\ddot\varphi=-\frac gl\sin\varphi+\frac{h\Omega^2}{l}\cos\Omega t\,\sin\varphi.$$
+      Split the angle into a slow part $\Phi$ and a small fast wobble $\xi$: $\varphi=\Phi+\xi$. During one fast period $\Phi$ hardly changes, and the largest fast term is
+      $$\ddot\xi=\frac{h\Omega^2}{l}\cos\Omega t\,\sin\Phi.$$
+      Which wobble solves it?
+    options:
+      - text: '$\xi=-(h/l)\cos\Omega t\,\sin\Phi$'
+        correct: true
+      - text: '$\xi=(h/l)\cos\Omega t\,\sin\Phi$'
+        feedback: |
+          Differentiating $\cos\Omega t$ twice gives $-\Omega^2\cos\Omega t$. The sign flips.
+      - text: '$\xi=-(h\Omega^2/l)\cos\Omega t\,\sin\Phi$'
+        feedback: |
+          Two time derivatives bring down $\Omega^2$, so it must cancel in $\xi$.
+    explanation: |
+      Integrate twice with $\Phi$ held fixed. The wobble is at most $h/l$ in size, which is small if the shaking is short compared with the rod.
+
+  - type: mcq
+    id: p5-average
+    prompt: |
+      A shaken pendulum has $\varphi=\Phi+\xi$, with slow part $\Phi$ and fast wobble
+      $$\xi=-\frac hl\cos\Omega t\,\sin\Phi,$$
+      and it obeys
+      $$\ddot\varphi=-\frac gl\sin\varphi+\frac{h\Omega^2}{l}\cos\Omega t\,\sin\varphi.$$
+      Use $\sin\varphi\approx\sin\Phi+\xi\cos\Phi$ and average over one fast period, where $\cos\Omega t$ averages to $0$ and $\cos^2\Omega t$ to $\tfrac12$. Which equation does $\Phi$ obey?
+    options:
+      - text: |
+          $\ddot\Phi=-\dfrac gl\sin\Phi-\dfrac{h^2\Omega^2}{2l^2}\sin\Phi\cos\Phi$
+        correct: true
+      - text: '$\ddot\Phi=-\dfrac gl\sin\Phi$'
+        feedback: |
+          This averages the drive alone. The drive times $\xi\cos\Phi$ contains $\cos^2\Omega t$, which does not average to zero.
+      - text: |
+          $\ddot\Phi=-\dfrac gl\sin\Phi+\dfrac{h^2\Omega^2}{2l^2}\sin\Phi\cos\Phi$
+        feedback: |
+          The wobble $\xi$ has a minus sign, which carries into the product.
+    explanation: |
+      The surviving product is
+      $$\frac{h\Omega^2}{l}\cos\Omega t\;\xi\cos\Phi.$$
+      Putting in $\xi$ and using the average of $\cos^2\Omega t$ gives the second term.
+
+  - type: build
+    id: p5-threshold
+    prompt: |
+      The slow angle of a shaken pendulum obeys
+      $$\ddot\Phi=-\frac gl\sin\Phi-\frac{h^2\Omega^2}{2l^2}\sin\Phi\cos\Phi.$$
+      Put $\Phi=\pi+\eta$ with $\eta$ small (near the top) and assemble $\ddot\eta/\eta$.
+    prefix: '\ddot\eta/\eta='
+    tiles: ['\dfrac gl', '-\,\dfrac gl', '-\,\dfrac{h^2\Omega^2}{2l^2}', '+\,\dfrac{h^2\Omega^2}{2l^2}']
+    answers:
+      - ['\dfrac gl', '-\,\dfrac{h^2\Omega^2}{2l^2}']
+      - ['-\,\dfrac{h^2\Omega^2}{2l^2}', '\dfrac gl']
+    wrong:
+      - { answer: ['-\,\dfrac gl', '-\,\dfrac{h^2\Omega^2}{2l^2}'], feedback: 'Near the top gravity pushes the rod away: $\sin(\pi+\eta)\approx-\eta$.' }
+    hint: |
+      $\sin(\pi+\eta)\approx-\eta$ and $\cos(\pi+\eta)\approx-1$.
+    explanation: |
+      The top is stable when this is negative, that is when
+      $$h^2\Omega^2>2gl.$$
+      The quantity $h\Omega$ is the largest speed of the pivot.
+
+  - type: numeric
+    id: p5-omega-min
+    prompt: |
+      A shaken pendulum stands upside down stably when $h^2\Omega^2>2gl$, with $h$ the shaking amplitude and $\Omega$ its angular frequency. Take $l=0.2\ \mathrm m$, $h=1\ \mathrm{cm}$, $g=9.8\ \mathrm{m/s^2}$. What is the smallest $\Omega$, in rad/s?
+    answer: 198
+    tolerance: 1
+    wrong:
+      - { value: 140, feedback: 'The condition has $2gl$, not $gl$.' }
+      - { value: 1.98, feedback: '$h$ is $0.01\ \mathrm m$. The speed $\sqrt{2gl}=1.98\ \mathrm{m/s}$ must still be divided by $h$.' }
+    explanation: |
+      $$\Omega>\frac{\sqrt{2gl}}{h}=\frac{1.98}{0.01}=198\ \mathrm{rad/s},$$
+      about $32$ shakes per second.
+
+  - type: numeric
+    id: p5-frequency
+    prompt: |
+      An upside-down shaken pendulum has, for a small slow tilt $\eta$ from the top,
+      $$\ddot\eta=-\left(\frac{h^2\Omega^2}{2l^2}-\frac gl\right)\eta.$$
+      With $l=0.2\ \mathrm m$, $h=1\ \mathrm{cm}$, $\Omega=300\ \mathrm{rad/s}$, $g=9.8\ \mathrm{m/s^2}$, what is the angular frequency of the slow swing about the top, in rad/s?
+    answer: 7.97
+    tolerance: 0.03
+    wrong:
+      - { value: 63.5, feedback: 'That is the frequency squared.' }
+      - { value: 12.71, feedback: 'That is the bottom position, where gravity adds to the shaking effect.' }
+      - { value: 10.61, feedback: 'Gravity still pushes the rod away from the top. Subtract $g/l$.' }
+    explanation: |
+      $$\frac{h^2\Omega^2}{2l^2}=112.5\ \mathrm{s^{-2}},\qquad\frac gl=49\ \mathrm{s^{-2}}.$$
+      So $\omega=\sqrt{63.5}=7.97\ \mathrm{rad/s}$, far slower than the shaking.
+
+  - type: numeric
+    id: p5-basin
+    prompt: |
+      The slow angle of a shaken pendulum obeys
+      $$\ddot\Phi=-\frac gl\sin\Phi-\frac{h^2\Omega^2}{2l^2}\sin\Phi\cos\Phi,$$
+      with $\Phi=180^\circ$ the upright position. With $g/l=49\ \mathrm{s^{-2}}$ and $h^2\Omega^2/(2l^2)=112.5\ \mathrm{s^{-2}}$, there is a third equilibrium with $0<\Phi<180^\circ$. Find it, in degrees.
+    answer: 115.8
+    tolerance: 0.3
+    wrong:
+      - { value: 64.2, feedback: 'The cosine is negative, so the angle is above $90^\circ$. The number $64.2^\circ$ is its distance from the top.' }
+    hint: |
+      Set the right side to zero with $\sin\Phi\neq0$ and solve for $\cos\Phi$.
+    explanation: |
+      $$\cos\Phi=-\frac{49}{112.5}=-0.436,$$
+      so $\Phi=115.8^\circ$. It is unstable, the edge between two basins. Released at rest more than $115.8^\circ$ from the bottom, the slow motion swings about the top; closer to the bottom, it swings down and through the bottom. It resembles the bead on a spinning hoop, with new equilibria born from a motor.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      A driven support needs no coordinate of its own. Write the bob's position with $t$ in it, differentiate, drop terms in $t$ alone, and apply Lagrange's equation. Below, $\varphi$ is the rod's angle from the downward vertical and $l$ its length.
+
+      Pivot on a wheel of radius $R$ turning at $\omega$:
+      $$l\ddot\varphi=-g\sin\varphi+\omega^2R\cos(\varphi-\omega t).$$
+
+      Pivot at height $y_s(t)$:
+      $$l\ddot\varphi=-(g+\ddot y_s)\sin\varphi.$$
+
+      Fast shaking $y_s=h\cos\Omega t$ with $h\ll l$ holds the rod upside down if
+      $$h^2\Omega^2>2gl.$$
+      The method was to split the angle into a slow part and a small wobble, then average over one period.
+
+      **Next:** symmetry, and why each continuous one hides a conserved quantity.

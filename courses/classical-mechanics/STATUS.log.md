@@ -1,5 +1,10 @@
 # Status log
 
+- 2026-12-14: built `ch08-challenge-2` (18 cards: pendulum with its pivot on a turning wheel; vertically shaken pendulum
+  and its upright state). No widget. Conventions fixed here: driven pivot: wheel radius R, rate omega, counterclockwise,
+  level on the right at t=0; shaken pivot y_s = h cos(Omega t), slow angle Phi plus wobble xi, upright stable if
+  h^2 Omega^2 > 2 g l.
+
 - 2026-12-14: built `ch08-challenge` part 1 (25 cards: block on a free wedge, pendulum on a free cart, double pendulum); added node `ch08-challenge-2` (planned). Conventions fixed here: free wedge coordinates $X$ (wedge) and $s$ (down the face), face angle $\alpha$; double pendulum $m_1,m_2,l_1,l_2,\varphi_1,\varphi_2$ (Taylor writes $L_1,L_2$).
 
 - **2026-12-14, `ch08-map`:** 7 boxes (constraints/coordinates, Hamilton, d'Alembert, Lagrange, spinning hoop, multipliers, charge in a field), 2 decoys each. Validate and shots clean. Conventions fixed here: none.
