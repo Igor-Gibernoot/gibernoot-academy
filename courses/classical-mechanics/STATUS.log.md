@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-14: exam-partial1
+
+Original Partial Exam 1 (Levels 2-6): 5 questions of 2 points (circle car, quadratic-drag parcel, sticking dumbbell, V = 4/x^2 - 8/x, driven damped spring), 22 question cards, 60 min, no figures or widgets. Numbers by script; headless exam run passed. Conventions fixed here: exam settings are not to be reused in lessons or later exams.
+
 ## 2026-12-14: Level 6 light audit
 Lesson references by title instead of "Level N" or "previous lesson"; kinetic energy $T$ and complex $z$ defined in two summaries; Current compressed. Conventions fixed here: none.
 

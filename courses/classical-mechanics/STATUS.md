@@ -6,8 +6,9 @@
 - **Sources:** all three converted; level-to-section map confirmed against the contents pages. Taylor and Goldstein are OCR text with per-page markers (`=== PDF page N (book p. B) ===`); verify formulas on the PDF render.
 - **Levels 1-5 built and audited** (last audit 2026-11-27). Images: Kepler portrait (Level 4); Level 3 has none.
 - **Level 6 built and light-audited (2026-12-14):** sho, sho-forms, two-dimensions, damped, driven, resonance-proof, fourier, traps, intuition, map, challenge parts 1 and 2.
+- **Partial Exam 1 built (2026-12-14):** `exams/partial1.yaml`, Levels 2-6, 5 questions, 10 points, 60 min.
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
-- **Next unit:** `exam-partial1` (Partial Exam 1, after Level 6, covers Levels 2-6; `docs/EXAMS.md`, figure widgets first in their own session).
+- **Next unit:** `ch07-shortest-path` (Level 7; if it needs a new widget, that widget is its own session first; check `least-action-path` presets).
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.

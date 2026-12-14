@@ -1,0 +1,513 @@
+id: exam-partial1
+title: Partial Exam 1
+kind: exam
+
+# Exam lesson (js/exam.js). Original exam (no professor's exam): all numbers checked by script.
+# Covers Levels 2 to 6. Five questions of 2 points; every question restates what it needs.
+
+minutes: 60
+
+rules: |
+  This is **Partial Exam 1** on Levels 2 to 6: Newton's laws, drag, momentum and angular momentum, energy, and oscillations.
+
+  - **60 minutes**, **10 points**, 5 questions of 2 points each. The bar at the top counts the time down; when it ends, the exam is submitted for you.
+  - **No feedback while you work.** Pick or type an answer and press *Next*. You can go back and change any answer until you submit.
+  - Each card shows its points. Some questions let you select **all** that apply; read the card.
+  - At the end, a submit slide shows which questions are still empty. **Unanswered questions count as wrong.**
+  - After submitting you get your score and a **review** of every card: your answer, the correct one, why each tempting wrong answer fails, and the explanation.
+  - Work on **paper first** and keep your notes closed. A calculator is fine. Numeric answers may be typed as decimals or fractions; three significant figures are enough.
+  - Use $g = 9.8\ \mathrm{m/s^2}$.
+
+  The setting is the first card. Every question restates what it needs.
+
+debrief: |
+  Use the review to see where points went. The skills behind the five questions (2 points each):
+
+  - **Newton's laws in polar coordinates** (Q1):
+    $$\begin{gathered}
+    a_r = \ddot r - r\dot\varphi^2 \\
+    a_\varphi = r\ddot\varphi + 2\dot r\dot\varphi
+    \end{gathered}$$
+    static friction limited by $\mu_s N$ for the **whole** friction vector, third-law pairs, and the first law.
+  - **Quadratic drag** (Q2): $v_{\text{ter}} = \sqrt{mg/c}$, the fall formulas with $\tanh$ and $\ln\cosh$, and the energy the air removes.
+  - **Momentum and angular momentum** (Q3): $\mathbf P$ and $\mathbf L$ about the center of mass through a sticking collision, and why kinetic energy is lost.
+  - **Energy** (Q4): which forces are conservative, $F = -dV/dx$, turning points, small oscillations $\omega = \sqrt{V''(x_0)/m}$, and escape from a well.
+  - **Oscillations** (Q5): decay time, critical damping, the steady driven amplitude, the peak frequency and which harmonic of a periodic drive resonates.
+
+  **Next:** Level 7, the calculus of variations, asks which path makes an integral stationary.
+
+cards:
+  - type: text
+    id: setting
+    title: The setting, a mechanics test day
+    body: |
+      A workshop runs five independent tests in one day: a toy car on a floor, a parcel dropped from a tower, two sliding masses on a frictionless table, a bead on a rail, and a mass on a spring.
+
+      The questions are independent. **Every question restates what it needs.** Notation: an overdot is a time derivative, $g = 9.8\ \mathrm{m/s^2}$, and in the plane $(r, \varphi)$ are polar coordinates with unit vectors $\hat{\mathbf r}$ (away from the origin) and $\hat{\boldsymbol\varphi}$ (toward increasing $\varphi$).
+
+  # ------------------------------------------------------------- Question 1
+  - type: build
+    id: q1a
+    points: 0.5
+    tag: Question 1 · Newton's laws
+    title: (a) The friction force
+    prompt: |
+      A toy car of mass $m$ drives on a flat horizontal floor along a circle of radius $R$ centred at the origin. It speeds up, so $\dot\varphi > 0$ and $\ddot\varphi > 0$. The only horizontal force on it is the friction $\mathbf f$ from the floor (ignore air).
+
+      Build $\mathbf f$ while the tyres do not slip.
+    prefix: '\mathbf f ='
+    tiles: ['-mR\dot\varphi^2\,\hat{\mathbf r}', '+\,mR\dot\varphi^2\,\hat{\mathbf r}', '+\,mR\ddot\varphi\,\hat{\boldsymbol\varphi}', '-mR\ddot\varphi\,\hat{\boldsymbol\varphi}', '+\,2mR\dot\varphi\,\hat{\boldsymbol\varphi}']
+    answers:
+      - ['-mR\dot\varphi^2\,\hat{\mathbf r}', '+\,mR\ddot\varphi\,\hat{\boldsymbol\varphi}']
+    wrong:
+      - answer: ['+\,mR\dot\varphi^2\,\hat{\mathbf r}', '+\,mR\ddot\varphi\,\hat{\boldsymbol\varphi}']
+        feedback: 'An outward radial term is the "centrifugal force" felt by someone riding along. In the floor frame the acceleration points inward, and so does the friction that causes it.'
+      - answer: ['-mR\dot\varphi^2\,\hat{\mathbf r}']
+        feedback: 'This keeps only the turning. The car also speeds up along the circle, which needs a force along $\hat{\boldsymbol\varphi}$.'
+    explanation: |
+      With $r = R$ constant, $\dot r = \ddot r = 0$, so
+      $$\begin{gathered}
+      a_r = -R\dot\varphi^2 \\
+      a_\varphi = R\ddot\varphi
+      \end{gathered}$$
+      and $\mathbf f = m\mathbf a$. The Coriolis term $2\dot r\dot\varphi$ vanishes because $r$ does not change.
+
+  - type: numeric
+    id: q1b
+    points: 0.5
+    tag: Question 1 · Newton's laws
+    title: (b) Size of the force
+    prompt: |
+      A toy car of mass $m = 0.8$ kg drives on a flat floor along a circle of radius $R = 2.0$ m. It starts from rest at $t = 0$ with $\varphi = \tfrac12\alpha t^2$, where $\alpha = 0.60\ \mathrm{rad/s^2}$. It does not slip.
+
+      What is the magnitude of the friction force at $t = 2.0$ s, in newtons?
+    answer: 2.496
+    tolerance: 0.01
+    answerText: '2.50 N'
+    wrong:
+      - value: 2.304
+        feedback: 'That is only the radial part $mR\dot\varphi^2$. There is also a tangential part $mR\ddot\varphi$.'
+      - value: 3.264
+        feedback: 'The radial and tangential parts are perpendicular, so they add by Pythagoras, not as numbers.'
+      - value: 3.12
+        feedback: 'That is the acceleration in $\mathrm{m/s^2}$. Multiply by the mass.'
+    explanation: |
+      At $t = 2$ s, $\dot\varphi = \alpha t = 1.2$ rad/s and $\ddot\varphi = 0.6$. So $a_r = -2.0\times1.2^2 = -2.88$ and $a_\varphi = 2.0\times0.6 = 1.2\ \mathrm{m/s^2}$. Then $a = \sqrt{2.88^2+1.2^2} = 3.12\ \mathrm{m/s^2}$ and $f = ma = 2.50$ N.
+
+  - type: numeric
+    id: q1c
+    points: 0.6
+    tag: Question 1 · Newton's laws
+    title: (c) When it skids
+    prompt: |
+      A car drives on a flat floor along a circle of radius $R = 2.0$ m, starting from rest with $\varphi = \tfrac12\alpha t^2$ and $\alpha = 0.60\ \mathrm{rad/s^2}$. The coefficient of static friction is $\mu_s = 0.50$, and the normal force equals the weight.
+
+      At what time (in seconds) does it start to skid?
+    answer: 2.569
+    tolerance: 0.01
+    answerText: '2.57 s'
+    wrong:
+      - value: 2.609
+        feedback: 'This uses only the radial acceleration. The friction must also supply the tangential part, and the limit applies to the whole vector.'
+      - value: 2.267
+        feedback: 'The two parts of the acceleration are perpendicular. Adding their sizes overstates the force needed.'
+    explanation: |
+      No slipping requires $m\,a \le \mu_s mg$, so the mass cancels and $a \le \mu_s g = 4.9\ \mathrm{m/s^2}$:
+      $$R\sqrt{\alpha^2 + \alpha^4t^4} = \mu_s g.$$
+      So $0.36 + 0.1296\,t^4 = 2.45^2$, giving $t = 2.57$ s.
+
+  - type: mcq
+    id: q1d
+    points: 0.4
+    tag: Question 1 · Newton's laws
+    title: (d) Frames and pairs
+    multiple: true
+    prompt: |
+      A toy car rounds a circle on a flat horizontal floor, with friction from the floor as its only horizontal force. **Select all** the true statements.
+    options:
+      - text: The third-law partner of the friction on the car is the friction the car exerts on the floor.
+        correct: true
+      - text: If the friction vanished at some instant, the car would continue along the tangent in a straight line, seen from the floor.
+        correct: true
+      - text: The weight of the car and the normal force on it are a third-law pair.
+        feedback: 'Both act on the car. A third-law pair acts on two different bodies: the partner of the weight is the pull of the car on the Earth.'
+      - text: A frame that turns together with the car is inertial, since the car is at rest in it.
+        feedback: 'A rotating frame is not inertial. A body at rest in it has a real net force on it, so $\mathbf F = m\mathbf a$ fails there without extra terms.'
+    explanation: |
+      Third-law partners are equal and opposite forces on two different bodies. The first law holds in inertial frames: with no horizontal force the velocity stays as it was, along the tangent.
+
+  # ------------------------------------------------------------- Question 2
+  - type: numeric
+    id: q2a
+    points: 0.4
+    tag: Question 2 · Drag
+    title: (a) Terminal speed
+    prompt: |
+      A parcel of mass $m = 2.0$ kg is dropped from rest. The air resists with a purely quadratic drag $f = cv^2$, with $c = 0.080$ kg/m.
+
+      What is its terminal speed, in m/s?
+    answer: 15.652
+    tolerance: 0.05
+    answerText: '15.7 m/s'
+    wrong:
+      - value: 245
+        feedback: 'That is $mg/c$, the square of the terminal speed. Take the root.'
+    explanation: |
+      At terminal speed drag balances weight, $cv^2 = mg$, so $v_{\text{ter}} = \sqrt{mg/c} = \sqrt{19.6/0.08} = 15.7$ m/s.
+
+  - type: numeric
+    id: q2b
+    points: 0.6
+    tag: Question 2 · Drag
+    title: (b) Time of fall
+    prompt: |
+      A parcel of mass $2.0$ kg is dropped from rest from a tower $30$ m high. The drag is $f = cv^2$ with $c = 0.080$ kg/m, so the terminal speed is $v_{\text{ter}} = \sqrt{245} = 15.65$ m/s.
+
+      How long (in seconds) does it take to reach the ground?
+    answer: 2.986
+    tolerance: 0.02
+    answerText: '2.99 s'
+    wrong:
+      - value: 2.474
+        feedback: 'This is the fall without air. Drag makes it slower.'
+      - value: 1.917
+        feedback: 'This assumes the parcel falls at terminal speed from the start. It starts from rest and needs time to speed up.'
+    explanation: |
+      With $y$ measured downward,
+      $$y = \frac{v_{\text{ter}}^2}{g}\ln\cosh\frac{gt}{v_{\text{ter}}}.$$
+      Here $v_{\text{ter}}^2/g = 25$ m, so $\cosh(gt/v_{\text{ter}}) = e^{30/25} = 3.320$. Then $gt/v_{\text{ter}} = 1.870$ and $t = 2.99$ s.
+
+  - type: numeric
+    id: q2c
+    points: 0.5
+    tag: Question 2 · Drag
+    title: (c) Landing speed
+    prompt: |
+      A parcel is dropped from rest, with terminal speed $v_{\text{ter}} = \sqrt{245}$ m/s under quadratic drag. It takes $2.986$ s to reach the ground.
+
+      What is its speed there, in m/s?
+    answer: 14.93
+    tolerance: 0.05
+    answerText: '14.9 m/s'
+    wrong:
+      - value: 15.652
+        feedback: 'That is the terminal speed, approached but not reached after a finite time.'
+      - value: 24.249
+        feedback: 'This is $\sqrt{2gh}$, the speed with no air at all.'
+    explanation: |
+      $$\begin{aligned}
+      v &= v_{\text{ter}}\tanh\frac{gt}{v_{\text{ter}}} \\
+      &= 15.65\tanh(1.870) \\
+      &= 14.9\ \mathrm{m/s}
+      \end{aligned}$$
+
+  - type: numeric
+    id: q2d
+    points: 0.5
+    tag: Question 2 · Drag
+    title: (d) Where the energy went
+    prompt: |
+      A parcel of mass $2.0$ kg, dropped from rest, lands $30$ m lower with speed $14.93$ m/s.
+
+      How much mechanical energy (in joules) did the air remove?
+    answer: 365.2
+    tolerance: 2
+    answerText: '365 J'
+    wrong:
+      - value: 588
+        feedback: 'That is $mgh$, all the potential energy released. Part of it is still there as kinetic energy.'
+      - value: 222.9
+        feedback: 'That is the kinetic energy at landing. The air removed what is missing from $mgh$.'
+    explanation: |
+      $\Delta E = W_{\text{nc}}$, with $E = T + V$. The loss is
+      $$mgh - \tfrac12 mv^2 = 588 - 223 = 365\ \mathrm{J}.$$
+
+  # ------------------------------------------------------------- Question 3
+  - type: numeric
+    id: q3a
+    points: 0.4
+    tag: Question 3 · Momentum
+    title: (a) The center of mass
+    prompt: |
+      Two small $1.0$ kg masses, A and B, sit at the ends of a light rigid rod $1.0$ m long, at rest on a frictionless table. A $2.0$ kg lump of putty slides at $6.0$ m/s, perpendicular to the rod, hits mass A and sticks to it.
+
+      What is the speed of the center of mass of the whole system after the hit, in m/s?
+    answer: 3
+    tolerance: 0.01
+    answerText: '3.0 m/s'
+    wrong:
+      - value: 6
+        feedback: 'This divides the momentum by 2 kg only. The mass moving afterwards is the putty plus both masses, $4$ kg.'
+    explanation: |
+      No horizontal external force acts, so momentum is conserved: $2\times6 = 4V$, hence $V = 3.0$ m/s. The hit does not change the velocity of the center of mass.
+
+  - type: numeric
+    id: q3b
+    points: 0.6
+    tag: Question 3 · Momentum
+    title: (b) The spin
+    prompt: |
+      A $2.0$ kg lump of putty at $6.0$ m/s, perpendicular to a light rod of length $1.0$ m, sticks to the $1.0$ kg mass A at one end. A second $1.0$ kg mass B is at the other end. The rod was at rest on a frictionless table.
+
+      What is the angular speed of the combined body after the hit, in rad/s?
+    answer: 4
+    tolerance: 0.02
+    answerText: '4.0 rad/s'
+    wrong:
+      - value: 6
+        feedback: 'Take angular momentum about the center of mass of the whole system after the hit, which is $0.25$ m from A, not the middle of the rod, and include the putty in the distances.'
+      - value: 12
+        feedback: 'Here the angular momentum is divided by the contribution of one end only. Every mass turns, so sum $ms^2$ over all of them.'
+    explanation: |
+      With A (now $3$ kg) at $0$ and B at $1$ m, the center of mass is $0.25$ m from A. Before the hit the putty has angular momentum about that point $L = 0.25\times12 = 3\ \mathrm{kg\,m^2/s}$. No external torque acts, so it stays. Afterwards each mass at distance $s$ moves around the center with speed $s\omega$, and
+      $$L = \left(3(0.25)^2 + 1(0.75)^2\right)\omega = 0.75\,\omega.$$
+      So $\omega = 4.0$ rad/s.
+
+  - type: numeric
+    id: q3c
+    points: 0.5
+    tag: Question 3 · Momentum
+    title: (c) The far end
+    prompt: |
+      After a hit, a body on a frictionless table has its center of mass moving at $3.0$ m/s in the $+y$ direction and turns at $4.0$ rad/s. At that instant a light rod lies along the $x$ axis: mass A is $0.25$ m to the left of the center of mass and mass B is $0.75$ m to its right. The spin is such that A moves faster than the center of mass.
+
+      What is the speed of B at that instant, in m/s?
+    answer: 0
+    tolerance: 0.01
+    answerText: '0 m/s'
+    wrong:
+      - value: 3
+        feedback: 'That is the speed of the center of mass. B also turns around it.'
+      - value: 6
+        feedback: 'B is on the opposite side from A, so its turning velocity points the opposite way and subtracts.'
+    explanation: |
+      $\mathbf v_B = \mathbf V + \mathbf u_B$, where $\mathbf u_B$ is the velocity relative to the center of mass. A gets $+\omega\times0.25 = 1$ m/s, so B gets $-\omega\times0.75 = -3$ m/s, and $v_B = 3 - 3 = 0$. For an instant the far end is at rest.
+
+  - type: mcq
+    id: q3d
+    points: 0.5
+    tag: Question 3 · Momentum
+    title: (d) What is conserved
+    multiple: true
+    prompt: |
+      A lump of putty slides on a frictionless table, hits one end of a resting dumbbell (two masses on a light rod) and sticks. Take all angular momenta about a point fixed on the table. **Select all** that are the same just before and just after the hit, for the system of putty plus dumbbell.
+    options:
+      - text: Total momentum.
+        correct: true
+      - text: Total angular momentum.
+        correct: true
+      - text: Total kinetic energy.
+        feedback: 'Sticking is inelastic: the forces between putty and mass do work that depends on the deformation, and part of the kinetic energy becomes heat. Here it drops from 36 J to 24 J.'
+      - text: The momentum of the putty alone.
+        feedback: 'The putty feels a force from the mass it hits. That force is internal to the whole system, but external to the putty.'
+    explanation: |
+      The forces of the collision are internal to the system, so they cancel in $\dot{\mathbf P}$, and, being along the line between the particles, also in $\dot{\mathbf L}$. Energy is different: internal forces can do net work.
+
+  # ------------------------------------------------------------- Question 4
+  - type: mcq
+    id: q4a
+    points: 0.4
+    tag: Question 4 · Energy
+    title: (a) Which forces are conservative?
+    multiple: true
+    prompt: |
+      A force is conservative if it depends on position only and the work it does does not depend on the road taken. **Select all** the conservative forces. In the plane formulas, $x$ and $y$ are in metres and the force in newtons.
+    options:
+      - text: '$\mathbf F = (y,\;x)$'
+        correct: true
+      - text: A central force $\mathbf F = f(r)\,\hat{\mathbf r}$, with $f$ a smooth function of the distance $r$.
+        correct: true
+      - text: '$\mathbf F = (y,\;-x)$'
+        feedback: 'The curl test fails: $\partial F_y/\partial x - \partial F_x/\partial y = -1 - 1 = -2$. This force does work around a closed road.'
+      - text: The magnetic force $q\mathbf v\times\mathbf B$ in a uniform field $\mathbf B$.
+        feedback: 'It does no work, but it depends on the velocity, not on position only, so it has no potential energy $V(\mathbf r)$.'
+      - text: Kinetic friction on a block sliding on a rough floor.
+        feedback: 'It opposes the motion, so its work grows with the length of the road.'
+    explanation: |
+      For $(y, x)$ the curl is $1 - 1 = 0$ on the whole plane (indeed $V = -xy$). Every smooth central force is conservative.
+
+  - type: mcq
+    id: q4b
+    points: 0.3
+    tag: Question 4 · Energy
+    title: (b) The force from the potential
+    prompt: |
+      A bead moves along a straight rail, $x > 0$ (metres), with potential energy (joules)
+      $$V(x) = \frac{4}{x^2} - \frac{8}{x}.$$
+
+      What is the force on the bead, in newtons?
+    options:
+      - text: '$F = \dfrac{8}{x^3} - \dfrac{8}{x^2}$'
+        correct: true
+      - text: '$F = \dfrac{8}{x^2} - \dfrac{8}{x^3}$'
+        feedback: 'This is $+dV/dx$. The force is $F = -dV/dx$ and points downhill.'
+      - text: '$F = \dfrac{4}{x} - 8\ln x$'
+        feedback: 'This integrates $V$. The force is obtained by differentiating.'
+    explanation: |
+      $F = -\dfrac{dV}{dx} = \dfrac{8}{x^3} - \dfrac{8}{x^2}$. It vanishes at $x = 1$, pushes outward for $x < 1$ and inward for $x > 1$.
+
+  - type: numeric
+    id: q4c
+    points: 0.4
+    tag: Question 4 · Energy
+    title: (c) The other turning point
+    prompt: |
+      A bead moves along a rail, $x > 0$ (metres), without friction, with potential energy $V(x) = 4/x^2 - 8/x$ (joules). It is released from rest at $x = 2$ m.
+
+      At what other position (in metres) does it come to rest?
+    answer: 0.66667
+    tolerance: 0.005
+    answerText: '2/3 m'
+    wrong:
+      - value: 1
+        feedback: 'At $x = 1$ m the potential energy is lowest, so the bead is fastest there.'
+      - value: 0.5
+        feedback: 'At $x = 0.5$ m the potential energy is zero, above the energy $-3$ J of the bead. Solve $V(x) = V(2)$.'
+    explanation: |
+      $E = V(2) = 1 - 4 = -3$ J. Turning points satisfy $V = E$. With $u = 1/x$, $4u^2 - 8u + 3 = 0$, so $u = 1/2$ or $3/2$, that is $x = 2$ m or $2/3$ m.
+
+  - type: numeric
+    id: q4d
+    points: 0.5
+    tag: Question 4 · Energy
+    title: (d) Small oscillations
+    prompt: |
+      A bead of mass $m = 0.32$ kg moves along a rail, $x > 0$ (metres), without friction, with potential energy $V(x) = 4/x^2 - 8/x$ (joules). Its stable equilibrium is at $x = 1$ m.
+
+      What is the period of small oscillations about it, in seconds?
+    answer: 1.2566
+    tolerance: 0.01
+    answerText: '2π/5 ≈ 1.26 s'
+    wrong:
+      - value: 5
+        feedback: 'That is the angular frequency in rad/s. The period is $2\pi/\omega$.'
+      - value: 0.2
+        feedback: 'This is $\sqrt{m/V''''}$ without the factor $2\pi$.'
+    explanation: |
+      $V'' = 24/x^4 - 16/x^3$, so $V''(1) = 8$ N/m. Then $\omega = \sqrt{V''/m} = \sqrt{8/0.32} = 5$ rad/s and $\tau = 2\pi/5 = 1.26$ s.
+
+  - type: numeric
+    id: q4e
+    points: 0.4
+    tag: Question 4 · Energy
+    title: (e) Getting out
+    prompt: |
+      A bead of mass $0.32$ kg moves along a rail, $x > 0$ (metres), without friction, with $V(x) = 4/x^2 - 8/x$ (joules). It passes the bottom of the well, $x = 1$ m, moving outward.
+
+      What is the smallest speed there (in m/s) with which it never comes back?
+    answer: 5
+    tolerance: 0.02
+    answerText: '5.0 m/s'
+    wrong:
+      - value: 2.5
+        feedback: 'This gives the bead $1$ J of kinetic energy, enough to reach $x = 2$ m only.'
+      - value: 3.536
+        feedback: 'Check the kinetic energy: it is $\tfrac12 mv^2$, with a factor $\tfrac12$.'
+      - value: 25
+        feedback: 'That is $v^2$. Take the root.'
+    explanation: |
+      $V \to 0$ as $x \to \infty$ and $V < 0$ for all $x > \tfrac12$, so escape needs $E \ge 0$. At $x = 1$, $V = -4$ J, so $\tfrac12(0.32)v^2 = 4$ and $v = 5.0$ m/s.
+
+  # ------------------------------------------------------------- Question 5
+  - type: numeric
+    id: q5a
+    points: 0.4
+    tag: Question 5 · Oscillations
+    title: (a) Dying out
+    prompt: |
+      A $0.20$ kg mass on a spring of force constant $7.2$ N/m feels a linear drag $-b\dot x$ with $b = 0.40$ kg/s. It is pulled aside and released, with no driving force.
+
+      After how many seconds has the amplitude envelope fallen to half?
+    answer: 0.6931
+    tolerance: 0.005
+    answerText: 'ln 2 ≈ 0.693 s'
+    wrong:
+      - value: 1
+        feedback: 'That is the decay time $1/\beta$, after which the envelope has fallen to $1/e$, not to one half.'
+      - value: 0.3466
+        feedback: 'This takes $\beta = b/m$. The damping constant is $\beta = b/2m$.'
+    explanation: |
+      $\beta = b/2m = 1.0\ \mathrm{s^{-1}}$. The envelope is $e^{-\beta t}$, so $e^{-\beta t} = \tfrac12$ at $t = \ln 2/\beta = 0.693$ s.
+
+  - type: numeric
+    id: q5b
+    points: 0.3
+    tag: Question 5 · Oscillations
+    title: (b) Critical damping
+    prompt: |
+      A $0.20$ kg mass hangs on a spring of force constant $7.2$ N/m with linear drag $-b\dot x$.
+
+      Which value of $b$ (in kg/s) gives critical damping?
+    answer: 2.4
+    tolerance: 0.01
+    answerText: '2.4 kg/s'
+    wrong:
+      - value: 1.2
+        feedback: 'Critical damping is $\beta = \omega_0$ with $\beta = b/2m$, so $b = 2m\omega_0$.'
+      - value: 12
+        feedback: 'That is $2\omega_0$, the critical value of $b/m$. Multiply by the mass.'
+    explanation: |
+      $\omega_0 = \sqrt{7.2/0.2} = 6$ rad/s, and $\beta = \omega_0$ gives $b = 2m\omega_0 = 2\sqrt{km} = 2.4$ kg/s.
+
+  - type: numeric
+    id: q5c
+    points: 0.5
+    tag: Question 5 · Oscillations
+    title: (c) Driven amplitude
+    prompt: |
+      An oscillator of mass $0.20$ kg has natural angular frequency $\omega_0 = 6.0$ rad/s and damping constant $\beta = 1.0\ \mathrm{s^{-1}}$ (the drag per unit mass is $2\beta\dot x$). It is driven by the force $F(t) = F_0\cos\omega t$ with $F_0 = 0.48$ N and $\omega = 8.0$ rad/s.
+
+      What is the amplitude of the steady motion, in metres?
+    answer: 0.07442
+    tolerance: 0.001
+    answerText: '0.0744 m'
+    wrong:
+      - value: 0.01488
+        feedback: 'The formula uses the force per unit mass, $f_0 = F_0/m$.'
+      - value: 0.08571
+        feedback: 'This drops the damping term $4\beta^2\omega^2$ from the denominator.'
+      - value: 0.06667
+        feedback: 'That is the static stretch $F_0/k$, the response to a constant force.'
+    explanation: |
+      With $f_0 = F_0/m = 2.4\ \mathrm{m/s^2}$,
+      $$A = \frac{f_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}} = \frac{2.4}{\sqrt{784+256}}.$$
+      So $A = 0.0744$ m.
+
+  - type: mcq
+    id: q5d
+    points: 0.4
+    tag: Question 5 · Oscillations
+    title: (d) Phase of the response
+    prompt: |
+      An oscillator with $\omega_0 = 6$ rad/s and $\beta = 1\ \mathrm{s^{-1}}$ is driven by $F_0\cos\omega t$ with $\omega = 8$ rad/s. The steady motion is $x = A\cos(\omega t - \delta)$. Which describes $\delta$?
+    options:
+      - text: The motion lags the force by more than a quarter cycle and less than half a cycle, $\pi/2 < \delta < \pi$.
+        correct: true
+      - text: The motion lags the force by less than a quarter cycle, $0 < \delta < \pi/2$.
+        feedback: 'That happens below the natural frequency. Here $\omega > \omega_0$, so the real part $\omega_0^2 - \omega^2$ is negative.'
+      - text: The lag is a quarter cycle, $\delta = \pi/2$.
+        feedback: 'That is the lag when $\omega = \omega_0$.'
+      - text: The motion leads the force, $-\pi/2 < \delta < 0$.
+        feedback: 'A damped oscillator answers after the force, so $\delta$ lies between $0$ and $\pi$. A plain arctangent of a negative ratio gives this wrong branch.'
+    explanation: |
+      $\tan\delta = 2\beta\omega/(\omega_0^2-\omega^2) = 16/(-28)$ with positive numerator and negative denominator, so $\delta$ is in the second quadrant, about $2.62$ rad.
+
+  - type: numeric
+    id: q5e
+    points: 0.4
+    tag: Question 5 · Oscillations
+    title: (e) Where the peak sits, and a train of pushes
+    prompt: |
+      An oscillator has $\omega_0 = 6.0$ rad/s and weak damping. Instead of a cosine, it now receives identical short pushes repeated with period $\tau$. The pushes contain a nonzero third harmonic.
+
+      Which period $\tau$ (in seconds) puts the third harmonic of the drive at $\omega_0$?
+    answer: 3.1416
+    tolerance: 0.01
+    answerText: 'π ≈ 3.14 s'
+    wrong:
+      - value: 0.349
+        feedback: 'This divides the natural period by 3. The third harmonic is faster than the drive by 3, so the drive period must be 3 natural periods.'
+      - value: 1.047
+        feedback: 'That is the natural period itself, which puts the first harmonic at $\omega_0$.'
+    explanation: |
+      The drive contains the angular frequencies $n\,2\pi/\tau$. Setting $3\times2\pi/\tau = 6$ gives $\tau = \pi$ s, three natural periods, so every third swing gets a push.
