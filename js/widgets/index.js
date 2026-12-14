@@ -53,6 +53,7 @@ const WIDGETS = {
   'projectile-drag': ['projectile-drag', 'projectileDrag'],
   'least-action-path': ['least-action-path', 'leastActionPath'],
   'variation-lab': ['variation-lab', 'variationLab'],
+  'slide-race': ['slide-race', 'slideRace'],
   'phase-portrait': ['phase-portrait', 'phasePortrait'],
   'heat-layers': ['heat-layers', 'heatLayers'],
   'heat-pump-flow': ['heat-pump-flow', 'heatPumpFlow'],

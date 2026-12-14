@@ -9,7 +9,7 @@
 - **Partial Exam 1 built (2026-12-14):** `exams/partial1.yaml`, Levels 2-6, 5 questions, 10 points, 60 min.
 - **Level 7 in progress:** shortest-path, euler-lagrange built (2026-12-14).
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
-- **Next unit:** new widget `slide-race` (beads racing down different slides), needed by `ch07-brachistochrone`; then that lesson.
+- **Next unit:** `ch07-brachistochrone` (widget `slide-race` is built; stage configs in `docs/widgets/slide-race.md`: race, wheel, release).
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
