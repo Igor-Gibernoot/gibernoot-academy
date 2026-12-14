@@ -1,0 +1,280 @@
+id: ch08-intuition
+title: "Intuition: Writing Lagrangians"
+kind: intuition
+own: |
+  Setting: particles, number $\alpha$ at position $\mathbf r_\alpha$, are described by coordinates $q_1,\dots,q_n$ (index $j$). $t$ is time, a dot is a rate of change in time, $T$ is the kinetic energy (velocities seen from an inertial frame), $V$ the potential energy and $L=T-V$ the Lagrangian.
+  - **Lagrange's equations.** For independent coordinates and forces that come from $V(q,t)$, with constraint forces that do no virtual work,
+    {{ $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$$ }}
+  - **Plane polar coordinates.** With $m$ the mass, $r$ the distance from the origin and $\varphi$ the angle,
+    {{ $$T=\tfrac12m\big(\dot r^2+r^2\dot\varphi^2\big)$$ }}
+  - **Generalized force.** $\mathbf F^{(a)}_\alpha$ is the applied force on particle $\alpha$ (constraint forces left out), and
+    {{ $$Q_j=\sum_\alpha\mathbf F^{(a)}_\alpha\cdot\frac{\partial\mathbf r_\alpha}{\partial q_j}$$ }}
+  - **Multipliers.** If the $q_j$ still obey constraints $f_a(q,t)=0$, one unknown function $\lambda_a(t)$ for each gives
+    {{ $$\begin{aligned}&\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}\\&\qquad=\sum_a\lambda_a\frac{\partial f_a}{\partial q_j}\end{aligned}$$ }}
+    and the right side is the force of constraint along $q_j$.
+  - **Charge in a field.** A charge $q$ with velocity $\mathbf v$, speed $v$, in a scalar potential $\phi$ and a vector potential $\mathbf A$ has
+    {{ $$L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v$$ }}
+
+cards:
+  - type: text
+    id: hook
+    title: One function, then turn the handle
+    body: |
+      A pendulum on a moving cart, a hoop rolling down a ramp, a charge in a magnetic field. The recipe is the same for all: choose coordinates, write one function $L$, and differentiate.
+
+      This lesson derives nothing. You rebuild the main formulas from tiles, check candidate answers on easy limits, and then solve problems that give only data, so you have to choose the tool yourself.
+
+  - type: build
+    id: lagrange-build
+    prompt: |
+      $L(q,\dot q,t)$ is written with independent coordinates $q_j$ and their rates $\dot q_j$. Build Lagrange's equation of the coordinate $q_j$.
+    suffix: '= 0'
+    tiles: ['\dfrac{d}{dt}', '\dfrac{\partial L}{\partial\dot q_j}', '-\,\dfrac{\partial L}{\partial q_j}', '+\,\dfrac{\partial L}{\partial q_j}', '\dfrac{\partial L}{\partial t}']
+    answers:
+      - ['\dfrac{d}{dt}', '\dfrac{\partial L}{\partial\dot q_j}', '-\,\dfrac{\partial L}{\partial q_j}']
+    wrong:
+      - answer: ['\dfrac{d}{dt}', '\dfrac{\partial L}{\partial\dot q_j}', '+\,\dfrac{\partial L}{\partial q_j}']
+        feedback: 'Test it on $L=\tfrac12m\dot y^2-mgy$. With a plus sign the ball would accelerate upward.'
+    hint: Think "rate of change of momentum equals force".
+    explanation: |
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$$
+      Read it as: the momentum $\partial L/\partial\dot q_j$ changes at the rate $\partial L/\partial q_j$. So a coordinate missing from $L$ has a constant momentum.
+
+  - type: build
+    id: polar-build
+    prompt: |
+      A particle of mass $m$ moves in a plane, at distance $r$ from the origin and angle $\varphi$, with potential energy $V(r,\varphi)$. Build its Lagrangian.
+    prefix: 'L ='
+    tiles: ['\tfrac12m\dot r^2', '+\,\tfrac12mr^2\dot\varphi^2', '+\,\tfrac12m\dot\varphi^2', '-\,V', '+\,V']
+    answers:
+      - ['\tfrac12m\dot r^2', '+\,\tfrac12mr^2\dot\varphi^2', '-\,V']
+      - ['+\,\tfrac12mr^2\dot\varphi^2', '\tfrac12m\dot r^2', '-\,V']
+    wrong:
+      - answer: ['\tfrac12m\dot r^2', '+\,\tfrac12m\dot\varphi^2', '-\,V']
+        feedback: 'Check the units: $\dot\varphi$ is a rate of turning, not a speed. The sideways speed is $r\dot\varphi$.'
+      - answer: ['\tfrac12m\dot r^2', '+\,\tfrac12mr^2\dot\varphi^2', '+\,V']
+        feedback: 'That is the energy $T+V$. The Lagrangian takes the difference.'
+    hint: The velocity has a radial part and a sideways part at right angles.
+    explanation: |
+      $$L=\tfrac12m\big(\dot r^2+r^2\dot\varphi^2\big)-V$$
+
+  - type: build
+    id: q-build
+    prompt: |
+      Particle $\alpha$ is at $\mathbf r_\alpha(q,t)$. It feels an applied force $\mathbf F^{(a)}_\alpha$ and a force of constraint $\mathbf f_\alpha$ that does no virtual work. Build the generalized force $Q_j$ of the coordinate $q_j$.
+    prefix: 'Q_j ='
+    tiles: ['\sum_\alpha', '\mathbf F^{(a)}_\alpha\cdot', '\mathbf f_\alpha\cdot', '\dfrac{\partial\mathbf r_\alpha}{\partial q_j}', '\dfrac{\partial\mathbf r_\alpha}{\partial t}']
+    answers:
+      - ['\sum_\alpha', '\mathbf F^{(a)}_\alpha\cdot', '\dfrac{\partial\mathbf r_\alpha}{\partial q_j}']
+    wrong:
+      - answer: ['\sum_\alpha', '\mathbf f_\alpha\cdot', '\dfrac{\partial\mathbf r_\alpha}{\partial q_j}']
+        feedback: 'The constraint forces are the ones that drop out. Their total virtual work is zero.'
+      - answer: ['\sum_\alpha', '\mathbf F^{(a)}_\alpha\cdot', '\dfrac{\partial\mathbf r_\alpha}{\partial t}']
+        feedback: 'A virtual displacement freezes time. Only the change of $q_j$ moves the particle.'
+    hint: Work done in a small change of $q_j$, divided by that change.
+    explanation: |
+      $$Q_j=\sum_\alpha\mathbf F^{(a)}_\alpha\cdot\frac{\partial\mathbf r_\alpha}{\partial q_j}$$
+      If $q_j$ is a length, $Q_j$ is a force. If $q_j$ is an angle, it is a torque.
+
+  - type: build
+    id: multiplier-build
+    prompt: |
+      The coordinates are not independent: they obey one constraint $f(q,t)=0$, with multiplier $\lambda$. Build the right side of the equation of $q_j$.
+    prefix: '\tfrac{d}{dt}\tfrac{\partial L}{\partial\dot q_j}-\tfrac{\partial L}{\partial q_j}='
+    tiles: ['\lambda', '\dfrac{\partial f}{\partial q_j}', '\dfrac{\partial f}{\partial\dot q_j}', 'f', '0']
+    answers:
+      - ['\lambda', '\dfrac{\partial f}{\partial q_j}']
+      - ['\dfrac{\partial f}{\partial q_j}', '\lambda']
+    wrong:
+      - answer: ['0']
+        feedback: 'Zero needs independent coordinates. Here a constraint force still acts on them.'
+      - answer: ['\lambda', 'f']
+        feedback: 'On the real motion $f=0$, so this would give no force at all. The force points along the change of $f$.'
+    hint: Which way does a wire push? Across its own level line.
+    explanation: |
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=\lambda\frac{\partial f}{\partial q_j}$$
+
+  - type: build
+    id: charge-build
+    prompt: |
+      A charge $q$ of mass $m$ and velocity $\mathbf v$ (speed $v$) moves in fields with scalar potential $\phi$ and vector potential $\mathbf A$. Build its Lagrangian.
+    prefix: 'L=\tfrac12mv^2'
+    tiles: ['-\,q\phi', '+\,q\phi', '+\,q\,\mathbf A\cdot\mathbf v', '-\,q\,\mathbf A\cdot\mathbf v', '+\,qAv']
+    answers:
+      - ['-\,q\phi', '+\,q\,\mathbf A\cdot\mathbf v']
+      - ['+\,q\,\mathbf A\cdot\mathbf v', '-\,q\phi']
+    wrong:
+      - answer: ['+\,q\phi', '-\,q\,\mathbf A\cdot\mathbf v']
+        feedback: 'Those are the signs of the generalized potential $U$. The Lagrangian is $T-U$.'
+      - answer: ['-\,q\phi', '+\,qAv']
+        feedback: 'Only the part of the velocity along $\mathbf A$ counts, so a scalar product is needed.'
+    hint: With no magnetic field this must reduce to kinetic minus electric potential energy.
+    explanation: |
+      $$L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v$$
+
+  - type: mcq
+    id: cart-limit
+    prompt: |
+      A cart of mass $M$ rolls along $x$ at position $X$. From it hangs a pendulum: a bob of mass $m$ on a rod of length $l$, at angle $\varphi$ from the downward vertical, positive toward $+x$. Which can be the kinetic energy? Test the instants $\varphi=0$ and $\varphi=90^\circ$.
+    options:
+      - text: |
+          $$\begin{aligned}&\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2\\&\quad+ml\dot X\dot\varphi\cos\varphi\end{aligned}$$
+        correct: true
+      - text: |
+          $$\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2$$
+        feedback: 'This adds the squares of the two speeds. At $\varphi=0$ the cart and swing velocities of the bob are parallel, so the speeds add before squaring.'
+      - text: |
+          $$\begin{aligned}&\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2\\&\quad+ml\dot X\dot\varphi\sin\varphi\end{aligned}$$
+        feedback: 'At $\varphi=0$ the bob moves horizontally in both motions, so the cross term is largest there. At $90^\circ$ the swing is vertical and the term must vanish.'
+      - text: |
+          $$\tfrac12M\dot X^2+\tfrac12ml^2\dot\varphi^2$$
+        feedback: 'With the pendulum frozen, $\dot\varphi=0$, the bob still rides with the cart.'
+    explanation: |
+      The bob has the cart velocity plus the swing velocity of size $l\dot\varphi$, at angle $\varphi$ to each other. Squaring the sum gives the cross term with $\cos\varphi$.
+
+  - type: mcq
+    id: car-limit
+    prompt: |
+      A pendulum of length $l$ hangs in a car with constant forward acceleration $a$. $\varphi$ is the angle from the downward vertical, positive forward, and $g$ is gravity. Which equation of motion survives the easy checks?
+    options:
+      - text: '$l\ddot\varphi=-g\sin\varphi-a\cos\varphi$'
+        correct: true
+      - text: '$l\ddot\varphi=-g\sin\varphi+a\cos\varphi$'
+        feedback: 'At $\varphi=0$ this swings the bob forward. When a car speeds up, a hanging object lags behind.'
+      - text: '$l\ddot\varphi=-(g+a)\sin\varphi$'
+        feedback: 'This treats a horizontal acceleration like extra gravity pointing down. The bob could then rest at $\varphi=0$.'
+      - text: '$l\ddot\varphi=-g\cos\varphi-a\sin\varphi$'
+        feedback: 'With $a=0$ the bob must rest when hanging straight down.'
+    explanation: |
+      $a=0$ gives the plain pendulum. At $\varphi=0$ the bob must start to move backward. The rest angle has $\tan\varphi=-a/g$.
+
+  - type: mcq
+    id: hoop-limit
+    prompt: |
+      A bead slides without friction on a vertical hoop of radius $R$ that spins about its vertical diameter at rate $\omega$. For fast spin it can rest at an angle $\theta_0$ from the bottom. Which formula can be right? Gravity is $g$.
+    options:
+      - text: '$\cos\theta_0=g/(\omega^2R)$'
+        correct: true
+      - text: '$\cos\theta_0=\omega^2R/g$'
+        feedback: 'For very fast spin the cosine would exceed $1$.'
+      - text: '$\sin\theta_0=g/(\omega^2R)$'
+        feedback: 'For very fast spin this sends the bead toward the bottom (or the top). It should move out to the level of the hoop''s centre, $\theta_0\to90^\circ$.'
+      - text: '$\cos\theta_0=g/(\omega R)$'
+        feedback: 'Check units: $g/(\omega R)$ is a rate, not a pure number.'
+    explanation: |
+      Fast spin pushes the bead toward $90^\circ$, so the cosine must go to zero. Below $\omega^2=g/R$ the cosine would exceed $1$, so only the bottom (and the top) remain.
+
+  - type: numeric
+    id: count
+    prompt: |
+      Two beads move in a vertical plane. They are joined by a rigid massless rod, and the first bead must also stay on a fixed circular wire in that plane. How many generalized coordinates does the system need?
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: 4, feedback: 'That counts two free beads in the plane. Each constraint removes one number.' }
+      - { value: 3, feedback: 'The rod is one constraint. The wire is another.' }
+      - { value: 1, feedback: 'With the first bead fixed on the wire, the second can still swing around it.' }
+    hint: Start from the numbers that place two free points in a plane.
+    explanation: |
+      A position on the wire and the direction of the rod fix everything: $n=2$.
+
+  - type: numeric
+    id: incline
+    prompt: |
+      A $3\ \mathrm{kg}$ block sits on a frictionless ramp at $30^\circ$. A light string runs from it up over a light pulley at the top to a hanging $2\ \mathrm{kg}$ block. With $g=10\ \mathrm{m/s^2}$, what is the acceleration of the hanging block, downward positive, in m/s²?
+    answer: 1
+    tolerance: 0.001
+    wrong:
+      - { value: 4, feedback: 'You used the full weight of the hanging block over $5\ \mathrm{kg}$. The block on the ramp pulls back with part of its weight.' }
+      - { value: 2.5, feedback: 'Both blocks must be accelerated, so both masses belong in the kinetic energy.' }
+      - { value: -2, feedback: 'Only the part of the ramp block''s weight along the ramp resists, not all of it.' }
+    hint: |
+      The string leaves one coordinate: the drop $x$ of the hanging block. Write $T$ and $V$ with it.
+    explanation: |
+      $$L=\tfrac12\cdot5\,\dot x^2+(2\cdot10-3\cdot10\cdot\tfrac12)\,x$$
+      So $5\ddot x=5$ and $\ddot x=1\ \mathrm{m/s^2}$. The string tension did not appear.
+
+  - type: numeric
+    id: rolling
+    prompt: |
+      A thin hoop, with all its mass on the rim, rolls without slipping straight down a $30^\circ$ ramp. With $g=10\ \mathrm{m/s^2}$, what is the acceleration of its centre, in m/s²?
+    answer: 2.5
+    tolerance: 0.001
+    wrong:
+      - { value: 5, feedback: 'That is a sliding block. A rolling hoop also stores kinetic energy in its spin.' }
+    hint: |
+      Every bit of the rim has the spinning speed $R\dot\theta$ about the centre, and rolling ties it to the speed of the centre.
+    explanation: |
+      With $x$ the distance rolled, $R\dot\theta=\dot x$, so
+      $$T=\tfrac12m\dot x^2+\tfrac12m\dot x^2=m\dot x^2$$
+      and $V=-mgx\sin30^\circ$. Then $2m\ddot x=5m$, so $\ddot x=2.5\ \mathrm{m/s^2}$.
+
+  - type: numeric
+    id: table-hole
+    prompt: |
+      A $0.5\ \mathrm{kg}$ puck moves on a frictionless table. A light string ties it, through a hole, to a $1\ \mathrm{kg}$ weight hanging below. The puck circles at $0.8\ \mathrm m$ from the hole and the weight does not move. With $g=10\ \mathrm{m/s^2}$, what is the turning rate of the puck, in rad/s?
+    answer: 5
+    tolerance: 0.001
+    wrong:
+      - { value: 25, feedback: 'That is the square of the turning rate.' }
+      - { value: 3.5355, tolerance: 0.01, feedback: 'The radius stays fixed, but the two masses differ: the weight pulls with $1\cdot g$ and the circling mass is $0.5\ \mathrm{kg}$.' }
+    hint: |
+      The string leaves two coordinates, $r$ and $\varphi$ of the puck. Look at the equation of $r$ when $r$ is constant.
+    explanation: |
+      $$L=\tfrac12(1.5)\dot r^2+\tfrac12(0.5)r^2\dot\varphi^2-10r$$
+      With $\ddot r=0$ the $r$ equation is $0.5\,r\dot\varphi^2=10$, so $\dot\varphi^2=25$.
+
+  - type: numeric
+    id: elevator
+    prompt: |
+      A pendulum of length $1\ \mathrm m$ hangs in a lift that accelerates upward at $6\ \mathrm{m/s^2}$. With $g=10\ \mathrm{m/s^2}$, what is the angular frequency of its small swings, in rad/s?
+    answer: 4
+    tolerance: 0.001
+    wrong:
+      - { value: 2, feedback: 'That is for a lift accelerating downward. Accelerating upward, the bob feels heavier.' }
+      - { value: 3.1623, tolerance: 0.01, feedback: 'The support is not at rest. Its height, a function of time, belongs in the position of the bob.' }
+      - { value: 16, feedback: 'That is the square of the frequency.' }
+    hint: |
+      Write the bob's height as the support's height minus $l\cos\varphi$.
+    explanation: |
+      With the support at height $3t^2$, the equation of $\varphi$ is
+      $$l\ddot\varphi=-(10+6)\sin\varphi$$
+      For small angles $\omega^2=16/1$, so $\omega=4\ \mathrm{rad/s}$.
+
+  - type: numeric
+    id: tension
+    prompt: |
+      A $0.4\ \mathrm{kg}$ bob on a rigid rod with a fixed frictionless pivot is released from rest with the rod horizontal. With $g=10\ \mathrm{m/s^2}$, what is the tension in the rod as the bob passes the lowest point, in newtons?
+    answer: 12
+    tolerance: 0.001
+    wrong:
+      - { value: 4, feedback: 'That is the weight. At the bottom the bob moves on a circle, so the rod must also turn its velocity.' }
+      - { value: 8, feedback: 'That is only the part that bends the path. The rod also holds the weight.' }
+    hint: |
+      Keep the distance $r$ as a coordinate, hold it with a constraint, and use energy for the speed.
+    explanation: |
+      The $r$ equation with multiplier gives
+      $$\mathcal T=mg\cos\varphi+ml\dot\varphi^2$$
+      Energy gives $l\dot\varphi^2=2g$ at the bottom, so $\mathcal T=3mg=12\ \mathrm N$.
+
+  - type: numeric
+    id: magnetic
+    prompt: |
+      A particle with $m=2\ \mathrm{kg}$ and $q=1\ \mathrm C$ moves in the $xy$ plane in a uniform magnetic field $B=4\ \mathrm T$ along $z$, described by $\mathbf A=(0,Bx,0)$. There is no electric field. At $x=0$ its velocity component along $y$ is $3\ \mathrm{m/s}$. What is that component when it reaches $x=1\ \mathrm m$, in m/s?
+    answer: 1
+    tolerance: 0.001
+    wrong:
+      - { value: 3, feedback: '$m\dot y$ alone is not constant: the field bends the path. Find the momentum that $L$ conserves.' }
+      - { value: 5, feedback: 'Check the sign: $m\dot y+qBx$ stays constant, so $\dot y$ falls as $x$ grows.' }
+      - { value: -1, feedback: 'The change $qBx$ is a change of momentum. Divide it by the mass.' }
+    hint: |
+      Which coordinate is missing from $L$?
+    explanation: |
+      $y$ is missing from $L$, so $p_y=m\dot y+qBx$ is constant:
+      $$2\cdot3=2\dot y+4\cdot1$$
+      and $\dot y=1\ \mathrm{m/s}$.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a map of the whole level, from Hamilton's principle to multipliers, to rebuild box by box.
