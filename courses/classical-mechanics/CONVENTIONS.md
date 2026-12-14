@@ -111,6 +111,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Energy function (Jacobi integral) $h=\sum_j\dot q_j\,\partial L/\partial\dot q_j-L$, $dh/dt=-\partial L/\partial t$ without drag; total energy $E=T+V$.
 - $T=T_2+T_1+T_0$ (two, one, no factors of $\dot q$), $h=T_2-T_0+V$; natural coordinates give $h=E$. Spinning hoop with $V=-mgR\cos\theta$: $E-h=mR^2\omega^2\sin^2\theta$, $C=h/mR^2+g/R$. Drag: $dh/dt=\sum_jQ_j\dot q_j-\partial L/\partial t$.
 - Equivalent Lagrangians: $L'=L+dF/dt$, $S'=S+F(\text{end})-F(\text{start})$. Boost $y'=y-ut$, $t'=t$: $F=-muy+\tfrac12mu^2t$ (plus $\tfrac12mgut^2$ in uniform gravity); a spring breaks it.
+- `ch09-equivalent-lagrangians`: $F(q,t)$, no velocities; $L'=L+dF/dt$ called **equivalent**; **symmetry up to a total derivative** ($L$ after the change $=L+dF/dt$; action quasi-invariant). Uniform gravity, $y\to y+a$: $F=-mgat$, conserved $m\dot y+mgt$. Moving pivot: angle $\varphi$, speed $v$, $F=\tfrac12mv^2t+mlv\sin\varphi$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

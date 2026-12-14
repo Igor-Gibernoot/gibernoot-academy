@@ -1,0 +1,356 @@
+id: ch09-equivalent-lagrangians
+title: Same Physics, Different Lagrangians
+kind: concept
+own: |
+  Setting: $q=(q_1,\dots,q_n)$ are independent generalized coordinates, $\dot q$ their rates of change, $t$ the time, $L(q,\dot q,t)$ a Lagrangian and $S=\int_{t_1}^{t_2}L\,dt$ its action. $F(q,t)$ is any smooth function of coordinates and time, with no velocities.
+  - **Total time derivative** of $F$ along a path:
+    $$\frac{dF}{dt}=\sum_j\frac{\partial F}{\partial q_j}\dot q_j+\frac{\partial F}{\partial t}$$
+  - **Equivalent Lagrangians** differ by such a derivative:
+    {{ $$L'=L+\frac{dF}{dt}$$ }}
+  - **Their actions** differ only through the two ends:
+    {{ $$S'=S+F_{\text{end}}-F_{\text{start}}$$ }}
+    Here $F_{\text{end}}$ is $F(q(t_2),t_2)$ and $F_{\text{start}}$ is $F(q(t_1),t_1)$. The compared paths share their ends, so $\delta S'=\delta S$ and the equations of motion are the same.
+  - **Moving pivot.** A pendulum (bob $m$, rod $l$, angle $\varphi$ from the downward vertical) whose pivot slides sideways at constant speed $v$ has extra terms that equal $dF/dt$ with
+    {{ $$F=\tfrac12mv^2t+mlv\sin\varphi$$ }}
+    so it swings like a pendulum with a resting pivot.
+  - **Symmetry up to a total derivative.** A change of coordinates $q\to\tilde q$ counts as a symmetry if, for some $F(q,t)$,
+    {{ $$L(\tilde q,\dot{\tilde q},t)=L+\frac{dF}{dt}$$ }}
+    For a particle at height $y$ in uniform gravity $g$, $L=\tfrac12m\dot y^2-mgy$, the shift $y\to y+a$ by a constant $a$ works with $F=-mgat$. The conserved quantity is $m\dot y+mgt$.
+
+cards:
+  - type: text
+    id: hook
+    title: Two students, one particle
+    body: |
+      A particle of mass $m=1$ kg moves freely along a line, with position $y$. Ana writes the usual Lagrangian, and Bea adds one more term to it:
+      $$L=\tfrac12\dot y^2$$
+      $$L'=\tfrac12\dot y^2+2y\dot y$$
+      The extra term is not zero. It depends on where the particle is and on how fast it goes.
+
+      **Do Ana and Bea predict different motions?** Make a guess before you go on.
+
+  - type: widget
+    id: shift-widget
+    title: Drag the path, watch both actions
+    widget: least-action-path
+    config:
+      mode: path
+      t1: 2
+      y0: 0
+      y1: 2
+      yMin: -2
+      yMax: 5
+      start: [3]
+      readouts: [term, S, Sp, dS]
+      show: {bar: false, truePath: false, grid: true}
+      presets:
+        - {label: No term, addTerm: null}
+        - {label: "$F=y^2$", addTerm: {y2: 1}}
+        - {label: "$F=3y$", addTerm: {y: 3}}
+        - {label: "$F=yt$", addTerm: {yt: 1}}
+        - {label: "$F=t^2-2y$", addTerm: {t2: 1, y: -2}}
+    body: |
+      The particle goes from $y=0$ at $t=0$ to $y=2$ at $t=2$. You shape the path in between.
+
+      $S$ is the action $\int L\,dt$ of $L=\tfrac12\dot y^2$. $S'$ is the action of $L'=L+dF/dt$, where $F$ is the function of $y$ and $t$ chosen by the buttons and $dF/dt$ is its rate of change along your path. The choice $F=y^2$ gives Bea's Lagrangian.
+
+      Pick a button, drag the path up and down, and watch $S'-S$.
+
+  - type: mcq
+    id: what-shift
+    review: false
+    prompt: |
+      In the plot above, with one choice of $F$ kept, what happened to $S'-S$ as you changed the shape of the path between its two fixed ends?
+    options:
+      - text: It stayed the same for every path
+        correct: true
+      - text: It grew as the path became more curved
+        feedback: $S$ and $S'$ both grow. Their difference does not move.
+      - text: It was zero for every path
+        feedback: That happens for some choices of $F$, such as $t^2-2y$ here, but not for $y^2$, which gives 4.
+    explanation: |
+      Every path gets the same amount added. A path that made $S$ stationary makes $S'$ stationary too.
+
+  - type: mcq
+    id: bea-equation
+    title: Bea's equation of motion
+    prompt: |
+      Bea has $L'=\tfrac12\dot y^2+2y\dot y$. Put it into Lagrange's equation
+      $$\frac{d}{dt}\frac{\partial L'}{\partial\dot y}=\frac{\partial L'}{\partial y}.$$
+      What does she get for the acceleration $\ddot y$?
+    options:
+      - text: '$\ddot y=0$'
+        correct: true
+      - text: '$\ddot y=2\dot y$'
+        feedback: This keeps the right side $2\dot y$ but forgets that $\partial L'/\partial\dot y=\dot y+2y$ also contains $y$, whose time derivative is $\dot y$.
+      - text: '$\ddot y=-2\dot y$'
+        feedback: This differentiates the left side correctly and then drops the right side $\partial L'/\partial y=2\dot y$.
+    explanation: |
+      The left side is $\ddot y+2\dot y$ and the right side is $2\dot y$. The two extra pieces cancel, so Bea predicts the same free motion as Ana.
+
+  - type: text
+    id: name-it
+    title: Why the term cancels
+    body: |
+      Bea's extra term is the rate of change of a function of position:
+      $$2y\dot y=\frac{d}{dt}\,y^2.$$
+      In general take a function $F(q,t)$ of the generalized coordinates $q=(q_1,\dots,q_n)$ and the time $t$, with no velocities in it. Its **total time derivative** is its rate of change along a path $q(t)$. By the chain rule,
+      $$\frac{dF}{dt}=\sum_j\frac{\partial F}{\partial q_j}\dot q_j+\frac{\partial F}{\partial t}.$$
+      The sum follows the change through the coordinates. The last term, $\partial F/\partial t$, is the change from the $t$ written in $F$, with the coordinates held fixed.
+
+  - type: build
+    id: build-dfdt
+    title: Take a total derivative
+    prompt: |
+      For $F(y,t)=y^2t$, build its total time derivative.
+    prefix: '\dfrac{dF}{dt}='
+    tiles: ['2yt\dot y', '+\,y^2', '2y\dot y', '+\,t', '2yt']
+    answers:
+      - ['2yt\dot y', '+\,y^2']
+    wrong:
+      - { answer: ['2yt\dot y'], feedback: 'This follows the change through $y$ only. $F$ also has a $t$ written in it.' }
+      - { answer: ['2y\dot y'], feedback: 'The factor $t$ is lost, and so is the change through $t$ itself.' }
+    hint: Add the change through $y$ and the change from the written $t$.
+    explanation: |
+      $\partial F/\partial y=2yt$ multiplies $\dot y$, and $\partial F/\partial t=y^2$.
+
+  - type: mcq
+    id: which-total
+    title: Spot the total derivatives
+    multiple: true
+    prompt: |
+      Which of these terms equal $dF/dt$ for some function $F(y,t)$? Select all that do.
+    options:
+      - text: '$\dot y\cos t-y\sin t$'
+        correct: true
+      - text: '$t^2$'
+        correct: true
+      - text: '$t\,\dot y$'
+        feedback: $F=ty$ comes close, but its derivative is $t\dot y+y$. The leftover $y$ cannot be dropped.
+      - text: '$\dot y^2$'
+        feedback: A total derivative of $F(y,t)$ contains the velocity to the first power at most.
+      - text: '$y$'
+        feedback: There is no velocity to show for it. $F=yt$ gives $y+t\dot y$, which is more than $y$.
+    explanation: |
+      The first is $\frac{d}{dt}(y\cos t)$ and the second is $\frac{d}{dt}(t^3/3)$. A term that depends on $t$ alone is a total derivative, since you can integrate it.
+
+  - type: mcq
+    id: integrate
+    title: What it does to the action
+    prompt: |
+      Let $L'=L+dF/dt$, with $F(q,t)$ a function of coordinates and time. The actions from time $t_1$ to time $t_2$ are $S=\int L\,dt$ and $S'=\int L'\,dt$. Write $F_{\text{start}}$ and $F_{\text{end}}$ for the value of $F$ at the two ends of the path. What is $S'$?
+    options:
+      - text: '$S+F_{\text{end}}-F_{\text{start}}$'
+        correct: true
+      - text: '$S+F_{\text{end}}+F_{\text{start}}$'
+        feedback: Integrating a derivative gives the change of the function, a difference of its end values.
+      - text: '$S+\int F\,dt$'
+        feedback: The term added to $L$ is $dF/dt$, not $F$ itself.
+    explanation: |
+      $$\int_{t_1}^{t_2}\frac{dF}{dt}\,dt=F_{\text{end}}-F_{\text{start}}.$$
+      Nothing about the path between the ends survives.
+
+  - type: numeric
+    id: shift-number
+    title: One shift by hand
+    prompt: |
+      A path runs from $y=2$ at $t=1$ to $y=1$ at $t=3$ and has action $S=10$ (SI units). Now $L'=L+dF/dt$ with $F=y^2t$. The new action is
+      $$S'=S+F_{\text{end}}-F_{\text{start}}.$$
+      Find $S'$.
+    answer: 9
+    tolerance: 0.01
+    wrong:
+      - { value: 11, feedback: 'The difference is end minus start, $3-4$, not start minus end.' }
+      - { value: 13, feedback: 'The start value $F=4$ must be subtracted too.' }
+      - { value: 17, feedback: 'The two end values are subtracted, not added.' }
+    hint: Evaluate $y^2t$ at each end.
+    explanation: |
+      $F_{\text{end}}=1^2\cdot3=3$ and $F_{\text{start}}=2^2\cdot1=4$, so $S'=10+3-4=9$. The shape of the path was never needed.
+
+  - type: mcq
+    id: why-same
+    title: Why the motion is unchanged
+    prompt: |
+      $S'=S+F(q(t_2),t_2)-F(q(t_1),t_1)$. Hamilton's principle picks the path that makes the action stationary. Why do $S$ and $S'$ pick the same path?
+    options:
+      - text: The compared paths share the same ends and times, so the added amount is one number for all of them
+        correct: true
+      - text: '$F$ is zero at the two ends'
+        feedback: $F$ can take any values there. It only matters that they are the same for every compared path.
+      - text: The added amount is small compared with $S$
+        feedback: Its size does not matter. It can be far larger than $S$.
+      - text: '$dF/dt$ is zero along the true path'
+        feedback: It generally is not. For a moving free particle, $2y\dot y$ is not zero.
+    explanation: |
+      Adding one constant to every candidate cannot change which one is stationary. So $\delta S'=\delta S$, where $\delta$ is the change when the path is varied with fixed ends.
+
+  - type: mcq
+    id: no-velocity
+    title: A velocity inside F
+    prompt: |
+      Suppose someone adds $dF/dt$ with $F=F(q,\dot q,t)$, which contains a velocity. Does the same argument still work?
+    options:
+      - text: No, because the compared paths may arrive at the ends with different velocities
+        correct: true
+      - text: Yes, because the integral of a derivative is still a difference of end values
+        feedback: It is still $F_{\text{end}}-F_{\text{start}}$, but those values now depend on the end velocities, which differ from path to path.
+      - text: No, because a derivative containing velocities cannot be integrated
+        feedback: It can. The trouble is what the end values depend on.
+    explanation: |
+      Hamilton's principle fixes the positions at both ends, not the velocities. That is why $F$ may depend on $q$ and $t$ only.
+
+  - type: text
+    id: theorem
+    title: Equivalent Lagrangians
+    body: |
+      Two Lagrangians are **equivalent** if they differ by the total time derivative of a function of coordinates and time:
+      $$L'=L+\frac{dF(q,t)}{dt}.$$
+      Equivalent Lagrangians give the same equations of motion. The action gave one reason. You can also see it directly in Lagrange's equations, by showing that the added term contributes nothing to any of them.
+
+  - type: order
+    id: direct-proof
+    title: The second road
+    prompt: |
+      Put in order the proof that $G=dF/dt$, with $F(q,t)$, drops out of Lagrange's equation for the coordinate $q_j$.
+    steps:
+      - 'Expand: $G=\sum_k\frac{\partial F}{\partial q_k}\dot q_k+\frac{\partial F}{\partial t}$.'
+      - 'Only one term of the sum contains $\dot q_j$, so $\frac{\partial G}{\partial\dot q_j}=\frac{\partial F}{\partial q_j}$.'
+      - 'Its time derivative is the total derivative of $\frac{\partial F}{\partial q_j}$.'
+      - 'Partial derivatives commute, so that total derivative equals $\frac{\partial G}{\partial q_j}$.'
+      - 'Hence $\frac{d}{dt}\frac{\partial G}{\partial\dot q_j}-\frac{\partial G}{\partial q_j}=0$ on every path.'
+    hint: Start by writing out $G$, then work on the left side of Lagrange's equation.
+    explanation: |
+      The extra term cancels against itself in each equation, whether or not the path is the true one.
+
+  - type: text
+    id: pivot-setup
+    title: A pendulum with a sliding pivot
+    body: |
+      A pendulum has a bob of mass $m$ on a light rod of length $l$, at angle $\varphi$ from the downward vertical. Its pivot slides sideways at a constant speed $v$, so the bob sits at
+      $$x=vt+l\sin\varphi,$$
+      $$y=-l\cos\varphi.$$
+      The velocity has components $v+l\dot\varphi\cos\varphi$ and $l\dot\varphi\sin\varphi$. Squaring, adding, and subtracting $V=-mgl\cos\varphi$ gives
+      $$\begin{aligned}
+      L={}&\tfrac12ml^2\dot\varphi^2+mgl\cos\varphi\\
+      &+\tfrac12mv^2+mlv\dot\varphi\cos\varphi.
+      \end{aligned}$$
+      The first line is the Lagrangian of a pendulum whose pivot is at rest. The second line is new.
+
+  - type: mcq
+    id: pivot-f
+    title: Find F
+    prompt: |
+      For the pendulum with pivot speed $v$ constant, the extra terms in $L$ are
+      $$\tfrac12mv^2+mlv\dot\varphi\cos\varphi.$$
+      Which $F(\varphi,t)$ has exactly these as its total time derivative?
+    options:
+      - text: '$\tfrac12mv^2t+mlv\sin\varphi$'
+        correct: true
+      - text: '$mlv\sin\varphi$'
+        feedback: This gives the second term only. The constant $\tfrac12mv^2$ also needs a source, in $t$.
+      - text: '$\tfrac12mv^2t+mlv\cos\varphi$'
+        feedback: The derivative of $\cos\varphi$ is $-\dot\varphi\sin\varphi$, not $\dot\varphi\cos\varphi$.
+      - text: None, because the extra terms change the motion
+        feedback: Try differentiating $t$ and $\sin\varphi$ with the chain rule.
+    explanation: |
+      Both extra terms come from one $F$, so they can be discarded. The pendulum swings as if its pivot were at rest, which is what an observer riding with the pivot sees.
+
+  - type: mcq
+    id: pivot-accel
+    title: Now accelerate the pivot
+    prompt: |
+      The pivot now has constant acceleration $a$, with speed $v=at$. The extra terms are still
+      $$\tfrac12mv^2+mlv\dot\varphi\cos\varphi.$$
+      Note that $\frac{d}{dt}(v\sin\varphi)=v\dot\varphi\cos\varphi+a\sin\varphi$. After discarding all total derivatives, what remains?
+    options:
+      - text: '$-mla\sin\varphi$'
+        correct: true
+      - text: Nothing
+        feedback: That holds only when $a=0$. Now $v$ depends on $t$, and the product rule leaves a term behind.
+      - text: '$+mla\sin\varphi$'
+        feedback: 'Solve the identity for $v\dot\varphi\cos\varphi$: the $a\sin\varphi$ moves across with a minus sign.'
+      - text: '$\tfrac12ma^2t^2$'
+        feedback: This depends on $t$ alone, so it is a total derivative.
+    explanation: |
+      $$mlv\dot\varphi\cos\varphi=\frac{d}{dt}(mlv\sin\varphi)-mla\sin\varphi.$$
+      The term $\tfrac12mv^2$ depends on $t$ alone. What is left pushes the bob backwards, against the pivot's acceleration.
+
+  - type: text
+    id: up-to
+    title: Symmetry, with room to spare
+    body: |
+      A symmetry, so far, was a shift of a coordinate that leaves $L$ unchanged. Now we know that $L$ may change by $dF/dt$ with no effect on the motion.
+
+      Take a particle at height $y$ in uniform gravity $g$:
+      $$L=\tfrac12m\dot y^2-mgy.$$
+      Raise every height by a constant $a$, so $y\to y+a$. The velocity is unchanged, and
+      $$L\;\to\;L-mga.$$
+      $L$ is not unchanged, yet the equation $\ddot y=-g$ is the same before and after.
+
+  - type: mcq
+    id: gravity-f
+    title: Is the change a total derivative?
+    prompt: |
+      Under $y\to y+a$, the Lagrangian $L=\tfrac12m\dot y^2-mgy$ gains the term $-mga$, where $m$, $g$ and $a$ are constants. Which $F$ gives $dF/dt=-mga$?
+    options:
+      - text: '$F=-mgat$'
+        correct: true
+      - text: '$F=-mga$'
+        feedback: The derivative of a constant is zero.
+      - text: '$F=-mgay$'
+        feedback: Its derivative is $-mga\,\dot y$, which has an extra factor of the velocity.
+    explanation: |
+      So the shift is a **symmetry up to a total derivative**: $L$ after the change equals $L+dF/dt$. Its action is then called quasi-invariant.
+
+  - type: numeric
+    id: conserved
+    title: What is conserved?
+    prompt: |
+      For $L=\tfrac12m\dot y^2-mgy$ the momentum $p=m\dot y$ changes, but the motion obeys $m\ddot y=-mg$, so $Q=m\dot y+mgt$ does not. A $2$ kg ball is thrown upward at $t=0$ with $\dot y=15$ m/s, and $g=9.8$ m/s². What is $Q$ at $t=2$ s, in kg m/s?
+    answer: 30
+    tolerance: 0.01
+    wrong:
+      - { value: -9.2, feedback: 'That is $m\dot y$ alone, at $t=2$ s. Add $mgt$.' }
+      - { value: 39.2, feedback: 'That is $mgt$ alone. Add $m\dot y$.' }
+    hint: A constant has the same value at $t=0$.
+    explanation: |
+      $Q=2\cdot15+0=30$. Check at $t=2$ s: $\dot y=-4.6$ m/s, so $Q=-9.2+39.2=30$. A symmetry up to a total derivative still comes with a conserved quantity, and here it is momentum corrected by a term from $F$.
+
+  - type: mcq
+    id: spring-no
+    title: Not every change is harmless
+    prompt: |
+      Now use a spring: $L=\tfrac12m\dot y^2-\tfrac12ky^2$. The shift $y\to y+a$ adds
+      $$-kay-\tfrac12ka^2$$
+      to $L$, with constants $k$ and $a\neq0$. Is this a symmetry up to a total derivative?
+    options:
+      - text: No, because $-kay$ is not $dF/dt$ for any $F(y,t)$, and it changes the equation of motion
+        correct: true
+      - text: Yes, with $F=-kayt-\tfrac12ka^2t$
+        feedback: Its derivative also contains $-kat\,\dot y$, which is not in the change.
+      - text: Yes, because every shift is a symmetry up to a total derivative
+        feedback: A shift moves the particle relative to the spring's rest point, which changes the force.
+    explanation: |
+      In Lagrange's equation the term $-kay$ adds a force $-ka$. A total derivative never adds a force, so this is not one.
+
+  - type: mcq
+    id: converse
+    title: The other direction
+    prompt: |
+      Take $L'=5L$, where $L=\tfrac12m\dot y^2-\tfrac12ky^2$ is the spring Lagrangian. Which statement is right?
+    options:
+      - text: It gives the same motions, though it does not differ from $L$ by a total derivative
+        correct: true
+      - text: It gives the same motions, so it must differ from $L$ by a total derivative
+        feedback: The difference $4L$ contains $\dot y^2$, so it is not $dF/dt$.
+      - text: It gives different motions, because it does not differ from $L$ by a total derivative
+        feedback: Every term of Lagrange's equation is multiplied by 5, which cancels.
+    explanation: |
+      Adding $dF/dt$ leaves each equation as it was, and it is the only addition that does. Multiplying $L$ by 5 changes each equation by a factor but not its solutions, so it is a different kind of freedom.
+
+  - type: text
+    id: summary
+    body: |
+      Back to the two students. Bea's term $2y\dot y$ is $\frac{d}{dt}y^2$, so she and Ana describe the same motion.
+
+      **Next:** one theorem that turns any continuous symmetry, including those up to a total derivative, into a conserved quantity.

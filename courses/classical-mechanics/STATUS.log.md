@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch09-equivalent-lagrangians` (22 cards): widget shift S′ − S, total derivative, endpoint and direct proofs, moving pivot, symmetry up to dF/dt. Validate and shots clean. Conventions fixed here: F(q,t) no velocities; equivalent Lagrangians L′ = L + dF/dt; symmetry up to a total derivative; gravity shift F = −mgat, conserved mẏ + mgt; moving pivot angle φ, speed v, F = ½mv²t + mlv sin φ.
+
 - 2026-12-14: extended widget `least-action-path` with a second action S′ (`addTerm` dF/dt presets; `boost` with `u`
   slider), Lemos 2.50-2.51, 2.170, Problem 2.15 checked on the render. Conventions fixed here: $L'=L+dF/dt$,
   $S'=S+F(\text{end})-F(\text{start})$; boost $y'=y-ut$, $t'=t$, $F=-muy+\tfrac12mu^2t$ (plus $\tfrac12mgut^2$ in uniform gravity).
