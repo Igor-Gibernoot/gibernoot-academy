@@ -11,5 +11,6 @@ config:
                               # basis covector ŷ^k and show it in the old dual basis
   basis: [[1, 0], [0, 1]]     # initial ŷ1, ŷ2
   snap: 0.5
+  components: ['y^1', 'y^2']  # optional TeX names of the vector components
   presets: [{ label: Shear, basis: [[1, 0], [1, 1]] }]
 ```

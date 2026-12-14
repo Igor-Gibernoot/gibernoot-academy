@@ -62,6 +62,22 @@ export function levelLines(C, cls = 'w-level') {
   return g;
 }
 
+// Puts `str` into an SVG <text>, drawing `_x` or `_{xy}` as a subscript. Returns the element.
+export function subText(el, str) {
+  const parts = String(str).split(/_(\{[^}]*\}|[A-Za-z0-9]+)/);
+  el.textContent = parts[0];
+  for (let i = 1; i < parts.length; i += 2) {
+    const low = s('tspan', { dy: 2.5, 'font-size': '75%' });
+    low.textContent = parts[i].replace(/[{}]/g, '');
+    el.append(low);
+    // shift back to the baseline; a zero-width space carries the shift when nothing follows
+    const rest = s('tspan', { dy: -2.5 });
+    rest.textContent = parts[i + 1] || '\u200b';
+    el.append(rest);
+  }
+  return el;
+}
+
 let clipCount = 0;
 export function planeSvg(view, ariaLabel, layerNames) {
   const svg = s('svg', { viewBox: `${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`, role: 'img', 'aria-label': ariaLabel });

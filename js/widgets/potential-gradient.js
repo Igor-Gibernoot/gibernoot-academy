@@ -236,7 +236,7 @@ export function potentialGradient(el, cfg) {
     svg.replaceChildren();
     svg.append(s('rect', { x: PX, y: PY, width: PW, height: PH, fill: 'none', stroke: 'var(--line, #ccc)', 'stroke-width': 1 }));
     const clip = s('clipPath', { id: clipId }, s('rect', { x: PX, y: PY, width: PW, height: PH }));
-    const pic = s('g', { 'clip-path': 'url(#pg-clip)' });
+    const pic = s('g', { 'clip-path': `url(#${clipId})` });
     svg.append(clip, pic);
     pic.append(bg);
     if (show.loop && loopOn) pic.append(s('path', { d: pathD(loopPts()), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3', opacity: 0.7 }));

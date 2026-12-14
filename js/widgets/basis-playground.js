@@ -13,6 +13,7 @@
 //   basis:    [[1,0],[0,1]]   initial ŷ1, ŷ2 in the old basis
 //   snap:     0.5             grid the handles snap to (0 = free)
 //   presets:  [{label, basis}]
+//   components: ['y^1', 'y^2']   TeX names of the two vector components
 
 import { h } from '../dom.js';
 import { tex } from '../render.js';
@@ -25,6 +26,7 @@ export function basisPlayground(el, cfg) {
   const start = (cfg.basis ?? [[1, 0], [0, 1]]).map(v => [...v]);
   const snap = cfg.snap ?? 0.5;
   const presets = cfg.presets ?? [];
+  const [n1, n2] = cfg.components ?? ['y^1', 'y^2'];
   let B = start.map(v => [...v]);
 
   const view = { x: -2.5, y: -2.5, w: 8, h: 7 };
@@ -84,8 +86,8 @@ export function basisPlayground(el, cfg) {
       rows.push(h('div', { class: 'wide warn' }, 'ŷ₁ and ŷ₂ are parallel: they are not a basis, and the components of 𝒳 do not exist.'));
     } else {
       rows.push(
-        h('div', { class: 'c-vec', html: tex(`y^1 = ${fmt(y1)}`) }),
-        h('div', { class: 'c-vec', html: tex(`y^2 = ${fmt(y2)}`) }));
+        h('div', { class: 'c-vec', html: tex(`${n1} = ${fmt(y1)}`) }),
+        h('div', { class: 'c-vec', html: tex(`${n2} = ${fmt(y2)}`) }));
       if (dual) {
         rows.push(h('div', { class: 'wide c-covec', html: tex(dualCombo(`\\hat{\\mathfrak{y}}^${dual}`, D[dual - 1])) }));
       }

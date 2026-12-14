@@ -14,7 +14,7 @@ terminal-speed line on the `v` plot. Axes are fixed from `g`, `tmax`, the `v0` r
 curves never rescale; override with `axes`. Projectile mode (x, y path) is not included.
 Config: `law: linear` (`none, linear, quad, both`), `laws: [none, linear, quad]` (buttons offered; one entry = no switch), `m: 1`, `b: 1`,
 `c: 0.1`, `v0: 0` (kg, kg/s, kg/m, m/s), `g: 9.8`, `tmax: 6`, `duration: 4000`, `sliders: []` (any of `m, b, c, v0`),
-`ranges: {m:[0.1,5,0.1], b:[0,5,0.1], c:[0,1,0.01], v0:[-20,30,1]}`, `axes: {v:[lo,hi], y:[lo,hi]}`, `units: {force, speed, distance, time, mass, b, c}`,
+`ranges: {m:[0.1,5,0.1], b:[0,5,0.1], c:[0,1,0.01], v0:[-20,30,1]}`, `axes: {v:[lo,hi], y:[lo,hi]}`, `units: {force, speed, distance, time, mass, b, c, accel}`,
 `show: {scene, weight, drag, net, vPlot, yPlot, terminal, freefall, cursor, labels, grid, readouts, laws, replay}` (all true except `net`,
 `freefall`, `grid`; `scene` = ball with arrows, `weight`, `drag`, `net` = the three arrows, `vPlot`/`yPlot` both false = no plots, `terminal` = the
 dashed `v_t` line (laws that have one), `freefall` = grey dashed drag-free curve, `cursor` = time marker and dots, `labels` = letters and axis

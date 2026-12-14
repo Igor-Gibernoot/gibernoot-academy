@@ -30,6 +30,7 @@
 
 import { h } from '../dom.js';
 import { mdInline } from '../render.js';
+import { subText } from './plane.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
@@ -50,7 +51,7 @@ export function inclineModel({ angle = 30, mus = 0.5, muk = 0.2, mass = 1, g = 9
 
 export function inclineBlock(el, cfg) {
   const Lb = { mucrit: 'Critical μ = tan θ', state: 'Block', slides: 'slides', holds: 'stays at rest', a: 'Acceleration', v: 'Speed', x: 'Distance slid', friction: 'Friction', normal: 'Normal force', net: 'Net force',
-    accel: 'a', speed: 'v', distance: 'x', time: 'time', angle: 'Angle θ', mus: 'Static μ_s', muk: 'Kinetic μ_k', release: 'Release', reset: 'Reset', scene: 'Block on a slope',
+    accel: 'a', speed: 'v', distance: 'x', time: 'time', angle: 'Angle θ', mus: 'Static $\\mu_s$', muk: 'Kinetic $\\mu_k$', release: 'Release', reset: 'Reset', scene: 'Block on a slope',
     fFric: 'f', fNormal: 'N', fNet: 'F_net', fWeight: 'mg', fAlong: 'mg sin θ', fAcross: 'mg cos θ', ...(cfg.labels ?? {}) };
   const show = { weight: true, normal: true, friction: true, net: true, along: true, across: true, aPlot: true, vPlot: true, xPlot: true, readouts: true, labels: true, replay: true, grid: false, cursor: true, arc: true, ...(cfg.show ?? {}) };
   const reads = cfg.readouts ?? ['mucrit', 'state', 'a'];
@@ -84,7 +85,7 @@ export function inclineBlock(el, cfg) {
     const ux = ddx / L, uy = ddy / L, w = dash ? 2 : 3;
     g0.append(s('line', { x1, y1, x2: x2 - ux * 5, y2: y2 - uy * 5, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', ...(dash ? { 'stroke-dasharray': '4 3' } : {}) }),
       s('polygon', { fill: color, points: `${x2},${y2} ${x2 - ux * 8 - uy * 4},${y2 - uy * 8 + ux * 4} ${x2 - ux * 8 + uy * 4},${y2 - uy * 8 - ux * 4}` }));
-    if (show.labels && txt) g0.append(s('text', { x: x2 + dx, y: y2 + dy, 'font-size': 10, 'text-anchor': dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle', fill: color, 'font-weight': 650 }, txt));
+    if (show.labels && txt) g0.append(subText(s('text', { x: x2 + dx, y: y2 + dy, 'font-size': 10, 'text-anchor': dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle', fill: color, 'font-weight': 650 }), txt));
   }
 
   function plotAxes(top, ymax, ylab, unit) {
@@ -152,7 +153,7 @@ export function inclineBlock(el, cfg) {
   const readEl = h('div', { class: 'fs-reads' }, reads.map(k => h('div', { class: 'fs-cell' }, h('div', { class: 'fs-lab' }, mdInline(Lb[k] ?? k)), rd[k] = h('div', { class: 'fs-num', role: 'status' }))));
   const sliderEls = sliderKeys.map(k => {
     const [lo, hi, step] = R[k];
-    const inp = inps[k] = h('input', { type: 'range', min: lo, max: hi, step, value: st[k], 'aria-label': Lb[k] });
+    const inp = inps[k] = h('input', { type: 'range', min: lo, max: hi, step, value: st[k], 'aria-label': Lb[k].replace(/[$\\]/g, '') });
     inp.addEventListener('input', () => {
       st[k] = +inp.value;
       if (st.muk > st.mus) { if (k === 'mus') st.muk = st.mus; else st.mus = st.muk; }   // keep mu_k <= mu_s

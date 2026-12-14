@@ -38,6 +38,7 @@
 
 import { h } from '../dom.js';
 import { mdInline } from '../render.js';
+import { subText } from './plane.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
@@ -84,8 +85,8 @@ export function rocketModel({ m0 = 100, mDry = 20, vex = 2, mdot = 10, g = 0, fr
 }
 
 export function rocketExhaust(el, cfg) {
-  const Lb = { rocket: 'Rocket', exhaust: 'Exhaust', total: 'Total', t: 'Time', m: 'Mass m', ratio: 'm₀/m', lnratio: 'ln(m₀/m)', v: 'Speed v', dv: 'v_ex ln(m₀/m)', a: 'Acceleration',
-    thrust: 'Thrust', pr: 'Rocket momentum', pex: 'Exhaust momentum', P: 'Total momentum', y: 'Height', vex: 'Exhaust speed v_ex', mdot: 'Burn rate', m0: 'Initial mass m₀', mDry: 'Final mass',
+  const Lb = { rocket: 'Rocket', exhaust: 'Exhaust', total: 'Total', t: 'Time', m: 'Mass m', ratio: 'm₀/m', lnratio: 'ln(m₀/m)', v: 'Speed v', dv: '$v_{ex}\\ln(m_0/m)$', a: 'Acceleration',
+    thrust: 'Thrust', pr: 'Rocket momentum', pex: 'Exhaust momentum', P: 'Total momentum', y: 'Height', vex: 'Exhaust speed $v_{ex}$', mdot: 'Burn rate', m0: 'Initial mass m₀', mDry: 'Final mass',
     g: 'Gravity g', time: 'time', speed: 'speed', lnaxis: 'ln(m₀/m)', vCurve: 'v', formulaCurve: 'formula', naiveCurve: 'm₀ a', formula: '$\\Delta v = v_{ex}\\ln(m_0/m)$',
     frameRocket: 'Exhaust speed relative to rocket', frameGround: 'Exhaust speed relative to ground', play: 'Play', reset: 'Reset', scene: 'Rocket ejecting exhaust',
     thrustArrow: 'thrust', momentum: 'momentum', ...(cfg.labels ?? {}) };
@@ -94,6 +95,9 @@ export function rocketExhaust(el, cfg) {
   const barKeys = cfg.bars ?? ['rocket', 'exhaust', 'total'];
   const reads = cfg.readouts ?? ['m', 'v', 'dv'];
   const U = { mass: 'kg', speed: 'm/s', time: 's', ...(cfg.units ?? {}) };
+  const si = U.speed === 'm/s' && U.time === 's';
+  U.accel ??= si ? 'm/s²' : `${U.speed}/${U.time}`;
+  U.force ??= si && U.mass === 'kg' ? 'N' : `${U.mass} ${U.accel}`;
   const R = { m0: [50, 200, 10], mDry: [10, 100, 5], vex: [0.5, 4, 0.5], mdot: [5, 20, 1], g: [0, 5, 0.5], ...(cfg.ranges ?? {}) };
   const duration = cfg.duration ?? 5000, coast = cfg.coast ?? 0;
   const init = { m0: cfg.m0 ?? 100, mDry: cfg.mDry ?? 20, vex: cfg.vex ?? 2, mdot: cfg.mdot ?? 10, g: cfg.g ?? 0, frame: cfg.frame ?? 'rocket' };
@@ -150,8 +154,17 @@ export function rocketExhaust(el, cfg) {
     for (const c of curves) {
       const d = c.pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xT(x).toFixed(1)} ${yv(v).toFixed(1)}`).join(' ');
       pg.append(s('path', { d, fill: 'none', stroke: c.color, 'stroke-width': c.w ?? 2.4, 'stroke-dasharray': c.dash ?? '' }));
-      if (show.labels && c.label) { const [lx, lv] = c.pts[Math.round(c.pts.length * 0.9)]; pg.append(s('text', { x: Math.min(xT(lx), PR - 2), y: Math.max(top + 9, Math.min(top + PH - 2, yv(lv) + (c.dy ?? -4))), 'font-size': 10, 'text-anchor': 'end', fill: c.color, 'font-weight': 650 }, c.label)); }
       if (show.cursor && c.cur) pg.append(s('circle', { cx: xT(c.cur[0]), cy: yv(c.cur[1]), r: 4, fill: c.color, stroke: 'var(--bg, #fff)', 'stroke-width': 1.5 }));
+    }
+    if (show.labels) {
+      let x = PR;                                                   // legend, filled from the right
+      for (const c of [...curves].reverse()) {
+        if (!c.label) continue;
+        pg.append(subText(s('text', { x, y: top - 5, 'font-size': 9.5, 'text-anchor': 'end', fill: c.color, 'font-weight': 650 }), c.label));
+        x -= c.label.length * 5.4 + 4;
+        pg.append(s('line', { x1: x - 16, x2: x, y1: top - 8, y2: top - 8, stroke: c.color, 'stroke-width': c.w ?? 2.4, 'stroke-dasharray': c.dash ?? '' }));
+        x -= 26;
+      }
     }
     if (show.cursor) pg.append(s('line', { x1: xT(cursorX), x2: xT(cursorX), y1: top, y2: top + PH, stroke: muted, 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
     return pg;
@@ -204,27 +217,27 @@ export function rocketExhaust(el, cfg) {
     if (show.vPlot) {
       const P = (f) => M.rows.map(r => [r.t, f(r)]), cv = (f) => [row.t, f(row)];
       const cs = [];
-      if (show.naive) cs.push({ pts: P(r => r.vNaive), color: muted, dash: '2 4', label: Lb.naiveCurve, dy: 12, cur: cv(r => r.vNaive), w: 2 });
-      if (show.formula) cs.push({ pts: P(r => r.dv - st.g * r.t), color: col.total, dash: '6 3', label: Lb.formulaCurve, dy: -5, w: 3.2 });
-      cs.push({ pts: P(r => r.v), color: col.rocket, label: Lb.vCurve, dy: -4, cur: cv(r => r.v) });
+      if (show.naive) cs.push({ pts: P(r => r.vNaive), color: muted, dash: '2 4', label: Lb.naiveCurve, cur: cv(r => r.vNaive), w: 2 });
+      if (show.formula) cs.push({ pts: P(r => r.dv - st.g * r.t), color: col.total, dash: '6 3', label: Lb.formulaCurve, w: 3.2 });
+      cs.push({ pts: P(r => r.v), color: col.rocket, label: Lb.vCurve, cur: cv(r => r.v) });
       svg.append(plot(yV, tmax, '0', cs, `${Lb.time} (${U.time})`, `${Lb.speed} (${U.speed})`, row.t));
     }
     if (show.lnPlot) {
       const ok = M.rows.filter(r => r.t <= M.tb + 1e-9), P = (f) => ok.map(r => [r.lnratio, f(r)]), cv = (f) => [row.lnratio, f(row)];
       const cs = [];
-      if (show.formula) cs.push({ pts: P(r => r.dv), color: col.total, dash: '6 3', label: Lb.formulaCurve, dy: -5, w: 3.2 });
-      cs.push({ pts: P(r => r.v), color: col.rocket, label: Lb.vCurve, dy: 12, cur: cv(r => r.v) });
+      if (show.formula) cs.push({ pts: P(r => r.dv), color: col.total, dash: '6 3', label: Lb.formulaCurve, w: 3.2 });
+      cs.push({ pts: P(r => r.v), color: col.rocket, label: Lb.vCurve, cur: cv(r => r.v) });
       svg.append(plot(yL, ext.lmax, '0', cs, Lb.lnaxis, `${Lb.speed} (${U.speed})`, row.lnratio));
     }
     const val = { t: row.t, m: row.m, ratio: row.ratio, lnratio: row.lnratio, v: row.v, dv: row.dv, a: row.a, thrust: row.thrust, pr: row.pr, pex: row.pex, P: row.P, y: row.y };
-    const unit = { t: U.time, m: U.mass, v: U.speed, dv: U.speed, a: `${U.speed}/${U.time}`, thrust: `${U.mass} ${U.speed}/${U.time}`, pr: `${U.mass} ${U.speed}`, pex: `${U.mass} ${U.speed}`, P: `${U.mass} ${U.speed}`, y: '' };
+    const unit = { t: U.time, m: U.mass, v: U.speed, dv: U.speed, a: U.accel, thrust: U.force, pr: `${U.mass} ${U.speed}`, pex: `${U.mass} ${U.speed}`, P: `${U.mass} ${U.speed}`, y: '' };
     for (const k of reads) if (rd[k]) rd[k].textContent = `${num(val[k], 2)} ${unit[k] ?? ''}`.trim();
     if (formulaVal) formulaVal.textContent = ` = ${num(val.dv, 2)} ${U.speed}`;
     for (const [k, inp] of Object.entries(inps)) { inp.value = st[k]; vals[k].textContent = fmtSlider(k); }
     for (const [mode, b] of Object.entries(modeBtns)) b.setAttribute('aria-pressed', String(mode === st.frame));
     if (timeInp) timeInp.value = Math.round(tNow / tmax * 1000);
   }
-  const fmtSlider = k => k === 'm0' || k === 'mDry' ? `${num(st[k], 0)} ${U.mass}` : k === 'vex' ? `${num(st.vex, 1)} ${U.speed}` : k === 'mdot' ? `${num(st.mdot, 1)} ${U.mass}/${U.time}` : `${num(st.g, 1)} ${U.speed}/${U.time}²`;
+  const fmtSlider = k => k === 'm0' || k === 'mDry' ? `${num(st[k], 0)} ${U.mass}` : k === 'vex' ? `${num(st.vex, 1)} ${U.speed}` : k === 'mdot' ? `${num(st.mdot, 1)} ${U.mass}/${U.time}` : `${num(st.g, 1)} ${U.accel}`;
 
   // controls
   const rd = {}, inps = {}, vals = {}, modeBtns = {};
@@ -232,7 +245,7 @@ export function rocketExhaust(el, cfg) {
   const readEl = h('div', { class: 'fs-reads' }, reads.map(k => h('div', { class: 'fs-cell' }, h('div', { class: 'fs-lab' }, mdInline(Lb[k] ?? k)), rd[k] = h('div', { class: 'fs-num', role: 'status' }))));
   const sliderEls = sliderKeys.map(k => {
     const [lo, hi, step] = R[k];
-    const inp = inps[k] = h('input', { type: 'range', min: lo, max: hi, step, value: st[k], 'aria-label': Lb[k] });
+    const inp = inps[k] = h('input', { type: 'range', min: lo, max: hi, step, value: st[k], 'aria-label': Lb[k].replace(/[$\\]/g, '') });
     inp.addEventListener('input', () => { st[k] = +inp.value; play(); });
     return h('label', { class: 'fs-slide' }, h('span', { class: 'fs-lab' }, mdInline(Lb[k])), inp, vals[k] = h('span', { class: 'fs-num' }));
   });

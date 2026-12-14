@@ -15,7 +15,7 @@ Exported `rocketModel({m0, mDry, vex, mdot, g, frame, tmax, coast})` is the pure
 `v = 4.837752 = 4 ln 5 - 0.2 t` (t = 8) and `P = -m0 g t = -160`.
 Config: `m0: 100`, `mDry: 20`, `vex: 2`, `mdot: 10`, `g: 0`, `frame: rocket | ground`, `coast: 0` (extra time after burnout, fraction of the longest burn), `tmax` (auto),
 `sliders: []` (any of `m0, mDry, vex, mdot, g`), `ranges: {m0:[50,200,10], mDry:[10,100,5], vex:[0.5,4,0.5], mdot:[5,20,1], g:[0,5,0.5]}`, `frameToggle: false`
-(two buttons), `duration: 5000`, `units: {mass, speed, time}`, `bars: [rocket, exhaust, total]` (subset, order),
+(two buttons), `duration: 5000`, `units: {mass, speed, time, accel, force}`, `bars: [rocket, exhaust, total]` (subset, order),
 `show: {scene, packets, groundLine, thrustArrow, bars, vPlot, lnPlot, naive, formula, formulaLine, readouts, labels, replay, timeSlider, grid, cursor}`
 (all true except `naive, grid, timeSlider, lnPlot, formulaLine`; `groundLine` draws only when g > 0; `formula` = the dashed formula curves; `formulaLine` = text
 line with its value), `readouts: [m, v, dv]` (any of `t, m, ratio, lnratio, v, dv, a, thrust, pr, pex, P, y`), `presets: [{label, m0, mDry, vex, mdot, g, frame}]`,

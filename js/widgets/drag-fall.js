@@ -33,6 +33,7 @@
 
 import { h } from '../dom.js';
 import { mdInline } from '../render.js';
+import { subText } from './plane.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
@@ -65,13 +66,16 @@ export function dragFallModel({ law = 'linear', m = 1, b = 1, c = 0.1, g = 9.8, 
   return { vt, drag, acc, at, tau: lin > 0 ? m / lin : null };
 }
 
+let uidCount = 0;
 export function dragFall(el, cfg) {
-  const Lb = { speed: 'Speed v', drag: 'Drag f', lin: 'Linear term', quad: 'Quadratic term', ratio: 'f_quad / f_lin', terminal: 'Terminal speed', accel: 'Acceleration', y: 'Distance fallen', time: 'Time', tau: 'm / b',
+  const uid = ++uidCount;
+  const Lb = { speed: 'Speed v', drag: 'Drag f', lin: 'Linear term', quad: 'Quadratic term', ratio: '$f_{\\text{quad}}/f_{\\text{lin}}$', terminal: 'Terminal speed', accel: 'Acceleration', y: 'Distance fallen', time: 'Time', tau: 'm / b',
     none: 'No drag', linear: 'Linear', quad: 'Quadratic', both: 'Both', m: 'Mass m', b: 'b', c: 'c', v0: 'Initial speed v₀', release: 'Release', reset: 'Reset', scene: 'A falling body',
     fWeight: 'mg', fDrag: 'f', fNet: 'F', vAxis: 'v', yAxis: 'y', tAxis: 'time', vt: 'v_t', noTerminal: 'none', ...(cfg.labels ?? {}) };
   const show = { scene: true, weight: true, drag: true, net: false, vPlot: true, yPlot: true, terminal: true, freefall: false, cursor: true, labels: true, grid: false, readouts: true, laws: true, replay: true, ...(cfg.show ?? {}) };
   const reads = cfg.readouts ?? ['speed', 'drag', 'terminal'];
   const U = { force: 'N', speed: 'm/s', distance: 'm', time: 's', mass: 'kg', b: 'kg/s', c: 'kg/m', ...(cfg.units ?? {}) };
+  U.accel ??= U.speed === 'm/s' && U.time === 's' ? 'm/s²' : `${U.speed}/${U.time}`;
   const R = { m: [0.1, 5, 0.1], b: [0, 5, 0.1], c: [0, 1, 0.01], v0: [-20, 30, 1], ...(cfg.ranges ?? {}) };
   const g = cfg.g ?? 9.8, tmax = cfg.tmax ?? 6, duration = cfg.duration ?? 4000;
   const laws = cfg.laws ?? ['none', 'linear', 'quad'];
@@ -93,7 +97,17 @@ export function dragFall(el, cfg) {
   // geometry (px)
   const plots = [['vPlot', 'v'], ['yPlot', 'y']].filter(([k]) => show[k]);
   const W = 360, PH = 90, PL = show.scene ? 168 : 40, PR = 346, SW = 136;
-  const H = Math.max(show.scene ? 250 : 0, plots.length * (PH + 40) + 8);
+  // Room in the scene for the longest arrows the controls can produce (m g = 50 px, drag clamped to 110 px).
+  const reach = k => (sliderKeys.includes(k) ? R[k] : []).slice(0, 2);
+  const bs = [...cases.map(q => q.b), ...reach('b')], cs = [...cases.map(q => q.c), ...reach('c')];
+  const mMin = Math.min(...cases.map(q => q.m), ...reach('m'));
+  const lawSet = new Set([...laws, ...cases.map(q => q.law)]);
+  const bHi = lawSet.has('linear') || lawSet.has('both') ? Math.max(...bs) : 0, cHi = lawSet.has('quad') || lawSet.has('both') ? Math.max(...cs) : 0;
+  const dragPx = v => Math.min(110, (bHi * v + cHi * v * v) / (mMin * g) * 50);
+  const upPx = show.drag ? dragPx(v0hi) : 0, downPx = show.drag ? dragPx(-v0lo) : 0;
+  const sceneTop = Math.max(58, upPx + 18);
+  const sceneBot = Math.max(66, downPx + 18, show.net ? downPx + 70 : 0);
+  const H = Math.max(show.scene ? Math.max(250, sceneTop + sceneBot + 110) : 0, plots.length * (PH + 40) + 8);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fs-svg', role: 'img', 'aria-label': Lb.scene });
   let tNow = 0, raf = 0, t0 = 0;
   const col = { weight: 'var(--muted)', drag: 'var(--covec)', net: 'var(--vec)', v: 'var(--basis)', y: 'var(--vec)' };
@@ -105,7 +119,7 @@ export function dragFall(el, cfg) {
     const ux = ddx / L, uy = ddy / L;
     g0.append(s('line', { x1, y1, x2: x2 - ux * 5, y2: y2 - uy * 5, stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round' }),
       s('polygon', { fill: color, points: `${x2},${y2} ${x2 - ux * 8 - uy * 4},${y2 - uy * 8 + ux * 4} ${x2 - ux * 8 + uy * 4},${y2 - uy * 8 - ux * 4}` }));
-    if (show.labels && txt) g0.append(s('text', { x: x2 + dx, y: y2 + dy, 'font-size': 10, 'text-anchor': dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle', fill: color, 'font-weight': 650 }, txt));
+    if (show.labels && txt) g0.append(subText(s('text', { x: x2 + dx, y: y2 + dy, 'font-size': 10, 'text-anchor': dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle', fill: color, 'font-weight': 650 }), txt));
   }
 
   function plotAxes(top, [lo, hi], ylab, unit) {
@@ -123,7 +137,7 @@ export function dragFall(el, cfg) {
   function paint() {
     const M = model(st), now = M.at(tNow), free = show.freefall ? model({ ...st, law: 'none' }) : null, Wt = st.m * g;
     if (show.scene) {
-      const g0 = s('g'), cx = 64, top = 58, bot = H - 40, [ylo, yhi] = ax.y;
+      const g0 = s('g'), cx = 64, top = sceneTop, bot = H - sceneBot, [ylo, yhi] = ax.y;
       const yy = y => top + (Math.max(ylo, Math.min(yhi, y)) - ylo) / (yhi - ylo) * (bot - top);
       g0.append(s('line', { x1: cx, y1: top - 14, x2: cx, y2: bot + 14, stroke: 'var(--line, #ccc)', 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }),
         s('line', { x1: cx - 34, y1: yy(0), x2: cx + 34, y2: yy(0), stroke: 'var(--muted)', 'stroke-width': 1 }));
@@ -137,25 +151,26 @@ export function dragFall(el, cfg) {
     }
     let y = 0;
     for (const [, q] of plots) {
-      const top = y + 18, [pg, yv] = plotAxes(top, ax[q], q === 'v' ? Lb.vAxis : Lb.yAxis, q === 'v' ? U.speed : U.distance), clamp = v => Math.max(top - 3, Math.min(top + PH + 3, v));
+      const top = y + 18, [pg, yv] = plotAxes(top, ax[q], q === 'v' ? Lb.vAxis : Lb.yAxis, q === 'v' ? U.speed : U.distance), clipId = `df-clip-${uid}-${q}`, inside = v => v >= top - 1 && v <= top + PH + 1;
+      pg.append(s('clipPath', { id: clipId }, s('rect', { x: PL, y: top - 2, width: PR - PL + 1, height: PH + 4 })));
       const curve = (mod, color, dash) => {
-        const pts = []; for (let i = 0; i <= 80; i++) { const t = tmax * i / 80; pts.push(`${i ? 'L' : 'M'}${xT(t).toFixed(1)} ${clamp(yv(mod.at(t)[q])).toFixed(1)}`); }
-        pg.append(s('path', { d: pts.join(' '), fill: 'none', stroke: color, 'stroke-width': dash ? 1.8 : 2.5, ...(dash ? { 'stroke-dasharray': '5 4' } : {}) }));
+        const pts = []; for (let i = 0; i <= 80; i++) { const t = tmax * i / 80; pts.push(`${i ? 'L' : 'M'}${xT(t).toFixed(1)} ${yv(mod.at(t)[q]).toFixed(1)}`); }
+        pg.append(s('path', { d: pts.join(' '), 'clip-path': `url(#${clipId})`, fill: 'none', stroke: color, 'stroke-width': dash ? 1.8 : 2.5, ...(dash ? { 'stroke-dasharray': '5 4' } : {}) }));
       };
       if (free) curve(free, 'var(--muted)', true);
       if (q === 'v' && show.terminal && M.vt != null && M.vt <= ax.v[1]) {
         pg.append(s('line', { x1: PL, x2: PR, y1: yv(M.vt), y2: yv(M.vt), stroke: col.drag, 'stroke-width': 1.3, 'stroke-dasharray': '6 3' }));
-        if (show.labels) pg.append(s('text', { x: PR, y: yv(M.vt) - 4, 'font-size': 9.5, 'text-anchor': 'end', fill: col.drag, 'font-weight': 650 }, `${Lb.vt} = ${num(M.vt, 1)}`));
+        if (show.labels) pg.append(subText(s('text', { x: PR, y: yv(M.vt) - 4, 'font-size': 9.5, 'text-anchor': 'end', fill: col.drag, 'font-weight': 650 }), `${Lb.vt} = ${num(M.vt, 1)}`));
       }
       curve(M, col[q], false);
       if (show.cursor) pg.append(s('line', { x1: xT(tNow), x2: xT(tNow), y1: top, y2: top + PH, stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
-        s('circle', { cx: xT(tNow), cy: clamp(yv(now[q])), r: 4.5, fill: col[q], stroke: 'var(--bg, #fff)', 'stroke-width': 1.5 }));
+        ...(inside(yv(now[q])) ? [s('circle', { cx: xT(tNow), cy: yv(now[q]), r: 4.5, fill: col[q], stroke: 'var(--bg, #fff)', 'stroke-width': 1.5 })] : []));
       svg.append(pg); y += PH + 40;
     }
     const linT = st.b * now.v, quadT = st.c * now.v * Math.abs(now.v);
     const val = { speed: `${num(now.v, 2)} ${U.speed}`, drag: `${num(now.f, 2)} ${U.force}`, lin: `${num(linT, 2)} ${U.force}`, quad: `${num(quadT, 2)} ${U.force}`,
       ratio: Math.abs(linT) < 1e-9 ? (Math.abs(quadT) < 1e-9 ? '–' : '∞') : num(quadT / linT, 2), terminal: M.vt == null ? Lb.noTerminal : `${num(M.vt, 2)} ${U.speed}`,
-      accel: `${num(now.a, 2)} ${U.speed}/${U.time}`, y: `${num(now.y, 2)} ${U.distance}`, time: `${num(tNow, 2)} ${U.time}`, tau: st.b > 0 ? `${num(st.m / st.b, 2)} ${U.time}` : '∞' };
+      accel: `${num(now.a, 2)} ${U.accel}`, y: `${num(now.y, 2)} ${U.distance}`, time: `${num(tNow, 2)} ${U.time}`, tau: st.b > 0 ? `${num(st.m / st.b, 2)} ${U.time}` : '∞' };
     for (const key of reads) if (rd[key]) rd[key].textContent = val[key] ?? '';
     for (const [key, inp] of Object.entries(inps)) { inp.value = st[key]; vals[key].textContent = `${sFmt[key](st[key])} ${key === 'm' ? U.mass : key === 'v0' ? U.speed : key === 'b' ? U.b : U.c}`; }
     for (const [l, bt] of Object.entries(lawBtn)) bt.classList.toggle('on', st.law === l);
