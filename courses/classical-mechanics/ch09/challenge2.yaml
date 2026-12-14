@@ -1,0 +1,412 @@
+id: ch09-challenge-2
+title: 'Level Challenge: Part 2'
+kind: challenge
+cards:
+  - type: text
+    id: recall
+    title: 'Recall: the hunting tools'
+    body: |
+      $L$ is the Lagrangian, $q_i$ the coordinates, $\dot q_i$ their rates of change, $p_i=\partial L/\partial\dot q_i$ the momenta and $h=\sum_ip_i\dot q_i-L$ the energy function.
+
+      Change time and coordinates by a small number $\epsilon$:
+      $$t'=t+\epsilon X,$$
+      $$q_i'(t')=q_i(t)+\epsilon\Psi_i.$$
+      If the action $\int L\,dt$ is unchanged (a **symmetry**), the guided proof Noether's Theorem says this stays constant:
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX.$$
+      If instead $L$ changes by $\epsilon\,dG/dt$, with $G$ a function of coordinates and time, the constant is $C+G$.
+
+  # ---------------------------------------------------------------- Problem 4
+  - type: text
+    id: p4-setup
+    title: 'Problem 4: a tumbling pair'
+    body: |
+      Two stones, of masses $m_1$ and $m_2$, are joined by a spring and thrown tumbling. Their positions are $\mathbf r_1,\mathbf r_2$, with the $y$ axis pointing up and $x,z$ horizontal. The spring's energy $V$ depends only on the distance between them:
+      $$\begin{aligned} L={}&\tfrac12m_1|\dot{\mathbf r}_1|^2+\tfrac12m_2|\dot{\mathbf r}_2|^2 \\ &-V(|\mathbf r_1-\mathbf r_2|) \\ &-g(m_1y_1+m_2y_2). \end{aligned}$$
+      The last line is the uniform gravity.
+
+      **Guess now:** empty space looks the same after any shift or turn. Gravity picks out "up". How many of the turns survive?
+
+  - type: widget
+    id: p4-watch
+    widget: symmetry-lab
+    config:
+      system: two
+      transforms: [translate, rotate, time]
+      g: 1
+      q0: [-2, -2, -0.4, -1.7]
+      v0: [0.3, 2.2, 0.9, 3.4]
+      duration: 4
+      sliders: [eps, dir, g]
+      guess: true
+      readouts: [verdict, dL, quantity]
+    body: |
+      A flat version: $y$ points up the screen, and the strength slider sets gravity. Decide which changes are symmetries, then reveal. Try shifts in several directions and a turn, with gravity on and off. The turn here is about the origin.
+
+  - type: mcq
+    id: p4-shifts
+    multiple: true
+    prompt: |
+      Two bodies, joined by a potential $V(|\mathbf r_1-\mathbf r_2|)$, move in uniform gravity, with $y$ up:
+      $$\begin{aligned} L={}&T-V \\ &-g(m_1y_1+m_2y_2). \end{aligned}$$
+      Which shifts are symmetries, allowing $L$ to change by a total time derivative? Select all.
+    options:
+      - text: 'Both bodies by the same amount along $x$'
+        correct: true
+      - text: 'Both bodies by the same amount along $z$'
+        correct: true
+      - text: 'Both bodies by the same amount along $y$'
+        correct: true
+      - text: 'Body 1 alone along $x$'
+        feedback: |
+          This changes the distance between the bodies, so $V$ changes by an amount that is not a total derivative.
+    explanation: |
+      The $x$ and $z$ shifts leave $L$ alone. The shift $y_i\to y_i+\epsilon$ changes it by $-\epsilon Mg$, with $M=m_1+m_2$, and
+      $$-Mg=\frac{d}{dt}(-Mgt).$$
+      So the constants are $P_x$, $P_z$ and $P_y+Mgt$, where $\mathbf P=m_1\dot{\mathbf r}_1+m_2\dot{\mathbf r}_2$ is the total momentum.
+
+  - type: numeric
+    id: p4-py
+    prompt: |
+      Two bodies of 2 kg and 1 kg are joined by a spring and fall in uniform gravity, $g=9.8\ \mathrm{m/s^2}$, with $y$ up. The sum $P_y+Mgt$ is constant ($P_y$ total vertical momentum, $M$ total mass). At $t=0$ their vertical velocities are $7$ m/s and $4$ m/s. What is $P_y$ at $t=2$ s, in kg m/s?
+    answer: -40.8
+    tolerance: 0.05
+    wrong:
+      - { value: 18, feedback: 'That is $P_y$ at $t=0$. The momentum itself changes, and only $P_y+Mgt$ stays.' }
+      - { value: 76.8, feedback: 'Gravity pulls downwards, so $P_y$ decreases by $Mg$ each second.' }
+    hint: |
+      Find $P_y$ at $t=0$, then use $M=3$ kg.
+    explanation: |
+      At the start $P_y=14+4=18$ kg m/s. Then
+      $$P_y=18-3(9.8)(2)=-40.8.$$
+      The spring's pushes cancel in the sum, whatever the stones are doing.
+
+  - type: mcq
+    id: p4-tilt
+    prompt: |
+      Turn both bodies about the $z$ axis, a horizontal axis through the origin, by a small angle $\epsilon$. The kinetic energy and the spring do not change. The gravity term changes by
+      $$\delta L=-\epsilon\,g(m_1x_1+m_2x_2).$$
+      What follows?
+    options:
+      - text: 'Not a symmetry: this is not a total derivative'
+        correct: true
+      - text: 'A symmetry, since any function of the coordinates is a total derivative'
+        feedback: |
+          The time derivative of $G(q,t)$ contains $\dot q_i\,\partial G/\partial q_i$. A change with no velocities in it can only be $\partial G/\partial t$ if $G$ does not depend on $q$, and then it cannot produce $x_i$.
+      - text: 'A symmetry, since the spring does not see the turn'
+        feedback: |
+          Every term of $L$ counts. The gravity term sees the turn.
+    explanation: |
+      The total angular momentum about this axis is not constant. With $\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/M$ the centre of mass, it obeys
+      $$\dot L_z=-Mg\,R_x,$$
+      the torque of gravity acting at $\mathbf R$. Turns about the vertical $y$ axis leave every height alone, so $L_y$ is constant.
+
+  - type: mcq
+    id: p4-inner
+    prompt: |
+      Turning both bodies about a horizontal axis through the origin fails, because it changes $m_1y_1+m_2y_2=MR_y$, the height of the centre of mass times the total mass. Which change turns the spring about **any** axis and still leaves gravity alone?
+    options:
+      - text: 'Turn both bodies about their centre of mass'
+        correct: true
+      - text: 'Turn body 1 about body 2'
+        feedback: |
+          Body 1 moves and body 2 does not, so the centre of mass moves too, and may change height.
+      - text: 'Turn each body about its own centre'
+        feedback: |
+          These are point masses, so this changes nothing at all and gives no constant.
+      - text: 'Turn both about a point that stays fixed at their starting centre of mass'
+        feedback: |
+          The centre of mass falls away from that point, and the turn then lifts or lowers it.
+    explanation: |
+      With the unit vector $\hat{\mathbf n}$ along the axis,
+      $$\mathbf r_i'=\mathbf r_i+\epsilon\,\hat{\mathbf n}\times(\mathbf r_i-\mathbf R).$$
+      The shifts, weighted by mass, add to zero, so $\mathbf R$ does not move. The distance between the bodies is kept, and so is the kinetic energy (the cross term with $\dot{\mathbf R}$ is $\dot{\mathbf R}\cdot(\hat{\mathbf n}\times\dot{\mathbf R})=0$, times $M$). So $\delta L=0$: an exact symmetry for every axis.
+
+  - type: build
+    id: p4-lcm
+    prompt: |
+      The turn about the centre of mass has $X=0$, so $-C$ is the part along $\hat{\mathbf n}$ of the angular momentum about the centre of mass, $\mathbf L_{\text{cm}}$. With the separation $\boldsymbol\rho=\mathbf r_1-\mathbf r_2$,
+      $$\mathbf r_1-\mathbf R=\frac{m_2}{M}\boldsymbol\rho,$$
+      $$\mathbf r_2-\mathbf R=-\frac{m_1}{M}\boldsymbol\rho.$$
+      Build $\mathbf L_{\text{cm}}$, with $\mu=m_1m_2/M$.
+    prefix: '\mathbf L_{\text{cm}}='
+    tiles: ['\mu', 'M', '\boldsymbol\rho\times\dot{\boldsymbol\rho}', '\mathbf R\times\dot{\mathbf R}', '\boldsymbol\rho\cdot\dot{\boldsymbol\rho}']
+    answers:
+      - ['\mu', '\boldsymbol\rho\times\dot{\boldsymbol\rho}']
+    wrong:
+      - { answer: ['M', '\boldsymbol\rho\times\dot{\boldsymbol\rho}'], feedback: 'Each body carries only a fraction of $\boldsymbol\rho$. The two fractions combine into $m_1m_2/M$.' }
+      - { answer: ['M', '\mathbf R\times\dot{\mathbf R}'], feedback: 'That is the angular momentum of the centre of mass about the origin, not of the motion about it.' }
+    hint: |
+      Add $m_i(\mathbf r_i-\mathbf R)\times(\dot{\mathbf r}_i-\dot{\mathbf R})$ for the two bodies.
+    explanation: |
+      $$\frac{m_1m_2^2+m_2m_1^2}{M^2}=\frac{m_1m_2}{M}=\mu.$$
+      So $\mathbf L_{\text{cm}}=\mu\,\boldsymbol\rho\times\dot{\boldsymbol\rho}$ keeps all three components, even while the pair falls.
+
+  - type: numeric
+    id: p4-vperp
+    prompt: |
+      Two bodies with $m_1=2$ kg and $m_2=1$ kg, joined by a spring, fall in uniform gravity. Their separation $\boldsymbol\rho=\mathbf r_1-\mathbf r_2$ obeys a conservation law: $\mathbf L_{\text{cm}}=\mu\,\boldsymbol\rho\times\dot{\boldsymbol\rho}$ is constant, with $\mu=m_1m_2/(m_1+m_2)$. At one moment $|\boldsymbol\rho|=3$ m and $\dot{\boldsymbol\rho}$ is $3$ m/s at right angles to $\boldsymbol\rho$. Later $|\boldsymbol\rho|=2$ m. What is then the part of $\dot{\boldsymbol\rho}$ at right angles to $\boldsymbol\rho$, in m/s?
+    answer: 4.5
+    tolerance: 0.01
+    wrong:
+      - { value: 2, feedback: 'A shorter separation turns faster. The product of length and transverse speed is what stays.' }
+      - { value: 6.75, feedback: 'That keeps $\rho^2v_\perp$. The angular momentum is $\mu\rho v_\perp$, where $v_\perp$ is already a speed.' }
+    hint: |
+      The size of $\mathbf L_{\text{cm}}$ is $\mu\,\rho\,v_\perp$.
+    explanation: |
+      $\mu=2/3$ kg, so $L_{\text{cm}}=\tfrac23(3)(3)=6\ \mathrm{kg\,m^2/s}$. Then
+      $$v_\perp=\frac{6}{\tfrac23(2)}=4.5\ \mathrm{m/s}.$$
+      Also, $\boldsymbol\rho$ stays at right angles to the fixed vector $\mathbf L_{\text{cm}}$, so the pair tumbles in a plane of fixed tilt.
+
+  - type: mcq
+    id: p4-split
+    prompt: |
+      In the variables $\mathbf R$ (centre of mass) and $\boldsymbol\rho=\mathbf r_1-\mathbf r_2$, with $M=m_1+m_2$ and $\mu=m_1m_2/M$,
+      $$\begin{aligned} L={}&\Big[\tfrac12M|\dot{\mathbf R}|^2-MgR_y\Big] \\ &+\Big[\tfrac12\mu|\dot{\boldsymbol\rho}|^2-V(|\boldsymbol\rho|)\Big]. \end{aligned}$$
+      The two brackets share no variable. How many energies are conserved?
+    options:
+      - text: 'Two: one for each bracket'
+        correct: true
+      - text: 'One: there is only one time, so only one energy'
+        feedback: |
+          Each bracket obeys its own Lagrange equations and does not contain $t$, so each has its own constant energy function.
+      - text: 'None for the bracket with $\boldsymbol\rho$, since the pair is falling'
+        feedback: |
+          Gravity does not appear in that bracket. The falling is entirely in the other one.
+    explanation: |
+      Both of these stay constant:
+      $$\tfrac12M|\dot{\mathbf R}|^2+MgR_y,$$
+      $$\tfrac12\mu|\dot{\boldsymbol\rho}|^2+V(|\boldsymbol\rho|).$$
+      The split also shows why the turn about the centre of mass works: it turns $\boldsymbol\rho$, and gravity lives only with $\mathbf R$.
+
+  - type: mcq
+    id: p4-ly
+    prompt: |
+      For two bodies in uniform gravity ($y$ up), the total angular momentum about the vertical axis is constant and splits as
+      $$L_y=R_zP_x-R_xP_z+L_{\text{cm},y},$$
+      with $\mathbf R$ the centre of mass and $\mathbf P$ the total momentum. You already know that $P_x$, $P_z$ and $\mathbf L_{\text{cm}}$ are constant. What does $L_y$ add?
+    options:
+      - text: 'Where the ground track of the centre of mass passes, relative to the axis'
+        correct: true
+      - text: 'Nothing: it can be computed from $P_x$, $P_z$ and $\mathbf L_{\text{cm}}$'
+        feedback: |
+          The combination $R_zP_x-R_xP_z$ also needs a position. Two throws with equal momenta from different places give different values.
+      - text: 'The height of the centre of mass'
+        feedback: |
+          $R_y$ does not appear in $L_y$.
+    explanation: |
+      Seen from above, the centre of mass moves on a straight line in the direction of $(P_x,P_z)$. The value of $R_zP_x-R_xP_z$ says how far that line passes from the vertical axis.
+
+      So gravity spares the three shifts, the turns about the vertical, and every turn about the centre of mass.
+
+  # ---------------------------------------------------------------- Problem 5
+  - type: text
+    id: p5-setup
+    title: 'Problem 5: stretching a film'
+    body: |
+      A particle of mass $m$ moves in a potential $V=k/r^2$, where $r=|\mathbf r|$ is the distance from the centre and $k$ a constant (negative for attraction):
+      $$L=\tfrac12m|\dot{\mathbf r}|^2-\frac k{r^2}.$$
+      You film one motion. Now you enlarge every picture by a factor $\lambda$, so all lengths grow, and play the film at a different speed.
+
+      **Guess now:** for the enlarged film to show a legal motion again, should it be played slower, faster, or at the same speed?
+
+  - type: mcq
+    id: p5-factor
+    prompt: |
+      Stretch lengths by $\lambda$ and times by $\tau$:
+      $$\mathbf r'(t')=\lambda\,\mathbf r(t),$$
+      $$t'=\tau t.$$
+      The Lagrangian is $T-V$ with $T=\tfrac12m|\dot{\mathbf r}|^2$ and $V=k/r^2$. By what factors are $T$ and $V$ multiplied?
+    options:
+      - text: '$T$ by $\lambda^2/\tau^2$, $V$ by $\lambda^{-2}$'
+        correct: true
+      - text: '$T$ by $\lambda/\tau$, $V$ by $\lambda^{-2}$'
+        feedback: |
+          The velocity is multiplied by $\lambda/\tau$, and $T$ contains its square.
+      - text: '$T$ by $\lambda^2$, $V$ by $\lambda^{-2}$'
+        feedback: |
+          The velocity is a length over a time, so the time stretch enters too.
+      - text: '$T$ by $\lambda^2/\tau^2$, $V$ by $\lambda^2$'
+        feedback: |
+          $r^2$ sits in the denominator of $V$.
+    explanation: |
+      $$\frac{d\mathbf r'}{dt'}=\frac\lambda\tau\,\dot{\mathbf r}.$$
+
+  - type: numeric
+    id: p5-tau
+    prompt: |
+      In $L=T-V$ with $V=k/r^2$, stretching lengths by $\lambda$ and times by $\tau$ multiplies $T$ by $\lambda^2/\tau^2$ and $V$ by $\lambda^{-2}$. Both terms must get the **same** factor. For $\lambda=2$, what is $\tau$?
+    answer: 4
+    wrong:
+      - { value: 2, feedback: 'With $\tau=2$ the velocities are unchanged, so $T$ is unchanged, while $V$ is divided by 4.' }
+      - { value: 0.25, feedback: '$T$ must shrink to a quarter, so the velocity must halve while lengths double: time is stretched.' }
+    explanation: |
+      $$\frac{\lambda^2}{\tau^2}=\frac1{\lambda^2}$$
+      gives $\tau=\lambda^2=4$. The twice larger film is played four times slower.
+
+  - type: mcq
+    id: p5-action
+    prompt: |
+      With $\mathbf r'=\lambda\mathbf r$ and $t'=\lambda^2t$, the Lagrangian $L=\tfrac12m|\dot{\mathbf r}|^2-k/r^2$ becomes $L'=L/\lambda^2$. What happens to the action $S=\int L\,dt$ between corresponding moments?
+    options:
+      - text: 'It is unchanged'
+        correct: true
+      - text: 'It is divided by $\lambda^2$'
+        feedback: |
+          The interval of time changes too: $dt'=\lambda^2\,dt$.
+      - text: 'It is multiplied by $\lambda^2$'
+        feedback: |
+          $L$ shrinks by the same factor by which $dt$ grows.
+    explanation: |
+      $$L'\,dt'=\frac{L}{\lambda^2}\,\lambda^2\,dt=L\,dt.$$
+      Stretching space and time together is a symmetry of the action, so Noether's theorem applies. It is called a **scale symmetry**.
+
+  - type: build
+    id: p5-small
+    prompt: |
+      A scale symmetry of $V=k/r^2$ is $t'=\lambda^2t$, $\mathbf r'(t')=\lambda\,\mathbf r(t)$. Take it close to doing nothing, with $\lambda^2=1+\epsilon$, so that $\lambda\approx1+\epsilon/2$. Build $X$ and then $\boldsymbol\Psi$, in
+      $$t'=t+\epsilon X,$$
+      $$\mathbf r'(t')=\mathbf r(t)+\epsilon\boldsymbol\Psi.$$
+    prefix: 'X,\ \boldsymbol\Psi:'
+    tiles: ['t', '1', '\tfrac12\mathbf r', '\mathbf r', '2\mathbf r']
+    answers:
+      - ['t', '\tfrac12\mathbf r']
+    wrong:
+      - { answer: ['1', '\tfrac12\mathbf r'], feedback: '$X=1$ shifts every instant by the same amount. A stretch moves late instants more: $t''=t+\epsilon t$.' }
+      - { answer: ['t', '\mathbf r'], feedback: 'Lengths stretch by $\lambda$, not by $\lambda^2$, and $\lambda\approx1+\epsilon/2$.' }
+    explanation: |
+      $X=t$ and $\boldsymbol\Psi=\mathbf r/2$. This is the same stretch that a free particle has, which is the case $k=0$.
+
+  - type: build
+    id: p5-c
+    prompt: |
+      A particle with $L=\tfrac12m|\dot{\mathbf r}|^2-k/r^2$ has the symmetry $X=t$, $\boldsymbol\Psi=\mathbf r/2$. Its momentum is $\mathbf p=m\dot{\mathbf r}$, and its energy $E=T+V$ equals $h=\mathbf p\cdot\dot{\mathbf r}-L$. Build
+      $$C=\mathbf p\cdot(\dot{\mathbf r}X-\boldsymbol\Psi)-LX.$$
+    prefix: 'C='
+    tiles: ['E\,t', '-\,\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}', '+\,\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}', '-\,L\,t', 'E']
+    answers:
+      - ['E\,t', '-\,\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}']
+    wrong:
+      - { answer: ['E\,t', '+\,\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}'], feedback: '$\boldsymbol\Psi$ enters with a minus sign.' }
+      - { answer: ['E', '-\,\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}'], feedback: 'The energy part is multiplied by $X=t$.' }
+    hint: |
+      Group the two terms that contain $X$.
+    explanation: |
+      $$C=Et-\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}.$$
+      This constant contains the time itself, and still does not change along the motion.
+
+  - type: order
+    id: p5-check
+    prompt: |
+      Check directly that $C=Et-\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}$ is constant for a particle in $V=k/r^2$ with constant energy $E=T+V$. Put the steps in order.
+    steps:
+      - '$\dot C=E-\tfrac12m|\dot{\mathbf r}|^2-\tfrac12m\,\mathbf r\cdot\ddot{\mathbf r}$'
+      - 'The force is $-\nabla V$, so $m\ddot{\mathbf r}=2k\,\mathbf r/r^4$'
+      - 'Therefore $\tfrac12m\,\mathbf r\cdot\ddot{\mathbf r}=k/r^2=V$'
+      - '$\dot C=E-T-V$'
+      - '$\dot C=0$'
+    explanation: |
+      The step that uses the potential is $\mathbf r\cdot\nabla V=-2V$. It holds for $1/r^2$, and for another power the factor 2 changes.
+
+  - type: build
+    id: p5-r2
+    prompt: |
+      In $V=k/r^2$, the constant is $C=Et-\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}$. Since $\mathbf r\cdot\dot{\mathbf r}=\tfrac12\,d(r^2)/dt$,
+      $$\frac{d}{dt}(r^2)=\frac4m(Et-C).$$
+      At $t=0$ the particle is at $\mathbf r_0$ with velocity $\mathbf v_0$, so $C=-\tfrac12m\,\mathbf r_0\cdot\mathbf v_0$. Integrate once.
+    prefix: 'r^2=r_0^2'
+    tiles: ['+\,2(\mathbf r_0\cdot\mathbf v_0)\,t', '+\,(\mathbf r_0\cdot\mathbf v_0)\,t', '+\,\tfrac{2E}m\,t^2', '+\,\tfrac Em\,t^2', '+\,v_0^2\,t^2']
+    answers:
+      - ['+\,2(\mathbf r_0\cdot\mathbf v_0)\,t', '+\,\tfrac{2E}m\,t^2']
+    wrong:
+      - { answer: ['+\,2(\mathbf r_0\cdot\mathbf v_0)\,t', '+\,v_0^2\,t^2'], feedback: 'That is straight-line motion, the case $k=0$. With a potential, $2E/m$ is not $v_0^2$.' }
+    hint: |
+      $-4C/m=2\,\mathbf r_0\cdot\mathbf v_0$.
+    explanation: |
+      $$r^2=r_0^2+2(\mathbf r_0\cdot\mathbf v_0)t+\frac{2E}m t^2.$$
+      The distance at any time follows from the start, without finding the angle or the shape of the path.
+
+  - type: numeric
+    id: p5-fall
+    prompt: |
+      A particle of mass 2 kg moves in $V=k/r^2$ with $k=-18\ \mathrm{J\,m^2}$. It starts at $r_0=3$ m with speed $1$ m/s at right angles to the radius. The distance obeys
+      $$r^2=r_0^2+2(\mathbf r_0\cdot\mathbf v_0)t+\frac{2E}m t^2,$$
+      with $E=T+V$. After how many seconds does it reach the centre?
+    answer: 3
+    tolerance: 0.01
+    wrong:
+      - { value: 9, feedback: 'That is $t^2$.' }
+    hint: |
+      Compute $E$ from the kinetic and potential energy at the start.
+    explanation: |
+      $E=1-2=-1$ J and $\mathbf r_0\cdot\mathbf v_0=0$, so $r^2=9-t^2$. It reaches $r=0$ at $t=3$ s, although it started moving sideways.
+
+  - type: numeric
+    id: p5-closest
+    prompt: |
+      A particle of mass 2 kg moves in $V=k/r^2$ with $k=16\ \mathrm{J\,m^2}$ (repulsion). It starts at $r_0=2$ m heading straight to the centre at $3$ m/s. The distance obeys
+      $$r^2=r_0^2+2(\mathbf r_0\cdot\mathbf v_0)t+\frac{2E}m t^2,$$
+      with $E=T+V$. What is its smallest distance from the centre, in metres?
+    answer: 1.109
+    tolerance: 0.005
+    wrong:
+      - { value: 1.231, feedback: 'That is the smallest value of $r^2$. Take the square root.' }
+      - { value: 0.462, feedback: 'That is the time of closest approach, in seconds.' }
+    hint: |
+      Here $\mathbf r_0\cdot\mathbf v_0=-6$. Find the minimum of the quadratic in $t$.
+    explanation: |
+      $E=9+4=13$ J, so $r^2=4-12t+13t^2$. The minimum is at $t=6/13$ s, where $r^2=16/13$, giving $r\approx1.109$ m. It agrees with energy: at the turning point of a head-on motion $k/r^2=E$.
+
+  - type: numeric
+    id: p5-copy
+    prompt: |
+      In $V=k/r^2$, if $\mathbf r(t)$ is a motion, so is $\lambda\,\mathbf r(t/\lambda^2)$. A particle starting at $3$ m with a sideways speed of $1$ m/s reaches the centre after $3$ s. An identical particle in the same potential starts at $6$ m with a sideways speed of $0.5$ m/s. After how many seconds does it reach the centre?
+    answer: 12
+    wrong:
+      - { value: 6, feedback: 'Doubling the lengths stretches times by $\lambda^2=4$, not by $\lambda$.' }
+    explanation: |
+      This is the enlarged film with $\lambda=2$: velocities are divided by 2 and times multiplied by 4. So it takes 12 s.
+
+  - type: numeric
+    id: p5-powers
+    prompt: |
+      Now $V$ is proportional to $r^n$. Stretching lengths by $\lambda$ and times by $\tau$ multiplies $T$ by $\lambda^2/\tau^2$ and $V$ by $\lambda^n$. Equal factors map motions into motions. For $n=-1$ (gravity of a star), an orbit is made 4 times larger. By what factor is its period multiplied?
+    answer: 8
+    wrong:
+      - { value: 16, feedback: '$\lambda^2$ is the rule for $n=-2$. Here solve $\lambda^2/\tau^2=\lambda^{-1}$.' }
+      - { value: 4, feedback: 'Solve $\lambda^2/\tau^2=\lambda^{-1}$ for $\tau$.' }
+    explanation: |
+      $$\tau=\lambda^{1-n/2}.$$
+      For $n=-1$ this is $4^{3/2}=8$: the square of the period grows as the cube of the size, which is Kepler's third law. For a spring, $n=2$, it gives $\tau=1$: the period does not depend on the amplitude.
+
+  - type: mcq
+    id: p5-why
+    prompt: |
+      For $V\propto r^n$, stretching lengths by $\lambda$ and times by $\tau=\lambda^{1-n/2}$ maps motions into motions. It multiplies $L$ by $\lambda^n$. Why does it give a Noether constant only for $n=-2$?
+    options:
+      - text: 'Only there is the action unchanged, since it is multiplied by $\lambda^{1+n/2}$'
+        correct: true
+      - text: 'For other $n$ the stretched path does not obey the equations of motion'
+        feedback: |
+          It does. Multiplying the whole Lagrangian by a constant leaves Lagrange's equations as they are.
+      - text: 'For other $n$ the stretch is not continuous'
+        feedback: |
+          $\lambda$ can be taken as close to 1 as you like for every $n$.
+    explanation: |
+      The action is multiplied by
+      $$\lambda^n\,\tau=\lambda^{1+n/2},$$
+      which equals 1 for $n=-2$ alone. Sending motions to motions is weaker than leaving the action unchanged, and Noether's theorem needs the second.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      **Two bodies in uniform gravity** ($y$ up, $V$ depending on $|\mathbf r_1-\mathbf r_2|$, $M$ total mass, $\mathbf P$ total momentum) keep
+      $$P_x,\quad P_z,$$
+      $$P_y+Mgt,$$
+      the total $L_y$, and the whole vector $\mathbf L_{\text{cm}}$ about the centre of mass, with $\boldsymbol\rho=\mathbf r_1-\mathbf r_2$ and $\mu=m_1m_2/M$:
+      $$\mathbf L_{\text{cm}}=\mu\,\boldsymbol\rho\times\dot{\boldsymbol\rho}.$$
+
+      **Scale symmetry** of $V=k/r^2$ ($t'=\lambda^2t$, $\mathbf r'=\lambda\mathbf r$) keeps
+      $$C=Et-\tfrac12m\,\mathbf r\cdot\dot{\mathbf r}.$$
+
+      **Next:** Central Forces and Orbits. Two bodies split into a centre of mass and a separation, and the separation does the interesting part.
