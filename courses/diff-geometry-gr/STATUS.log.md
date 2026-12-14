@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14 Open items: web-checked the caption facts logged UNVERIFIED (ch05, ch08, ch10). Removed Hilbert "printed in 1916" (not found); Lorentz "earlier versions in 1895 and 1899" now "from 1892 on". Conventions fixed here: none.
+
 - **Audit `exam-final`** (2026-12-14): removed cross-card leaks, fixed wrong values that did not match their feedback and "inertial chart" used with gravity; Q3 now uses $G_NM=1.6$, $r=10$ (old numbers copied a lesson card); q2e now solves $\mathrm{Ric}_{22}=3r^2$; phone overflow fixed.
   Conventions fixed here: an exam card never prints $f=1-2G_NM/r$ if another card asks for it; "inertial chart" only when all coefficients vanish.
 

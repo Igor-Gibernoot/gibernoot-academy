@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14 Open items: web-checked dates logged UNVERIFIED (see VERIFIED). Aquinas is now "c. 1225" everywhere; engraver first name dropped from the two Epictetus captions. Conventions fixed here: Aquinas c. 1225-1274.
+
 ## 2026-11-28 exams cover ch02-feyerabend and ch12-phenomenology
 `exam-partial1` Q1 gained card q1d ("anything goes": limited validity of every rule, not equal claims; mcq, 0.4); q1a/q1b/q1c now 0.5/0.5/0.6 (Q1 still 2.0). `exam-partial2` Q3 gained card q3-describe (epoché: which follow-ups are descriptive; multi-select, 0.4); q3 cards now 0.4/0.3/0.4/0.3/0.2/0.4 (Q3 still 2.0). Both exams 65 minutes (was 60), 10 points; rules and debrief text updated; no other question changed. Facts reused from VERIFIED.md (Feyerabend: limited validity, "anything goes" as "useless" suggestion, reviewers misread, Laudan and Musgrave as critics; Husserl: epoché sets existence question aside, does not deny the world); no new external fact. Validate 0 errors, shots 0 problems (21 and 23 cards). Conventions fixed here: none.
 

@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14 Open items
+Fixed "weak prior: nothing happens" (ch10 action-theories, map, challenge); web-checked the caption dates earlier logged UNVERIFIED (all confirmed). Conventions fixed here: none.
+
 ## 2026-12-14 Final Exam audit
 Fixed: q2a habit direction (it raises burrow 2), q3d option true in the long run (now asks the starting rate), q3e and q3f feedback, answer leaks (q1c, q1d, q3b, q4c, q4e, q4f new data or rule removed; q4d, q5e options made parallel), phone overflows. Exam-check 10/10 at both widths, no leak lines. Conventions fixed here: none.
 
