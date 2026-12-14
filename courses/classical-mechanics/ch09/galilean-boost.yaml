@@ -1,0 +1,349 @@
+id: ch09-galilean-boost
+title: 'Guided Problem: The Symmetry of a Moving Observer'
+kind: guided
+cards:
+  - type: text
+    id: hook
+    title: Two pucks and a passing cart
+    body: |
+      Two pucks joined by a spring slide without friction on an air table. They drift, and the spring stretches and shrinks. You film them while riding past on a cart at constant velocity. In your film every velocity is different, yet the spring and the pucks obey the same laws.
+
+      Noether's theorem pays one conserved quantity for each continuous symmetry. Shifting the pucks in space gives momentum, and shifting the clock gives energy. **What does the change to a moving observer give?**
+
+      Make a guess before we compute.
+
+  - type: mcq
+    id: transform
+    title: What the camera records
+    prompt: |
+      A cart moves along the $x$ axis at constant speed $v$ and starts at the origin. A puck is at $x(t)$ on the table. What position $x'$ and velocity $\dot x'$ does the cart record, with the same clock ($t'=t$)?
+    options:
+      - text: '$x''=x-vt$ and $\dot x''=\dot x-v$'
+        correct: true
+      - text: '$x''=x+vt$ and $\dot x''=\dot x+v$'
+        feedback: A puck at rest on the table appears to the cart to move backwards, so the sign is minus.
+      - text: '$x''=x-v$ and $\dot x''=\dot x$'
+        feedback: This is a fixed shift of the origin, with no time in it. The cart keeps moving, so the shift grows as $vt$.
+    explanation: |
+      This change is called a **Galilean boost**. The $y$ coordinates and the clock are left alone.
+
+  - type: numeric
+    id: kinetic
+    title: The kinetic energy changes
+    prompt: |
+      Puck 1 has $m_1=1$ kg and velocity $(1.8,\ 0.9)$ m/s. Puck 2 has $m_2=3$ kg and velocity $(0.2,\ -0.3)$ m/s. Their kinetic energy on the table is $T=2.22$ J. A cart moves along $x$ at $v=1$ m/s. What is $T'-T$, in joules, where $T'$ is the kinetic energy recorded from the cart?
+    answer: -0.4
+    tolerance: 0.005
+    wrong:
+      - { value: 1.82, feedback: 'That is $T''$ itself. Subtract $T$.' }
+      - { value: 0.4, feedback: 'Check the order: it is $T''-T$, and the cart sees less kinetic energy here.' }
+    hint: Subtract $1$ m/s from each $x$ velocity and leave the $y$ velocities alone.
+    explanation: |
+      The velocities become $(0.8,\ 0.9)$ and $(-0.8,\ -0.3)$, so $T'=1.82$ J and $T'-T=-0.4$ J.
+
+  - type: mcq
+    id: potential
+    title: What about the spring?
+    prompt: |
+      The spring energy is $V=\tfrac12k\,(d-l_0)^2$, where $d$ is the distance between the two pucks and $l_0$ the natural length. Under the boost, what happens to $V$?
+    options:
+      - text: It is unchanged, because both pucks are shifted by the same $vt$ at the same instant
+        correct: true
+      - text: It changes, because each puck is at a new position
+        feedback: The energy depends on the difference of the positions. A common shift cancels in it.
+      - text: It changes, because the velocities are different
+        feedback: The spring energy contains no velocity.
+    explanation: |
+      So the whole change of $L=T-V$ comes from $T$.
+
+  - type: build
+    id: change-l
+    title: The change for any speed
+    prompt: |
+      Each puck $\alpha=1,2$ changes its $x$ velocity from $\dot x_\alpha$ to $\dot x_\alpha-v$. Let $P_x=\sum_\alpha m_\alpha\dot x_\alpha$ be the total momentum along $x$ and $M=\sum_\alpha m_\alpha$ the total mass. Build the change of the Lagrangian, $L'-L$.
+    prefix: 'L''-L='
+    tiles: ['-\,vP_x', '+\,\tfrac12Mv^2', '-\,\tfrac12Mv^2', '+\,vP_x', '-\,Mv']
+    answers:
+      - ['-\,vP_x', '+\,\tfrac12Mv^2']
+      - ['+\,\tfrac12Mv^2', '-\,vP_x']
+    wrong:
+      - { answer: ['-\,vP_x'], feedback: 'The square $(\dot x_\alpha-v)^2$ also has a term $v^2$.' }
+    hint: Expand $\tfrac12m_\alpha(\dot x_\alpha-v)^2$ and add over the two pucks.
+    explanation: |
+      With the numbers above, $P_x=2.4$ kg m/s and $M=4$ kg, so at $v=1$ m/s the change is $-2.4+2=-0.4$ J.
+
+  - type: build
+    id: total-derivative
+    title: A total derivative in disguise
+    prompt: |
+      The $x$ coordinate of the centre of mass is $R_x=\sum_\alpha m_\alpha x_\alpha/M$, so $P_x=M\dot R_x$. Find a function $F$ of positions and time with $dF/dt=L'-L$, where
+      $$L'-L=-vP_x+\tfrac12Mv^2$$
+    prefix: 'F='
+    tiles: ['-\,vMR_x', '+\,\tfrac12Mv^2t', '-\,vP_x', '+\,\tfrac12Mv^2', '-\,vMR_xt']
+    answers:
+      - ['-\,vMR_x', '+\,\tfrac12Mv^2t']
+      - ['+\,\tfrac12Mv^2t', '-\,vMR_x']
+    wrong:
+      - { answer: ['-\,vP_x', '+\,\tfrac12Mv^2'], feedback: 'That is $L''-L$ itself. $F$ is the function whose time derivative gives it.' }
+    hint: Integrate each term in time.
+    explanation: |
+      $L'$ and $L$ differ by a total time derivative, so they are **equivalent** Lagrangians: they give the same equations of motion. The pucks obey the same laws in the film.
+
+  - type: widget
+    id: boost-paths
+    title: Drag a path, boost it
+    widget: least-action-path
+    config:
+      mode: path
+      t1: 2
+      y0: 0
+      y1: 2
+      yMin: -3
+      yMax: 7
+      boost: 1
+      start: [3]
+      sliders: [u]
+      readouts: [S, Sp, dS, ends]
+      show: {bar: false, grid: true, snap: true}
+    body: |
+      Now one free particle of mass $1$ kg, moving on a line with coordinate $y$. The action $S$ belongs to the path you drag, and $S'$ to the same path seen by an observer moving at speed $u$ (hollow endpoints). Drag the control point, then change $u$. Watch $S'-S$.
+
+  - type: mcq
+    id: seen
+    review: false
+    prompt: |
+      With $u$ fixed, you dragged the path between the same two endpoints. What did $S'-S$ do?
+    options:
+      - text: It stayed the same for every path with those endpoints
+        correct: true
+      - text: It changed with the shape of the path
+        feedback: Drag again and read only the difference. Both $S$ and $S'$ change, by equal amounts.
+      - text: It was zero
+        feedback: For $u\neq0$ the difference is not zero. It is a number fixed by the endpoints.
+    explanation: |
+      A difference fixed by the endpoints cannot change which path makes the action stationary.
+
+  - type: numeric
+    id: ends
+    title: Predict the difference
+    prompt: |
+      For a free particle of mass $m$ boosted by speed $u$, $S'-S$ equals $F$ at the last point minus $F$ at the first, with
+      $$F=-muy+\tfrac12mu^2t$$
+      Take $m=1$ kg, $u=3$ m/s, the start $y=0$ at $t=0$ and the end $y=2$ m at $t=2$ s. What is $S'-S$, in J s?
+    answer: 3
+    tolerance: 0.01
+    wrong:
+      - { value: -6, feedback: 'The term $\tfrac12mu^2t$ is missing.' }
+      - { value: 15, feedback: 'The first term of $F$ has a minus sign.' }
+    hint: Evaluate $F$ at both ends and subtract. At the first end $F=0$.
+    explanation: |
+      $$F(\text{end})=-6+9=3$$
+      No property of the path between the ends was needed.
+
+  - type: widget
+    id: tie-down
+    title: Tie the particle down
+    widget: least-action-path
+    config:
+      mode: path
+      t1: 2
+      y0: 0
+      y1: 2
+      yMin: -3
+      yMax: 7
+      boost: 1
+      start: [3]
+      sliders: [u, k]
+      ranges: {k: [0, 2, 0.5]}
+      readouts: [S, Sp, dS, ends]
+      show: {bar: false, truePath: false}
+    body: |
+      The same particle, with an added spring of strength $k$ that ties it to the fixed point $y=0$. The observer at speed $u$ uses the same formula for $L$. Raise $k$ above zero, then drag the path and watch $S'-S$ again.
+
+  - type: mcq
+    id: anchor
+    title: Which springs allow the boost
+    prompt: |
+      A spring tied to a fixed point spoiled the boost. Why did the spring **between** the two pucks not spoil it?
+    options:
+      - text: Its energy depends only on the difference of the positions, which the boost leaves alone
+        correct: true
+      - text: Its two forces are equal and opposite, so it has no energy
+        feedback: The forces cancel in pairs, but the spring does store energy.
+      - text: Any spring is fine if $v$ is small enough
+        feedback: A small $v$ gives a small change, but for a fixed spring that change is still not a total derivative.
+    explanation: |
+      A spring to a fixed point measures the position from that point, and the moving observer disagrees about it. Separations at one instant are the same for both observers, so a potential built from them allows the boost.
+
+  - type: text
+    id: recall
+    title: The theorem, for this case
+    body: |
+      **Recall** from the lesson "Guided Proof: Noether's Theorem". Take a small change of the coordinates with the clock left alone,
+      $$q_i'(t)=q_i(t)+\epsilon\Psi_i$$
+      and momenta $p_i=\partial L/\partial\dot q_i$. Suppose it changes $L$ by a total derivative,
+      $$\delta L=L'-L=\epsilon\,\frac{dG}{dt}$$
+      to first order in $\epsilon$, with $G$ a function of coordinates and time. Then this is constant on the real motion:
+      $$C+G$$
+      where
+      $$C=-\sum_ip_i\Psi_i$$
+
+  - type: mcq
+    id: psi
+    title: Name the change
+    prompt: |
+      Make the cart slow, $v=\epsilon$. The boost is $x_\alpha'=x_\alpha-\epsilon t$ and $y_\alpha'=y_\alpha$ for both pucks. In the form $q'=q+\epsilon\Psi$, what are the $\Psi$?
+    options:
+      - text: '$\Psi=-t$ for each $x_\alpha$, and $\Psi=0$ for each $y_\alpha$'
+        correct: true
+      - text: '$\Psi=-1$ for each $x_\alpha$, and $\Psi=0$ for each $y_\alpha$'
+        feedback: That is a shift of the origin by $-\epsilon$. The boost shift grows with time.
+      - text: '$\Psi=-x_\alpha t$ for each $x_\alpha$'
+        feedback: The shift is the same for both pucks, wherever they are.
+    explanation: |
+      $\Psi$ may depend on time. Here it is the same for every $x_\alpha$.
+
+  - type: build
+    id: c-part
+    title: The momentum part
+    prompt: |
+      The boost has $\Psi=-t$ for each $x_\alpha$ and $\Psi=0$ for each $y_\alpha$. The momenta are $p_{x\alpha}=m_\alpha\dot x_\alpha$, with total $P_x$. Build
+      $$C=-\sum_ip_i\Psi_i$$
+    prefix: 'C='
+    tiles: ['t\,P_x', '-\,t\,P_x', 'P_x', 'M\,R_x']
+    answers:
+      - ['t\,P_x']
+    wrong:
+      - { answer: ['-\,t\,P_x'], feedback: 'Two minus signs meet: one in $C$ and one in $\Psi$.' }
+      - { answer: ['P_x'], feedback: 'That would come from a shift in space, with $\Psi=-1$.' }
+    hint: Put $\Psi=-t$ inside the sum and take $t$ outside.
+    explanation: |
+      Momentum times time. On its own it is not constant.
+
+  - type: build
+    id: g-part
+    title: The total derivative part
+    prompt: |
+      With $v=\epsilon$ the change of the Lagrangian is $-\epsilon P_x+\tfrac12M\epsilon^2$. The quantity $P_x=M\dot R_x$, where $R_x$ is the $x$ coordinate of the centre of mass. To **first order**, $\delta L=\epsilon\,dG/dt$. Build $G$.
+    prefix: 'G='
+    tiles: ['-\,M\,R_x', 'M\,R_x', '-\,P_x', '-\,M\,R_x\,t']
+    answers:
+      - ['-\,M\,R_x']
+    wrong:
+      - { answer: ['-\,P_x'], feedback: '$\delta L/\epsilon=-P_x$ is $dG/dt$. Integrate it once.' }
+      - { answer: ['M\,R_x'], feedback: 'The derivative of this is $+P_x$, but $\delta L/\epsilon=-P_x$.' }
+    hint: Drop the $\epsilon^2$ term, then ask what has time derivative $-P_x$.
+    explanation: |
+      The term $\tfrac12M\epsilon^2$ is second order and drops out. It is the same kind of term as the $\tfrac12Mv^2t$ in $F$ for a finite speed.
+
+  - type: numeric
+    id: value
+    title: The constant of the two pucks
+    prompt: |
+      The boost gives the constant
+      $$C+G=tP_x-MR_x$$
+      At $t=0$ puck 1 ($1$ kg) is at $x=-1$ m and puck 2 ($3$ kg) at $x=1$ m. Their total mass is $M=4$ kg and $R_x$ is the $x$ coordinate of the centre of mass. What is $C+G$, in kg m?
+    answer: -2
+    tolerance: 0.005
+    wrong:
+      - { value: 2, feedback: 'The sign: at $t=0$ the constant is $-MR_x$.' }
+      - { value: -0.5, feedback: 'That is $-R_x$. Multiply by $M$.' }
+    hint: Find $R_x$ first. The term $tP_x$ is zero at this instant.
+    explanation: |
+      $R_x=(1\cdot(-1)+3\cdot1)/4=0.5$ m, so $C+G=-4\times0.5=-2$ kg m. Some texts write the constant as $MR_x-tP_x$. A constant times $-1$ is still a constant, and here we keep $tP_x-MR_x$.
+
+  - type: mcq
+    id: tilted
+    title: Tilt the table
+    prompt: |
+      Now a uniform force pulls along $-y$, with potential $V_g=Mg\,R_y$ added to the spring energy, where $R_y$ is the $y$ coordinate of the centre of mass. Boost along $y$: $y_\alpha'=y_\alpha-\epsilon t$. To first order,
+      $$\delta L=-\epsilon P_y+\epsilon Mgt$$
+      Which $G$ gives $\delta L=\epsilon\,dG/dt$?
+    options:
+      - text: '$-MR_y+\tfrac12Mgt^2$'
+        correct: true
+      - text: '$-MR_y$'
+        feedback: This gives only $-P_y$. The force term $Mgt$ is missing.
+      - text: No $G$ exists, because gravity breaks the boost
+        feedback: The extra term $Mgt$ depends only on time, so it is the derivative of $\tfrac12Mgt^2$.
+      - text: '$-MR_y+Mgt^2$'
+        feedback: The derivative of $Mgt^2$ is $2Mgt$.
+    explanation: |
+      The boost survives. The constant along $y$ is
+      $$tP_y-MR_y+\tfrac12Mgt^2$$
+
+  - type: widget
+    id: lab
+    title: Watch the constant
+    widget: symmetry-lab
+    config:
+      system: two
+      transform: boost
+      m1: 1
+      m2: 3
+      l0: 1.5
+      k: 4
+      q0: [-1, 0, 1, 0]
+      v0: [1.8, 0.9, 0.2, -0.3]
+      duration: 5
+      dir: 0
+      quantity: Cbar
+      quantities: [Cbar, px, py]
+      sliders: [eps, time]
+      show: {cm: true}
+      readouts: [transform, verdict, quantity, gauge]
+      presets:
+        - {label: Level table, g: 0, dir: 0, anchor: 0}
+        - {label: Tilted table, g: 1, dir: 90, anchor: 0}
+        - {label: Puck 1 anchored, g: 0, dir: 0, anchor: 1}
+    body: |
+      These are our two pucks, with the centre of mass marked. Press Play and watch the graph of $C+G$, then compare it with the momentum $p_x$. Try the other presets: a tilted table with a boost along $y$, and puck 1 tied by a spring to the origin.
+
+  - type: mcq
+    id: derivative
+    title: A constant that contains the time
+    prompt: |
+      On the level table the constant is $tP_x-MR_x$. It contains $t$ explicitly. Its time derivative is
+      $$P_x+t\,\dot P_x-M\dot R_x$$
+      Why is this zero on the real motion?
+    options:
+      - text: '$M\dot R_x=P_x$ cancels two terms, and $\dot P_x=0$ removes the third'
+        correct: true
+      - text: Because $t$ is only a label and is not differentiated
+        feedback: A conserved quantity has zero **total** rate of change, explicit $t$ included.
+      - text: Because $R_x$ is constant
+        feedback: The centre of mass moves here. It is $tP_x-MR_x$ as a whole that stays fixed.
+    explanation: |
+      The explicit $t$ is what offsets the motion of the centre of mass.
+
+  - type: numeric
+    id: later
+    title: Where is the centre of mass?
+    prompt: |
+      The two pucks have $M=4$ kg, total momentum $P_x=2.4$ kg m/s and constant $tP_x-MR_x=-2$ kg m, where $R_x$ is the $x$ coordinate of the centre of mass. The spring keeps oscillating. Where is $R_x$ at $t=5$ s, in metres?
+    answer: 3.5
+    tolerance: 0.005
+    wrong:
+      - { value: 2.5, feedback: 'Solve $5P_x-MR_x=-2$ for $R_x$. The sign of the constant matters.' }
+      - { value: 3, feedback: 'That is $P_xt/M$, the distance travelled. Add the starting position.' }
+    hint: Solve $tP_x-MR_x=-2$ for $R_x$.
+    explanation: |
+      $$R_x=\frac{5\times2.4+2}{4}=3.5\ \text{m}$$
+      In general $R_x(t)=R_x(0)+P_xt/M$: the centre of mass moves uniformly, whatever the spring does. This is the **centre-of-mass theorem**, and the boost constant is $-M$ times the starting position $R_x(0)$.
+
+  - type: text
+    id: summary
+    title: What you now own
+    body: |
+      **Setting:** particles of masses $m_\alpha$, total $M$, with centre of mass $\mathbf R$ and total momentum $\mathbf P=M\dot{\mathbf R}$. The potential depends only on their separations. A Galilean boost is $\mathbf r_\alpha'=\mathbf r_\alpha-\mathbf vt$, $t'=t$.
+
+      **Method.** Find the change of $L$, write it as a total derivative, then apply Noether. For a finite $\mathbf v$,
+      $$L'-L=\frac{dF}{dt}$$
+      $$F=-M\,\mathbf v\cdot\mathbf R+\tfrac12Mv^2t$$
+      so the equations of motion are unchanged. For a small $\mathbf v$, the constant is
+      $$t\,\mathbf P-M\mathbf R$$
+      It says that the centre of mass moves uniformly:
+      $$\mathbf R(t)=\mathbf R(0)+\mathbf P\,t/M$$
+      A uniform force field adds a term in $t^2$. A spring tied to a fixed point destroys the symmetry.
+
+      **Next:** "Symmetry Traps", a fast round of tempting mistakes.
