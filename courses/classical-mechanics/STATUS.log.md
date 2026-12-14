@@ -1,5 +1,7 @@
 # Status log
 
+- **2026-12-14, Level 2 audit:** all 10 lessons checked against Taylor 1.2-1.7 and Goldstein 1.1 renders. Fixed wrong-value feedbacks and several numbers, a free-particle claim in the challenge, the variable-mass wording in traps, and answer leaks (widgets, card order, hooks). Conventions fixed here: torque is $\mathbf{N}=\mathbf{r}\times\mathbf{F}$ from Chapter 2 on.
+
 - 2026-12-14 Open items: web-checked G, Earth mass and radius (recalled before): confirmed, no lesson change. The Taylor 4.101/7.30 render doubt was already closed by a later recheck. Conventions fixed here: none.
 
 - **2026-12-14, Partial Exam 1 audit:** later cards printed earlier answers (q2b-d, q3c) or their intermediates (q5c-e); they now restate only given data or use fresh data. Fixed an impossible wrong value in q3b and a sign in a q4b option; 10/10 from the key. New audit rules in `docs/EXAMS.md`, new tool `tools/exam-check.mjs`. Conventions fixed here: none.
