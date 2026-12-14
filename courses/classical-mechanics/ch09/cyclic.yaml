@@ -1,0 +1,405 @@
+id: ch09-cyclic
+title: Ignorable Coordinates and Generalized Momenta
+kind: concept
+own: |
+  Setting: $q_1,\dots,q_n$ are independent generalized coordinates, $\dot q_j$ their rates of change in time, $L(q,\dot q,t)$ the Lagrangian (kinetic minus potential energy, $T-V$, for conservative forces) and $t$ the time. Lagrange's equation for each $j$ is $\tfrac{d}{dt}\left(\partial L/\partial\dot q_j\right)=\partial L/\partial q_j$.
+  - **Generalized momentum** conjugate to $q_j$:
+    {{ $$p_j=\frac{\partial L}{\partial\dot q_j}$$ }}
+    so that Lagrange's equation reads
+    $$\dot p_j=\frac{\partial L}{\partial q_j}$$
+  - **Cyclic (ignorable) coordinate.** $L$ does not contain $q_j$ itself, though it may contain $\dot q_j$. Then
+    {{ $$p_j=\text{constant}$$ }}
+    The velocity $\dot q_j$ need not be constant. The coordinates must be independent, with no leftover constraint between them.
+  - **Pendulum on a free cart.** Cart of mass $M$ at horizontal position $X$, bob of mass $m$ on a rod of length $l$ at angle $\varphi$ from the downward vertical. $X$ is cyclic and the total horizontal momentum is constant:
+    {{ $$p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi$$ }}
+  - **Central potential.** A particle of mass $m$ in a plane, at distance $r$ from the origin and polar angle $\varphi$, with $V=V(r)$. Then $\varphi$ is cyclic and the angular momentum is constant:
+    {{ $$p_\varphi=mr^2\dot\varphi=L_z$$ }}
+  - **Magnetic field.** A charge $q$ of mass $m$ in a vector potential $\mathbf A$ has $\mathbf p=m\mathbf v+q\mathbf A$. In a uniform field with $\mathbf A=(0,Bx,0)$ and no scalar potential, the coordinate $y$ is cyclic:
+    {{ $$p_y=m\dot y+qBx$$ }}
+  - **Symmetry.** $q_j$ cyclic means $L$ is unchanged when $q_j$ is shifted. A shift that moves everything along a line gives linear momentum, and a turn about an axis gives angular momentum about that axis.
+
+cards:
+  - type: text
+    id: hook
+    title: A crane that rolls freely
+    image:
+      src: img/overhead-crane.webp
+      alt: A large cylindrical space station module hanging from a crane frame inside a tall hall
+      caption: A load hung from a crane is a pendulum, and in the puzzle the support is free to roll.
+      credit: NASA/Troy Cryder, Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Huge_overhead_cranes_hoist_JEM_in_the_SSPF.jpg
+    body: |
+      A cart rolls without friction on a horizontal rail. A rod hangs from it with a heavy bob at the end. You pull the bob to one side, hold everything still, and let go.
+
+      The bob swings and the cart jerks back and forth under it. The motion is complicated, and solving for it takes a computer. Yet something in it stays the same from the first instant to the last.
+
+      **Can you name it before solving anything?** Make a guess, then watch.
+
+  - type: widget
+    id: cart-watch
+    title: Watch the cart and the bob
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: cart
+      dynamics: true
+      q: {X: 0, phi: 60}
+      sliders: [M, m]
+      show: {momentum: true}
+    body: |
+      Press play. The cart has mass $M$ and the bob has mass $m$. The plot shows horizontal momentum (mass times horizontal velocity): the curves for the single bodies and their total. Change the two masses and play again.
+
+  - type: mcq
+    id: what-stays
+    review: false
+    prompt: |
+      In the run of the pendulum on a free cart, released from rest, which horizontal quantity stayed constant?
+    options:
+      - text: The momentum of the cart plus the momentum of the bob
+        correct: true
+      - text: The momentum of the cart alone
+        feedback: The cart speeds up, stops and reverses. The rod pulls it sideways.
+      - text: The momentum of the bob alone
+        feedback: The rod pulls the bob sideways too, so its horizontal momentum changes.
+    explanation: |
+      Each body changes its momentum, and the changes cancel. The total stays at zero, its value at release. Newton says why (no outside horizontal force). The Lagrangian says it in a way that also works for coordinates that are not lengths.
+
+  - type: build
+    id: pdot
+    title: Lagrange's equation, renamed
+    prompt: |
+      $L(q,\dot q,t)$ is the Lagrangian and $q_j$ a generalized coordinate. Lagrange's equation is
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}.$$
+      The **generalized momentum** conjugate to $q_j$ is $p_j=\partial L/\partial\dot q_j$. Rewrite the equation using $p_j$.
+    prefix: '\dot p_j ='
+    tiles: ['\dfrac{\partial L}{\partial q_j}', '\dfrac{\partial L}{\partial\dot q_j}', '-', '\dfrac{\partial L}{\partial t}']
+    answers:
+      - ['\dfrac{\partial L}{\partial q_j}']
+    wrong:
+      - answer: ['\dfrac{\partial L}{\partial\dot q_j}']
+        feedback: That is $p_j$ itself. Its rate of change is on the left.
+      - answer: ['-', '\dfrac{\partial L}{\partial q_j}']
+        feedback: |
+          No minus sign. With $L=\tfrac12m\dot x^2-V(x)$ it must give $\dot p=-dV/dx$, which $\partial L/\partial x$ already does.
+    hint: The left side of Lagrange's equation is a time derivative of what?
+    explanation: |
+      $$\dot p_j=\frac{\partial L}{\partial q_j}$$
+      For a cartesian coordinate and $V(x)$, $p_x=m\dot x$ and this is Newton's law.
+
+  - type: text
+    id: cyclic
+    title: A coordinate the Lagrangian does not see
+    body: |
+      The equation says how to get a conserved quantity for free. A coordinate $q_j$ is **cyclic**, or **ignorable**, if $L$ does not contain $q_j$. It may still contain the velocity $\dot q_j$. Then $\partial L/\partial q_j=0$, so
+      $$\dot p_j=0,$$
+      $$p_j=\text{constant}.$$
+      **The momentum conjugate to a cyclic coordinate is conserved.** You find it by looking at $L$, with no equation of motion to solve.
+
+      One condition is hidden here. The coordinates must be independent: no constraint may still tie one to another.
+
+  - type: mcq
+    id: hoop-constraint
+    title: A missing coordinate that fails
+    prompt: |
+      A hoop of mass $m$ and radius $R$ rolls down a slope of angle $\alpha$. With $x$ the distance travelled and $\theta$ the angle turned,
+      $$\begin{aligned}
+      L&=\tfrac12m\dot x^2+\tfrac12mR^2\dot\theta^2\\
+      &\quad+mgx\sin\alpha,
+      \end{aligned}$$
+      with rolling constraint $x=R\theta$. $\theta$ does not appear in this $L$. Is $p_\theta=mR^2\dot\theta$ constant?
+    options:
+      - text: No, because $x$ and $\theta$ are not independent
+        correct: true
+      - text: Yes, because $\theta$ is missing from $L$
+        feedback: |
+          A hoop rolling downhill spins faster and faster. The constraint ties $\theta$ to $x$, which does appear.
+      - text: No, because $L$ contains $\dot\theta$
+        feedback: A cyclic coordinate may, and normally does, have its velocity in $L$.
+    explanation: |
+      Use the constraint first. One coordinate remains:
+      $$L=mR^2\dot\theta^2+mgR\theta\sin\alpha.$$
+      Now $\theta$ is present, and $p_\theta=2mR^2\dot\theta$ grows.
+
+  - type: text
+    id: cart-lagrangian
+    title: The Lagrangian of the crane
+    body: |
+      Back to the cart. Its position is $X$, the rod has length $l$, and $\varphi$ is the angle of the rod from the downward vertical. With $y$ pointing up, the bob is at
+      $$x=X+l\sin\varphi,$$
+      $$y=-l\cos\varphi.$$
+      Squaring the two velocities and adding $\tfrac12M\dot X^2$ for the cart gives
+      $$\begin{aligned}
+      L&=\tfrac12(M+m)\dot X^2\\
+      &\quad+ml\dot X\dot\varphi\cos\varphi\\
+      &\quad+\tfrac12ml^2\dot\varphi^2\\
+      &\quad+mgl\cos\varphi.
+      \end{aligned}$$
+
+  - type: mcq
+    id: which-cyclic
+    prompt: |
+      A pendulum (angle $\varphi$) hangs from a free cart (position $X$), with
+      $$\begin{aligned}
+      L&=\tfrac12(M+m)\dot X^2\\
+      &\quad+ml\dot X\dot\varphi\cos\varphi\\
+      &\quad+\tfrac12ml^2\dot\varphi^2+mgl\cos\varphi.
+      \end{aligned}$$
+      Which coordinates are cyclic?
+    options:
+      - text: Only $X$
+        correct: true
+      - text: Only $\varphi$
+        feedback: $\varphi$ appears twice, in $\cos\varphi$ of the mixed term and of the potential.
+      - text: Both
+        feedback: Both velocities appear, which is allowed. But $\varphi$ itself also appears.
+      - text: Neither, since $\dot X$ appears
+        feedback: Only the coordinate $X$ must be absent. Its velocity may be there.
+    explanation: |
+      $X$ itself appears nowhere, only $\dot X$. The angle appears inside both cosines.
+
+  - type: build
+    id: px
+    prompt: |
+      A cart of mass $M$ at position $X$ carries a pendulum (bob $m$, rod $l$, angle $\varphi$), with
+      $$\begin{aligned}
+      L&=\tfrac12(M+m)\dot X^2\\
+      &\quad+ml\dot X\dot\varphi\cos\varphi\\
+      &\quad+\tfrac12ml^2\dot\varphi^2+mgl\cos\varphi.
+      \end{aligned}$$
+      Build the constant momentum conjugate to $X$.
+    prefix: 'p_X ='
+    tiles: ['(M+m)\dot X', '+', 'ml\dot\varphi\cos\varphi', 'M\dot X', 'ml\dot\varphi', 'ml^2\dot\varphi']
+    answers:
+      - ['(M+m)\dot X', '+', 'ml\dot\varphi\cos\varphi']
+      - ['ml\dot\varphi\cos\varphi', '+', '(M+m)\dot X']
+    wrong:
+      - answer: ['M\dot X', '+', 'ml\dot\varphi\cos\varphi']
+        feedback: The bob is carried along by the cart, so its mass also multiplies $\dot X$.
+      - answer: ['(M+m)\dot X', '+', 'ml\dot\varphi']
+        feedback: Only the horizontal part of the swing velocity counts, which brings $\cos\varphi$.
+    hint: Differentiate $L$ with respect to $\dot X$, treating $\varphi$ and $\dot\varphi$ as fixed.
+    explanation: |
+      $$p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi$$
+      Regroup it as $M\dot X+m(\dot X+l\dot\varphi\cos\varphi)$. The bracket is the horizontal velocity of the bob, so $p_X$ is the total horizontal momentum you watched.
+
+  - type: numeric
+    id: recoil
+    prompt: |
+      A pendulum hangs from a free cart, with $M=2$ kg, $m=1$ kg, $l=1.5$ m. The constant momentum is
+      $$p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi,$$
+      with $X$ the cart position and $\varphi$ the rod angle from the downward vertical. Everything starts at rest with the bob to the right. At the bottom, $\dot\varphi=-3$ rad/s. Find $\dot X$ there, in m/s.
+    answer: 1.5
+    tolerance: 0.01
+    wrong:
+      - { value: -1.5, feedback: 'The bob moves left at the bottom, so the cart must move right, the positive direction.' }
+      - { value: 2.25, feedback: 'The whole mass $M+m$ moves with $\dot X$, not only the cart.' }
+      - { value: 4.5, feedback: 'That is $ml|\dot\varphi|$, a momentum. Divide by $M+m$.' }
+    hint: What value does $p_X$ have at release?
+    explanation: |
+      At release $p_X=0$. At the bottom $\cos\varphi=1$:
+      $$0=3\dot X+(1)(1.5)(-3),$$
+      so $\dot X=1.5$ m/s.
+
+  - type: numeric
+    id: shift
+    prompt: |
+      Same cart and pendulum ($M=2$ kg, $m=1$ kg, $l=1.5$ m), with
+      $$p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi=0.$$
+      The cart starts at $X=0$ with the bob at rest at $\varphi=60^\circ$. Where is the cart, in metres, when the rod is first vertical?
+    answer: 0.433
+    tolerance: 0.005
+    wrong:
+      - { value: 1.299, feedback: '$ml\sin60^\circ$ still has to be divided by the total mass $M+m$.' }
+      - { value: 0, feedback: 'The momentum is zero, but the cart does move: it recoils under the bob.' }
+      - { value: -0.433, feedback: 'The bob travels left, so the cart goes right.' }
+    hint: |
+      $\dot\varphi\cos\varphi$ is the time derivative of something. So the whole of $p_X$ is.
+    explanation: |
+      $p_X$ is the rate of change of $(M+m)X+ml\sin\varphi$, so that stays at its starting value:
+      $$3X+1.5\sin\varphi=1.5\sin60^\circ.$$
+      At $\varphi=0$, $X=0.433$ m. In words, the centre of mass never moves sideways.
+
+  - type: build
+    id: pphi
+    title: An angle that is cyclic
+    prompt: |
+      A particle of mass $m$ moves in a plane, at distance $r$ from the origin and polar angle $\varphi$, in a potential $V(r)$ that depends on the distance only:
+      $$\begin{aligned}
+      L&=\tfrac12m\left(\dot r^2+r^2\dot\varphi^2\right)\\
+      &\quad-V(r).
+      \end{aligned}$$
+      Build the conserved momentum.
+    prefix: 'p_\varphi ='
+    tiles: ['m', 'r^2', 'r', '\dot\varphi', '\dot r']
+    answers:
+      - ['m', 'r^2', '\dot\varphi']
+      - ['r^2', 'm', '\dot\varphi']
+    wrong:
+      - answer: ['m', 'r', '\dot\varphi']
+        feedback: That is $m$ times the sideways speed. $L$ holds $r^2\dot\varphi^2$, and its derivative keeps $r^2$.
+      - answer: ['m', '\dot r']
+        feedback: That is $p_r$. It changes, because $r$ is not cyclic.
+    hint: Which coordinate is missing from $L$?
+    explanation: |
+      $\varphi$ is cyclic, so
+      $$p_\varphi=mr^2\dot\varphi=\text{constant}.$$
+      It is the angular momentum $L_z$ about the origin. Its units are kg m²/s, not those of a linear momentum.
+
+  - type: widget
+    id: ellipse
+    title: Fast near, slow far
+    widget: ang-mom-area
+    config:
+      mode: gravity
+      r0: 2
+      v: 1
+      k: 4
+      show: {p: true, force: true, timeSlider: true}
+      readouts: [t, r, speed, Lz]
+    body: |
+      A particle of 1 kg is pulled toward the origin by a force of size $4/r^2$. Play, then drag the time slider. Compare the readouts for distance, speed and $L_z$, which here equals $p_\varphi$.
+
+  - type: numeric
+    id: periapsis
+    prompt: |
+      A particle of 1 kg is pulled toward the origin by a central force, so $p_\varphi=mr^2\dot\varphi$ is constant. At $r=2$ m it moves at 1 m/s, at right angles to the line from the origin. Later it passes its nearest point, $r=2/3$ m, again at right angles to that line. Find its speed there, in m/s.
+    answer: 3
+    tolerance: 0.02
+    wrong:
+      - { value: 1, feedback: 'What is constant is $p_\varphi$, not the speed.' }
+      - { value: 9, feedback: 'At right angles $r\dot\varphi=v$, so $p_\varphi=mrv$, with one power of $r$.' }
+      - { value: 0.333, feedback: 'Smaller $r$ needs a larger speed to keep $rv$ the same.' }
+    hint: When the velocity is at right angles to the radius, $r\dot\varphi$ is the speed.
+    explanation: |
+      $$p_\varphi=mrv=1\times2\times1=2$$
+      At the nearest point $2=\tfrac23v$, so $v=3$ m/s. A cyclic coordinate does not move uniformly: $\dot\varphi$ is large when $r$ is small.
+
+  - type: widget
+    id: push
+    title: A push that misses the origin
+    widget: ang-mom-area
+    config:
+      mode: push
+      b: 0.8
+      v: 1
+      F: 1
+      ang: 90
+      show: {p: true, force: true, torque: true, lever: true, timeSlider: true, lplot: true}
+      readouts: [t, Lz, tau]
+    body: |
+      Now there is no central force. A 1 kg particle moves freely to the right, and between $t=1$ s and $t=2$ s a force of 1 N pushes it upward. The readouts give $L_z$ and the torque $\tau$ about the origin. Watch $L_z$.
+
+  - type: mcq
+    id: why-not
+    prompt: |
+      A particle is pushed by a constant force $F$ along $+y$. In polar coordinates $y=r\sin\varphi$, so during the push the potential is
+      $$V=-Fr\sin\varphi.$$
+      Why does $p_\varphi=mr^2\dot\varphi$ change?
+    options:
+      - text: '$\varphi$ appears in $L=T-V$, so it is not cyclic'
+        correct: true
+      - text: Because a force acts, and any force changes $p_\varphi$
+        feedback: A force pointing to the origin leaves $p_\varphi$ constant, as for an orbit.
+      - text: Because $T$ contains $\varphi$
+        feedback: $T=\tfrac12m(\dot r^2+r^2\dot\varphi^2)$ has $\dot\varphi$ and $r$, not $\varphi$ itself.
+    explanation: |
+      $$\dot p_\varphi=\frac{\partial L}{\partial\varphi}=Fr\cos\varphi=Fx$$
+      The right side is the torque of the push about the origin.
+
+  - type: numeric
+    id: kick
+    prompt: |
+      A particle moves so that $x=-2.5+t$ (metres, $t$ in seconds) while a force of 1 N along $+y$ acts from $t=1$ to $t=2$. Its angular momentum obeys $\dot p_\varphi=Fx$. By how much does $p_\varphi$ change, in kg m²/s?
+    answer: -1
+    tolerance: 0.01
+    wrong:
+      - { value: 1, feedback: '$x$ is negative during the push, so the torque is clockwise.' }
+      - { value: -1.5, feedback: 'That uses $x$ at $t=1$ for the whole push. $x$ moves from $-1.5$ to $-0.5$.' }
+    hint: Integrate the torque over the second of the push.
+    explanation: |
+      $$\Delta p_\varphi=\int_1^2(t-2.5)\,dt=-1$$
+
+  - type: mcq
+    id: magnetic
+    title: Momentum is more than mass times velocity
+    prompt: |
+      A charge $q$ of mass $m$ moves in a uniform magnetic field $B$ along $z$. With the vector potential $\mathbf A=(0,Bx,0)$,
+      $$L=\tfrac12mv^2+qBx\dot y,$$
+      where $v$ is the speed. Which quantity is constant?
+    options:
+      - text: '$m\dot y+qBx$'
+        correct: true
+      - text: '$m\dot y$'
+        feedback: |
+          The magnetic force turns the velocity, so $m\dot y$ changes. $y$ is cyclic, and its momentum is $\partial L/\partial\dot y$, with the field term included.
+      - text: '$m\dot x$'
+        feedback: $x$ appears in $L$, so $p_x=m\dot x$ is not conserved.
+    explanation: |
+      $$p_y=m\dot y+qA_y=m\dot y+qBx$$
+      The conserved momentum is the conjugate one. It differs from $m\dot y$ when the potential depends on velocity.
+
+  - type: mcq
+    id: coords-matter
+    title: The choice of coordinates matters
+    prompt: |
+      A particle of mass $m$ in a plane feels $V=\tfrac12k(x^2+y^2)$. Select **all** true statements.
+    multiple: true
+    options:
+      - text: In $(x,y)$ neither coordinate is cyclic
+        correct: true
+      - text: In polar coordinates $(r,\varphi)$ the angle $\varphi$ is cyclic
+        correct: true
+      - text: Since no cartesian coordinate is cyclic, nothing but the energy is conserved
+        feedback: |
+          $p_\varphi=m(x\dot y-y\dot x)$ is conserved whatever coordinates you use. Cartesians merely hide it.
+      - text: A cyclic coordinate keeps a constant velocity
+        feedback: |
+          It keeps a constant momentum. Here $\dot\varphi=p_\varphi/(mr^2)$ changes as $r$ changes.
+    explanation: |
+      $r^2=x^2+y^2$, so in polar coordinates $V=\tfrac12kr^2$ has no angle. Choose coordinates that make as many as possible cyclic.
+
+  - type: mcq
+    id: symmetry
+    title: Missing coordinate, hidden symmetry
+    prompt: |
+      If $q_j$ is cyclic, $L$ does not change when $q_j$ is shifted and everything else is kept. That is a **symmetry**. A shift of position is a translation, a shift of angle a rotation.
+
+      A particle moves above an infinite uniform flat plate in the $xy$ plane, with $V=V(z)$. Select **all** the conserved quantities.
+    multiple: true
+    options:
+      - text: '$p_x$'
+        correct: true
+      - text: '$p_y$'
+        correct: true
+      - text: 'The angular momentum $L_z$ about the $z$ axis'
+        correct: true
+      - text: '$p_z$'
+        feedback: Moving up changes $V(z)$, so $z$ is not cyclic.
+      - text: 'The angular momentum $L_x$ about the $x$ axis'
+        feedback: A turn about $x$ tilts the height $z$, which changes $V$.
+    explanation: |
+      Sliding along $x$ or $y$, or turning about $z$, leaves the plate and $T$ as they were. The first two show up as cyclic cartesians, the third as a cyclic angle in cylindrical coordinates.
+
+  - type: order
+    id: two-particles
+    title: A symmetry with no cyclic coordinate
+    prompt: |
+      Two particles on a line have
+      $$\begin{aligned}
+      L&=\tfrac12m_1\dot x_1^2+\tfrac12m_2\dot x_2^2\\
+      &\quad-V(x_1-x_2).
+      \end{aligned}$$
+      Neither $x_1$ nor $x_2$ is cyclic. Order the proof that $p_1+p_2$ is constant.
+    steps:
+      - 'Shift both particles by the same small $\epsilon$. The velocities and $x_1-x_2$ do not change, so $\delta L=0$.'
+      - 'By the chain rule, $\delta L=\epsilon\,(\partial L/\partial x_1+\partial L/\partial x_2)$, so that sum vanishes.'
+      - 'Lagrange''s equations turn each $\partial L/\partial x_i$ into $\dot p_i$.'
+      - 'Hence $\frac{d}{dt}(p_1+p_2)=0$.'
+    hint: Start from what the shift does to $L$.
+    explanation: |
+      The symmetry moves two coordinates at once. Taking the centre of mass as a coordinate would make it cyclic, but the argument needs no change of variables.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** energy is conserved too, and no coordinate has to be missing for it. What must be missing is the time.
