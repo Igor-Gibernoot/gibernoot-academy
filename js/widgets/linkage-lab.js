@@ -21,11 +21,12 @@
 //   qsliders, dqsliders: coordinate names (default all);  qdsliders: names (default none)
 //   sliders: parameter keys (omega, m, m1, m2, M, l, a, A, Omega, alpha, g, c, dt, damping);  ranges: {key: [lo, hi]}
 //   toggles: reader switches among cartesian, transform, equations, dof, applied, constraint, virtual, real, work, dalembert,
-//            motion, lambda, energy, momentum (the last four are plots and need dynamics)
+//            energyFunction (readout of h), motion, lambda, energy, momentum (the last four are plots and need dynamics)
 //   dynamics: true  integrate the motion; q, qdot are then the initial conditions (q sliders set them)
 //   duration: seconds simulated (default 6; accelerating support 2); the run stops earlier if a body reaches an end
 //   damping: b (1/s), a drag -b m v relative to the support or hoop (ignored with a free cart or wedge)
-//   lambdaSeries: constraint keys (rod1, rod2, string, wire, incline, rail, hoop, plane); energyTerms: T, V, E
+//   lambdaSeries: constraint keys (rod1, rod2, string, wire, incline, rail, hoop, plane); energyTerms: T, V, E, h (default T, V, E)
+//   h = sum_j qdot_j dL/dqdot_j - L is the energy function; show.hTotal: T + V beside it in the h readout
 //   momentumTerms: bodies, total (horizontal momentum; not for atwood)
 //   presets: [{label, ...config overrides}];  labels: {...};  view: {x, y, w, h}
 //   show: see SHOW below (every drawn element)
@@ -183,11 +184,13 @@ export function solveState(m, q, qd, t) {
 // The signed size of constraint force k: tension positive when pulling, a normal positive along the gradient.
 export const forceValue = (m, sol, k) => (m.constraints[k].sign ?? 1) * sol.lambda[k] * Math.max(...sol.grad[k].map(g => Math.hypot(...g)));
 
-// Kinetic and potential energy (zero at the lab origin) and the horizontal momentum of each body.
+// Kinetic and potential energy (zero at the lab origin), the energy function h = sum_j qdot_j dL/dqdot_j - L and the
+// horizontal momentum of each body. With v = sum_j (dr/dq_j) qdot_j + dr/dt and L = T - V, h = T + V - sum m v . dr/dt.
 export function mechanics(m, sol) {
   const T = sol.v.reduce((z, v, i) => z + 0.5 * m.bodies[i].m * v.reduce((w, x) => w + x * x, 0), 0);
   const V = -dot(m.weight, sol.r);
-  return { T, V, E: T + V, px: m.dim === 1 ? [] : sol.v.map((v, i) => m.bodies[i].m * v[0]) };
+  const drive = sol.v.reduce((z, v, i) => z + m.bodies[i].m * v.reduce((w, x, j) => w + x * sol.rt[i][j], 0), 0);
+  return { T, V, E: T + V, h: T + V - drive, px: m.dim === 1 ? [] : sol.v.map((v, i) => m.bodies[i].m * v[0]) };
 }
 
 // The run ends when a body reaches the end of its wire, string, incline or track.
@@ -243,8 +246,8 @@ const SHOW = { figure: true, grid: false, ground: true, support: true, rail: tru
   bodyLabels: true, angles: true, applied: false, constraint: false, forceLabels: true, virtual: false, real: false, ghost: true, dispLabels: true,
   cartesian: false, transform: false, equations: false, dof: false, work: false, dalembert: false, qsliders: true, qdsliders: true, dqsliders: true,
   sliders: true, play: true, clock: true, reset: true, presets: true, toggles: true, readouts: true,
-  motion: false, lambda: false, energy: false, momentum: false, scrub: true, chart: true, legend: true, values: true, cursor: true, axisValues: true };
-const LAYERS = ['cartesian', 'transform', 'equations', 'dof', 'applied', 'constraint', 'virtual', 'real', 'work', 'dalembert', 'motion', 'lambda', 'energy', 'momentum'];
+  energyFunction: false, hTotal: true, motion: false, lambda: false, energy: false, momentum: false, scrub: true, chart: true, legend: true, values: true, cursor: true, axisValues: true };
+const LAYERS = ['cartesian', 'transform', 'equations', 'dof', 'applied', 'constraint', 'virtual', 'real', 'work', 'dalembert', 'energyFunction', 'motion', 'lambda', 'energy', 'momentum'];
 const LINE = ['var(--vec)', 'var(--covec)', 'var(--basis)', 'var(--good)', 'var(--gold)'];
 const DEF_Q = { X: 0, phi: 35, phi1: 40, phi2: -20, x: null, s: 0.8, theta: 55 };
 const RANGE = { X: [-1, 1], phi: [-150, 150], phi1: [-150, 150], phi2: [-170, 170], s: [0, 2.2], theta: [-170, 170] };
@@ -262,7 +265,8 @@ const LABELS = { play: 'Play', pause: 'Pause', reset: 'Reset', aria: 'A constrai
   dr: 'δr', Dr: 'dr', cartesian: 'Cartesian', transform: 'r(q, t)', equations: 'Constraints', dof: 'Count', applied: 'Gravity', constraint: 'Constraint forces',
   virtual: 'Virtual δr', real: 'Real dr', work: 'Work', dalembert: "d'Alembert", workVirtual: 'Virtual work $\\delta W$', workReal: 'Real work $dW$',
   motion: 'q(t) plot', lambda: 'Force plot', energy: 'Energy plot', momentum: 'Momentum plot', scrub: 't (s)', angleTitle: 'Angles (°)', lengthTitle: 'Positions (m)',
-  lambdaTitle: 'Constraint forces (N)', energyTitle: 'Energy (J)', momentumTitle: 'Horizontal momentum (kg m/s)', ke: 'kinetic', pe: 'potential', te: 'total', total: 'total',
+  lambdaTitle: 'Constraint forces (N)', energyTitle: 'Energy (J)', momentumTitle: 'Horizontal momentum (kg m/s)', ke: 'kinetic', pe: 'potential', te: 'total', hf: 'energy function h', total: 'total',
+  energyFunction: 'Energy function h', hName: 'energy function $h$', eName: 'total energy $T+V$',
   gravity: 'gravity', sum: 'sum', inertial: 'minus $m\\mathbf{a}$', on: 'on', movingNote: 'depends on $t$', fixedNote: 'no $t$ in it' };
 const num = v => (Math.abs(v) < 5e-4 ? '0' : v.toFixed(3));
 
@@ -503,7 +507,7 @@ export function linkageLab(el, cfg) {
       });
     }
     if (clock) clock.textContent = `t = ${st.t.toFixed(2)} s`;
-    if (show.readouts) paintReadouts(sol, disp);
+    if (show.readouts) paintReadouts(sol, disp, now);
     if (scrub) { scrub.input.max = traj ? traj.end : 0; scrub.input.value = tau; scrub.out.textContent = tau.toFixed(2); }
     paintCharts(traj, now);
   }
@@ -517,7 +521,7 @@ export function linkageLab(el, cfg) {
       if (series.length) list.push({ title, series });
     }
     if (layer.lambda) list.push({ title: Lb.lambdaTitle, series: m.constraints.map((z, k) => ({ key: z.key, name: val(z), at: x => x.F[k] })).filter(z => !c.lambdaSeries || c.lambdaSeries.includes(z.key)) });
-    if (layer.energy) list.push({ title: Lb.energyTitle, series: [['T', Lb.ke], ['V', Lb.pe], ['E', Lb.te]].filter(([k]) => !c.energyTerms || c.energyTerms.includes(k)).map(([k, name]) => ({ name, at: x => x[k] })) });
+    if (layer.energy) list.push({ title: Lb.energyTitle, series: [['T', Lb.ke], ['V', Lb.pe], ['E', Lb.te], ['h', Lb.hf]].filter(([k]) => (c.energyTerms ? c.energyTerms.includes(k) : k !== 'h')).map(([k, name]) => ({ name, dash: k === 'h', at: x => x[k] })) });
     if (layer.momentum && m.dim > 1) {
       const want = c.momentumTerms ?? ['bodies', 'total'];
       list.push({ title: Lb.momentumTitle, series: [
@@ -566,8 +570,14 @@ export function linkageLab(el, cfg) {
 
   const row = (html, extra = '') => h('div', { class: 'wide', style: extra }, mdInline(html));
   const head = str => row(`**${str}**`, 'margin-top:6px');
-  function paintReadouts(sol, disp) {
+  function paintReadouts(sol, disp, now) {
     const { m } = st, rows = [];
+    if (layer.energyFunction) {
+      const v = now ?? mechanics(m, sol);
+      const line = (name, x) => row(`${name}: **${num(x)} J**`, 'font-variant-numeric:tabular-nums');
+      rows.push(line(Lb.hName, v.h));
+      if (show.hTotal) rows.push(line(Lb.eName, v.E));
+    }
     if (layer.transform) rows.push(head(Lb.transform), ...m.transform.map(x => h('div', {}, mdInline(`$${x}$`))));
     if (layer.cartesian) {
       rows.push(...sol.r.map((v, i) => row(`${m.bodies[i].name}: ` + v.map((x, j) => `$${m.bodies[i].sym[j]}=${fmt(x)}$`).join(', ') + ' m')));

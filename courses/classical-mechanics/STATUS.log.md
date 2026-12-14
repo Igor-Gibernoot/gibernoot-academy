@@ -1,5 +1,9 @@
 # Status log
 
+- 2026-12-14: extended widget `linkage-lab` with the energy function h (Lemos 2.147, checked on the render): `h` in
+  `energyTerms` (dashed), layer `energyFunction`, `show.hTotal`, presets for `ch09-energy-function`.
+  Conventions fixed here: energy function $h=\sum_j\dot q_j\,\partial L/\partial\dot q_j-L$; $E=T+V$.
+
 - 2026-12-14: built `ch09-cyclic` (22 cards: pendulum on a free cart, central force, off-centre push, magnetic field,
   translation proof; widgets linkage-lab and ang-mom-area; image overhead-crane). Conventions fixed here: cart position X,
   p_X = (M+m)Xdot + m l phidot cos phi; p_phi = m r^2 phidot = L_z; "cyclic" or "ignorable" coordinate; symmetry = L unchanged under a shift.

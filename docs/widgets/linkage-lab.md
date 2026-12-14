@@ -24,7 +24,7 @@ Real dr is zero when `qdot` is zero and nothing else moves: give a `qdot` when t
 **`show`** (all booleans). On by default: `figure, ground, support, rail, links, pulley, wedge, spinAxis, bodies,
 bodyLabels, angles, forceLabels, ghost, dispLabels, qsliders, qdsliders, dqsliders, sliders, play, clock, reset,
 presets, toggles, readouts`. Off by default (layers): `grid, applied, constraint, virtual, real, cartesian,
-transform, equations, dof, work, dalembert`. `toggles: [..layer names]` gives the reader switches for them.
+transform, equations, dof, work, dalembert, energyFunction`. `toggles: [..layer names]` gives the reader switches for them.
 `labels` renames every word.
 
 **Physics.** Constraint forces are lambda times the gradient of each constraint, solved from Newton's laws at the state
@@ -42,9 +42,15 @@ tension or normal means a string would go slack or a block would lift.
 
 Plots are layers (use in `toggles` or `show`): `motion` (q against t, angles and lengths apart), `lambda` (constraint
 forces: tension positive when pulling; `lambdaSeries: [rod1, rod2, string, wire, incline, rail, hoop, plane]`),
-`energy` (`energyTerms: [T, V, E]`, potential zero at the origin), `momentum` (horizontal; `momentumTerms: [bodies,
+`energy` (`energyTerms: [T, V, E, h]`, default without `h`, drawn dashed; potential zero at the origin), `momentum` (horizontal; `momentumTerms: [bodies,
 total]`; nothing for `atwood`). Parts: `show.chart` (false leaves only the numbers), `legend`, `values`, `cursor`,
 `axisValues`, `scrub` (all on by default).
+
+**Energy function.** $h=\sum_j\dot q_j\,\partial L/\partial\dot q_j-L$ with $L=T-V$ (Lemos 2.147), computed as
+$T+V-\sum m\,\mathbf v\cdot\partial\mathbf r/\partial t$. List `h` in `energyTerms` for the plot; the layer `energyFunction`
+(toggle or `show`, no dynamics needed) prints $h$ and, unless `show.hTotal: false`, $T+V$. $h=E$ when $\mathbf r(q)$
+has no $t$ (fixed support, free cart or wedge). $h$ is constant when $L$ has no explicit $t$ and there is no damping:
+spinning hoop, support moving at constant velocity (`accelerating` with `a: 0`). Rename with `hf`, `hName`, `eName`.
 
 Checked by script: energy drift below $10^{-5}$ J on the fixed-support systems at moderate amplitude
 ($7\cdot10^{-4}$ J for a whirling double pendulum); pendulum from 35° has bottom tension
@@ -154,5 +160,36 @@ show: {momentum: true, motion: true}
 presets:
   - {label: Pendulum on a cart, support: cart}
   - {label: Accelerating support, support: accelerating}
+  - {label: Shaken support, support: oscillating, Omega: 3, A: 0.15}
+```
+
+`ch09-energy-function`, spinning hoop ($h$ constant, $T+V$ not):
+```smoke
+system: hoop
+dynamics: true
+duration: 8
+energyTerms: [E, h]
+sliders: [omega, damping]
+ranges: {damping: [0, 2]}
+toggles: [energy, energyFunction, motion, constraint]
+show: {energy: true, energyFunction: true}
+presets:
+  - {label: Spinning hoop, omega: 3.5}
+  - {label: Hoop at rest, omega: 0}
+  - {label: With drag, omega: 3.5, damping: 0.5}
+```
+
+`ch09-energy-function`, supports ($h=E$; $h$ constant but $h\ne E$; both vary):
+```smoke
+system: pendulum
+dynamics: true
+duration: 4
+energyTerms: [E, h]
+toggles: [energy, energyFunction, motion, constraint]
+show: {energy: true, energyFunction: true}
+presets:
+  - {label: Fixed support, support: fixed}
+  - {label: Steady support, support: accelerating, a: 0, v0: 1, duration: 2}
+  - {label: Accelerating support, support: accelerating, duration: 2}
   - {label: Shaken support, support: oscillating, Omega: 3, A: 0.15}
 ```

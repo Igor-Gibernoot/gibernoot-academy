@@ -108,6 +108,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 ## Chapter 9
 - Cyclic (= ignorable) coordinate; $p_j=\partial L/\partial\dot q_j$; **symmetry** = $L$ unchanged under a shift. Coordinates must be independent (hoop-on-a-slope counterexample).
 - Cart pendulum: $X$, $M$, bob $m$, rod $l$, $\varphi$; $p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi$ (2, 1, 1.5: released at $60^\circ$, $X=0.433$ m at bottom). Central: $p_\varphi=mr^2\dot\varphi=L_z$.
+- Energy function (Jacobi integral) $h=\sum_j\dot q_j\,\partial L/\partial\dot q_j-L$, $dh/dt=-\partial L/\partial t$ without drag; total energy $E=T+V$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

@@ -13,7 +13,8 @@
 - **Widget `energy-diagram` extended (2026-12-14):** `type: hoop` with `w` slider and equilibria-against-`w` plot (presets `hoop-*` in its doc, for `ch08-spinning-hoop`).
 - **Level 8 built and light-audited (2026-12-14):** hamilton-principle, generalized, dalembert, spinning-hoop, multipliers, velocity-potential, traps, intuition, map, challenge parts 1 and 2.
 - **Level 9 started:** `ch09-cyclic` built (22 cards, `ch09/cyclic.yaml`).
-- **Next unit:** widget extension: `linkage-lab` h readout (energy function), then `ch09-energy-function`.
+- **Widget `linkage-lab` extended (2026-12-14):** energy function h (`energyTerms` `h`, layer `energyFunction`); `ch09-energy-function` presets in its doc.
+- **Next unit:** widget extension for least action (`least-action-path`), then `ch09-energy-function`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
