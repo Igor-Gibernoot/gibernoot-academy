@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: ch08-traps built
+`ch08/traps.yaml` (Lagrangian Traps), 16 cards, no widget; validate and shots clean. Conventions fixed here: none new.
+
 - 2026-12-14: built `ch08-velocity-potential` (concept, 22 cards: `charge-field` circle and drift, generalized potential from Goldstein 1.5, Lagrangian check as in Taylor 7.9, energy, momentum, gauge freedom, crossed fields; images of an electron circle and Lorentz). Rayleigh dissipation function (also Goldstein 1.5) left out. Conventions fixed here: scalar potential $\phi$ (polar angle stays $\varphi$), vector potential $\mathbf A$, charge $q$ without index, generalized potential $U=q\phi-q\mathbf A\cdot\mathbf v$ ($V$ stays the ordinary one), $\mathbf p=m\mathbf v+q\mathbf A$, gauge function $\chi(\mathbf r)$.
 
 - 2026-12-14: built `ch08-multipliers` (concept, 23 cards: `track-ride` hump hook, modified Lagrange equations from Taylor's and Goldstein's roads, `linkage-lab` pendulum and Atwood, rolling hoop and the sign of lambda, hump push; image airtime hill). Corrected the Chapter 7 note on Goldstein's hoop sign. Conventions fixed here: constraints $f_a(q,t)=0$, $a=1..k$, one $\lambda_a(t)$ each; constraint force $Q^{\rm cstr}_j=\sum_a\lambda_a\,\partial f_a/\partial q_j$ ($Q_j$ alone stays the applied one); tension written $\mathcal T=-\lambda$, hump push $N=\lambda$.

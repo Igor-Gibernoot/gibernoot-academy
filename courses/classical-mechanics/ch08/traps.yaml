@@ -1,0 +1,272 @@
+id: ch08-traps
+title: Lagrangian Traps
+kind: traps
+cards:
+  - type: text
+    id: hook
+    title: Fast questions about Lagrangians
+    body: |
+      A system is described by **generalized coordinates** $q_j$, any independent numbers that fix every position. Its **Lagrangian** is kinetic minus potential energy, and each coordinate obeys
+      $$L=T-V$$
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}$$
+      A dot means a time derivative. The recipe is short, which makes it easy to apply wrongly.
+
+      Answer quickly, then read the feedback. A wrong choice says why the belief tempts and where it breaks.
+
+  - type: numeric
+    id: l-value
+    prompt: |
+      A $2\ \mathrm{kg}$ ball is $5\ \mathrm m$ above the floor and moves upward at $3\ \mathrm{m/s}$. Take $g=10\ \mathrm{m/s^2}$ and zero potential energy at the floor. What is its Lagrangian $L$ at this instant, in joules?
+    answer: -91
+    tolerance: 0.001
+    wrong:
+      - { value: 109, feedback: 'That is the total energy $T+V$. The Lagrangian takes the difference $T-V$.' }
+      - { value: 91, feedback: 'The order is kinetic minus potential, $T-V$. Here the potential part is the larger one, so $L$ is negative.' }
+    hint: |
+      Find $T$ and $V$ separately.
+    explanation: |
+      $T=\tfrac12\cdot2\cdot3^2=9\ \mathrm J$ and $V=2\cdot10\cdot5=100\ \mathrm J$, so $L=9-100=-91\ \mathrm J$. A Lagrangian may be negative, and it is not the energy.
+
+  - type: mcq
+    id: l-constant
+    prompt: |
+      A pendulum swings with no friction and a fixed pivot, so $L=T-V$, with $T$ the kinetic and $V$ the gravitational potential energy. What happens to $L$ during the swing?
+    options:
+      - text: It rises and falls
+        correct: true
+      - text: It stays constant, because energy is conserved
+        feedback: |
+          The constant quantity is the sum $T+V$. In the difference $T-V$, one term grows exactly when the other shrinks, so the two changes add up.
+      - text: It stays at its smallest possible value
+        feedback: |
+          Hamilton's principle is about the **action**, the integral $\int L\,dt$ over the whole path. It says nothing about $L$ being small or fixed at each instant.
+    explanation: |
+      With $E=T+V$ constant,
+      $$L=E-2V$$
+      so $L$ is largest at the bottom of the swing and smallest at the turning points.
+
+  - type: mcq
+    id: competitors
+    prompt: |
+      Hamilton's principle says the real path makes the action $S=\int_{t_1}^{t_2}L\,dt$ stationary. For a thrown ball, which paths $y(t)$ is the real one compared with?
+    options:
+      - text: Smooth paths with the same positions at $t_1$ and at $t_2$
+        correct: true
+      - text: Only paths that keep the energy $T+V$ constant
+        feedback: |
+          Energy conservation is a consequence of the motion, not a condition on the trial paths. Most nearby paths do not conserve energy, and they still compete.
+      - text: Only paths that obey Newton's law
+        feedback: |
+          Then nothing would be left to compare, since the start and end positions already pick the real throw. The principle must test paths that break Newton's law.
+      - text: Paths with the same start position and start velocity
+        feedback: |
+          That is the data for solving Newton's equation forward in time. The variational problem fixes the **positions at both ends** and leaves the velocities free.
+    explanation: |
+      A trial path is $y(t)+\eta(t)$, where the wiggle $\eta$ is any smooth function with $\eta(t_1)=\eta(t_2)=0$.
+
+  - type: numeric
+    id: pulled-string
+    prompt: |
+      A puck on a frictionless table circles a hole at radius $r=2\ \mathrm m$ with $\dot\varphi=3\ \mathrm{rad/s}$, where $\varphi$ is its angle around the hole. The string through the hole is pulled until $r=1\ \mathrm m$. Its Lagrangian,
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2),$$
+      does not contain $\varphi$. What is $\dot\varphi$ now, in rad/s?
+    answer: 12
+    tolerance: 0.001
+    wrong:
+      - { value: 3, feedback: 'A missing $\varphi$ does not make $\dot\varphi$ constant. What stays constant is $\partial L/\partial\dot\varphi$, and that contains $r^2$.' }
+      - { value: 6, feedback: 'That keeps the speed $r\dot\varphi$ fixed. The pull does work, and the conserved quantity is $mr^2\dot\varphi$.' }
+    hint: |
+      Write the Lagrange equation of $\varphi$.
+    explanation: |
+      $$\frac{d}{dt}\big(mr^2\dot\varphi\big)=0$$
+      So $r^2\dot\varphi$ keeps its value $2^2\cdot3=12$, and at $r=1$ this gives $\dot\varphi=12$.
+
+  - type: numeric
+    id: bead-eom
+    prompt: |
+      A bead slides without friction on the wire $y=cx^2$ ($y$ up), with $c=0.5\ \mathrm{m^{-1}}$, $m=1\ \mathrm{kg}$ and $g=10\ \mathrm{m/s^2}$. In SI units,
+      $$L=\tfrac12(1+x^2)\dot x^2-5x^2$$
+      It passes $x=1$ with $\dot x=2$. What is $\ddot x$ there, in m/s²?
+    answer: -7
+    tolerance: 0.001
+    wrong:
+      - { value: -5, feedback: 'That is $(1+x^2)\ddot x=-10x$. The factor $1+x^2$ depends on $x$, so both the total time derivative and $\partial L/\partial x$ produce a term in $\dot x^2$.' }
+      - { value: -9, feedback: 'You differentiated $(1+x^2)\dot x$ in time but dropped the kinetic part of $\partial L/\partial x$, which is $x\dot x^2$.' }
+      - { value: -3, feedback: 'You kept $x\dot x^2$ from $\partial L/\partial x$ but not the term from $d/dt$ acting on $1+x^2$, which is $2x\dot x^2$.' }
+    hint: |
+      $\partial L/\partial\dot x=(1+x^2)\dot x$ changes in time for two reasons.
+    explanation: |
+      The two sides are
+      $$\frac{d}{dt}\big[(1+x^2)\dot x\big]=(1+x^2)\ddot x+2x\dot x^2$$
+      $$\frac{\partial L}{\partial x}=x\dot x^2-10x$$
+      Setting them equal gives $(1+x^2)\ddot x+x\dot x^2=-10x$, so $2\ddot x=-14$.
+
+  - type: mcq
+    id: add-velocity
+    multiple: true
+    prompt: |
+      A student replaces $L=\tfrac12m\dot y^2-mgy$ by $L'=L+5\dot y$, where $y$ is height. Select **all** the true statements.
+    options:
+      - text: The equation of motion is the same
+        correct: true
+      - text: The momentum $\partial L'/\partial\dot y$ differs from $\partial L/\partial\dot y$
+        correct: true
+      - text: The equation of motion gains a constant force
+        feedback: |
+          The new term adds the constant $5$ to $\partial L/\partial\dot y$, and the time derivative of a constant is zero. It adds nothing to $\partial L/\partial y$.
+      - text: $L'$ is wrong, because it is not $T-V$
+        feedback: |
+          $L=T-V$ is a recipe that gives a correct Lagrangian, not the only one. Any function that gives the right equations serves.
+    explanation: |
+      $$\frac{d}{dt}(m\dot y+5)=m\ddot y$$
+      The added term is the time derivative of $5y$. Its integral $5\,[y(t_2)-y(t_1)]$ is fixed by the ends, so it cannot change which path is stationary.
+
+  - type: numeric
+    id: spinning-rod
+    prompt: |
+      A motor turns a straight horizontal rod about a vertical axis through one end, at $\omega=3\ \mathrm{rad/s}$. A bead slides on it without friction. It is at distance $r=2\ \mathrm m$ from the axis with $\dot r=0$. What is $\ddot r$, in m/s²?
+    answer: 18
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'That follows from $T=\tfrac12m\dot r^2$, which counts only the sliding. The rod also carries the bead sideways at speed $\omega r$, and that belongs in $T$.' }
+      - { value: -18, feedback: '$-\omega^2r$ is the radial acceleration of a bead held at fixed $r$. This rod cannot push along its own length, so the bead is not held and moves outward.' }
+    hint: |
+      Write the full speed of the bead in an inertial frame, with $\varphi=\omega t$.
+    explanation: |
+      $$L=\tfrac12m\big(\dot r^2+\omega^2r^2\big)$$
+      gives $\ddot r=\omega^2r=18\ \mathrm{m/s^2}$. The motor fixes $\varphi=\omega t$, so $r$ is the one generalized coordinate.
+
+  - type: mcq
+    id: rolling-slope
+    prompt: |
+      A hoop of radius $R$ rolls straight down an incline without slipping. With $x$ the distance travelled and $\theta$ the angle it has turned, the rolling condition is $\dot x=R\dot\theta$. Is this constraint holonomic, that is, expressible as an equation between coordinates and time?
+    options:
+      - text: Yes, it integrates to $x-R\theta=\text{constant}$
+        correct: true
+      - text: No, any condition on velocities is non-holonomic
+        feedback: |
+          Writing it with velocities proves nothing. What counts is whether it can be integrated into an equation between positions, and this one can. A ball rolling on a table in two dimensions is the case that cannot.
+      - text: No, because friction is needed to enforce it
+        feedback: |
+          How the constraint is enforced does not decide its type. The type depends on the equation the motion must obey.
+    explanation: |
+      One coordinate is enough: $x$ fixes $\theta$, once the start is chosen.
+
+  - type: numeric
+    id: ang-momentum
+    prompt: |
+      A particle of mass $2\ \mathrm{kg}$ moves in a plane, with distance $r$ from the origin, angle $\varphi$ and
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r)$$
+      At one instant $r=3\ \mathrm m$ and $\dot\varphi=4\ \mathrm{rad/s}$. What is the generalized momentum $p_\varphi$ conjugate to $\varphi$, in SI units?
+    answer: 72
+    tolerance: 0.001
+    wrong:
+      - { value: 24, feedback: 'That is $mr\dot\varphi$, mass times speed. A generalized momentum is $\partial L/\partial\dot\varphi$, which here carries $r^2$.' }
+      - { value: 8, feedback: '$p_j$ is not mass times $\dot q_j$ in general. Differentiate $L$ with respect to $\dot\varphi$.' }
+      - { value: 144, feedback: 'That is the kinetic energy of the turning motion, $\tfrac12mr^2\dot\varphi^2$. Take the derivative in $\dot\varphi$.' }
+    hint: |
+      $p_\varphi=\partial L/\partial\dot\varphi$.
+    explanation: |
+      $$p_\varphi=mr^2\dot\varphi=72\ \mathrm{kg\,m^2/s}$$
+      It is an angular momentum. Its units are not those of mass times velocity.
+
+  - type: numeric
+    id: collinear
+    prompt: |
+      Three particles move in space, fixed at three points of one straight rigid rod. How many degrees of freedom does this body have?
+    answer: 5
+    tolerance: 0.001
+    wrong:
+      - { value: 6, feedback: 'That is the count for a rigid triangle. For three points on a line, turning the body about that line moves no particle, so it is not a coordinate.' }
+      - { value: 7, feedback: 'The two neighbouring distances are not the whole constraint. The particles must also stay on one line.' }
+      - { value: 3, feedback: 'Three numbers place one point of the rod. Its direction still has to be given.' }
+    hint: |
+      Which numbers fix all three positions: a point of the rod, and what else?
+    explanation: |
+      Three numbers place one particle and two angles give the direction of the rod, so $n=5$. Counting $9$ minus constraints needs **independent** equations. Here there are four: two neighbouring distances, and two equations that keep the third particle on their line.
+
+  - type: numeric
+    id: rescaled-lambda
+    prompt: |
+      A pendulum's rod has $l=2\ \mathrm m$, and $r$ is the bob's distance from the pivot. At one instant, the constraint written as $f=r-l=0$ has multiplier $\lambda=-20\ \mathrm N$, with constraint force $\lambda\,\partial f/\partial r$ along $r$. A student writes the same constraint as $g=r^2-l^2=0$. What multiplier $\mu$ does she find at that instant (in N/m)?
+    answer: -5
+    tolerance: 0.001
+    wrong:
+      - { value: -20, feedback: 'The multiplier is not the force. The force is $\mu\,\partial g/\partial r$, and $\partial g/\partial r$ is not $1$.' }
+      - { value: -10, feedback: '$\partial g/\partial r=2r$, and $r=2$ on the constraint, so the factor is $4$.' }
+      - { value: -80, feedback: 'The factor goes the other way. A steeper constraint function needs a smaller multiplier to give the same force.' }
+    hint: |
+      The force on the bob cannot depend on how the constraint is written.
+    explanation: |
+      $$\mu\,\frac{\partial g}{\partial r}=\mu\cdot2l=-20$$
+      so $\mu=-5\ \mathrm{N/m}$. The force is physical; the value of a multiplier depends on the chosen $f$.
+
+  - type: mcq
+    id: q-units
+    prompt: |
+      A rigid body turns about a fixed axle, with the angle $\varphi$ as its coordinate. The generalized force $Q_\varphi$ is defined so that the applied work in a small virtual turn is $Q_\varphi\,\delta\varphi$. What is $Q_\varphi$?
+    options:
+      - text: A torque about the axle, in $\mathrm{N\,m}$
+        correct: true
+      - text: The total applied force on the body, in $\mathrm N$
+        feedback: |
+          "Generalized force" tempts one to read newtons. The product $Q_\varphi\,\delta\varphi$ must be an energy, and a force far from the axle does more work per radian than one close to it.
+      - text: The applied work done in one turn, in $\mathrm J$
+        feedback: |
+          $Q_\varphi$ is the work **per unit angle** at this configuration. It can change as the body turns.
+    explanation: |
+      $Q_j$ has the units of energy divided by the units of $q_j$. For a length it is a force, for an angle a torque.
+
+  - type: numeric
+    id: magnetic
+    prompt: |
+      A charge $q=2\ \mathrm C$ of mass $1\ \mathrm{kg}$ moves in the plane in a uniform magnetic field $B=3\ \mathrm T$ along $z$, where
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y$$
+      A magnetic field does no work, so a student drops the last term. Find the true $\ddot x$ when $\dot y=4\ \mathrm{m/s}$, in m/s².
+    answer: 24
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'That is what the dropped term gives. A force that does no work can still turn the velocity, so it must appear in the equations.' }
+      - { value: -24, feedback: 'Check the sign: $x$ appears in the last term, so it feeds $\partial L/\partial x=qB\dot y$, on the right side.' }
+    hint: |
+      The equation of $x$ needs $\partial L/\partial x$.
+    explanation: |
+      $$m\ddot x=qB\dot y=2\cdot3\cdot4=24$$
+      The term changes neither the speed nor the kinetic energy, yet it bends the path.
+
+  - type: numeric
+    id: substitute-early
+    prompt: |
+      A free particle of mass $1\ \mathrm{kg}$ moves in a plane with
+      $$L=\tfrac12(\dot r^2+r^2\dot\varphi^2)$$
+      Its angular momentum $\ell=r^2\dot\varphi=4$ (SI) is constant. A student puts $\dot\varphi=4/r^2$ into $L$ and then writes the equation of $r$. Do it correctly: what is $\ddot r$ at $r=2$, in m/s²?
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: -2, feedback: 'That is what the substitution into $L$ gives. It turns $+\ell^2/2r^2$ into a term whose derivative has the wrong sign. Substitute only **after** differentiating.' }
+      - { value: 0, feedback: 'The particle moves on a straight line, but its distance from the origin does not change at a constant rate.' }
+    hint: |
+      First write the equation of $r$ with $\dot\varphi$ still in it.
+    explanation: |
+      The equation of $r$ is $\ddot r=r\dot\varphi^2$, and then
+      $$\ddot r=\frac{\ell^2}{r^3}=\frac{16}{8}=2$$
+      $\partial L/\partial r$ is taken at fixed $\dot\varphi$. A constraint given in advance may be put into $L$; a result of the equations of motion may not.
+
+  - type: text
+    id: summary
+    title: What you now own
+    body: |
+      The facts that replace the tempting beliefs. Here $q_j$ are generalized coordinates, $T$ is kinetic and $V$ potential energy, and a dot is a time derivative.
+
+      - **The equations.** With $L=T-V$, each coordinate obeys
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}$$
+      $L$ is not the energy and need not be constant.
+      - **Momentum.** The quantity
+      $$p_j=\frac{\partial L}{\partial\dot q_j}$$
+      is conserved when $q_j$ is absent from $L$. It need not be mass times $\dot q_j$.
+      - **Order of steps.** Differentiate first, then use conservation laws.
+      - **Counting.** $N$ particles in space with $k$ independent holonomic constraints have $3N-k$ degrees of freedom.
+      - **Constraint forces.** With a constraint $f=0$ and multiplier $\lambda$, the physical force is
+      $$\lambda\,\frac{\partial f}{\partial q_j}$$
+
+      **Next:** quick recall of how to build a Lagrangian and read off its equations.
