@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built widget `linkage-lab` part 1 (six systems, four supports, constraint forces, virtual vs real displacement and work). `solveState` already returns lambda, accelerations and qddot for part 2 (RK4 and plots). Conventions fixed here: linkage-lab uses $\varphi$ for pendulum angles and $\theta$ on the hoop (from the bottom); constraint forces are $\lambda\nabla f$ with rod/string $f=$ length minus $l$, so tension $T=-\lambda$.
+
 - **2026-12-14, Level 7 light audit.** Level numbers removed from two forward references; straight-wire card in brachistochrone uses $\ell$ and its garbled explanation was rewritten. Validate and shots clean. Conventions fixed here: none.
 
 - 2026-12-14: built `ch07-challenge-2` (28 cards: Lagrange multiplier from first principles, isoperimetric arc, hanging chain). Conventions fixed here: multiplier enters with a plus sign, f + lambda w (as Taylor 7.10 L + lambda f); E_f names the E-L left side of f; dS_best/dl = -lambda; chain T = mu g (y + lambda).
