@@ -1,0 +1,434 @@
+id: ch08-dalembert
+title: 'Guided Proof: From d''Alembert to Lagrange'
+kind: guided
+proof: true
+own: |
+  Setting: $N$ particles, number $\alpha$ with mass $m_\alpha$ and position $\mathbf r_\alpha$. Holonomic constraints (equations between positions and time) leave $n$ independent coordinates $q_1,\dots,q_n$, so that $\mathbf r_\alpha=\mathbf r_\alpha(q,t)$; a dot is a rate of change in time $t$. The force on particle $\alpha$ splits into the applied force $\mathbf F_\alpha^{(a)}$ (such as gravity) and the force of constraint $\mathbf f_\alpha$ (such as the pull of a rod), and $\mathbf p_\alpha=m_\alpha\dot{\mathbf r}_\alpha$ is its momentum.
+  - **Virtual displacement.** A tiny imagined move $\delta\mathbf r_\alpha$ that respects the constraints with the time {{ held fixed }}:
+    {{ $$\delta\mathbf r_\alpha=\sum_{j=1}^n\frac{\partial\mathbf r_\alpha}{\partial q_j}\,\delta q_j$$ }}
+  - **Condition on the constraints.** The proof assumes that the constraint forces together do no virtual work, $\sum_\alpha\mathbf f_\alpha\cdot\delta\mathbf r_\alpha=0$. Sliding friction breaks this.
+  - **D'Alembert's principle.** Newton's law and that assumption give, with no constraint force left,
+    {{ $$\sum_\alpha\big(\mathbf F_\alpha^{(a)}-\dot{\mathbf p}_\alpha\big)\cdot\delta\mathbf r_\alpha=0$$ }}
+  - **Generalized force** along $q_j$:
+    {{ $$Q_j=\sum_\alpha\mathbf F_\alpha^{(a)}\cdot\frac{\partial\mathbf r_\alpha}{\partial q_j}$$ }}
+  - **Kinetic energy identity.** With $T=\sum_\alpha\tfrac12m_\alpha\dot{\mathbf r}_\alpha^2$, and since the $\delta q_j$ are independent, d'Alembert's principle becomes, for each $j$,
+    $$\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j$$
+  - **Lagrange's equations.** If the applied forces come from a potential energy $V(q,t)$, with no velocities in it, then $Q_j=-\partial V/\partial q_j$, and with $L=T-V$
+    {{ $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$$ }}
+
+cards:
+  - type: widget
+    id: hook
+    title: A force you never needed
+    widget: lever-balance
+    config:
+      length: 10
+      pivot: {x: 4, fixed: true}
+      loads:
+        - {x: 2, F: 30, fixed: true, fixedF: true, label: A}
+        - {x: 5.5, F: 20, fixedF: true, label: B}
+      show: {torques: false}
+      readouts: [verdict]
+    body: |
+      A light plank rests on a pivot. A $30\ \mathrm N$ weight A sits $2\ \mathrm m$ to the left. **Guess first:** how far to the right must the $20\ \mathrm N$ weight B go to keep the plank level? Then drag B and see.
+
+      The pivot pushes up on the plank too. Did you need to know how hard?
+
+  - type: mcq
+    id: tilt
+    prompt: |
+      A level plank has a $30\ \mathrm N$ weight $2\ \mathrm m$ left of its pivot and a $20\ \mathrm N$ weight $3\ \mathrm m$ right of it. **Imagine** tipping it by the tiny angle $0.01$ rad, left end down: the left weight drops $0.02\ \mathrm m$ and the right one rises $0.03\ \mathrm m$. Recall that the work of a force is force times displacement along the force. Select **all** the true statements.
+    multiple: true
+    options:
+      - text: The $30\ \mathrm N$ weight does $+0.6$ J of work
+        correct: true
+      - text: The $20\ \mathrm N$ weight does $-0.6$ J of work
+        correct: true
+      - text: The push of the pivot does no work
+        correct: true
+      - text: The push of the pivot does work, since it carries $50\ \mathrm N$
+        feedback: |
+          It is a large force, but the point where it acts does not move. No displacement means no work.
+    explanation: |
+      The two works add to zero, and the unknown force of the pivot never enters. A tiny imagined move, which the support allows, has tested the balance. This idea, pushed to systems in motion, will give Lagrange's equations with constraint forces left out.
+
+  - type: text
+    id: virtual
+    title: A move made with the clock stopped
+    body: |
+      Take particles numbered $\alpha=1,\dots,N$ at positions $\mathbf r_\alpha$. A **virtual displacement** $\delta\mathbf r_\alpha$ is an infinitesimal change of the positions that respects the constraints **as they are at one instant** $t$. Nothing actually moves: we compare two allowed arrangements at the same time.
+
+      It differs from the **real displacement** $d\mathbf r_\alpha$, which the motion makes during a time $dt$. The work of a force $\mathbf F_\alpha$ in a virtual displacement is the **virtual work**,
+      $$\delta W=\sum_\alpha\mathbf F_\alpha\cdot\delta\mathbf r_\alpha.$$
+
+  - type: widget
+    id: fixed-pendulum
+    title: Gravity and rod, one imagined move
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: fixed
+      qdot: {phi: 1.2}
+      toggles: [applied, constraint, virtual, real, work]
+      show: {applied: true, constraint: true, virtual: true, work: true}
+    body: |
+      A bob hangs on a rigid rod from a fixed pivot. $\delta\mathbf r$ is the virtual displacement, and the slider $\delta\varphi$ sets its size. Read the virtual work of gravity and of the rod's force $T$. Then switch on the real displacement $d\mathbf r$.
+
+  - type: mcq
+    id: why-zero
+    prompt: |
+      A pendulum's bob hangs on a rigid rod from a fixed pivot. Why does the force of the rod on the bob do no virtual work?
+    options:
+      - text: The force points along the rod, and every allowed displacement of the bob is perpendicular to the rod
+        correct: true
+      - text: The force of the rod is zero in an imagined move
+        feedback: |
+          The force is what it is at that instant, and it is usually not zero. The dot product vanishes because of the directions.
+      - text: A virtual displacement is so small that any force does no work in it
+        feedback: |
+          Gravity does virtual work in the same move. First-order work is small but not zero.
+      - text: The rod only balances gravity, so their works cancel
+        feedback: |
+          Gravity and the rod do not balance while the bob accelerates, and the rod's work vanishes by itself.
+    explanation: |
+      The bob stays on a circle of radius $l$, so $\delta\mathbf r$ is tangent to it, and the rod pulls along the radius.
+
+  - type: widget
+    id: moving-pendulum
+    title: Now drive the pivot
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: accelerating
+      qdot: {phi: 1.2}
+      toggles: [constraint, applied, virtual, real, work]
+      show: {constraint: true, virtual: true, real: true, work: true}
+      presets:
+        - {label: Moving support, support: accelerating}
+        - {label: Fixed support, support: fixed}
+    body: |
+      A motor now drags the pivot sideways. Dashed $d\mathbf r$ includes the motion of the support during $dt$, while $\delta\mathbf r$ is taken with the support frozen. Compare the rod's **virtual** work with its **real** work, then press **Fixed support**.
+
+  - type: numeric
+    id: lift
+    prompt: |
+      A $2\ \mathrm{kg}$ block rests on a horizontal platform that rises at a constant $0.5\ \mathrm{m/s}$; take $g=9.8\ \mathrm{m/s^2}$. The normal force of the platform on the block is a force of constraint. How much **real** work, in joules, does it do in $0.1$ s?
+    answer: 0.98
+    tolerance: 0.005
+    wrong:
+      - { value: 0, feedback: 'Zero is the **virtual** work: at a frozen instant the block can only slide along the platform. In the real motion it also rises.' }
+      - { value: 9.8, feedback: 'That is the work done in $1$ s. The time here is $0.1$ s.' }
+    hint: With no acceleration the normal force equals the weight. How far does the block rise?
+    explanation: |
+      The force is $19.6$ N and the block rises $0.05$ m, so $dW=0.98$ J. A virtual displacement is horizontal, along the platform, and gives $\delta W=0$. This is why the clock is stopped: a moving constraint can do real work and still no virtual work.
+
+  - type: mcq
+    id: which-forces
+    prompt: |
+      A **force of constraint** is one that keeps a constraint true. For which of these does the **total** virtual work of the constraint forces vanish? Select all.
+    multiple: true
+    options:
+      - text: The two forces of a rigid rod joining two particles that are free to move
+        correct: true
+      - text: The normal force of a smooth wire on a bead, even if the wire is moved by a motor
+        correct: true
+      - text: The friction at the contact of a wheel rolling without slipping on fixed ground
+        correct: true
+      - text: Sliding friction between a block and a table
+        feedback: |
+          It points against the sliding, and an allowed move along the table has a component along it. The work does not vanish.
+    explanation: |
+      Each end of the rod may have work, but the two cancel. The contact point of the rolling wheel is at rest at that instant. From here on we assume
+      $$\sum_\alpha\mathbf f_\alpha\cdot\delta\mathbf r_\alpha=0,$$
+      where $\mathbf f_\alpha$ is the force of constraint on particle $\alpha$. Systems with sliding friction are left out.
+
+  - type: build
+    id: principle
+    prompt: |
+      Split the force on particle $\alpha$ into the applied force $\mathbf F^{(a)}_\alpha$ and the constraint force $\mathbf f_\alpha$. Newton's law, with momentum $\mathbf p_\alpha=m_\alpha\dot{\mathbf r}_\alpha$, reads
+      $$\mathbf F^{(a)}_\alpha+\mathbf f_\alpha-\dot{\mathbf p}_\alpha=0.$$
+      Dot it with $\delta\mathbf r_\alpha$, sum over $\alpha$, and use $\sum_\alpha\mathbf f_\alpha\cdot\delta\mathbf r_\alpha=0$. What remains?
+    prefix: '\sum_\alpha'
+    suffix: '\cdot\delta\mathbf r_\alpha=0'
+    tiles: ['\big(\mathbf F^{(a)}_\alpha', '-', '\dot{\mathbf p}_\alpha\big)', '+', '\mathbf f_\alpha']
+    answers:
+      - ['\big(\mathbf F^{(a)}_\alpha', '-', '\dot{\mathbf p}_\alpha\big)']
+    wrong:
+      - { answer: ['\big(\mathbf F^{(a)}_\alpha', '+', '\dot{\mathbf p}_\alpha\big)'], feedback: 'The rate of change of momentum sits on the other side of Newton''s law, so it enters with a minus sign.' }
+    hint: The sum of the constraint terms is zero.
+    explanation: |
+      This is **d'Alembert's principle**. Read $-\dot{\mathbf p}_\alpha$ as one more force, and a moving system is tested for balance like the plank.
+    image:
+      src: img/dalembert.webp
+      alt: Painted portrait of d'Alembert seated, in a powdered wig
+      caption: D'Alembert developed the device of adding a reversed term, minus the rate of change of momentum, so that motion can be treated like equilibrium.
+      credit: Catherine Lusurier, Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Catherine_Lusurier_-_Jean_Le_Rond_d%27Alembert.jpg
+
+  - type: widget
+    id: check-principle
+    title: The principle in numbers
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: accelerating
+      qdot: {phi: 1.2}
+      toggles: [applied, constraint, virtual, dalembert]
+      show: {virtual: true, dalembert: true}
+    body: |
+      Here the pendulum's pivot is being driven sideways. The readout adds the virtual work of gravity to that of $-m\mathbf a$, where $\mathbf a$ is the bob's acceleration seen from the ground. Change $\varphi$ and $\delta\varphi$ and watch the sum. The rod appears in neither term.
+
+  - type: numeric
+    id: atwood
+    prompt: |
+      Two masses $m_1=3\ \mathrm{kg}$ and $m_2=1\ \mathrm{kg}$ hang from a string over a light pulley. If $m_1$ moves down by $\delta x$, then $m_2$ moves up by $\delta x$. Use
+      $$\sum_\alpha\big(\mathbf F^{(a)}_\alpha-m_\alpha\mathbf a_\alpha\big)\cdot\delta\mathbf r_\alpha=0$$
+      with $g=9.8\ \mathrm{m/s^2}$, to find the downward acceleration $a$ of $m_1$ in $\mathrm{m/s^2}$.
+    answer: 4.9
+    tolerance: 0.01
+    wrong:
+      - { value: 9.8, feedback: 'The acceleration term of the second mass is missing. Both masses accelerate.' }
+      - { value: 19.6, feedback: 'The two $-m\mathbf a$ terms add: the total mass $m_1+m_2$ is what gets accelerated.' }
+    hint: '$m_1$ gives $(m_1g-m_1a)\,\delta x$. For $m_2$ both gravity and its reversed term point down while it moves up.'
+    explanation: |
+      $$(m_1g-m_1a)\,\delta x$$
+      $$-\,(m_2g+m_2a)\,\delta x=0$$
+      so $a=\dfrac{(m_1-m_2)\,g}{m_1+m_2}=4.9\ \mathrm{m/s^2}$. The tension of the string was never written down.
+
+  - type: mcq
+    id: not-independent
+    prompt: |
+      We have
+      $$\sum_\alpha\big(\mathbf F^{(a)}_\alpha-\dot{\mathbf p}_\alpha\big)\cdot\delta\mathbf r_\alpha=0$$
+      for every virtual displacement of a constrained system. Why may we **not** conclude that $\mathbf F^{(a)}_\alpha=\dot{\mathbf p}_\alpha$ for each particle?
+    options:
+      - text: The $\delta\mathbf r_\alpha$ are tied together by the constraints, so they cannot be chosen one at a time
+        correct: true
+      - text: The sum holds only when the system is at rest
+        feedback: |
+          The term $-\dot{\mathbf p}_\alpha$ is there so that it holds for a system in motion.
+      - text: Virtual displacements are too small to determine forces
+        feedback: |
+          Size is not the problem. With free particles the same small displacements would give each equation separately.
+    explanation: |
+      The conclusion would be false anyway, since $\mathbf f_\alpha$ is missing from it. We must first write the sum in terms of numbers that can be varied freely, the coordinates $q_j$.
+
+  - type: mcq
+    id: delta-r
+    prompt: |
+      Positions are given by coordinates $q_1,\dots,q_n$ and possibly the time, $\mathbf r_\alpha=\mathbf r_\alpha(q,t)$. Which is the virtual displacement produced by small changes $\delta q_j$?
+    options:
+      - text: '$\displaystyle\delta\mathbf r_\alpha=\sum_j\frac{\partial\mathbf r_\alpha}{\partial q_j}\delta q_j$'
+        correct: true
+      - text: '$\displaystyle\delta\mathbf r_\alpha=\sum_j\frac{\partial\mathbf r_\alpha}{\partial q_j}\delta q_j+\frac{\partial\mathbf r_\alpha}{\partial t}\delta t$'
+        feedback: |
+          That lets time pass, which is the real displacement. A moving constraint would then enter the virtual work.
+      - text: '$\displaystyle\delta\mathbf r_\alpha=\sum_j\frac{\partial\mathbf r_\alpha}{\partial t}\delta q_j$'
+        feedback: |
+          The derivative must be taken with respect to the coordinate being changed.
+    explanation: |
+      It is the chain rule with $t$ held fixed. Putting it into the applied-force part gives
+      $$\sum_\alpha\mathbf F^{(a)}_\alpha\cdot\delta\mathbf r_\alpha=\sum_jQ_j\,\delta q_j,$$
+      where the **generalized force** is
+      $$Q_j=\sum_\alpha\mathbf F^{(a)}_\alpha\cdot\frac{\partial\mathbf r_\alpha}{\partial q_j}.$$
+
+  - type: numeric
+    id: q-phi
+    prompt: |
+      A pendulum bob has $m=2\ \mathrm{kg}$ and $l=0.5\ \mathrm m$, with position $x=l\sin\varphi$, $y=-l\cos\varphi$ ($y$ up). Gravity is $(0,-mg)$, $g=9.8\ \mathrm{m/s^2}$. Find the generalized force
+      $$Q_\varphi=\mathbf F^{(a)}\cdot\frac{\partial\mathbf r}{\partial\varphi}$$
+      at $\varphi=30^\circ$, in N m.
+    answer: -4.9
+    tolerance: 0.01
+    wrong:
+      - { value: 4.9, feedback: 'Gravity pulls back toward $\varphi=0$, so for positive $\varphi$ the generalized force is negative.' }
+      - { value: -8.487, tolerance: 0.01, feedback: 'That used $\cos\varphi$. The height $-l\cos\varphi$ has derivative $+l\sin\varphi$.' }
+      - { value: -19.6, feedback: 'That is the weight. Multiply by $\partial y/\partial\varphi=l\sin\varphi$.' }
+    hint: Differentiate the position with respect to $\varphi$, then take the dot product.
+    explanation: |
+      $$Q_\varphi=-mg\,l\sin\varphi=-4.9\ \mathrm{N\,m}$$
+      It is the torque of gravity. A generalized force need not be measured in newtons, but $Q_j\,\delta q_j$ is a work.
+
+  - type: build
+    id: product-rule
+    prompt: |
+      Now the other term, $\sum_\alpha m_\alpha\ddot{\mathbf r}_\alpha\cdot\delta\mathbf r_\alpha$. Its coefficient of $\delta q_j$ is a sum of pieces $m\ddot{\mathbf r}\cdot\partial\mathbf r/\partial q_j$ (particle label dropped). Use the product rule to move one time derivative off $\ddot{\mathbf r}$.
+    prefix: 'm\ddot{\mathbf r}\cdot\dfrac{\partial\mathbf r}{\partial q_j}='
+    tiles: ['\dfrac{d}{dt}\Big(m\dot{\mathbf r}\cdot\dfrac{\partial\mathbf r}{\partial q_j}\Big)', '-', 'm\dot{\mathbf r}\cdot\dfrac{d}{dt}\dfrac{\partial\mathbf r}{\partial q_j}', '+', 'm\ddot{\mathbf r}\cdot\dfrac{d}{dt}\dfrac{\partial\mathbf r}{\partial q_j}']
+    answers:
+      - ['\dfrac{d}{dt}\Big(m\dot{\mathbf r}\cdot\dfrac{\partial\mathbf r}{\partial q_j}\Big)', '-', 'm\dot{\mathbf r}\cdot\dfrac{d}{dt}\dfrac{\partial\mathbf r}{\partial q_j}']
+    wrong:
+      - { answer: ['\dfrac{d}{dt}\Big(m\dot{\mathbf r}\cdot\dfrac{\partial\mathbf r}{\partial q_j}\Big)', '+', 'm\dot{\mathbf r}\cdot\dfrac{d}{dt}\dfrac{\partial\mathbf r}{\partial q_j}'], feedback: 'The derivative of the product contains both pieces with a plus. Solving for the one we want puts a minus on the other.' }
+    hint: Differentiate $m\dot{\mathbf r}\cdot\partial\mathbf r/\partial q_j$ and solve for the piece with $\ddot{\mathbf r}$.
+    explanation: |
+      Two things remain to be rewritten in terms of the velocity $\mathbf v=\dot{\mathbf r}$: the factor $\partial\mathbf r/\partial q_j$, and its time derivative.
+
+  - type: mcq
+    id: cancel-dots
+    prompt: |
+      For $\mathbf r=\mathbf r(q,t)$ the velocity is
+      $$\mathbf v=\sum_k\frac{\partial\mathbf r}{\partial q_k}\dot q_k+\frac{\partial\mathbf r}{\partial t}.$$
+      Treat $q$, $\dot q$ and $t$ as independent variables. What is $\partial\mathbf v/\partial\dot q_j$?
+    options:
+      - text: '$\partial\mathbf r/\partial q_j$'
+        correct: true
+      - text: '$\partial\mathbf r/\partial t$'
+        feedback: |
+          That term contains no $\dot q_j$, so it drops out on differentiation.
+      - text: '$\sum_k\partial\mathbf r/\partial q_k$'
+        feedback: |
+          Only the term with $k=j$ contains $\dot q_j$.
+      - text: '$\ddot{\mathbf r}$'
+        feedback: |
+          Differentiating with respect to $\dot q_j$ is not differentiating in time.
+    explanation: |
+      $\mathbf v$ is linear in the $\dot q$'s, so the coefficient of $\dot q_j$ is left:
+      $$\frac{\partial\mathbf v}{\partial\dot q_j}=\frac{\partial\mathbf r}{\partial q_j}.$$
+      The dots cancel. For a pendulum, $x=l\sin\varphi$ gives $v_x=l\cos\varphi\,\dot\varphi$, and indeed $\partial v_x/\partial\dot\varphi=\partial x/\partial\varphi$.
+
+  - type: mcq
+    id: swap
+    prompt: |
+      The second fact needed is
+      $$\frac{d}{dt}\frac{\partial\mathbf r}{\partial q_j}=\frac{\partial\mathbf v}{\partial q_j},$$
+      where $\mathbf v=\sum_k(\partial\mathbf r/\partial q_k)\,\dot q_k+\partial\mathbf r/\partial t$. Writing out both sides, what makes them equal?
+    options:
+      - text: 'Mixed partial derivatives of $\mathbf r(q,t)$ do not depend on the order in which they are taken'
+        correct: true
+      - text: 'The velocity does not depend on $q_j$'
+        feedback: |
+          It does: the factors $\partial\mathbf r/\partial q_k$ change with position. For a pendulum $v_x=l\cos\varphi\,\dot\varphi$ depends on $\varphi$.
+      - text: 'The dots cancel, so $d/dt$ and $\partial/\partial q_j$ can be dropped'
+        feedback: |
+          Cancelling dots applies to $\partial\mathbf v/\partial\dot q_j$. Here two different derivatives are being exchanged.
+    explanation: |
+      Both sides equal
+      $$\sum_k\frac{\partial^2\mathbf r}{\partial q_j\,\partial q_k}\dot q_k+\frac{\partial^2\mathbf r}{\partial q_j\,\partial t},$$
+      for any smooth $\mathbf r(q,t)$.
+
+  - type: build
+    id: kinetic
+    prompt: |
+      Put the two facts into the product rule:
+      $$m\ddot{\mathbf r}\cdot\frac{\partial\mathbf r}{\partial q_j}=\frac{d}{dt}\Big(m\mathbf v\cdot\frac{\partial\mathbf v}{\partial\dot q_j}\Big)-m\mathbf v\cdot\frac{\partial\mathbf v}{\partial q_j}.$$
+      Note that $m\mathbf v\cdot\partial\mathbf v$ is the derivative of $\tfrac12mv^2$. Sum over particles and write the result with $T=\sum_\alpha\tfrac12m_\alpha v_\alpha^2$.
+    prefix: '\sum_\alpha m_\alpha\ddot{\mathbf r}_\alpha\cdot\dfrac{\partial\mathbf r_\alpha}{\partial q_j}='
+    tiles: ['\dfrac{d}{dt}\dfrac{\partial T}{\partial\dot q_j}', '-', '\dfrac{\partial T}{\partial q_j}', '+', '\dfrac{d}{dt}\dfrac{\partial T}{\partial q_j}', '\dfrac{\partial T}{\partial\dot q_j}']
+    answers:
+      - ['\dfrac{d}{dt}\dfrac{\partial T}{\partial\dot q_j}', '-', '\dfrac{\partial T}{\partial q_j}']
+    wrong:
+      - { answer: ['\dfrac{d}{dt}\dfrac{\partial T}{\partial q_j}', '-', '\dfrac{\partial T}{\partial\dot q_j}'], feedback: 'The dotted derivative belongs with $d/dt$.' }
+    hint: Each term of the right side is a derivative of $\tfrac12mv^2$.
+    explanation: |
+      D'Alembert's principle, written entirely in the coordinates, is now
+      $$\sum_j\Big(\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}-Q_j\Big)\delta q_j=0.$$
+
+  - type: mcq
+    id: independent
+    prompt: |
+      For every choice of the small changes $\delta q_1,\dots,\delta q_n$,
+      $$\sum_{j=1}^nB_j\,\delta q_j=0,$$
+      where $B_j$ does not depend on the $\delta q$'s. When does it follow that each $B_j=0$?
+    options:
+      - text: When each $\delta q_j$ can be chosen independently of the others, as for holonomic constraints with the fewest coordinates
+        correct: true
+      - text: In every mechanical system, whatever the constraints
+        feedback: |
+          If a condition ties the changes, say $\delta q_2=\delta q_1$, only the combination $B_1+B_2$ must vanish. A ball rolling on a table has such ties between its five coordinates.
+      - text: Only when there is a single coordinate
+        feedback: |
+          Choose $\delta q_1\neq0$ and all others zero, and then $B_1=0$. The same works for each $j$.
+    explanation: |
+      Independent $\delta q_j$ give $n$ separate equations,
+      $$\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j.$$
+      They hold for any applied force, whether or not it has a potential energy.
+
+  - type: mcq
+    id: potential
+    prompt: |
+      Suppose the applied forces come from a potential energy, $\mathbf F^{(a)}_\alpha=-\nabla_\alpha V$, where $\nabla_\alpha$ is the gradient with respect to $\mathbf r_\alpha$. Then the chain rule gives $Q_j=-\partial V/\partial q_j$, and
+      $$\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial(T-V)}{\partial q_j}=0.$$
+      Why may we also replace $T$ by $L=T-V$ inside the first derivative?
+    options:
+      - text: '$V$ does not depend on the velocities $\dot q_j$, so $\partial V/\partial\dot q_j=0$'
+        correct: true
+      - text: '$V$ does not depend on the time'
+        feedback: |
+          $V$ may contain $t$. What matters here is that it contains no velocity.
+      - text: 'The time derivative of $V$ is zero'
+        feedback: |
+          $V$ changes as the system moves. The derivative in question is with respect to $\dot q_j$.
+    explanation: |
+      So
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0,\quad j=1,\dots,n.$$
+      These are **Lagrange's equations**, now proved for constrained systems.
+
+  - type: mcq
+    id: second-road
+    title: A second road
+    prompt: |
+      Take one particle held on a smooth surface by a force $\mathbf f$, with applied force $-\nabla V$. Let $\boldsymbol\epsilon(t)$ be a small wiggle of its true path that stays on the surface and vanishes at the end times. Using $m\ddot{\mathbf r}=\mathbf f-\nabla V$, the change of the action $S=\int(T-V)\,dt$ is
+      $$\delta S=-\int\boldsymbol\epsilon\cdot\mathbf f\,dt.$$
+      What follows?
+    options:
+      - text: '$\delta S=0$, because $\boldsymbol\epsilon$ is tangent to the surface and $\mathbf f$ is normal to it, so $S$ is stationary in the coordinates $q_1,q_2$ of the surface'
+        correct: true
+      - text: '$\delta S=0$, because the force $\mathbf f$ vanishes along the true path'
+        feedback: |
+          The surface usually has to push. It is the dot product that vanishes.
+      - text: '$S$ is stationary for every wiggle in space, including those that leave the surface'
+        feedback: |
+          Off the surface $\boldsymbol\epsilon\cdot\mathbf f$ need not vanish.
+    explanation: |
+      The coordinates $q_1,q_2$ on the surface can be varied freely, so the Euler-Lagrange equations hold for them. Both roads rest on one fact: the constraint force does no work in a move that the constraint allows at that instant.
+
+  - type: text
+    id: car
+    title: A worked case with a moving support
+    body: |
+      A pendulum hangs in a car with constant acceleration $a$, so $x=\tfrac12at^2+l\sin\varphi$ and $y=-l\cos\varphi$. We use
+      $$\frac{d}{dt}\frac{\partial T}{\partial\dot\varphi}-\frac{\partial T}{\partial\varphi}=Q_\varphi.$$
+      The velocity seen from the ground is $(at+l\dot\varphi\cos\varphi,\ l\dot\varphi\sin\varphi)$, so
+      $$T=\tfrac12m\big(a^2t^2+2atl\dot\varphi\cos\varphi+l^2\dot\varphi^2\big).$$
+      Its derivative with respect to the angular velocity is
+      $$\frac{\partial T}{\partial\dot\varphi}=m\big(atl\cos\varphi+l^2\dot\varphi\big),$$
+      and with respect to the angle
+      $$\frac{\partial T}{\partial\varphi}=-matl\dot\varphi\sin\varphi.$$
+      Gravity gives $Q_\varphi=-mgl\sin\varphi$. Taking $d/dt$ of the first and subtracting the second, the terms with $at\dot\varphi$ cancel and leave
+      $$l\ddot\varphi=-g\sin\varphi-a\cos\varphi.$$
+
+  - type: numeric
+    id: rest
+    prompt: |
+      A pendulum hung in a car with constant acceleration $a$ obeys
+      $$l\ddot\varphi=-g\sin\varphi-a\cos\varphi.$$
+      With $a=3\ \mathrm{m/s^2}$ and $g=9.8\ \mathrm{m/s^2}$, it can hang at rest relative to the car at an angle $\varphi_0$. How many degrees from the vertical is that (give the size)?
+    answer: 17.02
+    tolerance: 0.1
+    wrong:
+      - { value: 17.82, tolerance: 0.1, feedback: 'That is $\arcsin(a/g)$. Setting the right side to zero gives a tangent.' }
+      - { value: 73, tolerance: 0.3, feedback: 'That is the angle from the horizontal, with $a$ and $g$ swapped.' }
+    hint: At rest $\ddot\varphi=0$.
+    explanation: |
+      $$\tan\varphi_0=-\frac ag=-0.306,$$
+      so $\varphi_0\approx-17.0^\circ$: the bob trails behind the accelerating car. The rod's force was not needed, although it does real work here.
+
+  - type: order
+    id: proof-order
+    prompt: |
+      Put the proof of Lagrange's equations in order.
+    steps:
+      - 'Write Newton''s law for each particle with applied and constraint forces'
+      - 'Dot with a virtual displacement and sum, so that the constraint forces drop out'
+      - 'Express $\delta\mathbf r_\alpha$ through independent changes $\delta q_j$'
+      - 'Rewrite the momentum term using derivatives of $T$'
+      - 'Set the coefficient of each $\delta q_j$ to zero'
+      - 'Put $Q_j=-\partial V/\partial q_j$ and define $L=T-V$'
+    hint: The constraint forces must go before the coordinates are used.
+    explanation: |
+      The two assumptions that carry the proof are that constraint forces do no virtual work, and that the constraints are holonomic. A potential enters only at the last step.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** put the equations to work on a bead threaded on a hoop that spins, where the places a bead can rest change as the spin grows.
