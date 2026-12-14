@@ -1,5 +1,8 @@
 # Status log
 
+- **Audit `exam-partial2`** (2026-12-14): removed cross-card answer leaks (follow-ups restate only given data; `q1b-eq` and `q2d-eq` now ask about one instant with new numbers; answer-showing geodesics and region figures dropped), fixed two options of `q3c-yd`, several wrong-value feedbacks and phone overflow.
+  Conventions fixed here: exam follow-ups never print earlier results (formulas included); proportionality function written ᚱ.
+
 ## 2026-11-14 · Exams re-split
 The professor's sphere exam is now `exam-partial2` (`exams/partial2.yaml`, after Level 8, original points 3 + 4 + 3, restored exactly). `exam-final` (`exams/final.yaml`) is original, Levels 9 and 10 only: Q1 gravity as a connection (3), Q2 spacetime and Einstein equations (3), Q3 Newton vs Einstein around a point mass with G_NM = 1, r = 4: omega = 1/8, tides -2/r^3 = -0.03125 vs ff''/2 = -0.015625, orbiting clock 5 for Delta t = 10 (4). Kept id `exam-partial` for the first partial (progress is keyed by id).
 Conventions fixed here: exams are exam-partial (L2-5), exam-partial2 (L6-8), exam-final (L9-10).
