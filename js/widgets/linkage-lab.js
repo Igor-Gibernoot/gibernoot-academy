@@ -2,8 +2,9 @@
 //
 // Side view of a constrained mechanical system. The generalized coordinates q (and the time, when a support moves) fix
 // every Cartesian position r(q, t). The widget draws the system, the applied and constraint forces, a virtual
-// displacement (time frozen) next to the real one (time runs), and their works. Kinematics and virtual work only:
-// nothing is integrated in time (play sweeps q or moves the prescribed support / spinning hoop).
+// displacement (time frozen) next to the real one (time runs), and their works. By default nothing is integrated
+// (play sweeps q or moves the prescribed support / spinning hoop); with dynamics: true the equations of motion are
+// integrated (RK4) from (q, qdot), with play / scrub and plots of q, constraint forces, energy and momentum.
 //
 //   system: 'pendulum' (q = phi) | 'double' (phi1, phi2) | 'bead' (x) | 'atwood' (x = depth of m1 below the pulley)
 //           | 'wedge' (s = distance slid down the incline) | 'hoop' (theta from the bottom, spin omega)
@@ -18,8 +19,14 @@
 //   space: 2 | 3  (3 counts planar systems in space, with z = 0 constraints)
 //   sweep: false | {name: {amp, freq}}  motion of q while playing (default: only when nothing else depends on t)
 //   qsliders, dqsliders: coordinate names (default all);  qdsliders: names (default none)
-//   sliders: parameter keys (omega, m, m1, m2, M, l, a, A, Omega, alpha, g, c, dt);  ranges: {key: [lo, hi]}
-//   toggles: reader switches among cartesian, transform, equations, dof, applied, constraint, virtual, real, work, dalembert
+//   sliders: parameter keys (omega, m, m1, m2, M, l, a, A, Omega, alpha, g, c, dt, damping);  ranges: {key: [lo, hi]}
+//   toggles: reader switches among cartesian, transform, equations, dof, applied, constraint, virtual, real, work, dalembert,
+//            motion, lambda, energy, momentum (the last four are plots and need dynamics)
+//   dynamics: true  integrate the motion; q, qdot are then the initial conditions (q sliders set them)
+//   duration: seconds simulated (default 6; accelerating support 2); the run stops earlier if a body reaches an end
+//   damping: b (1/s), a drag -b m v relative to the support or hoop (ignored with a free cart or wedge)
+//   lambdaSeries: constraint keys (rod1, rod2, string, wire, incline, rail, hoop, plane); energyTerms: T, V, E
+//   momentumTerms: bodies, total (horizontal momentum; not for atwood)
 //   presets: [{label, ...config overrides}];  labels: {...};  view: {x, y, w, h}
 //   show: see SHOW below (every drawn element)
 import { h } from '../dom.js';
@@ -32,7 +39,7 @@ import { s, planeSvg, line, arrow, label, P, fmt } from './plane.js';
 // ---------------------------------------------------------------------------
 const RAD = Math.PI / 180;
 const PARAMS = { m: 1, m1: 1.5, m2: 1, M: 2, l: 1.5, l1: 1.1, l2: 0.9, R: 1.2, H: 1.4, alpha: 30, rope: 3, g: 9.8, omega: 3.5,
-  psi0: 35, wire: 'parabola', c: 0.5, a: 2, v0: 0.6, A: 0.3, Omega: 4, dt: 0.12 };
+  psi0: 35, wire: 'parabola', c: 0.5, a: 2, v0: 0.6, A: 0.3, Omega: 4, dt: 0.12, damping: 0 };
 
 export const wireShape = p => (p.wire === 'line' ? x => p.c * x : p.wire === 'wave' ? x => p.c * Math.sin(2 * x) : x => p.c * x * x);
 
@@ -85,8 +92,8 @@ export function buildModel(cfg = {}) {
     const sx = cart ? '-X' : driven && axis === 'x' ? '-X(t)' : '', sy = driven && axis === 'y' ? '-Y(t)' : '';
     const sq = (v, d) => (d ? `(${v}${d})^2` : `${v}^2`);
     m.constraints = [...(cart ? [rail] : []),
-      { key: 'rod1', name: 'rod', label: two ? 'T₁' : 'T', f: rod(k, O, L1), tex: `${sq(two ? 'x_1' : 'x', sx)}+${sq(two ? 'y_1' : 'y', sy)}=${two ? 'l_1' : 'l'}^2` },
-      ...(two ? [{ key: 'rod2', name: 'rod', label: 'T₂', f: rod(k + 1, r => r[k], p.l2), tex: '(x_2-x_1)^2+(y_2-y_1)^2=l_2^2' }] : [])];
+      { key: 'rod1', sign: -1, name: 'rod', label: two ? 'T₁' : 'T', f: rod(k, O, L1), tex: `${sq(two ? 'x_1' : 'x', sx)}+${sq(two ? 'y_1' : 'y', sy)}=${two ? 'l_1' : 'l'}^2` },
+      ...(two ? [{ key: 'rod2', sign: -1, name: 'rod', label: 'T₂', f: rod(k + 1, r => r[k], p.l2), tex: '(x_2-x_1)^2+(y_2-y_1)^2=l_2^2' }] : [])];
     const X = cart ? 'X+' : driven && axis === 'x' ? 'X(t)+' : '', Y = driven && axis === 'y' ? 'Y(t)' : '';
     m.transform = two
       ? [`x_1=${X}l_1\\sin\\varphi_1`, `y_1=${Y}-l_1\\cos\\varphi_1`, `x_2=x_1+l_2\\sin\\varphi_2`, `y_2=y_1-l_2\\cos\\varphi_2`]
@@ -107,7 +114,7 @@ export function buildModel(cfg = {}) {
     m.bodies = [{ name: 'm₁', m: p.m1, sym: ['y_1'] }, { name: 'm₂', m: p.m2, sym: ['y_2'] }];
     m.r = (q, t) => { const y = S(t)[1]; return [[y - q[0]], [y - (p.rope - q[0])]]; };
     const Y = driven ? 'Y(t)' : '0';
-    m.constraints = [{ key: 'string', name: 'string', label: 'T', f: (r, t) => 2 * S(t)[1] - r[0][0] - r[1][0] - p.rope,
+    m.constraints = [{ key: 'string', sign: -1, name: 'string', label: 'T', f: (r, t) => 2 * S(t)[1] - r[0][0] - r[1][0] - p.rope,
       tex: driven ? '(Y(t)-y_1)+(Y(t)-y_2)=\\ell' : 'y_1+y_2=-\\ell' }];
     m.transform = [`y_1=${Y === '0' ? '' : Y}-x`, `y_2=${Y === '0' ? '' : `${Y}`}-(\\ell-x)`];
   } else if (sys === 'wedge') {
@@ -167,7 +174,58 @@ export function solveState(m, q, qd, t) {
   const bias = diff(axpy(along(H), along(-H), 1), axpy(r, r, 1), 1 / (H * H));
   const rest = axpy(a, bias, -1);
   const qdd = solveLinear(J.map(x => J.map(y => dot(x, y))), J.map(x => dot(x, rest)));
+  // drag relative to the moving frame: it is tangent to the constraint surfaces, so lambda does not change
+  const b = m.cart ? 0 : m.p.damping;
+  if (b && qd.length) return { r, J, rt, v, grad, lambda, forces, a: axpy(a, axpy(v, rt, -1), -b), qdd: qdd.map((x, j) => x - b * qd[j]) };
   return { r, J, rt, v, grad, lambda, forces, a, qdd };
+}
+
+// The signed size of constraint force k: tension positive when pulling, a normal positive along the gradient.
+export const forceValue = (m, sol, k) => (m.constraints[k].sign ?? 1) * sol.lambda[k] * Math.max(...sol.grad[k].map(g => Math.hypot(...g)));
+
+// Kinetic and potential energy (zero at the lab origin) and the horizontal momentum of each body.
+export function mechanics(m, sol) {
+  const T = sol.v.reduce((z, v, i) => z + 0.5 * m.bodies[i].m * v.reduce((w, x) => w + x * x, 0), 0);
+  const V = -dot(m.weight, sol.r);
+  return { T, V, E: T + V, px: m.dim === 1 ? [] : sol.v.map((v, i) => m.bodies[i].m * v[0]) };
+}
+
+// The run ends when a body reaches the end of its wire, string, incline or track.
+function atEnd(m, q) {
+  const x = q[m.cart ? 1 : 0];
+  if (m.cart && Math.abs(q[0]) > 3) return true;
+  if (m.sys === 'bead') return Math.abs(x) > 1.55;
+  if (m.sys === 'atwood') return x < 0.3 || x > m.p.rope - 0.3;
+  if (m.sys === 'wedge') return x < 0 || x > m.p.H / Math.sin(m.p.alpha * RAD) - 0.15;
+  return false;
+}
+
+// RK4 on (q, qdot). Each sample keeps the state, the constraint forces, energies and momenta.
+export function simulate(m, q0, qd0, { t0 = 0, duration = 6, h = 0.01 } = {}) {
+  const N = Math.max(1, Math.round(duration / h)), dtau = duration / N, n = q0.length;
+  const add = (x, y, k) => x.map((v, i) => v + k * y[i]);
+  const rec = (q, qd, tau, sol) => ({ tau, q, qd, F: m.constraints.map((_, k) => forceValue(m, sol, k)), ...mechanics(m, sol) });
+  let q = [...q0], qd = [...qd0];
+  const samples = [];
+  for (let i = 0; i <= N; i++) {
+    const tau = i * dtau, t = t0 + tau, s1 = solveState(m, q, qd, t);
+    samples.push(rec(q, qd, tau, s1));
+    if (i === N || (i > 0 && atEnd(m, q))) break;
+    const v2 = add(qd, s1.qdd, dtau / 2), s2 = solveState(m, add(q, qd, dtau / 2), v2, t + dtau / 2);
+    const v3 = add(qd, s2.qdd, dtau / 2), s3 = solveState(m, add(q, v2, dtau / 2), v3, t + dtau / 2);
+    const v4 = add(qd, s3.qdd, dtau), s4 = solveState(m, add(q, v3, dtau), v4, t + dtau);
+    q = Array.from({ length: n }, (_, j) => q[j] + dtau / 6 * (qd[j] + 2 * v2[j] + 2 * v3[j] + v4[j]));
+    qd = Array.from({ length: n }, (_, j) => qd[j] + dtau / 6 * (s1.qdd[j] + 2 * s2.qdd[j] + 2 * s3.qdd[j] + s4.qdd[j]));
+  }
+  return { samples, end: samples[samples.length - 1].tau, dtau };
+}
+
+// The sample nearest to tau, with q and qdot interpolated.
+export function sampleAt(traj, tau) {
+  const x = Math.max(0, Math.min(traj.samples.length - 1, tau / traj.dtau)), i = Math.floor(x), w = x - i;
+  const a = traj.samples[i], b = traj.samples[Math.min(i + 1, traj.samples.length - 1)];
+  const mix = (u, v) => u.map((z, j) => z + w * (v[j] - z));
+  return { q: mix(a.q, b.q), qd: mix(a.qd, b.qd), near: w < 0.5 ? a : b };
 }
 
 // Virtual displacement (time frozen) and real displacement (time runs for dt), both to first order.
@@ -184,11 +242,14 @@ export function displacements(m, st, dq, dt) {
 const SHOW = { figure: true, grid: false, ground: true, support: true, rail: true, links: true, pulley: true, wedge: true, spinAxis: true, bodies: true,
   bodyLabels: true, angles: true, applied: false, constraint: false, forceLabels: true, virtual: false, real: false, ghost: true, dispLabels: true,
   cartesian: false, transform: false, equations: false, dof: false, work: false, dalembert: false, qsliders: true, qdsliders: true, dqsliders: true,
-  sliders: true, play: true, clock: true, reset: true, presets: true, toggles: true, readouts: true };
+  sliders: true, play: true, clock: true, reset: true, presets: true, toggles: true, readouts: true,
+  motion: false, lambda: false, energy: false, momentum: false, scrub: true, chart: true, legend: true, values: true, cursor: true, axisValues: true };
+const LAYERS = ['cartesian', 'transform', 'equations', 'dof', 'applied', 'constraint', 'virtual', 'real', 'work', 'dalembert', 'motion', 'lambda', 'energy', 'momentum'];
+const LINE = ['var(--vec)', 'var(--covec)', 'var(--basis)', 'var(--good)', 'var(--gold)'];
 const DEF_Q = { X: 0, phi: 35, phi1: 40, phi2: -20, x: null, s: 0.8, theta: 55 };
 const RANGE = { X: [-1, 1], phi: [-150, 150], phi1: [-150, 150], phi2: [-170, 170], s: [0, 2.2], theta: [-170, 170] };
 const PRANGE = { omega: [0, 8], m: [0.5, 3], m1: [0.5, 3], m2: [0.5, 3], M: [0.5, 6], l: [0.8, 2], a: [-5, 5], v0: [-2, 2], A: [0, 0.6], Omega: [0, 8],
-  alpha: [15, 60], g: [0, 12], c: [0, 1], dt: [0.02, 0.3] };
+  alpha: [15, 60], g: [0, 12], c: [0, 1], dt: [0.02, 0.3], damping: [0, 3] };
 const QRANGE = (m, name, cfg) => cfg.ranges?.[name] ?? (name === 'x' ? (m.sys === 'atwood' ? [0.4, m.p.rope - 0.4] : [-1.3, 1.3]) : RANGE[name]);
 const DEF_X = m => (m.sys === 'atwood' ? 1.2 : 0.8);
 const pick = (v, name, i, d) => (Array.isArray(v) ? v[i] : v?.[name]) ?? d;
@@ -196,10 +257,12 @@ const COL = { applied: 'var(--covec)', constraint: 'var(--vec)', virtual: 'var(-
 const TEXNAME = { X: 'X', phi: '\\varphi', phi1: '\\varphi_1', phi2: '\\varphi_2', x: 'x', s: 's', theta: '\\theta' };
 const SYMNAME = { X: 'X', phi: 'φ', phi1: 'φ₁', phi2: 'φ₂', x: 'x', s: 's', theta: 'θ' };
 const PNAME = { omega: '$\\omega$ (rad/s)', m: '$m$ (kg)', m1: '$m_1$ (kg)', m2: '$m_2$ (kg)', M: '$M$ (kg)', l: '$l$ (m)', a: '$a$ (m/s²)',
-  v0: '$v_0$ (m/s)', A: '$A$ (m)', Omega: '$\\Omega$ (rad/s)', alpha: 'wedge angle', g: '$g$ (m/s²)', c: 'wire shape $c$', dt: '$dt$ (s)' };
+  v0: '$v_0$ (m/s)', A: '$A$ (m)', Omega: '$\\Omega$ (rad/s)', alpha: 'wedge angle', g: '$g$ (m/s²)', c: 'wire shape $c$', dt: '$dt$ (s)', damping: 'damping $b$ (1/s)' };
 const LABELS = { play: 'Play', pause: 'Pause', reset: 'Reset', aria: 'A constrained mechanical system seen from the side', mg: null,
   dr: 'δr', Dr: 'dr', cartesian: 'Cartesian', transform: 'r(q, t)', equations: 'Constraints', dof: 'Count', applied: 'Gravity', constraint: 'Constraint forces',
   virtual: 'Virtual δr', real: 'Real dr', work: 'Work', dalembert: "d'Alembert", workVirtual: 'Virtual work $\\delta W$', workReal: 'Real work $dW$',
+  motion: 'q(t) plot', lambda: 'Force plot', energy: 'Energy plot', momentum: 'Momentum plot', scrub: 't (s)', angleTitle: 'Angles (°)', lengthTitle: 'Positions (m)',
+  lambdaTitle: 'Constraint forces (N)', energyTitle: 'Energy (J)', momentumTitle: 'Horizontal momentum (kg m/s)', ke: 'kinetic', pe: 'potential', te: 'total', total: 'total',
   gravity: 'gravity', sum: 'sum', inertial: 'minus $m\\mathbf{a}$', on: 'on', movingNote: 'depends on $t$', fixedNote: 'no $t$ in it' };
 const num = v => (Math.abs(v) < 5e-4 ? '0' : v.toFixed(3));
 
@@ -211,24 +274,50 @@ export function linkageLab(el, cfg) {
     const q0 = m.coords.map((n, i) => val(c.q, n, i, n === 'x' ? DEF_X(m) : DEF_Q[n]));
     const qd0 = m.coords.map((n, i) => pick(c.qdot, n, i, 0));
     const dq0 = m.coords.map((n, i) => val(c.dq, n, i, m.angle[i] ? 14 : 0.25));
-    const sweep = c.sweep === false ? null : c.sweep ?? (m.timeDependent ? null : Object.fromEntries(m.coords.map((n, i) => [n, { amp: m.angle[i] ? 30 : 0.35, freq: 0.35 + 0.17 * i }])));
+    const sweep = c.sweep === false || c.dynamics ? null : c.sweep ?? (m.timeDependent ? null : Object.fromEntries(m.coords.map((n, i) => [n, { amp: m.angle[i] ? 30 : 0.35, freq: 0.35 + 0.17 * i }])));
     return { c, m, q0, qd0, dq0, sweep, q: [...q0], qd: [...qd0], dq: [...dq0], t: c.t ?? 0 };
+  };
+  const cache = new Map();
+  const trajectory = z => {
+    if (!z.c.dynamics) return null;
+    const key = JSON.stringify([z.c, z.q0, z.qd0]);
+    if (!cache.has(key)) {
+      if (cache.size > 40) cache.clear();
+      cache.set(key, simulate(z.m, z.q0, z.qd0, { t0: z.c.t ?? 0, duration: z.c.duration ?? (z.m.support === 'accelerating' ? 2 : 6) }));
+    }
+    return cache.get(key);
   };
   const show = { ...SHOW, ...cfg.show };
   const Lb = { ...LABELS, ...cfg.labels };
-  const layer = Object.fromEntries(['cartesian', 'transform', 'equations', 'dof', 'applied', 'constraint', 'virtual', 'real', 'work', 'dalembert'].map(k => [k, !!show[k]]));
+  const layer = Object.fromEntries(LAYERS.map(k => [k, !!show[k]]));
   let st = make({}), playing = false, raf = 0, last = 0, tau = 0, origin = null;
 
   // ---- one fixed view for the start, every preset and the motions ----
   const project = (m, v) => (m.dim === 3 ? [v[0] - 0.4 * v[2], v[1] - 0.25 * v[2]] : v);
   const places = (m, r) => (m.dim === 1 ? r.map((v, i) => [m.S(0)[0] + (i ? 0.45 : -0.45), v[0]]) : r.map(v => project(m, v)));
-  const bounds = () => {
+  const toScreen = (m, v, i) => (m.dim === 1 ? [0, v[0]] : m.dim === 3 ? project(m, v) : v);
+  const starts = [st, ...(cfg.presets ?? []).map(({ label: _, ...o }) => make(o))];
+  const forcesShown = ['applied', 'constraint'].some(k => layer[k] || cfg.toggles?.includes(k));
+  // arrow tips (both kinds) from a state, at a given force scale
+  const tips = (m, q, qd, t, scale) => {
+    const sol = solveState(m, q, qd, t), pos = places(m, sol.r);
+    return [m.weight, ...sol.forces].flatMap(F => F.map((v, i) => { const d = toScreen(m, v, i); return [pos[i][0] + d[0] * scale, pos[i][1] + d[1] * scale]; }));
+  };
+  const bounds = scale => {
     let x0 = -0.7, x1 = 0.7, y0 = -0.3, y1 = 0.35;
     const add = ([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
-    const setups = [st, ...(cfg.presets ?? []).map(({ label: _, ...o }) => make(o))];
+    const setups = [...starts];
     // sliders that change lengths or the support's travel: include both ends of their range
     for (const z of [...setups]) for (const k of z.c.sliders ?? []) if (['l', 'a', 'v0', 'A'].includes(k)) for (const v of z.c.ranges?.[k] ?? PRANGE[k]) setups.push(make({ ...z.c, [k]: v }));
-    for (const z of setups) {
+    for (const [n0, z] of setups.entries()) {
+      const traj = n0 < starts.length ? trajectory(z) : null;
+      traj?.samples.forEach((x, i) => {
+        if (i % 6) return;
+        places(z.m, z.m.r(x.q, z.t + x.tau)).forEach(add);
+        add(z.m.S(z.t + x.tau));
+        if (scale && i % 24 === 0) tips(z.m, x.q, x.qd, z.t + x.tau, scale).forEach(add);
+      });
+      if (scale && n0 < starts.length) tips(z.m, z.q0, z.qd0, z.t, scale).forEach(add);
       const { m, c } = z, tMax = m.driven ? c.tMax ?? 1.1 : 0;
       for (let k = 0; k <= 8; k++) {
         const t = z.t + tMax * k / 8;
@@ -239,6 +328,7 @@ export function linkageLab(el, cfg) {
           for (let j = 0; j <= 6; j++) {
             const v = lo + (hi - lo) * j / 6, q = [...z.q0]; q[i] = m.angle[i] ? v * RAD : v;
             places(m, m.r(q, t)).forEach(add);
+            if (scale && !c.dynamics) tips(m, q, z.qd0, t, scale).forEach(add);
           }
         });
         if (m.sys === 'hoop') { const o = m.S(t), R = m.p.R; add([o[0] - R, o[1] - R]); add([o[0] + R, o[1] + R]); }
@@ -249,17 +339,17 @@ export function linkageLab(el, cfg) {
     const pad = 0.4;
     return cfg.view ?? { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
   };
-  const view = bounds();
+  // one force scale for the whole widget, fixed by the starting states and their motions
+  const forceMax = Math.max(...starts.map(z => {
+    const sol = solveState(z.m, z.q0, z.qd0, z.t);
+    return Math.max(...[z.m.weight, ...sol.forces].flatMap(F => F.map(v => Math.hypot(...v))), ...(trajectory(z)?.samples.flatMap(x => x.F.map(Math.abs)) ?? []));
+  }), 1);
+  const first = bounds(0);
+  const fScale = 0.17 * Math.max(first.w, first.h) / forceMax;
+  const view = forcesShown && !cfg.view ? bounds(fScale) : first;
   const size = Math.max(view.w, view.h), u = size / 100;
   const { svg, layers } = planeSvg(view, Lb.aria, ['back', 'links', 'ghost', 'bodies', 'vectors', 'labels']);
   if (!show.grid) layers.grid.remove();
-
-  // one force scale for the whole widget, fixed by the starting states
-  const forceMax = Math.max(...[st, ...(cfg.presets ?? []).map(({ label: _, ...o }) => make(o))].map(z => {
-    const sol = solveState(z.m, z.q0, z.qd0, z.t);
-    return Math.max(...[z.m.weight, ...sol.forces].flatMap(F => F.map(v => Math.hypot(...v))));
-  }), 1);
-  const fScale = 0.17 * size / forceMax;
 
   const style = (node, css) => { node.style.cssText = css; return node; };
   const poly = (pts, css) => style(s('polyline', { points: pts.map(p => P(...p).join(',')).join(' ') }), `fill:none;stroke-linejoin:round;stroke-linecap:round;${css}`);
@@ -364,7 +454,6 @@ export function linkageLab(el, cfg) {
   }
 
   // a displacement or force vector in the system's own space, drawn from a screen point
-  const toScreen = (m, v, i) => (m.dim === 1 ? [0, v[0]] : m.dim === 3 ? project(m, v) : v);
   function vector(from, d, color, name, dash) {
     if (Math.hypot(...d) < 0.6 * u) return;
     const to = [from[0] + d[0], from[1] + d[1]];
@@ -379,6 +468,13 @@ export function linkageLab(el, cfg) {
   }
 
   function paint() {
+    const traj = trajectory(st);
+    let now = null;
+    if (traj) {
+      tau = Math.min(tau, traj.end);
+      const x = sampleAt(traj, tau);
+      st.q = x.q; st.qd = x.qd; st.t = (st.c.t ?? 0) + tau; now = x.near;
+    }
     const { m } = st, sol = solveState(m, st.q, st.qd, st.t), disp = displacements(m, sol, st.dq, m.p.dt);
     for (const k of ['back', 'links', 'ghost', 'bodies', 'vectors', 'labels']) layers[k].replaceChildren();
     if (show.figure) {
@@ -388,16 +484,19 @@ export function linkageLab(el, cfg) {
         if (layer.real) figure(st, st.q.map((x, i) => x + st.qd[i] * m.p.dt), st.t + m.p.dt, g, COL.real);
       }
       const pos = figure(st, st.q, st.t, layers, null);
+      // arrows shrink together if a slider pushes a force far beyond the starting ones
+      const largest = Math.max(...sol.forces.flatMap(F => F.map(v => Math.hypot(...v))), 1e-9);
+      const fk = Math.min(fScale, 0.25 * size / largest);
       pos.forEach((foot, i) => {
         const tag = str => (show.forceLabels ? str : null);
         // the free wedge's arrows start inside it, clear of the block; in the Atwood machine the displacements sit beside the string
         const at = m.sys === 'wedge' && m.cart && !i ? [foot[0] + 0.15 * m.p.H / Math.tan(m.p.alpha * RAD), foot[1] + 0.2 * m.p.H] : foot;
         const side = d => (m.sys === 'atwood' ? [at[0] + (i ? d : -d), at[1]] : at);
-        if (layer.applied) vector(at, toScreen(m, m.weight[i], i).map(x => x * fScale), COL.applied, tag(Lb.mg ?? `${m.bodies[i].name}g`));
+        if (layer.applied) vector(at, toScreen(m, m.weight[i], i).map(x => x * fk), COL.applied, tag(Lb.mg ?? `${m.bodies[i].name}g`));
         if (layer.constraint) m.constraints.forEach((c, k) => {
           const F = sol.forces[k][i];
           if (Math.hypot(...F) < 1e-6) return;
-          vector(at, toScreen(m, F, i).map(x => x * fScale), COL.constraint, tag(c.label.replace('N_0', 'N₀').replace('N_r', 'Nᵣ').replace('N_s', 'Nₛ')));
+          vector(at, toScreen(m, F, i).map(x => x * fk), COL.constraint, tag(c.label.replace('N_0', 'N₀').replace('N_r', 'Nᵣ').replace('N_s', 'Nₛ')));
         });
         if (layer.virtual) vector(side(0.27), toScreen(m, disp.virtual[i], i), COL.virtual, show.dispLabels ? Lb.dr : null);
         if (layer.real) vector(side(-0.2), toScreen(m, disp.real[i], i), COL.real, show.dispLabels ? Lb.Dr : null, true);
@@ -405,6 +504,64 @@ export function linkageLab(el, cfg) {
     }
     if (clock) clock.textContent = `t = ${st.t.toFixed(2)} s`;
     if (show.readouts) paintReadouts(sol, disp);
+    if (scrub) { scrub.input.max = traj ? traj.end : 0; scrub.input.value = tau; scrub.out.textContent = tau.toFixed(2); }
+    paintCharts(traj, now);
+  }
+
+  // ---- plots of the whole run, with a cursor at the current time ----
+  function charts(traj) {
+    const { m, c } = st, list = [];
+    const val = c => c.label.replace('N_0', 'N₀').replace('N_r', 'Nᵣ').replace('N_s', 'Nₛ');
+    if (layer.motion) for (const [isAngle, title] of [[true, Lb.angleTitle], [false, Lb.lengthTitle]]) {
+      const series = m.coords.map((n, i) => ({ i, name: SYMNAME[n], at: x => x.q[i] / (isAngle ? RAD : 1) })).filter(z => m.angle[z.i] === isAngle);
+      if (series.length) list.push({ title, series });
+    }
+    if (layer.lambda) list.push({ title: Lb.lambdaTitle, series: m.constraints.map((z, k) => ({ key: z.key, name: val(z), at: x => x.F[k] })).filter(z => !c.lambdaSeries || c.lambdaSeries.includes(z.key)) });
+    if (layer.energy) list.push({ title: Lb.energyTitle, series: [['T', Lb.ke], ['V', Lb.pe], ['E', Lb.te]].filter(([k]) => !c.energyTerms || c.energyTerms.includes(k)).map(([k, name]) => ({ name, at: x => x[k] })) });
+    if (layer.momentum && m.dim > 1) {
+      const want = c.momentumTerms ?? ['bodies', 'total'];
+      list.push({ title: Lb.momentumTitle, series: [
+        ...(want.includes('bodies') ? m.bodies.map((b, i) => ({ name: b.name, at: x => x.px[i] })) : []),
+        ...(want.includes('total') && m.bodies.length + (want.includes('bodies') ? 0 : 1) > 1 ? [{ name: Lb.total, dash: true, at: x => x.px.reduce((a, b) => a + b, 0) }] : [])] });
+    }
+    return list.filter(z => z.series.length);
+  }
+  const short = v => (Math.abs(v) < 5e-3 ? '0' : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2));
+  let chartKey = null, chartParts = [];
+  function buildCharts(traj) {
+    chartParts = charts(traj).map(({ title, series }) => {
+      let lo = 0, hi = 0;
+      for (const z of series) for (const x of traj.samples) { const v = z.at(x); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      if (hi - lo < 0.01) { lo -= 0.5; hi += 0.5; }
+      const pad = 0.08 * (hi - lo), top = hi + pad, bot = lo - pad, W = 300, H = 100;
+      const X = tau => W * tau / (traj.end || 1), Y = v => H * (top - v) / (top - bot);
+      const g = s('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': title });
+      g.style.cssText = 'width:100%;height:110px;border:1px solid var(--line);border-radius:6px';
+      g.append(style(s('line', { x1: 0, x2: W, y1: Y(0), y2: Y(0) }), 'stroke:var(--muted);stroke-width:1px;stroke-dasharray:3 3'));
+      series.forEach((z, n) => g.append(style(s('polyline', { points: traj.samples.filter((_, i) => i % 2 === 0 || i === traj.samples.length - 1).map(x => `${X(x.tau).toFixed(2)},${Y(z.at(x)).toFixed(2)}`).join(' ') }),
+        `fill:none;stroke:${LINE[n % LINE.length]};stroke-width:2px;${z.dash ? 'stroke-dasharray:6 4' : ''}`)));
+      const cur = s('line', { y1: 0, y2: H });
+      cur.style.cssText = 'stroke:var(--ink);stroke-width:1px';
+      if (show.cursor) g.append(cur);
+      const values = series.map(() => h('b', { style: 'font-variant-numeric:tabular-nums' }));
+      const legend = h('div', { style: 'display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14.5px' },
+        series.map((z, n) => h('span', { style: `color:${LINE[n % LINE.length]}` }, show.legend ? `${z.name} ` : '', show.values ? values[n] : null)));
+      const axis = (a, b) => h('div', { style: 'display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)' }, h('span', {}, a), h('span', {}, b));
+      const el = h('div', { style: 'padding:8px 6px 0' }, h('div', { style: 'font-size:15px;font-weight:650' }, title), show.legend || show.values ? legend : null,
+        show.chart && show.axisValues ? axis(short(hi), '') : null, show.chart ? g : null,
+        show.chart && show.axisValues ? axis(short(lo), `0 to ${traj.end.toFixed(2)} s`) : null);
+      return { el, cur, X, series, values };
+    });
+    chartBox.replaceChildren(...chartParts.map(z => z.el));
+  }
+  function paintCharts(traj, now) {
+    if (!traj) return chartBox.replaceChildren();
+    const key = `${LAYERS.slice(-4).map(k => +layer[k])}`;
+    if (traj !== chartKey?.[0] || key !== chartKey[1]) { chartKey = [traj, key]; buildCharts(traj); }
+    for (const z of chartParts) {
+      z.cur.setAttribute('x1', z.X(tau)); z.cur.setAttribute('x2', z.X(tau));
+      z.series.forEach((q, n) => { z.values[n].textContent = short(q.at(now)); });
+    }
   }
 
   const row = (html, extra = '') => h('div', { class: 'wide', style: extra }, mdInline(html));
@@ -474,13 +631,13 @@ export function linkageLab(el, cfg) {
     const { m, c } = st, list = [];
     syncs = [];
     const names = want => m.coords.map((n, i) => [n, i]).filter(([n]) => !want || want.includes(n));
-    const unit = i => (m.angle[i] ? RAD : 1), deg = i => (m.angle[i] ? ' (°)' : ' (m)');
+    const unit = i => (m.angle[i] ? RAD : 1), deg = i => (m.angle[i] ? ' (°)' : ' (m)'), at0 = c.dynamics ? '(0)' : '';
     if (show.qsliders) for (const [n, i] of names(c.qsliders)) {
       const [lo, hi] = QRANGE(m, n, c);
-      list.push(slider(`$${TEXNAME[n]}$${deg(i)}`, lo, hi, () => st.q[i] / unit(i), v => { st.q[i] = v * unit(i); st.q0[i] = st.q[i]; tau = 0; }));
+      list.push(slider(`$${TEXNAME[n]}${at0}$${deg(i)}`, lo, hi, () => (c.dynamics ? st.q0 : st.q)[i] / unit(i), v => { st.q[i] = v * unit(i); st.q0[i] = st.q[i]; tau = 0; }));
     }
     if (show.qdsliders && c.qdsliders) for (const [n, i] of names(c.qdsliders))
-      list.push(slider(`$\\dot{${TEXNAME[n]}}$ (${m.angle[i] ? 'rad' : 'm'}/s)`, ...(c.ranges?.[`${n}dot`] ?? [-3, 3]), () => st.qd[i], v => { st.qd[i] = v; }));
+      list.push(slider(`$\\dot{${TEXNAME[n]}}${at0}$ (${m.angle[i] ? 'rad' : 'm'}/s)`, ...(c.ranges?.[`${n}dot`] ?? [-3, 3]), () => (c.dynamics ? st.qd0 : st.qd)[i], v => { st.qd[i] = v; st.qd0[i] = v; tau = 0; }));
     const dqBox = [];
     if (show.dqsliders) for (const [n, i] of names(c.dqsliders))
       dqBox.push(slider(`$\\delta ${TEXNAME[n]}$${deg(i)}`, ...(c.ranges?.[`d${n}`] ?? (m.angle[i] ? [-30, 30] : [-0.5, 0.5])), () => st.dq[i] / unit(i), v => { st.dq[i] = v * unit(i); }));
@@ -490,6 +647,7 @@ export function linkageLab(el, cfg) {
       list.push(slider(PNAME[k] ?? k, lo, hi, () => st.m.p[k], v => {
         st.c = { ...st.c, [k]: v };
         st.m = buildModel(st.c);
+        tau = 0;
       }));
     }
     sliderBox.replaceChildren(...list);
@@ -501,6 +659,13 @@ export function linkageLab(el, cfg) {
     return b;
   }) : [];
   const buttons = [];
+  const chartBox = h('div');
+  let scrub = null;
+  if (cfg.dynamics && show.scrub) {
+    const input = h('input', { type: 'range', min: 0, max: 0, step: 0.01 }), out = h('span', { style: 'min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums' });
+    input.addEventListener('input', () => { pause(); tau = Number(input.value); paint(); });
+    scrub = { input, out, el: h('label', { class: 'wslider' }, h('span', {}, mdInline(Lb.scrub)), input, out) };
+  }
   const load = over => { pause(); st = make(over); tau = 0; buildSliders(); paint(); };
   let current = {};
   if (show.reset) buttons.push(btn(Lb.reset, () => load(current)));
@@ -513,7 +678,9 @@ export function linkageLab(el, cfg) {
     const d = Math.min(0.05, (now - last) / 1000) * (st.c.rate ?? 1);
     last = now; st.t += d; tau += d;
     const t0 = st.c.t ?? 0;
-    if (st.m.driven && st.t > t0 + (st.c.tMax ?? 1.1)) st.t = t0;
+    const traj = trajectory(st);
+    if (traj && tau >= traj.end) { tau = traj.end; paint(); return pause(); }
+    if (!traj && st.m.driven && st.t > t0 + (st.c.tMax ?? 1.1)) st.t = t0;
     if (st.sweep) st.m.coords.forEach((n, i) => {
       const w = st.sweep[n]; if (!w) return;
       const A = (w.amp ?? 0) * (st.m.angle[i] ? RAD : 1), om = 2 * Math.PI * (w.freq ?? 0.4);
@@ -526,14 +693,16 @@ export function linkageLab(el, cfg) {
   }
   function play() {
     playing = true; playBtn.textContent = Lb.pause; last = performance.now();
+    const traj = trajectory(st);
+    if (traj && tau >= traj.end - 1e-6) tau = 0;
     if (st.sweep) { const { m } = st; st.q0 = st.q.map((x, i) => { const w = st.sweep[m.coords[i]]; return w ? x - (w.amp ?? 0) * (m.angle[i] ? RAD : 1) * Math.sin(2 * Math.PI * (w.freq ?? 0.4) * tau) : x; }); }
     raf = requestAnimationFrame(step);
   }
   function pause() { playing = false; playBtn.textContent = Lb.play; cancelAnimationFrame(raf); }
 
   buildSliders();
-  el.append(...[show.figure ? svg : null, transport, sliderBox,
+  el.append(...[show.figure ? svg : null, transport, scrub?.el, sliderBox,
     toggleEls.length ? h('div', { class: 'wbtns' }, toggleEls) : null,
-    buttons.length ? h('div', { class: 'wbtns' }, buttons) : null, readEl].filter(Boolean));
+    buttons.length ? h('div', { class: 'wbtns' }, buttons) : null, chartBox, readEl].filter(Boolean));
   paint();
 }

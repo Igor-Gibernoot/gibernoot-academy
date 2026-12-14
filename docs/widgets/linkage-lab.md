@@ -1,8 +1,9 @@
 # `linkage-lab`
 Side view of a constrained mechanical system: the generalized coordinates q (and t, if the support moves) fix every
 position r(q, t). Shows gravity and constraint forces, a virtual displacement δr (time frozen) next to the real one dr
-(time runs), and their works. Code: `js/widgets/linkage-lab.js` (the header lists every option). No time integration
-yet (part 2: dynamics and multiplier plots); play sweeps q or moves the support / spins the hoop.
+(time runs), and their works. With `dynamics: true` it also integrates the motion and plots it. Code:
+`js/widgets/linkage-lab.js` (the header lists every option). Without `dynamics`, play sweeps q or moves the support /
+spins the hoop.
 
 **`system`** (coordinates): `pendulum` (phi), `double` (phi1, phi2), `bead` (x, on `wire: parabola | line | wave`, `c`),
 `atwood` (x = depth of m1 below the pulley axle), `wedge` (s = distance down the incline; `alpha`, `H`),
@@ -17,7 +18,7 @@ yet (part 2: dynamics and multiplier plots); play sweeps q or moves the support 
 Real dr is zero when `qdot` is zero and nothing else moves: give a `qdot` when the card compares dr with δr.
 
 **Controls:** `qsliders`, `dqsliders` (default all; δ sliders appear while the virtual layer is on), `qdsliders`
-(default none), `sliders: [omega, m1, m2, M, l, a, v0, A, Omega, alpha, g, c, dt]`, `ranges`, `sweep` (`false` or
+(default none), `sliders: [omega, m1, m2, M, l, a, v0, A, Omega, alpha, g, c, dt, damping]`, `ranges`, `sweep` (`false` or
 `{name: {amp, freq}}`), `presets: [{label, ...any config}]`, `space: 3` (count planar systems in space), `rate`.
 
 **`show`** (all booleans). On by default: `figure, ground, support, rail, links, pulley, wedge, spinAxis, bodies,
@@ -30,6 +31,25 @@ transform, equations, dof, work, dalembert`. `toggles: [..layer names]` gives th
 (q, qdot, t), so they are the true forces there. Virtual work of all constraint forces sums to zero; the real work
 does not when the support moves or the hoop spins. Forces between two bodies (string, rod, wedge normal) do work on
 each body that cancels only in the sum, and the readout lists both.
+
+## Dynamics (`dynamics: true`)
+RK4 (step 0.01 s) from `q`, `qdot`, which become the initial conditions (q and qdot sliders restart the run). Play,
+pause and a time scrub slider (`show.scrub`); `rate` sets the playback speed; `sweep` is ignored. `duration` (default 6 s,
+accelerating support 2 s). The run ends early when a body reaches the end of its wire, string, incline or track.
+`damping: b` (1/s) is a drag $-b\,m\,v$ relative to the support or hoop (ignored with a free cart or wedge); it leaves
+the constraint forces unchanged. Rods stay rigid in compression and contacts are not allowed to separate: a negative
+tension or normal means a string would go slack or a block would lift.
+
+Plots are layers (use in `toggles` or `show`): `motion` (q against t, angles and lengths apart), `lambda` (constraint
+forces: tension positive when pulling; `lambdaSeries: [rod1, rod2, string, wire, incline, rail, hoop, plane]`),
+`energy` (`energyTerms: [T, V, E]`, potential zero at the origin), `momentum` (horizontal; `momentumTerms: [bodies,
+total]`; nothing for `atwood`). Parts: `show.chart` (false leaves only the numbers), `legend`, `values`, `cursor`,
+`axisValues`, `scrub` (all on by default).
+
+Checked by script: energy drift below $10^{-5}$ J on the fixed-support systems at moderate amplitude
+($7\cdot10^{-4}$ J for a whirling double pendulum); pendulum from 35° has bottom tension
+$mg(3-2\cos35^\circ)=13.345$ N; Atwood (1.5, 1 kg) $T=11.76$ N; free wedge $N=7.544$ N with zero total momentum; hoop
+($\omega=3.5$, $R=1.2$) oscillates about $\theta^*=48.19^\circ$.
 
 ## Presets by lesson stage
 
@@ -57,30 +77,82 @@ presets:
   - {label: Fixed support, support: fixed}
 ```
 
-`ch08-spinning-hoop`:
+`ch08-spinning-hoop` (spin it and watch the bead oscillate, or settle with damping):
 ```smoke
 system: hoop
-sliders: [omega]
-toggles: [constraint, applied, virtual, real, work]
+dynamics: true
+duration: 8
+sliders: [omega, damping]
+ranges: {damping: [0, 2]}
+toggles: [motion, lambda, constraint, applied]
+show: {motion: true}
+presets:
+  - {label: Oscillating, omega: 3.5}
+  - {label: Settling, omega: 3.5, damping: 1}
+  - {label: Slow spin, omega: 2, damping: 1}
 ```
 
-`ch08-multipliers` (tension in the Atwood machine):
+`ch08-multipliers`, pendulum tension:
+```smoke
+system: pendulum
+dynamics: true
+qdsliders: [phi]
+ranges: {phidot: [-6, 6]}
+sliders: [m, l]
+toggles: [applied, constraint, lambda, energy, motion]
+show: {constraint: true, lambda: true}
+presets:
+  - {label: Released at 35°, q: {phi: 35}}
+  - {label: Released at 90°, q: {phi: 90}}
+```
+
+`ch08-multipliers`, Atwood tension:
 ```smoke
 system: atwood
+dynamics: true
 sliders: [m1, m2]
-toggles: [applied, constraint, equations, virtual, work]
-show: {applied: true, constraint: true}
+toggles: [applied, constraint, equations, lambda, energy, motion]
+show: {constraint: true, lambda: true}
+presets:
+  - {label: Unequal masses, m1: 1.5, m2: 1}
+  - {label: Equal masses, m1: 1, m2: 1}
 ```
 
-Challenge (double pendulum, sliding wedge, cart):
+Challenge: double pendulum.
+```smoke
+system: double
+dynamics: true
+toggles: [constraint, lambda, energy, motion]
+show: {lambda: true}
+presets:
+  - {label: Small swing, q: {phi1: 15, phi2: 25}}
+  - {label: Large swing, q: {phi1: 100, phi2: 120}}
+```
+
+Challenge: sliding wedge.
 ```smoke
 system: wedge
 support: cart
+q: {X: 0, s: 0.1}
+dynamics: true
 sliders: [alpha, M]
-toggles: [equations, dof, applied, constraint, virtual, real, work]
+toggles: [equations, applied, constraint, lambda, energy, momentum]
+show: {constraint: true, momentum: true}
 presets:
-  - {label: Sliding wedge, system: wedge, support: cart}
-  - {label: Held wedge, system: wedge, support: fixed}
-  - {label: Double pendulum, system: double, support: fixed}
-  - {label: Pendulum on a cart, system: pendulum, support: cart}
+  - {label: Free wedge, support: cart}
+  - {label: Held wedge, support: fixed}
+```
+
+Challenge: pendulum on a cart, and moving supports.
+```smoke
+system: pendulum
+support: cart
+dynamics: true
+sliders: [M, m]
+toggles: [constraint, lambda, energy, momentum, motion]
+show: {momentum: true, motion: true}
+presets:
+  - {label: Pendulum on a cart, support: cart}
+  - {label: Accelerating support, support: accelerating}
+  - {label: Shaken support, support: oscillating, Omega: 3, A: 0.15}
 ```

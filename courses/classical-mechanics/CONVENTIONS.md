@@ -91,6 +91,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 
 ## Chapter 8
 - Widget `linkage-lab`: pendulum angles $\varphi$, hoop angle $\theta$ from the bottom; constraint forces $\lambda\nabla f$, rod/string $f$ = length minus $l$, so $T=-\lambda$.
+- linkage-lab plots signed forces: tension positive when pulling, normals positive along the constraint gradient.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

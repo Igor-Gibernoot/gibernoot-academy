@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `linkage-lab` part 2 (`dynamics: true`: RK4, play and time scrub, plots of q, constraint forces, energy, horizontal momentum; damping; Level 8 presets). Checked: pendulum bottom tension, Atwood T, wedge N, energy drift, double-pendulum tensions against an independent integrator. Conventions fixed here: linkage-lab plots signed forces, tension positive when pulling, normals positive along the constraint gradient.
+
 - 2026-12-14: built widget `linkage-lab` part 1 (six systems, four supports, constraint forces, virtual vs real displacement and work). `solveState` already returns lambda, accelerations and qddot for part 2 (RK4 and plots). Conventions fixed here: linkage-lab uses $\varphi$ for pendulum angles and $\theta$ on the hoop (from the bottom); constraint forces are $\lambda\nabla f$ with rod/string $f=$ length minus $l$, so tension $T=-\lambda$.
 
 - **2026-12-14, Level 7 light audit.** Level numbers removed from two forward references; straight-wire card in brachistochrone uses $\ell$ and its garbled explanation was rewritten. Validate and shots clean. Conventions fixed here: none.
