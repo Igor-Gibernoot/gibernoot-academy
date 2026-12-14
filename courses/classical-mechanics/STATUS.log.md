@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch09-challenge` part 1 (23 cards): charge in a uniform B (L with qBx ydot), spiral potential V(r, phi - z/beta), spring to a circling pin. Part 2 added as planned node `ch09-challenge-2`. Conventions fixed here: challenge constants written K = m xdot - qBy = -(C+G), J = L_z + qB(x^2+y^2)/2 = -(C+G); spiral pitch beta, P_z = m zdot + L_z/beta in psi = phi - z/beta; rotating potential constant E - Omega L_z, frame-of-pin form h = m u^2/2 + V_eff.
+
 ## 2026-12-14: ch09-map
 Built `ch09/map.yaml` (content map, 7 boxes: cyclic, energy function, h = E, equivalent Lagrangians, Noether, shifts and turns, up to a total derivative). Validate and shots clean. Conventions fixed here: none new.
 

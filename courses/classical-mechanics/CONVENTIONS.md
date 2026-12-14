@@ -116,6 +116,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - `ch09-noether`: $\Psi$ = direction, $\epsilon$ = size; with $X=0$ quote $\sum p_i\Psi_i$ $(=-C)$; $\delta L$ = after minus before; full $X\ne0$ proof left to `ch09-noether-proof`.
 - `ch09-noether-proof`: $\xi_i=\dot\Psi_i-\dot q_i\dot X$; $\Delta S$ = new action minus old; $\bar\delta q=q'(t)-q(t)$ (same time; widget arrow reads $\delta q$), $\delta L$ stays after minus before; stretch $X=t$, $\Psi=x/2$, $C=\tfrac12m\dot x(\dot xt-x)$.
 - `ch09-galilean-boost`: constant written $tP_x-MR_x$ (Lemos sign, widget `Cbar`; not the widget's `boost`); CM $\mathbf R=(R_x,R_y)$ ($X$ stays the time shift); Galilean boost $x'=x-vt$, $t'=t$; $G=-MR_x$ (tilted table $-MR_y+\tfrac12Mgt^2$); "centre-of-mass theorem".
+- `ch09-challenge` (part 1): constants $K=m\dot x-qBy$, $J=L_z+\tfrac12qB(x^2+y^2)$ (both $-(C+G)$); spiral $V(r,\varphi-z/\beta)$ with $\psi=\varphi-z/\beta$, $P_z=m\dot z+L_z/\beta$; rotating potential $E-\Omega L_z$, in the turning frame $h=\tfrac12mu^2+V_{\text{eff}}$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

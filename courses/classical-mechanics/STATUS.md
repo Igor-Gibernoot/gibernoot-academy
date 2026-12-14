@@ -16,7 +16,8 @@
 - **Widget `symmetry-lab` built (2026-12-14):** transformation, ghost copy, δL verdict, conserved-quantity and q(t) views; presets per Level 9 stage in its doc.
 - **Widget `linkage-lab` extended (2026-12-14):** energy function h (`energyTerms` `h`, layer `energyFunction`); `ch09-energy-function` presets in its doc.
 - **Widget `least-action-path` extended (2026-12-14):** second action S′ (added dF/dt via `addTerm`, or Galilean boost with `u` slider); `ch09-equivalent-lagrangians` and `ch09-galilean-boost` presets in its doc.
-- **Next unit:** `ch09-challenge` part 1.
+- **`ch09-challenge` part 1 built** (23 cards, `ch09/challenge.yaml`; problems 1-3).
+- **Next unit:** `ch09-challenge-2` (problems 4: two bodies with all space symmetries in uniform gravity; 5: scale symmetry of $V\propto1/r^2$).
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.

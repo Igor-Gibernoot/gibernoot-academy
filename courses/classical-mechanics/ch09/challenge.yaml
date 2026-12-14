@@ -1,0 +1,403 @@
+id: ch09-challenge
+title: 'Level Challenge: Part 1'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Find every constant
+    body: |
+      Three systems whose conserved quantities are partly **hidden**: a charge in a magnetic field, a valley shaped like a spiral staircase, and a spring tied to a moving pin. Use a pencil and check each number.
+
+      The toolkit. $L$ is the Lagrangian, $q_i$ the coordinates, $\dot q_i$ their rates of change, $p_i=\partial L/\partial\dot q_i$ the momenta. The **energy function** is
+      $$h=\sum_ip_i\dot q_i-L.$$
+      Change time and coordinates by a small number $\epsilon$:
+      $$t'=t+\epsilon X,$$
+      $$q_i'(t')=q_i(t)+\epsilon\Psi_i.$$
+      If the action is unchanged (a **symmetry**), Noether's theorem says this is constant:
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX.$$
+      If instead $L$ changes by $\epsilon\,dG/dt$, with $G$ a function of coordinates and time, the constant is $C+G$.
+
+  # ---------------------------------------------------------------- Problem 1
+  - type: text
+    id: p1-setup
+    title: 'Problem 1: a charge in a magnetic field'
+    body: |
+      A particle of mass $m$ and charge $q$ moves in the $xy$ plane. A uniform magnetic field $B$ points along $z$. One Lagrangian for it is
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y.$$
+      The first term is the kinetic energy and the second carries the magnetic force.
+
+      **Guess now:** the formula treats $x$ and $y$ very differently, but the field is the same everywhere in the plane. How many symmetries are hiding in it?
+
+  - type: widget
+    id: p1-watch
+    widget: charge-field
+    config:
+      q: 2
+      m: 2
+      B: 2
+      v0: 4
+      angle: 0
+      tmax: 3.15
+      start: play
+      sliders: [angle, v0]
+      views: [top]
+      window: {x: [-5, 5], y: [-5, 5]}
+      show: {force: false, center: true, circle: true, radius: true}
+      readouts: [r, speed]
+    body: |
+      The path is a circle. Change the launch direction and the speed. The circle moves and grows, and it keeps its shape wherever it sits: no point of the plane is special.
+
+  - type: numeric
+    id: p1-py
+    prompt: |
+      A charge in a uniform magnetic field has
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y,$$
+      with $m=2$ kg and $qB=4$ kg/s. It is at $x=1$ m, $y=2$ m with $\dot x=3$ m/s and $\dot y=4$ m/s. The coordinate $y$ is missing from $L$. What is the constant momentum $p_y$, in kg m/s?
+    answer: 12
+    wrong:
+      - { value: 8, feedback: 'That is $m\dot y$. The momentum of $y$ is $\partial L/\partial\dot y$, and the magnetic term also contains $\dot y$.' }
+    hint: |
+      $p_y=\partial L/\partial\dot y$.
+    explanation: |
+      $$p_y=m\dot y+qBx.$$
+      This gives $8+4=12$ kg m/s.
+
+  - type: mcq
+    id: p1-xshift
+    prompt: |
+      A charge in a uniform magnetic field has
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y.$$
+      Now shift $x\to x+\epsilon$, a constant. What happens?
+    options:
+      - text: '$L$ changes by a total time derivative, so it is still a symmetry'
+        correct: true
+      - text: '$L$ changes, so the shift is not a symmetry'
+        feedback: |
+          A change of $L$ is harmless when it is the time derivative of a function of coordinates and time: it only adds end terms to the action.
+      - text: '$L$ is unchanged'
+        feedback: |
+          $L$ contains $x$ itself, in $qBx\dot y$.
+    explanation: |
+      The change is
+      $$\delta L=\epsilon\,qB\dot y=\epsilon\,\frac{d}{dt}(qBy).$$
+      So $x$ is not cyclic, yet the shift is a symmetry with $G=qBy$.
+
+  - type: build
+    id: p1-k
+    prompt: |
+      For $L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y$, the shift of $x$ has $X=0$, $\Psi_x=1$, $\Psi_y=0$ and changes $L$ by $\epsilon\,dG/dt$ with $G=qBy$. Build the constant $K=-(C+G)$.
+    prefix: 'K='
+    tiles: ['m\dot x', '-\,qBy', '+\,qBy', '+\,qBx', '-\,qBx']
+    answers:
+      - ['m\dot x', '-\,qBy']
+    wrong:
+      - { answer: ['m\dot x', '+\,qBy'], feedback: 'Here $C=-m\dot x$, so $C+G=-m\dot x+qBy$. Reversing the whole sum reverses both terms.' }
+      - { answer: ['m\dot x', '+\,qBx'], feedback: 'That copies the shape of $p_y$. The function $G$ of this shift contains $y$.' }
+    hint: |
+      With $X=0$, $C=-(p_x\Psi_x+p_y\Psi_y)$.
+    explanation: |
+      $C=-p_x=-m\dot x$, so
+      $$K=m\dot x-qBy.$$
+      You can check it against the $x$ equation of motion, $m\ddot x=qB\dot y$.
+
+  - type: numeric
+    id: p1-xmax
+    prompt: |
+      A charge ($m=2$ kg, $qB=4$ kg/s) keeps two quantities:
+      $$p_y=m\dot y+qBx=12\ \mathrm{kg\,m/s},$$
+      $$h=\tfrac12m(\dot x^2+\dot y^2)=25\ \mathrm J.$$
+      What is the largest value of $x$ it reaches, in metres? (No need to solve the equations of motion.)
+    answer: 5.5
+    tolerance: 0.01
+    wrong:
+      - { value: 0.5, feedback: 'That is the smallest $x$, where $\dot y=+5$ m/s. For the largest $x$, take $\dot y$ negative.' }
+      - { value: 3, feedback: 'That is where $\dot y=0$, the middle of the range.' }
+    hint: |
+      At the largest $x$, $\dot x=0$. The value of $h$ then gives $\dot y$.
+    explanation: |
+      At the turning point $\dot x=0$, so $\dot y^2=2h/m=25$. The largest $x$ goes with $\dot y=-5$ m/s:
+      $$x=\frac{p_y-m\dot y}{qB}=\frac{12+10}{4}=5.5\ \mathrm m.$$
+
+  - type: mcq
+    id: p1-rotation
+    prompt: |
+      Turn the plane by a small angle $\epsilon$: $\Psi_x=-y$, $\Psi_y=x$. The term $\tfrac12m(\dot x^2+\dot y^2)$ does not change. The term $qBx\dot y$ changes by
+      $$\delta L=\epsilon\,qB(x\dot x-y\dot y).$$
+      What is $G$, with $\delta L=\epsilon\,dG/dt$?
+    options:
+      - text: '$\tfrac12qB(x^2-y^2)$'
+        correct: true
+      - text: '$\tfrac12qB(x^2+y^2)$'
+        feedback: |
+          Its time derivative is $qB(x\dot x+y\dot y)$. The sign of the second term is wrong.
+      - text: 'There is none, so rotation is not a symmetry'
+        feedback: |
+          Both $x\dot x$ and $y\dot y$ are time derivatives of half a square.
+      - text: '$qB(x^2-y^2)$'
+        feedback: |
+          Differentiating a square brings down a factor 2.
+    explanation: |
+      $$x\dot x-y\dot y=\frac12\frac{d}{dt}(x^2-y^2).$$
+      Rotation is a symmetry up to a total derivative.
+
+  - type: build
+    id: p1-j
+    prompt: |
+      For a charge with $L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y$, the rotation gives
+      $$C=-(L_z+qBx^2),$$
+      $$G=\tfrac12qB(x^2-y^2),$$
+      where $L_z=m(x\dot y-y\dot x)$. Build the constant $J=-(C+G)$.
+    prefix: 'J='
+    tiles: ['L_z', '+\,\tfrac12qB(x^2+y^2)', '+\,\tfrac12qB(x^2-y^2)', '+\,qBx^2', '+\,\tfrac32qBx^2']
+    answers:
+      - ['L_z', '+\,\tfrac12qB(x^2+y^2)']
+    wrong:
+      - { answer: ['L_z', '+\,qBx^2'], feedback: 'That is $-C$ alone. The function $G$ has to be added to $C$ before reversing the sign.' }
+      - { answer: ['L_z', '+\,\tfrac12qB(x^2-y^2)'], feedback: 'That is $G$ alone added to $L_z$. The term $qBx^2$ inside $C$ must be kept.' }
+    hint: |
+      $-(C+G)=L_z+qBx^2-G$.
+    explanation: |
+      $$J=L_z+\tfrac12qB(x^2+y^2).$$
+      The angular momentum $L_z$ alone is **not** constant. It trades with the distance from the origin.
+
+  - type: mcq
+    id: p1-count
+    prompt: |
+      A charge in a uniform field $B$ has four constants: $p_y=m\dot y+qBx$, $K=m\dot x-qBy$, the energy $h=\tfrac12m(\dot x^2+\dot y^2)$, and
+      $$J=L_z+\tfrac12qB(x^2+y^2),$$
+      with $L_z=m(x\dot y-y\dot x)$. Is $J$ new information once $p_y$, $K$ and $h$ are known?
+    options:
+      - text: 'No: $J$ can be computed from the other three'
+        correct: true
+      - text: 'Yes: each symmetry gives an independent constant'
+        feedback: |
+          Each symmetry gives a constant, but nothing promises that the constants are independent of one another.
+      - text: 'Yes: only $J$ knows about the radius of the circle'
+        feedback: |
+          The radius is $mv/(qB)$, and $h$ already fixes the speed $v$.
+    explanation: |
+      Squaring and adding $p_y$ and $K$ and subtracting $2mh$ gives
+      $$J=\frac{p_y^2+K^2-2mh}{2qB}.$$
+      In pictures: the circle has centre $(p_y/qB,\,-K/qB)$ and radius $\sqrt{2mh}/qB$, and $J$ compares the centre's distance from the origin with the radius.
+
+  # ---------------------------------------------------------------- Problem 2
+  - type: text
+    id: p2-setup
+    title: 'Problem 2: a spiral valley'
+    body: |
+      A particle of mass $m$ moves in space. Use cylindrical coordinates: $r$ the distance from the $z$ axis, $\varphi$ the angle around it, $z$ the height. The potential depends on $r$ and on the combination $\varphi-z/\beta$ only:
+      $$V=V\!\left(r,\;\varphi-\frac z\beta\right),$$
+      with $\beta$ a constant length. Its valley winds up the axis like a spiral staircase. The Lagrangian is
+      $$\begin{aligned} L={}&\tfrac12m(\dot r^2+r^2\dot\varphi^2+\dot z^2) \\ &-V. \end{aligned}$$
+
+      **Guess now:** neither $\varphi$ nor $z$ is cyclic. Is anything besides the energy conserved?
+
+  - type: widget
+    id: p2-watch
+    widget: symmetry-lab
+    config:
+      system: helix
+      b: 0.5
+      transforms: [screw, rotate, time]
+      sliders: [eps, pitch]
+      ranges: {pitch: [0, 1]}
+      guess: true
+      readouts: [verdict, dL, quantity]
+    body: |
+      Here $\beta=0.5$ m (the gold line is the floor of the valley). Decide which change leaves $L$ alone, then reveal. Move the pitch slider and see the screw fail when the pitch does not match the staircase.
+
+  - type: build
+    id: p2-pz
+    prompt: |
+      For a potential $V(r,\varphi-z/\beta)$, change coordinates to $\psi=\varphi-z/\beta$. Then
+      $$\begin{aligned} L={}&\tfrac12m\dot r^2+\tfrac12m\dot z^2 \\ &+\tfrac12mr^2\Big(\dot\psi+\frac{\dot z}{\beta}\Big)^2 \\ &-V(r,\psi). \end{aligned}$$
+      Now $z$ is cyclic. Build its momentum $P_z=\partial L/\partial\dot z$ (at fixed $\dot\psi$), using $L_z=mr^2\dot\varphi$.
+    prefix: 'P_z='
+    tiles: ['m\dot z', '+\,L_z/\beta', '+\,\beta L_z', '+\,L_z', '-\,L_z/\beta']
+    answers:
+      - ['m\dot z', '+\,L_z/\beta']
+    wrong:
+      - { answer: ['m\dot z'], feedback: '$\dot z$ also sits inside the bracket, because $\dot\psi$ is held fixed now.' }
+      - { answer: ['m\dot z', '+\,L_z'], feedback: 'The chain rule on the bracket brings out $1/\beta$. The units show it too.' }
+      - { answer: ['m\dot z', '+\,\beta L_z'], feedback: 'The bracket contains $\dot z/\beta$, so its derivative is $1/\beta$, not $\beta$.' }
+    hint: |
+      Differentiate both terms that contain $\dot z$, then use $\dot\psi+\dot z/\beta=\dot\varphi$.
+    explanation: |
+      $$P_z=m\dot z+\frac{mr^2\dot\varphi}{\beta}.$$
+      So $\beta P_z=L_z+\beta m\dot z$, the constant of the screw. The symbol $z$ is the same in both coordinate sets, but its momentum differs because what is held fixed differs.
+
+  - type: numeric
+    id: p2-phidot
+    prompt: |
+      A particle ($m=2$ kg) in a spiral potential with $\beta=0.5$ m keeps
+      $$J=mr^2\dot\varphi+\beta m\dot z$$
+      constant. At one moment $r=1$ m, $\dot\varphi=3$ rad/s and $\dot z=1$ m/s. Later $r=2$ m and $\dot z=3$ m/s. What is $\dot\varphi$ then, in rad/s?
+    answer: 0.5
+    tolerance: 0.005
+    wrong:
+      - { value: 0.75, feedback: 'That keeps $mr^2\dot\varphi$ fixed by itself. In a spiral valley the angular momentum trades with the vertical momentum.' }
+      - { value: 0.125, feedback: 'Check the factor $\beta$: the vertical part is $\beta m\dot z$, not $m\dot z$.' }
+    hint: |
+      Find $J$ from the first moment, then solve for $\dot\varphi$ at the second.
+    explanation: |
+      At first $J=6+1=7\ \mathrm{kg\,m^2/s}$. Later the vertical part is $3$, so $mr^2\dot\varphi=4$ and
+      $$\dot\varphi=\frac{4}{2\cdot4}=0.5\ \mathrm{rad/s}.$$
+
+  - type: mcq
+    id: p2-which
+    multiple: true
+    prompt: |
+      In the coordinates $(r,\psi,z)$ with $\psi=\varphi-z/\beta$, the potential is $V(r,\psi)$ and
+      $$\begin{aligned} L={}&\tfrac12m\dot r^2+\tfrac12m\dot z^2 \\ &+\tfrac12mr^2\Big(\dot\psi+\frac{\dot z}{\beta}\Big)^2-V. \end{aligned}$$
+      Which quantities are conserved for every such $V$? Select all.
+    options:
+      - text: '$\partial L/\partial\dot z$'
+        correct: true
+      - text: 'The total energy $T+V$'
+        correct: true
+      - text: '$\partial L/\partial\dot\psi$'
+        feedback: |
+          This is $mr^2\dot\varphi=L_z$. The potential depends on $\psi$, so this momentum changes.
+      - text: '$m\dot z$'
+        feedback: |
+          This was the momentum of $z$ when $\varphi$ was held fixed. With $\psi$ held fixed, the momentum of $z$ contains the turning too.
+    explanation: |
+      $z$ is cyclic, so $P_z$ is constant. Time does not appear in $L$, so $h$ is constant, and the coordinates are natural, so $h=T+V$.
+
+  # ---------------------------------------------------------------- Problem 3
+  - type: text
+    id: p3-setup
+    title: 'Problem 3: a pin that circles'
+    body: |
+      A particle of mass $m$ moves on a flat frictionless table. A spring of stiffness $k$ and zero rest length ties it to a pin. A motor carries the pin round a circle of radius $a$ at a steady rate $\Omega$.
+
+      In polar coordinates $(r,\varphi)$ the potential has the form
+      $$V=V(r,\;\varphi-\Omega t),$$
+      with
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V.$$
+
+      **Guess now:** the motor pumps energy in and out. Is anything conserved?
+
+  - type: mcq
+    id: p3-guess
+    prompt: |
+      A particle has $L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r,\varphi-\Omega t)$. Which change leaves the action unchanged, for every $V$ of this form? Take $\epsilon$ small.
+    options:
+      - text: 'Wait $\epsilon$ in time **and** turn by $\Omega\epsilon$'
+        correct: true
+      - text: 'Wait $\epsilon$ in time only'
+        feedback: |
+          The pin has moved on by then, so $V$ at the same place is different.
+      - text: 'Turn by $\epsilon$ only'
+        feedback: |
+          Turning the particle without the pin changes the angle between them.
+      - text: 'None, since $L$ depends on $t$ and on $\varphi$'
+        feedback: |
+          It depends on them through one combination, $\varphi-\Omega t$. A change that keeps that combination is allowed.
+    explanation: |
+      With $t'=t+\epsilon$ and $\varphi'=\varphi+\Omega\epsilon$, the combination $\varphi-\Omega t$ is unchanged, and so are $\dot r$ and $\dot\varphi$. So $X=1$, $\Psi_r=0$, $\Psi_\varphi=\Omega$.
+
+  - type: build
+    id: p3-c
+    prompt: |
+      A system with $L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r,\varphi-\Omega t)$ has the symmetry $X=1$, $\Psi_r=0$, $\Psi_\varphi=\Omega$. Build the constant $C$. Here $h$ is the energy function and $L_z=p_\varphi=mr^2\dot\varphi$.
+    prefix: 'C='
+    tiles: ['h', '-\,\Omega L_z', '+\,\Omega L_z', '-\,L', '-\,\Omega t L_z']
+    answers:
+      - ['h', '-\,\Omega L_z']
+    wrong:
+      - { answer: ['h', '+\,\Omega L_z'], feedback: 'In $C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$ the shift $\Psi$ enters with a minus sign.' }
+      - { answer: ['h'], feedback: '$h$ alone belongs to a pure time shift. This symmetry also turns.' }
+    hint: |
+      Put the values into $C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$.
+    explanation: |
+      $$C=\big(p_r\dot r+p_\varphi\dot\varphi-L\big)-\Omega p_\varphi=h-\Omega L_z.$$
+      Here $h=E=T+V$. Neither $E$ nor $L_z$ is constant, but this combination is.
+
+  - type: numeric
+    id: p3-energy
+    prompt: |
+      A spring-tied particle and a pin circling at $\Omega=3$ rad/s keep $E-\Omega L_z$ constant, with $E=T+V$ and $L_z$ the angular momentum about the centre of the circle. At one moment $E=10$ J and $L_z=2\ \mathrm{kg\,m^2/s}$. Later $L_z=5\ \mathrm{kg\,m^2/s}$. What is $E$ then, in joules?
+    answer: 19
+    wrong:
+      - { value: 1, feedback: 'The energy rises with $L_z$, because the difference $E-\Omega L_z$ stays the same.' }
+      - { value: 13, feedback: 'The change in $L_z$ is multiplied by $\Omega=3$ rad/s.' }
+    explanation: |
+      The constant is $10-6=4$ J, so $E=4+15=19$ J. The motor supplies energy and angular momentum in a fixed ratio $\Omega$.
+
+  - type: numeric
+    id: p3-rest
+    prompt: |
+      Watch from a frame turning with the pin, with axes $(x,y)$ and the pin fixed at $(a,0)$. There the constant $E-\Omega L_z$ reads
+      $$h=\tfrac12mu^2+V_{\text{eff}},$$
+      $$\begin{aligned} V_{\text{eff}}={}&\tfrac12k\big[(x-a)^2+y^2\big] \\ &-\tfrac12m\Omega^2(x^2+y^2), \end{aligned}$$
+      where $u$ is the speed in that frame. Take $m=2$ kg, $k=27$ N/m, $a=1$ m, $\Omega=3$ rad/s. At which $x$ (with $y=0$), in metres, can the particle sit still in this frame?
+    answer: 3
+    tolerance: 0.01
+    wrong:
+      - { value: 1, feedback: 'At the pin the spring pulls with no force, so nothing keeps the particle going round its circle. $V_{\text{eff}}$ still has a slope there.' }
+      - { value: 0.6, feedback: 'The last term carries a minus sign: the denominator is $k-m\Omega^2$, not $k+m\Omega^2$.' }
+    hint: |
+      A resting point has $\partial V_{\text{eff}}/\partial x=0$.
+    explanation: |
+      $$k(x-a)-m\Omega^2x=0.$$
+      So $x=ka/(k-m\Omega^2)=27/9=3$ m. Seen from the table, the particle circles at radius 3 m in step with the pin, outside it.
+
+  - type: numeric
+    id: p3-speed
+    prompt: |
+      In the frame turning with the pin, a particle of mass 2 kg keeps
+      $$h=\tfrac12mu^2+V_{\text{eff}},$$
+      $$V_{\text{eff}}=-27+\tfrac92d^2$$
+      in joules, where $u$ is its speed in that frame and $d$ its distance in metres from the point $(3,0)$. It is released at rest in that frame at the pin, $(1,0)$. What is the highest speed $u$ that the conservation of $h$ allows, in m/s?
+    answer: 4.243
+    tolerance: 0.01
+    wrong:
+      - { value: 6, feedback: 'With $\tfrac12mu^2=18$ J and $m=2$ kg, $u^2=18$, not 36.' }
+      - { value: 18, feedback: 'That is $u^2$. Take the square root.' }
+    hint: |
+      Find $h$ at the start, where $u=0$ and $d=2$. The speed is largest where $V_{\text{eff}}$ is smallest.
+    explanation: |
+      At the start $h=-27+18=-9$ J. Since $u^2\ge0$, the particle keeps $d\le2$ m. The largest speed would be at $d=0$:
+      $$\tfrac12(2)u^2=18,$$
+      so $u\le4.24$ m/s. This is a ceiling that the particle need not reach, since it may never pass through $d=0$. A conservation law gave a fence and a speed limit without solving anything.
+
+  - type: mcq
+    id: p3-soft
+    prompt: |
+      A particle of 2 kg is tied by a spring of stiffness $k$ to a pin circling at $\Omega=3$ rad/s. In the frame of the pin, $h=\tfrac12mu^2+V_{\text{eff}}$ is constant, with
+      $$\begin{aligned} V_{\text{eff}}={}&\tfrac12k\big[(x-a)^2+y^2\big] \\ &-\tfrac12m\Omega^2(x^2+y^2). \end{aligned}$$
+      Now $k=10$ N/m, so $k<m\Omega^2$. What does the constancy of $h$ say about how far the particle can go?
+    options:
+      - text: 'Nothing: far away $V_{\text{eff}}$ falls, so a larger $u$ can make up for it'
+        correct: true
+      - text: 'It must fly off to infinity'
+        feedback: |
+          Being allowed is different from being forced. On the table this is an oscillator pushed by the pin away from resonance, and its motion stays bounded.
+      - text: '$h$ is no longer constant'
+        feedback: |
+          The symmetry does not care how stiff the spring is.
+      - text: 'It stays within a fixed distance, as for the stiff spring'
+        feedback: |
+          That fence needs $V_{\text{eff}}$ to rise in every direction, which needs $k>m\Omega^2$.
+    explanation: |
+      The bound works only when $V_{\text{eff}}$ is a bowl. When it is a hill, $u^2$ and $V_{\text{eff}}$ can change together without limit, and one has to solve the equations of motion, in which the turning frame adds a sideways (Coriolis) force that does no work.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      A way to hunt for constants: look for a cyclic coordinate, then for a change that alters $L$ by a total derivative, then for a mix of space and time shifts, and check which constants are independent.
+
+      Charge in a uniform field $B$, with $L$ containing $qBx\dot y$:
+      $$m\dot y+qBx,$$
+      $$m\dot x-qBy,$$
+      $$L_z+\tfrac12qB(x^2+y^2).$$
+
+      Potential $V(r,\varphi-z/\beta)$: the screw keeps
+      $$L_z+\beta p_z.$$
+
+      Potential $V(r,\varphi-\Omega t)$ turning at rate $\Omega$:
+      $$E-\Omega L_z.$$
+
+      **Next:** two bodies with every symmetry of space at once, and a symmetry that **stretches** lengths and times.
