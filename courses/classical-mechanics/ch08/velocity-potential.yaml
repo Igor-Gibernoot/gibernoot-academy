@@ -1,0 +1,393 @@
+id: ch08-velocity-potential
+title: "A Charge in a Field: Velocity-Dependent Potentials"
+kind: concept
+own: |
+  Setting: a particle of mass $m$ and charge $q$ moves with position $\mathbf r=(x,y,z)$ and velocity $\mathbf v=\dot{\mathbf r}$ (a dot is a rate of change in time $t$) in an electric field $\mathbf E$ and a magnetic field $\mathbf B$. The **scalar potential** $\phi$ (a number at each place and time) and the **vector potential** $\mathbf A$ (a vector at each place and time) give the fields, $\mathbf B=\nabla\times\mathbf A$ and $\mathbf E=-\nabla\phi-\partial\mathbf A/\partial t$.
+  - **Generalized potential.** $L=T-U$ still works, with kinetic energy $T$ and coordinates $q_j$, if a function $U(q,\dot q,t)$ gives the generalized forces $Q_j$ by
+    {{ $$Q_j=\frac{d}{dt}\frac{\partial U}{\partial\dot q_j}-\frac{\partial U}{\partial q_j}$$ }}
+  - **Charge in a field.** The force $\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$ comes from
+    {{ $$U=q\phi-q\,\mathbf A\cdot\mathbf v$$ }}
+    so that, with $v$ the speed,
+    $$L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v$$
+  - **Generalized momentum.** The quantity $\partial L/\partial\dot{\mathbf r}$ is not $m\mathbf v$ but
+    {{ $$\mathbf p=m\mathbf v+q\mathbf A$$ }}
+    A component of $\mathbf p$ is constant when $L$ does not contain that coordinate.
+  - **Energy.** The magnetic force does no work. When $\phi$ and $\mathbf A$ do not depend on $t$, the constant energy is
+    {{ $$\tfrac12mv^2+q\phi$$ }}
+  - **Freedom of choice.** For any function $\chi(\mathbf r)$, replacing $\mathbf A$ by $\mathbf A+\nabla\chi$ leaves $\mathbf B$ unchanged and adds to $L$ the term
+    {{ $$q\frac{d\chi}{dt}$$ }}
+    which does not change the equations of motion.
+  - **Crossed fields.** With uniform $\mathbf E$ along $x$ and $\mathbf B$ along $z$, the charge circles while its centre drifts along $-y$ at speed {{ $E/B$ }}.
+
+cards:
+  # ------------------------------------------------------------- hook
+  - type: text
+    id: hook
+    title: A force that asks how fast you are going
+    image:
+      src: img/electron-circle.webp
+      alt: A glowing violet beam leaving a small electron gun inside a glass bulb and curving into a circle
+      caption: Electrons shot from a small gun are bent into a circle by a magnetic field, and the glowing track shows their path.
+      credit: Marcin Białek, CC BY-SA 4.0, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Cyclotron_motion.jpg
+    body: |
+      A magnetic field $\mathbf B$ pushes a charge $q$ with the force $q\,\mathbf v\times\mathbf B$, where $\mathbf v$ is its velocity. A charge at rest feels nothing.
+
+      Lagrange's method, as we have it, takes the forces from a potential energy $V$ that depends on where things are. This force depends on how fast they move. Can it still fit into a Lagrangian?
+
+  - type: mcq
+    id: guess
+    prompt: |
+      Gravity and springs come from a potential energy $V(x,y,z)$ by $\mathbf F=-\nabla V$, where $\nabla V$ is the vector of partial derivatives $(\partial V/\partial x,\partial V/\partial y,\partial V/\partial z)$. Can the magnetic force $q\,\mathbf v\times\mathbf B$ be obtained this way?
+    options:
+      - text: No, because $-\nabla V$ takes one value at each point, while this force changes with the velocity there
+        correct: true
+      - text: Yes, with a constant $V$, since the force does no work
+        feedback: |
+          A force that does no work need not vanish. A constant $V$ gives $\nabla V=0$, so no force at all.
+      - text: Yes, with a suitable $V$ for each magnetic field
+        feedback: |
+          Whatever $V$ you pick, $-\nabla V$ is fixed once the point is fixed. Two charges at the same point with different velocities feel different magnetic forces.
+    explanation: |
+      An ordinary potential energy cannot know the velocity. We need something more general.
+
+  - type: widget
+    id: circle
+    title: Same place, different velocity
+    widget: charge-field
+    config:
+      q: 1
+      m: 1
+      B: 1
+      v0: 1
+      tmax: 6.2832
+      sliders: [angle, v0, t]
+      window: {x: [-3.2, 3.2], y: [-3.2, 3.2]}
+      show: {eForce: false, drift: false}
+      readouts: [speed]
+      units: {length: '', time: '', mass: '', charge: '', field: '', speed: '', angle: '°'}
+      ranges: {v0: [0, 2, 0.5], angle: [0, 360, 15], t: [0, 6.2832, 0.01]}
+    body: |
+      The charge starts at the origin, in a field $\mathbf B$ pointing towards you. After one full turn it is back there. Turn the launch angle and change the speed, and watch the orange force arrow $q\,\mathbf v\times\mathbf B$ at the origin.
+
+  - type: mcq
+    id: opposite
+    prompt: |
+      Two equal charges pass through the same point of a uniform magnetic field with opposite velocities, $\mathbf v$ and $-\mathbf v$, both across the field. How do the magnetic forces $q\,\mathbf v\times\mathbf B$ on them compare?
+    options:
+      - text: Equal in size and opposite in direction
+        correct: true
+      - text: Equal in size and direction, since they are at the same point
+        feedback: |
+          That is true of forces that depend only on position. Here reversing $\mathbf v$ reverses $\mathbf v\times\mathbf B$.
+      - text: Both are zero on average, so there is nothing to compare
+        feedback: |
+          Each charge feels a definite force at that instant, of size $qvB$.
+    explanation: |
+      The force is fixed by the point **and** the velocity. So the potential we look for must be allowed to depend on both.
+
+  # ------------------------------------------------------------- generalized potential
+  - type: text
+    id: loophole
+    title: Where the potential entered
+    body: |
+      For coordinates $q_j$ (index $j$) and kinetic energy $T$, d'Alembert's principle leads to
+      $$\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j,$$
+      where $Q_j$ is the **generalized force**, the part of the applied force that acts along $q_j$.
+
+      Only afterwards did we assume $Q_j=-\partial V/\partial q_j$, which turns the equations into Lagrange's with $L=T-V$.
+
+      Nothing forces that assumption. We may try a function $U(q,\dot q,t)$ of coordinates, velocities and time, and set $L=T-U$.
+
+      (Many undergraduate books write $U$ for the ordinary potential energy. Here $V$ is the ordinary one and $U$ this more general one.)
+
+  - type: mcq
+    id: prescription
+    prompt: |
+      We want
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0$$
+      with $L=T-U(q,\dot q,t)$ to say the same as
+      $$\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j.$$
+      What must $Q_j$ be?
+    options:
+      - text: '$\dfrac{d}{dt}\dfrac{\partial U}{\partial\dot q_j}-\dfrac{\partial U}{\partial q_j}$'
+        correct: true
+      - text: '$-\dfrac{\partial U}{\partial q_j}$'
+        feedback: |
+          That drops a term. Since $U$ contains $\dot q_j$, the derivative $\partial L/\partial\dot q_j$ picks up a piece from $U$ too.
+      - text: '$-\dfrac{\partial U}{\partial q_j}-\dfrac{d}{dt}\dfrac{\partial U}{\partial\dot q_j}$'
+        feedback: |
+          Check the sign. Moving the $U$ terms of $L=T-U$ to the right side flips both of them.
+    explanation: |
+      Put $L=T-U$ into the first equation and move the two $U$ terms to the right. A function $U$ that gives the forces this way is called a **generalized potential**, or velocity-dependent potential. If $U$ has no velocities, it is the old rule $Q_j=-\partial V/\partial q_j$.
+
+  - type: numeric
+    id: toy
+    prompt: |
+      Try a toy. A particle moves in the plane, with coordinates $x$, $y$. Take $U=c\,x\,\dot y$ with $c=2$, and the rule
+      $$Q_x=\frac{d}{dt}\frac{\partial U}{\partial\dot x}-\frac{\partial U}{\partial x}.$$
+      What is $Q_x$ when $\dot x=3$ and $\dot y=5$ (SI units)?
+    answer: -10
+    wrong:
+      - { value: 10, feedback: 'The rule has a minus sign in front of $\partial U/\partial x$.' }
+      - { value: -6, feedback: '$\partial U/\partial x=c\,\dot y$, so it is $\dot y$ that enters $Q_x$.' }
+    hint: $U$ does not contain $\dot x$.
+    explanation: |
+      $Q_x=-c\,\dot y=-10$. In the same way $Q_y=\frac{d}{dt}(cx)=c\,\dot x=6$. The force $(-10,6)$ is perpendicular to the velocity $(3,5)$, since $-30+30=0$. A force that turns with the velocity and does no work: it behaves like a magnetic force. With $c=-qB$ it is $q\,\mathbf v\times\mathbf B$ for $\mathbf B$ along $z$.
+
+  # ------------------------------------------------------------- potentials
+  - type: text
+    id: potentials
+    title: Two fields, two potentials
+    image:
+      src: img/lorentz.webp
+      alt: Black and white portrait of a bearded man with round glasses
+      caption: Hendrik Antoon Lorentz, after whom the force on a charge in electric and magnetic fields is named.
+      credit: Unknown author, Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:H_A_Lorentz_(Nobel).jpg
+    body: |
+      The full force on a charge $q$ in an electric field $\mathbf E$ and a magnetic field $\mathbf B$ is the **Lorentz force**
+      $$\mathbf F=q\,(\mathbf E+\mathbf v\times\mathbf B).$$
+      Electromagnetism tells us, and we take it as given, that both fields come from two other functions of place and time: a number $\phi$, the **scalar potential**, and a vector $\mathbf A$, the **vector potential**:
+      $$\mathbf B=\nabla\times\mathbf A,$$
+      $$\mathbf E=-\nabla\phi-\frac{\partial\mathbf A}{\partial t}.$$
+      Here $\nabla\times$ is the curl. Its $z$ component is
+      $$(\nabla\times\mathbf A)_z=\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y},$$
+      and the other two follow by cycling $x\to y\to z\to x$.
+
+      For fixed charges $\mathbf A=0$, and $q\phi$ is the ordinary potential energy. (The letter $\phi$ is not the polar angle $\varphi$. And $q$ alone is the charge, while $q_j$ with an index is a coordinate.)
+
+  - type: mcq
+    id: which-a
+    prompt: |
+      We want the uniform field $\mathbf B=(0,0,B)$, with $B$ constant. Which vector potentials $\mathbf A=(A_x,A_y,A_z)$ satisfy $\mathbf B=\nabla\times\mathbf A$? Select all.
+    multiple: true
+    options:
+      - text: '$(0,\;Bx,\;0)$'
+        correct: true
+      - text: '$(-\tfrac12By,\;\tfrac12Bx,\;0)$'
+        correct: true
+      - text: '$(0,\;0,\;B)$'
+        feedback: |
+          $\mathbf A$ is not $\mathbf B$. The curl takes derivatives, and all derivatives of a constant vector vanish.
+      - text: '$(Bx,\;0,\;0)$'
+        feedback: |
+          $(\nabla\times\mathbf A)_z=\partial A_y/\partial x-\partial A_x/\partial y$. Here $A_x$ changes with $x$, not with $y$, so the curl is zero.
+    explanation: |
+      For the second one, $\partial A_y/\partial x=\tfrac12B$ and $-\partial A_x/\partial y=\tfrac12B$, which add to $B$. One field, several vector potentials.
+
+  - type: build
+    id: build-u
+    prompt: |
+      The toy potential $U=-qB\,x\,\dot y$ gives the magnetic force of a uniform field $B$ along $z$. One vector potential of that field is $\mathbf A=(0,Bx,0)$. With an electric part $-\nabla\phi$ as well, write the generalized potential of a charge in terms of $\phi$, $\mathbf A$ and $\mathbf v=(\dot x,\dot y,\dot z)$.
+    prefix: 'U='
+    tiles: ['+q\phi', '-q\,\mathbf A\cdot\mathbf v', '+q\,\mathbf A\cdot\mathbf v', '-q\,\mathbf B\cdot\mathbf v', '+\tfrac12mv^2']
+    answers:
+      - ['+q\phi', '-q\,\mathbf A\cdot\mathbf v']
+      - ['-q\,\mathbf A\cdot\mathbf v', '+q\phi']
+    wrong:
+      - { answer: ['+q\phi', '+q\,\mathbf A\cdot\mathbf v'], feedback: 'Check the toy. $\mathbf A\cdot\mathbf v=Bx\dot y$, and the toy potential is $-qBx\dot y$.' }
+    hint: What is $\mathbf A\cdot\mathbf v$ for $\mathbf A=(0,Bx,0)$?
+    explanation: |
+      $U=q\phi-q\,\mathbf A\cdot\mathbf v$, so that
+      $$L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v.$$
+      So far this is a guess from one special case. Next we check it for any $\phi$ and $\mathbf A$.
+
+  # ------------------------------------------------------------- proof
+  - type: mcq
+    id: dldxdot
+    prompt: |
+      Check the $x$ equation of
+      $$L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v,$$
+      where $\phi$ and $\mathbf A$ depend on $x,y,z,t$, and $\mathbf A\cdot\mathbf v=A_x\dot x+A_y\dot y+A_z\dot z$. What is $\partial L/\partial\dot x$?
+    options:
+      - text: '$m\dot x+qA_x$'
+        correct: true
+      - text: '$m\dot x$'
+        feedback: |
+          The term $qA_x\dot x$ also contains $\dot x$.
+      - text: '$m\dot x+q\,\dfrac{\partial A_x}{\partial\dot x}$'
+        feedback: |
+          $\mathbf A$ depends on place and time, not on the velocity. What gets differentiated is the factor $\dot x$ next to $A_x$.
+    explanation: |
+      $\partial L/\partial\dot x=m\dot x+qA_x$.
+
+  - type: mcq
+    id: chain
+    prompt: |
+      Lagrange's equation needs $\dfrac{d}{dt}(m\dot x+qA_x)$. Here $A_x(x,y,z,t)$ is evaluated where the particle is. What is $dA_x/dt$?
+    options:
+      - text: '$\dfrac{\partial A_x}{\partial t}+\dot x\dfrac{\partial A_x}{\partial x}+\dot y\dfrac{\partial A_x}{\partial y}+\dot z\dfrac{\partial A_x}{\partial z}$'
+        correct: true
+      - text: '$\dfrac{\partial A_x}{\partial t}$'
+        feedback: |
+          Even a field that is constant in time changes along the path, because the particle moves to places where it has another value.
+      - text: '$\dot x\dfrac{\partial A_x}{\partial x}+\dot y\dfrac{\partial A_x}{\partial y}+\dot z\dfrac{\partial A_x}{\partial z}$'
+        feedback: |
+          This misses the change of the field itself at a fixed place, $\partial A_x/\partial t$.
+    explanation: |
+      It is the chain rule: the field may change in time, and the particle also moves through it.
+
+  - type: mcq
+    id: identify
+    prompt: |
+      The other side of the equation is
+      $$\frac{\partial L}{\partial x}=-q\frac{\partial\phi}{\partial x}+q\Big(\dot x\frac{\partial A_x}{\partial x}+\dot y\frac{\partial A_y}{\partial x}+\dot z\frac{\partial A_z}{\partial x}\Big).$$
+      Setting $\frac{d}{dt}\frac{\partial L}{\partial\dot x}=\frac{\partial L}{\partial x}$, the two $\dot x\,\partial A_x/\partial x$ terms cancel and
+      $$\begin{aligned}m\ddot x={}&q\Big(-\frac{\partial\phi}{\partial x}-\frac{\partial A_x}{\partial t}\Big)\\&+q\dot y\Big(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\Big)\\&-q\dot z\Big(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\Big).\end{aligned}$$
+      With $\mathbf E=-\nabla\phi-\partial\mathbf A/\partial t$ and $\mathbf B=\nabla\times\mathbf A$, what is this?
+    options:
+      - text: '$m\ddot x=q\,(E_x+\dot yB_z-\dot zB_y)$'
+        correct: true
+      - text: '$m\ddot x=q\,(E_x+\dot yB_y-\dot zB_z)$'
+        feedback: |
+          The first bracket in $\dot y$ is $\partial A_y/\partial x-\partial A_x/\partial y$, which is the $z$ component of the curl.
+      - text: '$m\ddot x=q\,(E_x+B_x)$'
+        feedback: |
+          The magnetic terms carry the velocities $\dot y$ and $\dot z$, and $B_x$ does not appear.
+    explanation: |
+      It is the $x$ component of $m\ddot{\mathbf r}=q(\mathbf E+\mathbf v\times\mathbf B)$. The $y$ and $z$ equations follow the same way. So the guess holds for any $\phi$ and $\mathbf A$.
+
+  - type: text
+    id: two-roads
+    title: Two ways to justify it
+    body: |
+      One way starts from forces. The function $U=q\phi-q\,\mathbf A\cdot\mathbf v$ gives the Lorentz force through
+      $$Q_j=\frac{d}{dt}\frac{\partial U}{\partial\dot q_j}-\frac{\partial U}{\partial q_j},$$
+      and then d'Alembert's equations become Lagrange's.
+
+      The other starts from the action. Call **any** function $L$ a Lagrangian if its Lagrange equations give the true motion, so that $\int L\,dt$ is stationary on the true path. We then need no rule $L=T-V$. We only have to find a function that works, and the check you made shows that this one does.
+
+      Either way $L$ is a single number, so you may rewrite it in any coordinates before taking derivatives.
+
+  # ------------------------------------------------------------- consequences
+  - type: mcq
+    id: energy
+    prompt: |
+      A charge moves in fields that do not change in time, with $L=\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v$ and Lorentz force $q(\mathbf E+\mathbf v\times\mathbf B)$, where $\mathbf E=-\nabla\phi$. Which quantity stays constant?
+    options:
+      - text: '$\tfrac12mv^2+q\phi$'
+        correct: true
+      - text: '$\tfrac12mv^2+q\phi-q\,\mathbf A\cdot\mathbf v$'
+        feedback: |
+          This is $T+U$. The habit $E=T+V$ belongs to potentials without velocities. The $\mathbf A$ term stands for a force that does no work.
+      - text: '$\tfrac12mv^2-q\phi+q\,\mathbf A\cdot\mathbf v$'
+        feedback: |
+          That is $L$ itself, which is not an energy that is conserved.
+    explanation: |
+      The work rate is
+      $$\mathbf F\cdot\mathbf v=q\,\mathbf E\cdot\mathbf v,$$
+      because $\mathbf v\times\mathbf B$ is perpendicular to $\mathbf v$. With $\mathbf E=-\nabla\phi$ this is $-q\,d\phi/dt$, so $\tfrac12mv^2+q\phi$ does not change.
+
+  - type: mcq
+    id: cyclic
+    prompt: |
+      Take $\phi=0$ and $\mathbf A=(0,Bx,0)$, the uniform field $B$ along $z$. For motion in the plane,
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y.$$
+      $L$ does not contain $y$. Which quantity is constant?
+    options:
+      - text: '$m\dot y+qBx$'
+        correct: true
+      - text: '$m\dot y$'
+        feedback: |
+          The mechanical momentum turns with the velocity as the charge circles. What is constant is $\partial L/\partial\dot y$, which has a second term.
+      - text: '$m\dot x$'
+        feedback: |
+          $L$ does contain $x$, so the $x$ equation has a nonzero right side.
+    explanation: |
+      Since $\partial L/\partial y=0$, Lagrange's equation says $d(\partial L/\partial\dot y)/dt=0$. The **generalized momentum** is in general
+      $$\mathbf p=m\mathbf v+q\mathbf A,$$
+      the mechanical momentum $m\mathbf v$ plus a term from the field.
+
+  - type: numeric
+    id: py
+    prompt: |
+      A charge $q=3\ \mathrm C$ of mass $m=2\ \mathrm{kg}$ circles in $B=0.5\ \mathrm T$ along $z$. With $\mathbf A=(0,Bx,0)$, the constant momentum is $p_y=m\dot y+qBx$. At one instant $x=4\ \mathrm m$ and $\dot y=-1\ \mathrm{m/s}$. What is $p_y$, in $\mathrm{kg\,m/s}$?
+    answer: 4
+    wrong:
+      - { value: -2, feedback: 'That is only the mechanical part $m\dot y$.' }
+      - { value: 8, feedback: 'Mind the sign of $\dot y$.' }
+    explanation: |
+      $p_y=2\cdot(-1)+3\cdot0.5\cdot4=4$.
+
+      It has a meaning. On a circle of angular velocity $\omega=qB/m$ about a centre at $x_c$, the velocity is $\dot y=-\omega(x-x_c)$. So $p_y=qBx_c$: the constant momentum says that the **centre of the circle** stays put, here at $x_c=8/3\ \mathrm m$.
+
+  - type: mcq
+    id: drift-guess
+    prompt: |
+      A positive charge is released at rest in crossed uniform fields: $\mathbf E$ along $+x$ and $\mathbf B$ along $+z$. Guess where it goes in the long run.
+    options:
+      - text: It drifts along $-y$, looping as it goes
+        correct: true
+      - text: It accelerates without limit along $+x$
+        feedback: |
+          Without $\mathbf B$ it would. But as it speeds up, the magnetic force grows and turns it.
+      - text: It settles into a fixed circle
+        feedback: |
+          A fixed circle is the motion with $\mathbf B$ alone. The electric force keeps giving and taking energy along $x$, and the loop does not close.
+    explanation: |
+      The charge starts along $+x$, is turned towards $-y$, comes back against $\mathbf E$, stops and starts again further along $-y$.
+
+  - type: numeric
+    id: xmax
+    prompt: |
+      Take $q=m=B=1$ and $E=1$ (SI units), with $\phi=-Ex$ and $\mathbf A=(0,Bx,0)$:
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qEx+qBx\dot y.$$
+      The charge starts at rest at the origin. Use the constant $p_y$ to remove $\dot y$ from the $x$ equation. What is the largest $x$ it reaches, in metres?
+    answer: 2
+    wrong:
+      - { value: 1, feedback: 'That is the middle of the oscillation in $x$. The charge starts at rest at $x=0$ and swings as far on the other side.' }
+    hint: At the start $p_y=0$, so $m\dot y=-qBx$. The $x$ equation is $m\ddot x=qE+qB\dot y$.
+    explanation: |
+      Putting $\dot y=-x$ into $\ddot x=1+\dot y$ gives
+      $$\ddot x=-(x-1).$$
+      This is an oscillator about $x=1$, started at rest at $x=0$, so $x=1-\cos t$ and the largest value is $2$. Then $\dot y=-x$ averages to $-1$: the charge drifts along $-y$ at speed $E/B$.
+
+  - type: widget
+    id: drift
+    title: The drifting loops
+    widget: charge-field
+    config:
+      q: 1
+      m: 1
+      B: 1
+      v0: 0
+      E: 1
+      Eangle: 0
+      tmax: 9.425
+      start: play
+      sliders: [E, B, t]
+      window: {x: [-5, 7], y: [-15, 2]}
+      show: {circle: false, center: false}
+      readouts: [drift, x, time]
+      units: {length: '', time: '', mass: '', charge: '', field: '', efield: '', speed: '', angle: '°'}
+      ranges: {E: [0.5, 1.5, 0.5], B: [1, 2, 0.5], t: [0, 9.425, 0.025]}
+    body: |
+      Press play and follow the charge. Then double $B$ and see what happens to the width of the loops and to the drift speed.
+
+  - type: mcq
+    id: gauge
+    prompt: |
+      Two students describe the field $B$ along $z$ with different vector potentials, $\mathbf A_1=(0,Bx,0)$ and $\mathbf A_2=(-By,0,0)$, both with $\phi=0$. Their Lagrangians differ by
+      $$L_1-L_2=qB\,(x\dot y+y\dot x).$$
+      Do they predict the same motion?
+    options:
+      - text: Yes, since the difference is $\dfrac{d}{dt}(qBxy)$
+        correct: true
+      - text: No, since different Lagrangians give different equations
+        feedback: |
+          Not always. A total time derivative adds to the action a number fixed by the end points, so the stationary path is the same.
+      - text: Only if $x\dot y+y\dot x=0$ along the path
+        feedback: |
+          The difference need not vanish. It is enough that it is the rate of change of a function of position.
+    explanation: |
+      The action changes by
+      $$\int\frac{d}{dt}(qBxy)\,dt,$$
+      which is $qBxy$ at the end minus at the start. Paths with fixed ends all get the same shift.
+
+      In general $\mathbf A$ and $\mathbf A+\nabla\chi$ have the same curl, for any function $\chi(\mathbf r)$, and $L$ changes by $q\,d\chi/dt$. Here $\chi=Bxy$. The momentum $\mathbf p=m\mathbf v+q\mathbf A$ does depend on the choice. The motion does not.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a fast round of traps on coordinates, constraints and Lagrangians.
