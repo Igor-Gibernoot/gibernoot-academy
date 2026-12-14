@@ -6,7 +6,7 @@
 - **Sources:** all three converted; level-to-section map confirmed against the contents pages. Taylor and Goldstein are OCR text with per-page markers (`=== PDF page N (book p. B) ===`); verify formulas on the PDF render.
 - **Levels 1-5 built and audited** (last audit 2026-11-27). Images: Kepler portrait (Level 4); Level 3 has none.
 - **Level 6 built and audited (2026-12-14):** sho, sho-forms, two-dimensions, damped, driven, resonance-proof, fourier, traps, intuition, map, challenge parts 1 and 2.
-- **Partial Exam 1 built (2026-12-14):** `exams/partial1.yaml`, Levels 2-6, 5 questions, 10 points, 60 min.
+- **Partial Exam 1 built and audited (2026-12-14):** `exams/partial1.yaml`, Levels 2-6, 5 questions, 10 points, 60 min.
 - **Level 7 built (2026-12-14):** shortest-path, euler-lagrange, brachistochrone, first-integrals, traps, intuition, map, challenge parts 1 and 2; audited.
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
 - **Widget `linkage-lab` built (2026-12-14):** kinematics, forces, virtual work; `dynamics: true` adds motion, constraint-force, energy and momentum plots (Level 8 presets in its doc).

@@ -39,5 +39,31 @@ per exam (its figure widgets first, in their own session). Rules:
   go back, empty counts as wrong, no notes), not copied from paper.
   `minutes:` = the original time.
 - Verify every number twice; review shows the right answer per card.
-- Check: validate, shots, and a headless run of intro, answering,
-  submit, time-up, results, review, exit.
+- **No leaks between cards.** The player lets the reader go back, so no
+  card may print the answer (or a value that fixes it) of another card. A
+  follow-up restates the *given* data, or brings its own fresh data; it
+  never says "it takes 2.99 s" after asking for that time.
+- Check: validate, shots, and `node tools/exam-check.mjs
+  <id>/exams/<file>.yaml` (leak scan; headless run of intro, answering,
+  submit, time-up, results, review, exit, with a full score from the key).
+
+## Audit
+
+An exam is audited like a level, in the session that builds it (before the
+commit) and again in any audit that touches it: **auditing a course, or a
+range of levels, includes every exam covering those levels**; a fix in a
+lesson to a formula, convention or wording an exam uses is checked in that
+exam too. Card by card:
+1. Solve each question from its prompt alone, before reading the answer;
+   recompute every number by script, including each `wrong:` value, which
+   must follow from the mistake its feedback names.
+2. Check every formula in options, feedback and explanations (signs
+   included), and that exactly the marked options are true.
+3. Check the leaks by reading, not only the scan (it sees numbers, not
+   formulas or words, and small integers slip through).
+4. Coverage: points and minutes add up, every level of the block is tested,
+   nothing from later levels, no number copied from a lesson or challenge,
+   and the debrief matches the questions.
+5. Run the three checks above, then log one `audit <exam-id>` line in
+   `VERIFIED.md` (or the course's log if it has none) and say in
+   `STATUS.md` that the exam is audited.

@@ -1,5 +1,7 @@
 # Status log
 
+- **2026-12-14, Partial Exam 1 audit:** later cards printed earlier answers (q2b-d, q3c) or their intermediates (q5c-e); they now restate only given data or use fresh data. Fixed an impossible wrong value in q3b and a sign in a q4b option; 10/10 from the key. New audit rules in `docs/EXAMS.md`, new tool `tools/exam-check.mjs`. Conventions fixed here: none.
+
 - **2026-12-14, full audit of Levels 6 to 8:** formulas re-derived and numbers rechecked (source renders not re-read). Level 6 fixed: critical damping "fastest" now tied to release from rest (the kicked widget start is beaten near beta = 1.25 omega_0); 1/beta = 1/12 s is a fifth of a period, not over half; bottle wrongly listed with the pendulum for mass independence; false reference to Q in the damped lesson; wrong "next lesson" after driven; two ambiguous cards (anchored spring, sharpness at beta = 0.5). Levels 7 and 8: no errors found. Conventions fixed here: critical damping is "fastest" for a release from rest, or in the late-time decay rate.
 
 ## 2026-12-14: Level 9 full audit

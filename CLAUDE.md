@@ -114,8 +114,9 @@ A new course is not done until it has all of these (`docs/NEW_COURSE.md`):
    blanks. Re-state the setup of any example you recall; never "the book"
    or its labels.
 6. **Exam** (`exam`, own level, played by `js/exam.js`). Full rules,
-   format and checks: **`docs/EXAMS.md`** (read it when planning or
-   building one). Planning essentials: **no exam covers more than 6
+   format and checks: **`docs/EXAMS.md`** (read it when planning, building
+   or auditing one; a course or level audit includes the exams of those
+   levels). Planning essentials: **no exam covers more than 6
    chapter levels** (Level 1 is never covered); E = max(2, ⌈(N-1)/6⌉)
    exams for N chapter levels, partials after the last level of each block
    and the **final** right after the last chapter level (N ≤ 13: one
