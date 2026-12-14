@@ -74,5 +74,8 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Challenge part 1 (`ch06-challenge`, built): moving support (road $y=h\cos\omega t$, body $x$, stretch $z=x-y$): $\ddot z+2\beta\dot z+\omega_0^2z=\omega^2h\cos\omega t$; $Q=2\pi E/\Delta E$ ($\Delta E$ lost per period). Numbers: block 0.4 kg, $d=9.8$ cm, $\omega_0=10$, $\beta=0.138$, $A_{\rm res}=0.181$ m; car corner 300 kg, $k=19200$, $\beta=3.2$, $v=6.37$ m/s; clock $E=0.0123$ J, $Q=683$. Part 2 is node `ch06-challenge-2` (problems 4-5, Fourier).
 - Challenge part 2 (`ch06-challenge-2`, built): velocity kick $\Delta v$, narrow pulse $a_n\approx2\Delta v/\tau$, $a_0=\Delta v/\tau$; response phase = force phase $\varphi_n$ + lag $\delta_n$, inversion $a_n=A_n\sqrt{D_n}$. Numbers: $\tau_0=1$ s, $\beta=0.05$, $\Delta v=0.2$, $\tau=4$ s gives $A_4=0.159$, after/before tap $0.176/0.144$ m ($\tau=4.5$ s: 0.0177); box $\omega_0=10$, $\beta=0.5$, $\omega=5$, pulses $f_{\max}=4$, quarter duty.
 
+## Chapter 7
+- Widget `variation-lab`: residual shown as $\partial f/\partial y-\frac{d}{dx}\partial f/\partial y'$ (so $dS/d\alpha=\int$ residual $\cdot\,\eta\,dx$); first integral as $f-y'\,\partial f/\partial y'$; travel time uses $y$ measured downward.
+
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.

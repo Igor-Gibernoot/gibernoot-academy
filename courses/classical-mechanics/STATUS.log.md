@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-14: widget `variation-lab` (for Level 7)
+Shared widget: curve between fixed ends, functionals length / travel time / revolution area / action / index n(y), perturbation, S(alpha), Euler-Lagrange residual, first integral, lemma panel. Validate and widget-smoke run; values checked by script.
+Conventions fixed here: residual shown as df/dy - d/dx df/dy' (so dS/dalpha = integral of residual times eta); first integral shown as f - y' df/dy'; travel time uses y measured downward.
+
 ## 2026-12-14: exam-partial1
 
 Original Partial Exam 1 (Levels 2-6): 5 questions of 2 points (circle car, quadratic-drag parcel, sticking dumbbell, V = 4/x^2 - 8/x, driven damped spring), 22 question cards, 60 min, no figures or widgets. Numbers by script; headless exam run passed. Conventions fixed here: exam settings are not to be reused in lessons or later exams.
