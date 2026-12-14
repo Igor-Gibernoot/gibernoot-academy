@@ -1,0 +1,452 @@
+id: ch08-challenge
+title: 'Level Challenge: Part 1'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Three systems that move together
+    body: |
+      Three problems that **combine** what the level taught: a block on a wedge that is free to slide, a pendulum hung from a free cart, and a double pendulum. In each, one part moves the support of another. Guess first, use a pencil, and check each number.
+
+      The toolkit. Choose one coordinate $q_j$ for each degree of freedom, write the kinetic energy $T$ with velocities seen from the ground, and the potential energy $V$. With $L=T-V$, each coordinate obeys
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}.$$
+      The overdot means a time derivative. The **generalized momentum** of $q_j$ is
+      $$p_j=\frac{\partial L}{\partial\dot q_j}.$$
+      If $L$ does not contain $q_j$, then $p_j$ stays constant. In all three problems $g=9.8\ \mathrm{m/s^2}$ and nothing has friction.
+
+  # ---------------------------------------------------------------- Problem 1
+  - type: text
+    id: p1-setup
+    title: 'Problem 1: a wedge that gets out of the way'
+    body: |
+      A wedge of mass $M=2\ \mathrm{kg}$ stands on a level, frictionless table. Its sloping face makes an angle $\alpha=30^\circ$ with the table, is $2.8\ \mathrm m$ long, and goes down to the right. A block of mass $m=1\ \mathrm{kg}$ is released from rest at the top. Both start at rest.
+
+      Two coordinates fix the system: $X$, the horizontal position of the wedge (positive to the right), and $s$, the distance the block has slid **down the face**.
+
+      **Guess now:** the block has to reach the bottom of the face. Does it get there sooner on this free wedge, or on the same wedge bolted to the table?
+
+  - type: widget
+    id: p1-watch
+    widget: linkage-lab
+    config:
+      system: wedge
+      support: cart
+      M: 2
+      m: 1
+      q: {X: 0, s: 0}
+      dynamics: true
+      qsliders: []
+      sliders: [M]
+      toggles: [momentum]
+      show: {momentum: true, readouts: false, clock: false, scrub: false}
+      presets:
+        - {label: Free wedge, support: cart}
+        - {label: Held wedge, support: fixed}
+    body: |
+      Press play with the free wedge and watch which way the wedge goes. The plot shows the horizontal momentum of each body. Then try the held wedge, and change the mass $M$.
+
+  - type: build
+    id: p1-velocity
+    prompt: |
+      A block slides down the face of a wedge (angle $\alpha$). $s$ is the distance slid down the face, and $X$ the wedge's horizontal position. Seen from the table, the block is at
+      $$x=X+s\cos\alpha,$$
+      $$y=H-s\sin\alpha,$$
+      with $H$ the fixed height of the top. Assemble the block's speed squared, $\dot x^2+\dot y^2$.
+    prefix: 'v^2='
+    tiles: ['\dot s^2', '+\,\dot X^2', '+\,2\dot s\dot X\cos\alpha', '+\,2\dot s\dot X\sin\alpha', '-\,2\dot s\dot X\cos\alpha']
+    answers:
+      - ['\dot s^2', '+\,\dot X^2', '+\,2\dot s\dot X\cos\alpha']
+      - ['\dot s^2', '+\,2\dot s\dot X\cos\alpha', '+\,\dot X^2']
+    wrong:
+      - { answer: ['\dot s^2', '+\,\dot X^2'], feedback: 'The two velocities are not at right angles. The velocity of the wedge and the velocity along the face add as vectors, which leaves a cross term.' }
+      - { answer: ['\dot s^2', '+\,\dot X^2', '+\,2\dot s\dot X\sin\alpha'], feedback: 'The wedge moves horizontally, so only the horizontal part $\dot s\cos\alpha$ of the sliding velocity multiplies $\dot X$.' }
+    hint: |
+      Differentiate both lines, square and add. Use $\cos^2\alpha+\sin^2\alpha=1$.
+    explanation: |
+      $$\begin{aligned} \dot x&=\dot X+\dot s\cos\alpha, \\ \dot y&=-\dot s\sin\alpha. \end{aligned}$$
+      Squaring and adding gives $v^2=\dot s^2+\dot X^2+2\dot s\dot X\cos\alpha$.
+
+  - type: numeric
+    id: p1-recoil
+    prompt: |
+      A block ($m=1\ \mathrm{kg}$) and a free wedge ($M=2\ \mathrm{kg}$, face at $30^\circ$) start at rest. Their Lagrangian is
+      $$\begin{aligned} L={}&\tfrac12(M+m)\dot X^2+\tfrac12m\dot s^2 \\ &+m\dot s\dot X\cos\alpha+mgs\sin\alpha, \end{aligned}$$
+      with $X$ the wedge's position and $s$ the distance slid down the face. When the block has slid $s=2.8\ \mathrm m$, how far has the wedge moved, in metres? (Give the distance; it goes to the left.)
+    answer: 0.808
+    tolerance: 0.01
+    wrong:
+      - { value: 2.425, feedback: 'That is $s\cos\alpha$, the block''s horizontal shift **relative to the wedge**. The wedge takes only the fraction $m/(M+m)$ of it.' }
+      - { value: 1.212, feedback: 'That is $(m/M)\,s\cos\alpha$. It forgets that the block also moves along with the wedge, so the divisor is the total mass $M+m$.' }
+      - { value: 1.617, feedback: 'That is how far the block moves to the right, seen from the table. The question asks for the wedge.' }
+    hint: |
+      $L$ does not contain $X$, so $p_X=\partial L/\partial\dot X$ is constant, and it starts at zero. Integrate it once in time.
+    explanation: |
+      $$p_X=(M+m)\dot X+m\dot s\cos\alpha=0.$$
+      So $X$ changes by $-m\,s\cos\alpha/(M+m)$, which is $\tfrac13(2.425)=0.808\ \mathrm m$ to the left. This is the conservation of horizontal momentum: the table pushes only vertically.
+
+  - type: numeric
+    id: p1-accel
+    prompt: |
+      A block ($m=1\ \mathrm{kg}$) slides on a free wedge ($M=2\ \mathrm{kg}$, $\alpha=30^\circ$). $s$ is the distance down the face and $X$ the wedge's position. Momentum conservation and the $s$ equation read
+      $$(M+m)\ddot X+m\ddot s\cos\alpha=0,$$
+      $$\ddot s+\ddot X\cos\alpha=g\sin\alpha.$$
+      With $g=9.8\ \mathrm{m/s^2}$, what is $\ddot s$, in $\mathrm{m/s^2}$?
+    answer: 6.533
+    tolerance: 0.01
+    wrong:
+      - { value: 4.9, feedback: 'That is $g\sin\alpha$, the answer for a wedge that cannot move. Here $\ddot X$ is not zero.' }
+      - { value: 3.92, feedback: 'Check the sign: the wedge recoils, so $\ddot X$ is negative and $\ddot s$ comes out larger than $g\sin\alpha$, not smaller.' }
+    hint: |
+      Solve the first equation for $\ddot X$ and put it in the second.
+    explanation: |
+      Removing $\ddot X$ gives
+      $$\ddot s=\frac{g\sin\alpha}{1-\dfrac{m\cos^2\alpha}{M+m}}.$$
+      The denominator is $1-\tfrac13\cdot\tfrac34=\tfrac34$, so $\ddot s=4.9/0.75=6.53\ \mathrm{m/s^2}$. Then $\ddot X=-1.89\ \mathrm{m/s^2}$.
+
+  - type: numeric
+    id: p1-time
+    prompt: |
+      A block released from rest slides down the face of a free wedge with constant acceleration $\ddot s=6.53\ \mathrm{m/s^2}$ relative to the face. The face is $2.8\ \mathrm m$ long. How long does the trip take, in seconds?
+    answer: 0.926
+    tolerance: 0.01
+    wrong:
+      - { value: 1.069, feedback: 'That is the time on a bolted wedge, where $\ddot s=4.9\ \mathrm{m/s^2}$.' }
+      - { value: 0.655, feedback: 'The distance is $\tfrac12\ddot s\,t^2$. The factor $\tfrac12$ is missing.' }
+    hint: |
+      From rest, $s=\tfrac12\ddot s\,t^2$.
+    explanation: |
+      $$t=\sqrt{\frac{2(2.8)}{6.53}}=0.926\ \mathrm s.$$
+      On a bolted wedge it takes $1.069\ \mathrm s$. The free wedge gets out from under the block, so the block slides along the face **faster**.
+
+  - type: numeric
+    id: p1-normal
+    prompt: |
+      The wedge ($M=2\ \mathrm{kg}$, face at $30^\circ$) accelerates to the left at $1.886\ \mathrm{m/s^2}$. The only horizontal force on it comes from the block, which presses on the face at right angles with a force $N$. What is $N$, in newtons?
+    answer: 7.54
+    tolerance: 0.02
+    wrong:
+      - { value: 8.49, feedback: 'That is $mg\cos\alpha$ for a block of $1\ \mathrm{kg}$ on a bolted wedge. The free wedge gives way, so it presses back less.' }
+      - { value: 4.36, feedback: 'The horizontal part of a force at right angles to a $30^\circ$ face is $N\sin\alpha$, not $N\cos\alpha$.' }
+    hint: |
+      The face is tilted by $\alpha$, so its perpendicular makes the angle $\alpha$ with the vertical. Use Newton's law for the wedge, horizontally.
+    explanation: |
+      $$N\sin\alpha=M|\ddot X|,$$
+      so $N=2(1.886)/0.5=7.54\ \mathrm N$, less than $mg\cos\alpha=8.49\ \mathrm N$. The Lagrangian gave the motion without $N$. One Newton equation, or a multiplier, brings it back.
+
+  - type: mcq
+    id: p1-limit
+    prompt: |
+      A block on a free wedge (face angle $\alpha$, block mass $m$, wedge mass $M$) slides with
+      $$\ddot s=\frac{g\sin\alpha}{1-\dfrac{m\cos^2\alpha}{M+m}}$$
+      down the face. Take a very light wedge, $M\to0$. What does the block do, seen from the table?
+    options:
+      - text: It falls straight down with acceleration $g$
+        correct: true
+      - text: It slides with $g\sin\alpha$ along the face
+        feedback: |
+          That is the opposite limit, $M\to\infty$, where the wedge does not move.
+      - text: It accelerates downward faster than $g$
+        feedback: |
+          $\ddot s=g/\sin\alpha$ is larger than $g$, but it is measured along the face. The vertical part is $\ddot s\sin\alpha$.
+      - text: It stays where it is
+        feedback: |
+          Nothing holds the block up once the wedge offers no resistance.
+    explanation: |
+      For $M\to0$, $\ddot s\to g\sin\alpha/\sin^2\alpha=g/\sin\alpha$. The vertical acceleration is $\ddot s\sin\alpha=g$. The horizontal one is zero, since momentum conservation gives $\ddot X=-\ddot s\cos\alpha$. The massless wedge shoots aside and the block is in free fall.
+
+  # ---------------------------------------------------------------- Problem 2
+  - type: text
+    id: p2-setup
+    title: 'Problem 2: a pendulum on a free cart'
+    body: |
+      A cart of mass $M=2\ \mathrm{kg}$ rolls freely on a level rail. From it hangs a bob of mass $m=1\ \mathrm{kg}$ on a light rod of length $l=1.5\ \mathrm m$. $X$ is the cart's position and $\varphi$ the angle of the rod from the downward vertical, positive to the right.
+
+      The bob is held out horizontally to the right, $\varphi=90^\circ$, with everything at rest, and released.
+
+      **Guess now:** when the bob passes the lowest point, is it turning faster or slower than it would under a pivot that is bolted down?
+
+  - type: widget
+    id: p2-watch
+    widget: linkage-lab
+    config:
+      system: pendulum
+      support: cart
+      M: 2
+      m: 1
+      l: 1.5
+      q: {X: 0, phi: 90}
+      dynamics: true
+      qsliders: []
+      sliders: [M]
+      toggles: [motion]
+      show: {motion: true, readouts: false, clock: false, scrub: false, axisValues: false}
+      presets:
+        - {label: Free cart, support: cart}
+        - {label: Bolted pivot, support: fixed}
+    body: |
+      Press play. Watch how the cart answers the bob, then compare with the bolted pivot. Make the cart heavier and see what changes.
+
+  - type: mcq
+    id: p2-kinetic
+    prompt: |
+      A bob (mass $m$) hangs on a rod of length $l$ from a cart (mass $M$) at position $X$. The bob sits at $x=X+l\sin\varphi$, $y=-l\cos\varphi$. Which is the kinetic energy of cart plus bob?
+    options:
+      - text: |
+          $\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2+ml\dot X\dot\varphi\cos\varphi$
+        correct: true
+      - text: '$\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2$'
+        feedback: |
+          The bob's velocity is the cart's velocity plus the swing. Squaring a sum leaves a cross term.
+      - text: '$\tfrac12M\dot X^2+\tfrac12ml^2\dot\varphi^2$'
+        feedback: |
+          This measures the bob's velocity from the cart. $T$ needs the velocity seen from the ground.
+      - text: |
+          $\tfrac12(M+m)\dot X^2+\tfrac12ml^2\dot\varphi^2+ml\dot X\dot\varphi\sin\varphi$
+        feedback: |
+          At $\varphi=0$ the swing velocity is horizontal, parallel to the cart's, so the cross term is largest there.
+    explanation: |
+      From $\dot x=\dot X+l\dot\varphi\cos\varphi$ and $\dot y=l\dot\varphi\sin\varphi$, square, add and include the cart. With $V=-mgl\cos\varphi$ this gives $L=T-V$.
+
+  - type: numeric
+    id: p2-shift
+    prompt: |
+      A cart ($2\ \mathrm{kg}$) carries a bob ($1\ \mathrm{kg}$) on a rod of $1.5\ \mathrm m$. All is at rest with the rod horizontal, bob to the right. The momentum
+      $$p_X=(M+m)\dot X+ml\dot\varphi\cos\varphi$$
+      is constant. How far has the cart moved when the bob first hangs straight down, in metres?
+    answer: 0.5
+    tolerance: 0.005
+    wrong:
+      - { value: 1.5, feedback: 'That is how far the bob moves relative to the cart. The cart takes only the fraction $m/(M+m)$ of it.' }
+      - { value: 0.75, feedback: 'Divide by the total mass $M+m$, not by $M$ alone: the bob rides along with the cart.' }
+      - { value: 0, feedback: 'The bob moves to the left relative to the cart. With zero total momentum, the cart must move to the right.' }
+    hint: |
+      Integrate $p_X=0$ in time: $(M+m)X+ml\sin\varphi$ does not change.
+    explanation: |
+      $$(M+m)X+ml\sin\varphi=\text{constant}.$$
+      As $\sin\varphi$ falls from $1$ to $0$, $X$ rises by $ml/(M+m)=1.5/3=0.5\ \mathrm m$, towards where the bob was.
+
+  - type: numeric
+    id: p2-speed
+    prompt: |
+      Same release (cart $2\ \mathrm{kg}$, bob $1\ \mathrm{kg}$, rod $1.5\ \mathrm m$, from rest at $90^\circ$, total horizontal momentum zero). At the lowest point $\dot X=-ml\dot\varphi/(M+m)$. The energy there is then
+      $$T=\frac12\,\frac{mM}{M+m}\,l^2\dot\varphi^2.$$
+      With $g=9.8\ \mathrm{m/s^2}$, what is $|\dot\varphi|$ there, in rad/s?
+    answer: 4.427
+    tolerance: 0.01
+    wrong:
+      - { value: 3.615, feedback: 'That is the bolted pivot, where $\dot\varphi^2=2g/l$. Here use the factor $mM/(M+m)$ in $T$.' }
+      - { value: 3.130, feedback: 'The bob drops by the whole length $l$, so the energy released is $mgl$, not $mgl/2$.' }
+    hint: |
+      The bob has dropped by $l$. Set $T=mgl$.
+    explanation: |
+      $$\dot\varphi^2=\frac{2g(M+m)}{Ml}=19.6,$$
+      so $|\dot\varphi|=4.43\ \mathrm{rad/s}$, against $3.61$ for a bolted pivot. The cart moves at $0.5(4.43)=2.21\ \mathrm{m/s}$ the other way. The rod turns faster because the pivot runs out from under the bob.
+
+  - type: build
+    id: p2-small
+    prompt: |
+      For a pendulum (mass $m$, length $l$) on a free cart (mass $M$), take small swings. The two equations become
+      $$(M+m)\ddot X+ml\ddot\varphi=0,$$
+      $$\ddot X+l\ddot\varphi=-g\varphi.$$
+      Remove $\ddot X$, write $\ddot\varphi=-\omega^2\varphi$, and assemble $\omega^2$.
+    prefix: '\omega^2='
+    tiles: ['\dfrac{g}{l}', '\cdot\,\dfrac{M+m}{M}', '\cdot\,\dfrac{M}{M+m}', '\cdot\,\dfrac{M+m}{m}']
+    answers:
+      - ['\dfrac{g}{l}', '\cdot\,\dfrac{M+m}{M}']
+    wrong:
+      - { answer: ['\dfrac{g}{l}'], feedback: 'That ignores the motion of the cart, which is not at rest.' }
+      - { answer: ['\dfrac{g}{l}', '\cdot\,\dfrac{M}{M+m}'], feedback: 'This would make the swing slower than with a bolted pivot. The recoil of the cart shortens the effective pendulum.' }
+    hint: |
+      The first line gives $\ddot X=-ml\ddot\varphi/(M+m)$.
+    explanation: |
+      Substituting,
+      $$\frac{M}{M+m}\,l\ddot\varphi=-g\varphi,$$
+      so $\omega^2=g(M+m)/(Ml)$. For our numbers $\omega=3.13\ \mathrm{rad/s}$, against $\sqrt{g/l}=2.56\ \mathrm{rad/s}$.
+
+  - type: mcq
+    id: p2-limit
+    prompt: |
+      Small swings of a pendulum on a free cart have $\omega^2=g(M+m)/(Ml)$. With the cart much heavier than the bob, and then much lighter, what happens?
+    options:
+      - text: Heavy cart gives $\sqrt{g/l}$; a light cart gives a very fast swing
+        correct: true
+      - text: Heavy cart gives a very fast swing; a light cart gives $\sqrt{g/l}$
+        feedback: |
+          A heavy cart hardly moves, so it must behave like a bolted pivot.
+      - text: Heavy cart gives $\sqrt{g/l}$; a light cart stops the swing
+        feedback: |
+          $(M+m)/M$ grows without bound as $M\to0$, so the frequency grows too.
+      - text: The mass of the cart drops out in both limits
+        feedback: |
+          It drops out only when $M\gg m$. The ratio $m/M$ sets the recoil.
+    explanation: |
+      For $M\gg m$ the ratio $(M+m)/M$ tends to $1$. For $M\ll m$ the bob nearly stays put and the light cart oscillates above it, on a short effective length $lM/(M+m)$.
+
+  # ---------------------------------------------------------------- Problem 3
+  - type: text
+    id: p3-setup
+    title: 'Problem 3: the double pendulum'
+    body: |
+      A bob $m_1$ hangs on a light rod of length $l_1$ from a fixed pivot. A second bob $m_2$ hangs from $m_1$ on a light rod of length $l_2$. Both move in one vertical plane. $\varphi_1$ and $\varphi_2$ are the angles of the two rods from the downward vertical.
+
+      The first bob is the **moving support** of the second.
+
+      **Guess now:** can both bobs swing back and forth in step, repeating like a single pendulum? If so, in how many ways?
+
+  - type: widget
+    id: p3-watch
+    widget: linkage-lab
+    config:
+      system: double
+      m1: 1
+      m2: 1
+      l1: 1
+      l2: 1
+      q: {phi1: 8, phi2: 14}
+      dynamics: true
+      duration: 8
+      qsliders: []
+      sliders: []
+      toggles: [motion]
+      show: {motion: true, readouts: false}
+      presets:
+        - {label: Small swing, q: {phi1: 8, phi2: 14}}
+        - {label: Large swing, q: {phi1: 100, phi2: 120}}
+    body: |
+      Equal bobs and equal rods. Play both starts. The large swing looks irregular. The small one is close to regular, but the two curves are not yet copies of each other.
+
+  - type: numeric
+    id: p3-velocity
+    prompt: |
+      A double pendulum has
+      $$\begin{aligned} T={}&\tfrac12(m_1+m_2)l_1^2\dot\varphi_1^2+\tfrac12m_2l_2^2\dot\varphi_2^2 \\ &+m_2l_1l_2\dot\varphi_1\dot\varphi_2\cos(\varphi_1-\varphi_2). \end{aligned}$$
+      Take $m_1=m_2=1\ \mathrm{kg}$ and $l_1=l_2=1\ \mathrm m$. At one instant $\varphi_1=0$, $\varphi_2=60^\circ$, $\dot\varphi_1=2$, $\dot\varphi_2=3\ \mathrm{rad/s}$. What is $T$, in joules?
+    answer: 11.5
+    tolerance: 0.02
+    wrong:
+      - { value: 8.5, feedback: 'The cross term is missing. The velocity of $m_2$ includes the velocity of its moving support.' }
+      - { value: 9.5, feedback: 'The first term counts **both** masses, $m_1+m_2=2\ \mathrm{kg}$, since both are carried by the first rod.' }
+      - { value: 14.5, feedback: 'The cosine of the angle between the rods, $\cos60^\circ=\tfrac12$, multiplies the cross term.' }
+    hint: |
+      Evaluate the three terms one at a time.
+    explanation: |
+      $$\begin{aligned} \tfrac12(2)(4)&=4, \\ \tfrac12(9)&=4.5, \\ (2)(3)\cos60^\circ&=3. \end{aligned}$$
+      The sum is $11.5\ \mathrm J$.
+
+  - type: mcq
+    id: p3-linear
+    prompt: |
+      A double pendulum with equal masses $m$ and equal rods $l$ has
+      $$\begin{aligned} L={}&ml^2\dot\varphi_1^2+\tfrac12ml^2\dot\varphi_2^2 \\ &+ml^2\dot\varphi_1\dot\varphi_2\cos(\varphi_1-\varphi_2) \\ &+2mgl\cos\varphi_1+mgl\cos\varphi_2. \end{aligned}$$
+      For small angles and speeds, which is the equation of $\varphi_1$?
+    options:
+      - text: '$2\ddot\varphi_1+\ddot\varphi_2=-2(g/l)\,\varphi_1$'
+        correct: true
+      - text: '$2\ddot\varphi_1=-2(g/l)\,\varphi_1$'
+        feedback: |
+          The cross term contains $\dot\varphi_1$ too. Its time derivative brings in $\ddot\varphi_2$: the lower bob pulls on the upper one.
+      - text: '$2\ddot\varphi_1+\ddot\varphi_2=-(g/l)\,\varphi_1$'
+        feedback: |
+          Gravity acts on both masses through $\varphi_1$: the potential term is $2mgl\cos\varphi_1$.
+      - text: '$\ddot\varphi_1+\ddot\varphi_2=-(g/l)\,\varphi_2$'
+        feedback: |
+          That is the equation of $\varphi_2$, the partner of the one asked.
+    explanation: |
+      For small angles $\cos(\varphi_1-\varphi_2)\to1$ in the cross term, and $\sin\varphi\approx\varphi$. The two equations are
+      $$2\ddot\varphi_1+\ddot\varphi_2=-2\frac gl\varphi_1,$$
+      $$\ddot\varphi_1+\ddot\varphi_2=-\frac gl\varphi_2.$$
+
+  - type: numeric
+    id: p3-ratio
+    prompt: |
+      A double pendulum with equal bobs and rods obeys, for small angles,
+      $$2\ddot\varphi_1+\ddot\varphi_2=-2\frac gl\varphi_1,$$
+      $$\ddot\varphi_1+\ddot\varphi_2=-\frac gl\varphi_2.$$
+      Look for a motion in step: $\varphi_1=A\cos\omega t$ and $\varphi_2=rA\cos\omega t$. What positive value of $r$ works?
+    answer: 1.414
+    tolerance: 0.005
+    answerText: '\sqrt2\approx1.414'
+    wrong:
+      - { value: 1, feedback: 'With $r=1$ the first equation gives $\omega^2=2g/3l$ and the second $\omega^2=g/2l$. Both must give the same $\omega$.' }
+      - { value: 2, feedback: 'The condition is on $r^2$. Take the square root.' }
+    hint: |
+      Call $\lambda=\omega^2l/g$. The two equations become $\lambda(2+r)=2$ and $\lambda(1+r)=r$. Divide one by the other.
+    explanation: |
+      Dividing, $(2+r)r=2(1+r)$, so $r^2=2$. The solutions are $r=\pm\sqrt2$.
+
+  - type: numeric
+    id: p3-freq
+    prompt: |
+      For a double pendulum with equal bobs and rods of length $l=1\ \mathrm m$, swinging in step with $\varphi_2=\sqrt2\,\varphi_1$, the small-angle equations give
+      $$\frac{\omega^2l}{g}=\frac{2}{2+\sqrt2}.$$
+      With $g=9.8\ \mathrm{m/s^2}$, what is $\omega$, in rad/s?
+    answer: 2.396
+    tolerance: 0.01
+    wrong:
+      - { value: 5.741, feedback: 'That is $\omega^2$. Take the square root.' }
+      - { value: 3.130, feedback: 'That is $\sqrt{g/l}$, a single pendulum of length $l$. Here the factor on the right is $0.586$.' }
+      - { value: 5.784, feedback: 'That is the other solution, $\varphi_2=-\sqrt2\,\varphi_1$.' }
+    hint: |
+      $2/(2+\sqrt2)=0.586$.
+    explanation: |
+      $$\omega=\sqrt{0.586\times9.8}=2.40\ \mathrm{rad/s}.$$
+      This is slower than a single pendulum of length $l$ ($3.13$), and faster than one of length $2l$ ($2.21$).
+
+  - type: mcq
+    id: p3-fast
+    prompt: |
+      A double pendulum with equal bobs and rods also moves in step with $\varphi_2=-\sqrt2\,\varphi_1$. How does this motion compare with the one with $\varphi_2=+\sqrt2\,\varphi_1$?
+    options:
+      - text: The rods swing to opposite sides, at a higher frequency
+        correct: true
+      - text: The rods swing to opposite sides, at a lower frequency
+        feedback: |
+          Here $\omega^2l/g=2/(2-\sqrt2)=3.41$, against $0.59$. Bending the chain back and forth makes a stronger restoring pull for the motion it has.
+      - text: It is the same motion started half a period later
+        feedback: |
+          A shift in time changes the sign of both angles together. It cannot change the sign of their ratio.
+      - text: The lower bob stays at rest
+        feedback: |
+          Its angle is $-\sqrt2$ times the upper one, so it moves. Its horizontal position is $l\varphi_1+l\varphi_2$, which is not zero.
+    explanation: |
+      With $r=-\sqrt2$, $\lambda=2/(2-\sqrt2)=3.41$ and $\omega=5.78\ \mathrm{rad/s}$. The two special motions are called **normal modes**.
+
+  - type: widget
+    id: p3-modes
+    widget: linkage-lab
+    config:
+      system: double
+      m1: 1
+      m2: 1
+      l1: 1
+      l2: 1
+      q: {phi1: 8, phi2: 11.31}
+      dynamics: true
+      duration: 8
+      qsliders: []
+      sliders: []
+      toggles: [motion]
+      show: {motion: true, readouts: false}
+      presets:
+        - {label: 'Slow mode, r = +√2', q: {phi1: 8, phi2: 11.31}}
+        - {label: 'Fast mode, r = −√2', q: {phi1: 8, phi2: -11.31}}
+        - {label: Mixed start, q: {phi1: 8, phi2: 0}}
+    body: |
+      Start the pendulum in each shape you found. The two curves of $\varphi_1$ and $\varphi_2$ stay proportional. The mixed start is a sum of the two modes, at two frequencies at once.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      A way to attack a system whose support moves freely: write positions from the ground, differentiate, look for a coordinate that $L$ does not contain, then solve what remains.
+
+      Block on a free wedge, with $s$ down the face (angle $\alpha$), block mass $m$, wedge mass $M$:
+      $$\ddot s=\frac{g\sin\alpha}{1-\dfrac{m\cos^2\alpha}{M+m}}.$$
+
+      Pendulum (rod $l$, bob $m$) on a free cart $M$, small swings:
+      $$\omega^2=\frac{g}{l}\,\frac{M+m}{M}.$$
+
+      Double pendulum, equal bobs and rods: two motions in step, with $\varphi_2=\pm\sqrt2\,\varphi_1$ and
+      $$\omega^2=\frac{g}{l}\,(2\mp\sqrt2).$$
+
+      **Next:** supports that are **driven** by an outside motor, where the time enters the Lagrangian.

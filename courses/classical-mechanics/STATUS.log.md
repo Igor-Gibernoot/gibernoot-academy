@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch08-challenge` part 1 (25 cards: block on a free wedge, pendulum on a free cart, double pendulum); added node `ch08-challenge-2` (planned). Conventions fixed here: free wedge coordinates $X$ (wedge) and $s$ (down the face), face angle $\alpha$; double pendulum $m_1,m_2,l_1,l_2,\varphi_1,\varphi_2$ (Taylor writes $L_1,L_2$).
+
 - **2026-12-14, `ch08-map`:** 7 boxes (constraints/coordinates, Hamilton, d'Alembert, Lagrange, spinning hoop, multipliers, charge in a field), 2 decoys each. Validate and shots clean. Conventions fixed here: none.
 
 - 2026-12-14: built `ch08-intuition` (17 cards: 5 builds, 3 limit checks, 7 numeric with data only; no widget). Conventions fixed here: none.

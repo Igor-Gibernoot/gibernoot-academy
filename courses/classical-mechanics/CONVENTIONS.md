@@ -101,6 +101,8 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Multipliers: constraints $f_a(q,t)=0$, $a=1..k$, one $\lambda_a(t)$ each; constraint force $Q^{\rm cstr}_j=\sum_a\lambda_a\,\partial f_a/\partial q_j$ ($Q_j$ alone stays the applied one); tension $\mathcal T=-\lambda$, hump push $N=\lambda$.
 - Charge in fields (`ch08-velocity-potential`): scalar potential $\phi$ (polar angle stays $\varphi$; Taylor writes $V$), vector potential $\mathbf A$, charge $q$ without index; generalized potential $U=q\phi-q\mathbf A\cdot\mathbf v$ ($V$ stays the ordinary one); $\mathbf p=m\mathbf v+q\mathbf A$; gauge function $\chi(\mathbf r)$.
 - Crossed-field toy: $q=m=B=E=1$, $\mathbf A=(0,Bx,0)$, $\phi=-Ex$, from rest: $x=1-\cos t$, drift $E/B$ along $-y$.
+- Free wedge: coordinates $X$ (wedge) and $s$ (down the face), face angle $\alpha$. Double pendulum: $m_1,m_2,l_1,l_2,\varphi_1,\varphi_2$ (Taylor writes $L_1,L_2$).
+- Challenge part 1 numbers: wedge $M=2$, $m=1$, $30^\circ$, face 2.8 m ($\ddot s=6.53$, 0.926 s); cart 2 kg, bob 1 kg, $l=1.5$ m ($\omega=3.13$); double pendulum equal, $l=1$ m ($\omega=2.40$, 5.78).
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.
