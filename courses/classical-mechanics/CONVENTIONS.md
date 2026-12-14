@@ -90,6 +90,8 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Challenge 2: pegs $(\mp1,0)$, $\ell=\pi$: semicircle $\pi/2$, $\lambda=-1$; chain $\ell=2\sinh1=2.35$: $y=\cosh x-\cosh1$, sag 0.543, $T=\mu g(y+\lambda)$.
 
 ## Chapter 8
+- $L=T-V$, $S=\int L\,dt$; $p_j=\partial L/\partial\dot q_j$ generalized momentum. $\partial L/\partial q_j$ is not called "generalized force" (name kept for d'Alembert's $Q_j$). Angular momentum $L_z=mr^2\dot\varphi$, torque $N_z$; rotating angle $\chi=\varphi-\Omega t$.
+- Ball-to-ledge example: $y$ 0 to 4 m in 2 s, $g=10$: $y=12t-5t^2$, $y(1)=7$, $S=-69.33$ J s (1 kg).
 - Widget `linkage-lab`: pendulum angles $\varphi$, hoop angle $\theta$ from the bottom; constraint forces $\lambda\nabla f$, rod/string $f$ = length minus $l$, so $T=-\lambda$.
 - linkage-lab plots signed forces: tension positive when pulling, normals positive along the constraint gradient.
 - Spinning hoop (Taylor 7.6; widget `energy-diagram` `type: hoop`): $\theta$ from the bottom, spin $\omega$, $\ddot\theta=(\omega^2\cos\theta-g/R)\sin\theta$; side equilibria $\cos\theta_0=g/(\omega^2R)$; $\Omega^2=g/R-\omega^2$ (bottom), $\omega^2-(g/R)^2/\omega^2$ (sides).

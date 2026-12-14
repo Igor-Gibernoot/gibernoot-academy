@@ -1,0 +1,343 @@
+id: ch08-hamilton-principle
+title: Hamilton's Principle
+kind: concept
+own: |
+  Setting: a particle of mass $m$ has cartesian position $(x,y,z)$ in an **inertial** frame, and the force on it comes from a potential energy $V(x,y,z)$, so $F_x=-\partial V/\partial x$ and likewise for $y$, $z$. A dot is a rate of change in time, and $T=\tfrac12m(\dot x^2+\dot y^2+\dot z^2)$ is the kinetic energy. The paths compared start and end at fixed positions at fixed times $t_1$, $t_2$.
+  - **Lagrangian and action.** The Lagrangian is $L=T-V$ and the action is the number a whole path gets,
+    {{ $$S=\int_{t_1}^{t_2}(T-V)\,dt$$ }}
+  - **Hamilton's principle.** The real motion makes $S$ stationary, not always smallest: with $\delta S$ the first-order change of $S$ under a small change of path,
+    {{ $$\delta S=0$$ }}
+  - **Lagrange's equations.** $q_1,q_2,q_3$ are any three numbers that fix the position (cartesian, polar, …), and $L$ is written with them and their rates $\dot q_j$. Stationary $S$ gives, for each $j$,
+    {{ $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}$$ }}
+    The quantity $p_j=\partial L/\partial\dot q_j$ is the **generalized momentum** of $q_j$.
+  - **Newton recovered.** In cartesian coordinates $\partial L/\partial\dot x=m\dot x$ and $\partial L/\partial x=-\partial V/\partial x$, so the $x$ equation reads
+    {{ $$m\ddot x=-\frac{\partial V}{\partial x}$$ }}
+  - **Radial equation in the plane.** With polar coordinates $r$ (distance from the origin) and $\varphi$ (angle), $T=\tfrac12m(\dot r^2+r^2\dot\varphi^2)$ and $V(r,\varphi)$, the $r$ equation is
+    {{ $$m\ddot r=mr\dot\varphi^2-\frac{\partial V}{\partial r}$$ }}
+  - **Angle equation.** In the same setting, the momentum of $\varphi$ is the angular momentum $L_z=mr^2\dot\varphi$, and $-\partial V/\partial\varphi$ is the torque $N_z$, so
+    {{ $$\frac{d}{dt}\big(mr^2\dot\varphi\big)=-\frac{\partial V}{\partial\varphi}$$ }}
+  - **Where $L$ is written first.** $T-V$ must be written with the velocity measured in an inertial frame. After that, any coordinates may be used, rotating ones included.
+
+cards:
+  - type: text
+    id: hook
+    title: A throw with no forces
+    body: |
+      A ball leaves the ground at time $t=0$ and is caught on a ledge $4\ \mathrm{m}$ up at $t=2\ \mathrm{s}$, with $g=10\ \mathrm{m/s^2}$. **How high is it at $t=1\ \mathrm{s}$?** Make a guess before going on.
+
+      Newton would follow the force moment by moment. There is another road. Give every conceivable path $y(t)$ from start to end one number, the **action**
+      $$S=\int_0^2 (T-V)\,dt,$$
+      where $T=\tfrac12m\dot y^2$ is the kinetic energy, $V=mgy$ is the potential energy and $\dot y=dy/dt$. Then ask for the path that makes $S$ **stationary**: unchanged to first order by any small change of the path that keeps both ends.
+
+  - type: widget
+    id: toss
+    title: Hunt for the path
+    widget: least-action-path
+    config:
+      mode: path
+      t0: 0
+      t1: 2
+      y0: 0
+      y1: 4
+      yMin: -1
+      yMax: 10
+      g: 10
+      points: 2
+      start: [2, 3]
+      hideTrue: true
+      readouts: [S, Strue, T, V]
+      units: {time: 's', distance: 'm', action: 'J s'}
+      labels: {T: 'Integral of T', V: 'Integral of V', figure: 'Height of a ball against time, from the ground to a ledge'}
+      show: {bar: false, snap: false, grid: true}
+    body: |
+      The mass is $1\ \mathrm{kg}$. Drag the two points to lower $S=\int(T-V)\,dt$ as far as you can, and watch its two parts: raising the path collects more $V$, which lowers $S$, but costs more $T$. When you can get no lower, press **Show true path** and compare.
+
+  - type: text
+    id: principle
+    title: Hamilton's principle
+    image:
+      src: img/hamilton.webp
+      alt: Portrait of William Rowan Hamilton, head and shoulders
+      caption: William Rowan Hamilton (1805 to 1865), the Irish mathematician after whom the principle is named.
+      credit: Miscellaneous Items in High Demand, PPOC, Library of Congress, Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Sir_William_Rowan_Hamilton,_head-and-shoulders_portrait,_facing_slightly_right_LCCN90713420_(cropped).jpg
+    body: |
+      The number summed over time has a name, the **Lagrangian**:
+      $$L=T-V.$$
+      Note the minus sign: $L$ is not the total energy $T+V$. (Many undergraduate texts write $\mathcal{L}=T-U$.)
+
+      **Hamilton's principle:** between fixed positions at fixed times $t_1$ and $t_2$, the real motion is one for which
+      $$S=\int_{t_1}^{t_2}L\,dt$$
+      is stationary, written $\delta S=0$. Here $\delta S$ is the first-order change of $S$ when the path is changed a little.
+
+      Why $T-V$? The best answer for now is that it works, and we will check that it does: its equations are Newton's law.
+
+  - type: build
+    id: translate
+    prompt: |
+      To find a curve $y(x)$ that makes $\int f(y,y',x)\,dx$ stationary, one solves the Euler-Lagrange equation
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0.$$
+      Now the variable is time $t$, the curve is $y(t)$, its slope is $\dot y$, and the integrand is $L(y,\dot y,t)$. Assemble the equation for the motion.
+    suffix: '=0'
+    tiles: ['\dfrac{\partial L}{\partial y}', '-', '\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot y}', '+', '\dfrac{d}{dt}\dfrac{\partial L}{\partial y}', '\dfrac{\partial L}{\partial t}']
+    answers:
+      - ['\dfrac{\partial L}{\partial y}', '-', '\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot y}']
+    wrong:
+      - { answer: ['\dfrac{\partial L}{\partial y}', '+', '\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot y}'], feedback: 'The minus sign comes from the integration by parts that moves the time derivative off the wiggle. It stays when the letters change.' }
+    hint: Replace each letter of the old equation by its new name.
+    explanation: |
+      Usually written
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot y}=\frac{\partial L}{\partial y},$$
+      and called **Lagrange's equation**. It is the Euler-Lagrange equation with $f$ replaced by $L$ and $x$ by $t$. In $\partial L/\partial y$ and $\partial L/\partial\dot y$, height and velocity count as independent variables.
+
+  - type: numeric
+    id: dldy
+    prompt: |
+      A ball of mass $2\ \mathrm{kg}$ moves vertically, with $g=9.8\ \mathrm{m/s^2}$ and
+      $$L=\tfrac12m\dot y^2-mgy.$$
+      Find $\partial L/\partial y$, in newtons.
+    answer: -19.6
+    tolerance: 0.01
+    wrong:
+      - { value: 19.6, feedback: 'The potential energy enters $L$ with a minus sign, $L=T-V$, so the derivative of $-mgy$ is $-mg$.' }
+    hint: Hold $\dot y$ fixed. Only one term contains $y$.
+    explanation: |
+      $$\frac{\partial L}{\partial y}=-mg=-19.6\ \mathrm{N}$$
+      This is the force of gravity, pointing down. In general $\partial L/\partial y=-dV/dy$, which is the force.
+
+  - type: mcq
+    id: dldv
+    prompt: |
+      For the same ball, $L=\tfrac12m\dot y^2-mgy$, what is the other side of Lagrange's equation,
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot y}\;?$$
+    options:
+      - text: '$m\ddot y$, the rate of change of the momentum $m\dot y$'
+        correct: true
+      - text: '$m\dot y$, the momentum'
+        feedback: |
+          That is $\partial L/\partial\dot y$ alone. The equation then takes its rate of change in time.
+      - text: '$m\dot y\,\ddot y$, the rate of change of the kinetic energy'
+        feedback: |
+          That is $dT/dt$. Here one first differentiates $L$ with respect to $\dot y$, which leaves $m\dot y$, and only then with respect to $t$.
+      - text: '$-mg$, since $V$ changes as the ball moves'
+        feedback: |
+          $V$ does not contain $\dot y$, so it drops out of $\partial L/\partial\dot y$.
+    explanation: |
+      $\partial L/\partial\dot y=m\dot y$ is the momentum, and its rate of change is $m\ddot y$. So Lagrange's equation is "rate of change of momentum equals force".
+
+  - type: numeric
+    id: height
+    prompt: |
+      Lagrange's equation for a ball with $L=\tfrac12m\dot y^2-mgy$ reads $m\ddot y=-mg$. With $g=10\ \mathrm{m/s^2}$, the ball is at $y=0$ at $t=0$ and at $y=4\ \mathrm{m}$ at $t=2\ \mathrm{s}$. How high is it at $t=1\ \mathrm{s}$, in metres?
+    answer: 7
+    tolerance: 0.01
+    wrong:
+      - { value: 2, feedback: 'That is halfway along a straight line in $t$, which would need $\ddot y=0$. Gravity bends the path upward in the middle.' }
+      - { value: 5, feedback: 'That is the top of a throw that returns to the ground after $2\ \mathrm{s}$. This ball must end $4\ \mathrm{m}$ up, so it starts faster.' }
+    hint: |
+      Integrate twice: $y=v_0t-5t^2$. Fix $v_0$ from the height at $t=2\ \mathrm{s}$.
+    explanation: |
+      From $4=2v_0-20$ comes $v_0=12\ \mathrm{m/s}$, so $y=12t-5t^2$ and $y(1)=7\ \mathrm{m}$. This is the path the hunt for stationary $S$ points to. Notice the change of question: Newton is given $y(0)$ and $v_0$, while the principle is given the two ends, and $v_0$ comes out.
+
+  - type: mcq
+    id: second-order
+    prompt: |
+      Take the real path $y(t)$ of the ball, with $m\ddot y=-mg$, and change it to $y+\eta$, where the wiggle $\eta(t)$ vanishes at both end times. With $L=\tfrac12m\dot y^2-mgy$, the first-order terms in $\eta$ cancel. What is $S(y+\eta)-S(y)$?
+    options:
+      - text: '$\displaystyle\int\tfrac12m\dot\eta^2\,dt$, positive for every nonzero wiggle'
+        correct: true
+      - text: '$0$, because the path is stationary'
+        feedback: |
+          Stationary kills only the first-order change. The term of second order in $\eta$ survives.
+      - text: '$\displaystyle\int\big(\tfrac12m\dot\eta^2-mg\eta\big)dt$, of either sign'
+        feedback: |
+          The term $-mg\eta$ is first order. It cancels against the first-order part of the kinetic term, $m\dot y\dot\eta$, after integrating by parts.
+    explanation: |
+      $V=mgy$ is linear in $y$, so it gives no second-order term, and only $\tfrac12m\dot\eta^2$ is left. This ball's path is a true minimum of $S$. It need not be so: for a spring, $V=\tfrac12ky^2$ adds $-\tfrac12k\eta^2$, and over long times the real path is a saddle. That is why the principle says stationary.
+
+  - type: mcq
+    id: three-d
+    prompt: |
+      A particle moves in space with
+      $$T=\tfrac12m(\dot x^2+\dot y^2+\dot z^2),$$
+      potential energy $V(x,y,z)$ and $L=T-V$. The three coordinates can be wiggled independently, so there is one Lagrange equation for each. What does the one for $x$ say?
+    options:
+      - text: '$m\ddot x=-\partial V/\partial x$'
+        correct: true
+      - text: '$m\ddot x=+\partial V/\partial x$'
+        feedback: |
+          Since $L=T-V$, one has $\partial L/\partial x=-\partial V/\partial x$: the force points downhill in $V$.
+      - text: '$m(\ddot x+\ddot y+\ddot z)=-\partial V/\partial x$'
+        feedback: |
+          $\partial T/\partial\dot x$ is $m\dot x$ alone, since the other two squares do not contain $\dot x$.
+      - text: '$m\ddot x=-V/x$'
+        feedback: |
+          A partial derivative is not a quotient. It is the slope of $V$ along $x$ with $y$ and $z$ held fixed.
+    explanation: |
+      Here $\partial L/\partial\dot x=m\dot x$ and $\partial L/\partial x=-\partial V/\partial x=F_x$. With $y$ and $z$ the three equations are $\mathbf F=m\mathbf a$.
+
+  - type: order
+    id: chain
+    prompt: |
+      Start from Hamilton's principle, taken as the law, and arrive at Newton. Put the argument in order.
+    steps:
+      - 'Postulate: the real path makes $\int(T-V)\,dt$ stationary, with fixed ends'
+      - 'Wiggle $x(t)$, $y(t)$, $z(t)$ independently: each obeys its Euler-Lagrange equation'
+      - 'Compute $\partial L/\partial\dot x=m\dot x$ and $\partial L/\partial x=-\partial V/\partial x$'
+      - 'Insert them: $m\ddot x=-\partial V/\partial x$, and likewise for $y$, $z$'
+      - 'Collect the three components: $\mathbf F=m\mathbf a$ with $\mathbf F=-\nabla V$'
+    hint: The postulate comes first, and derivatives of $L$ come only after we know which equation needs them.
+    explanation: |
+      Here $\nabla V$ is the gradient, the vector with components $\partial V/\partial x$, $\partial V/\partial y$, $\partial V/\partial z$.
+
+  - type: text
+    id: equivalent
+    title: Three ways to say one law
+    body: |
+      Each step of that argument also runs backwards. Start from Newton, $m\ddot x=F_x=-\partial V/\partial x$, recognise the two sides as $\frac{d}{dt}\frac{\partial L}{\partial\dot x}$ and $\frac{\partial L}{\partial x}$, and you have Lagrange's equations. Those are the Euler-Lagrange equations of $\int L\,dt$, so $S$ is stationary.
+
+      So for one particle with a potential, three statements are equivalent: $\mathbf F=m\mathbf a$, Lagrange's equations, and $\delta S=0$. One may take Newton as the law and derive the principle, or take the principle as the law and derive Newton. The second choice is the one that carries over to fields.
+
+  - type: mcq
+    id: covered
+    prompt: |
+      The recipe so far is $L=T-V$, where the force is $\mathbf F=-\nabla V$ for a potential energy $V$ that depends on position. Which system does this recipe **not** cover?
+    options:
+      - text: A block sliding with kinetic friction
+        correct: true
+      - text: A planet attracted by the Sun
+        feedback: |
+          Gravity has a potential energy, $V=-G_NMm/r$, so it fits.
+      - text: A mass on an ideal spring
+        feedback: |
+          The spring force has $V=\tfrac12ky^2$, so it fits.
+      - text: A ball thrown without air resistance
+        feedback: |
+          Gravity near the ground has $V=mgy$, so it fits.
+    explanation: |
+      Friction opposes the velocity and has no potential energy. The magnetic force also depends on velocity, but it can be rescued by a velocity-dependent potential, a later lesson of this level.
+
+  - type: text
+    id: any-coordinates
+    title: Why bother, if it is just Newton?
+    body: |
+      $S$ is one number per path. Rename the points, say by polar coordinates, and the path is the same, the values of $T$ and $V$ are the same, so $S$ is the same. A path that was stationary stays stationary.
+
+      So let $q_1,q_2,q_3$ be any three numbers that fix the position (**generalized coordinates**), and write $L$ with them and their rates $\dot q_j$. The same equations hold for each $j$:
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}.$$
+      Newton's $\mathbf F=m\mathbf a$ changes its form in new coordinates. Lagrange's equations do not. We call $p_j=\partial L/\partial\dot q_j$ the **generalized momentum**, and $\partial L/\partial q_j$ plays the part of a force.
+
+  - type: build
+    id: polar-t
+    prompt: |
+      A particle moves in a plane. Use polar coordinates: $r$, the distance from the origin, and $\varphi$, the angle from the $x$ axis. Its velocity has a component $\dot r$ outward and $r\dot\varphi$ sideways, at right angles. Assemble the kinetic energy.
+    prefix: 'T='
+    tiles: ['\tfrac12 m\,\big(', '\dot r^2', '+', 'r^2\dot\varphi^2', '\big)', '\dot\varphi^2', 'r\dot\varphi^2']
+    answers:
+      - ['\tfrac12 m\,\big(', '\dot r^2', '+', 'r^2\dot\varphi^2', '\big)']
+      - ['\tfrac12 m\,\big(', 'r^2\dot\varphi^2', '+', '\dot r^2', '\big)']
+    wrong:
+      - { answer: ['\tfrac12 m\,\big(', '\dot r^2', '+', '\dot\varphi^2', '\big)'], feedback: 'An angular rate is not a speed: its unit is $1/\mathrm{s}$. The sideways speed is the radius times the angular rate.' }
+      - { answer: ['\tfrac12 m\,\big(', '\dot r^2', '+', 'r\dot\varphi^2', '\big)'], feedback: 'The whole sideways speed $r\dot\varphi$ is squared, so $r$ is squared too.' }
+    hint: The two components are at right angles, so their squares add.
+    explanation: |
+      $$L=\tfrac12m\big(\dot r^2+r^2\dot\varphi^2\big)-V(r,\varphi)$$
+      $L$ now depends on $r$ itself, even when $V=0$.
+
+  - type: mcq
+    id: r-equation
+    prompt: |
+      With
+      $$L=\tfrac12m\big(\dot r^2+r^2\dot\varphi^2\big)-V(r,\varphi),$$
+      what is the Lagrange equation of the coordinate $r$?
+    options:
+      - text: '$m\ddot r=mr\dot\varphi^2-\partial V/\partial r$'
+        correct: true
+      - text: '$m\ddot r=-\partial V/\partial r$'
+        feedback: |
+          This copies the cartesian form. But $L$ depends on $r$ also through $T$, and $\partial L/\partial r$ picks up $mr\dot\varphi^2$.
+      - text: '$m\ddot r=-mr\dot\varphi^2-\partial V/\partial r$'
+        feedback: |
+          $T$ enters $L$ with a plus sign, so $\partial L/\partial r=+mr\dot\varphi^2-\partial V/\partial r$.
+      - text: '$m\ddot r=2mr\dot\varphi^2-\partial V/\partial r$'
+        feedback: |
+          The $\tfrac12$ in front of $T$ cancels the $2$ from differentiating $r^2$.
+    explanation: |
+      $\partial L/\partial\dot r=m\dot r$ and $\partial L/\partial r=mr\dot\varphi^2-\partial V/\partial r$. With $F_r=-\partial V/\partial r$, the radial force, this is
+      $$F_r=m\big(\ddot r-r\dot\varphi^2\big).$$
+      The bracket is the radial acceleration, and no unit vector had to be differentiated.
+
+  - type: widget
+    id: polar
+    title: The extra term, seen
+    widget: polar-motion
+    config:
+      r0: 2
+      w0: 3
+      tmax: 2.1
+      duration: 4000
+      show: {velocity: true, accel: true}
+      readouts: [r, ar, aphi]
+      presets:
+        - {label: Circle, rd0: 0, w0: 3}
+        - {label: Spiral, rd0: 0.3, w0: 1.5}
+    body: |
+      On the circle $r=2\ \mathrm{m}$ with $\dot\varphi=3\ \mathrm{rad/s}$, the radius never changes, so $\ddot r=0$. Read the radial acceleration $a_r$ and see which of the four terms of the acceleration is drawn. Then try the spiral.
+
+  - type: numeric
+    id: radial-force
+    prompt: |
+      A $0.5\ \mathrm{kg}$ puck moves on a circle of radius $r=2\ \mathrm{m}$ with $\dot\varphi=3\ \mathrm{rad/s}$. The radial equation is
+      $$F_r=m\big(\ddot r-r\dot\varphi^2\big),$$
+      where $F_r$ is the force component pointing away from the centre. Find $F_r$, in newtons.
+    answer: -9
+    tolerance: 0.01
+    wrong:
+      - { value: 9, feedback: 'The size is right. A positive $F_r$ points outward, and keeping a puck on a circle takes a force toward the centre.' }
+      - { value: 0, feedback: '$\ddot r=0$, but that is not the whole radial acceleration: the direction of the velocity keeps turning.' }
+    hint: On a circle $\ddot r=0$.
+    explanation: |
+      $$F_r=0.5\,(0-2\cdot 3^2)=-9\ \mathrm{N}$$
+      The centripetal force, produced here by $\partial T/\partial r$.
+
+  - type: mcq
+    id: phi-equation
+    prompt: |
+      With $L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r,\varphi)$, the Lagrange equation of the angle is
+      $$\frac{d}{dt}\big(mr^2\dot\varphi\big)=-\frac{\partial V}{\partial\varphi}.$$
+      What does it say?
+    options:
+      - text: The torque about the origin equals the rate of change of the angular momentum
+        correct: true
+      - text: The force along $\hat{\boldsymbol\varphi}$ equals the mass times the angular acceleration $\ddot\varphi$
+        feedback: |
+          The left side is not $m\ddot\varphi$: it also changes when $r$ changes. And $-\partial V/\partial\varphi$ is a force times a distance.
+      - text: The angular velocity $\dot\varphi$ is constant when no torque acts
+        feedback: |
+          What stays constant is $mr^2\dot\varphi$. If $r$ shrinks, $\dot\varphi$ grows.
+      - text: It is the radial equation again, written differently
+        feedback: |
+          Each coordinate gives its own equation, and this one comes from wiggling $\varphi$.
+    explanation: |
+      $mr^2\dot\varphi$ is the angular momentum $L_z$ (the letter $L$ with a subscript, not the Lagrangian). The force along $\hat{\boldsymbol\varphi}$ is $F_\varphi=-\frac1r\frac{\partial V}{\partial\varphi}$, so $-\partial V/\partial\varphi=rF_\varphi=N_z$, the torque. If $V$ does not depend on $\varphi$, then $L_z$ is conserved, read straight off $L$.
+
+  - type: mcq
+    id: rotating
+    prompt: |
+      A free particle ($V=0$) in a plane is described by $r$ and by the angle $\chi=\varphi-\Omega t$ measured from an axis that rotates at the constant rate $\Omega$. Here $\varphi$ is the angle from a fixed axis of an inertial frame. Which Lagrangian is right?
+    options:
+      - text: '$L=\tfrac12m\big[\dot r^2+r^2(\dot\chi+\Omega)^2\big]$'
+        correct: true
+      - text: '$L=\tfrac12m\big(\dot r^2+r^2\dot\chi^2\big)$'
+        feedback: |
+          This uses the velocity seen from the turning axes. A particle at rest there is really moving in a circle. Its equations would predict straight lines in the rotating picture, which is wrong.
+      - text: 'None: Lagrange''s equations fail in a rotating frame'
+        feedback: |
+          Any coordinates are allowed, including moving ones. What must be inertial is the velocity used in $T$.
+    explanation: |
+      Write $T-V$ with the velocity of an inertial frame, then change coordinates: $\dot\varphi=\dot\chi+\Omega$. The equations in $r$ and $\chi$ then produce the centrifugal and Coriolis terms by themselves.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a bead on a wire needs one number, not three, and the unknown push of the wire never has to appear. That is where this method starts to beat Newton's.

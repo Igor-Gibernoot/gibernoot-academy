@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch08-hamilton-principle` (concept, 20 cards: ball to a ledge in `least-action-path`, Hamilton's principle, Newton both ways, polar equations with `polar-motion`; Hamilton portrait). No spring-saddle widget, since Level 1 and ch07-traps already use it. Validate and shots clean. Conventions fixed here: $L=T-V$; $p_j=\partial L/\partial\dot q_j$ is the generalized momentum; $\partial L/\partial q_j$ is not named "generalized force" (kept for d'Alembert's $Q_j$); angular momentum $L_z=mr^2\dot\varphi$, torque $N_z$; rotating angle $\chi=\varphi-\Omega t$.
+
 - 2026-12-14: extended `energy-diagram` with `type: hoop` (V per mR^2 = g(1 - cos θ) - (ω²/2) sin² θ, g = g/R; Taylor Ex. 7.6 render-checked, PDF 272-276), `w` slider, equilibria-against-ω plot; `hoop-*` presets in its doc; numeric equilibria match the closed form. Conventions fixed here: hoop angle θ from the bottom, side equilibria cos θ = g/(ω²R), small oscillations Ω² = g/R - ω² (bottom) and ω² - (g/R)²/ω² (sides).
 
 - 2026-12-14: built `linkage-lab` part 2 (`dynamics: true`: RK4, play and time scrub, plots of q, constraint forces, energy, horizontal momentum; damping; Level 8 presets). Checked: pendulum bottom tension, Atwood T, wedge N, energy drift, double-pendulum tensions against an independent integrator. Conventions fixed here: linkage-lab plots signed forces, tension positive when pulling, normals positive along the constraint gradient.
