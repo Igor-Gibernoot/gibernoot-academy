@@ -1,5 +1,7 @@
 # Status log
 
+- **2026-12-14, full audit of Levels 6 to 8:** formulas re-derived and numbers rechecked (source renders not re-read). Level 6 fixed: critical damping "fastest" now tied to release from rest (the kicked widget start is beaten near beta = 1.25 omega_0); 1/beta = 1/12 s is a fifth of a period, not over half; bottle wrongly listed with the pendulum for mass independence; false reference to Q in the damped lesson; wrong "next lesson" after driven; two ambiguous cards (anchored spring, sharpness at beta = 0.5). Levels 7 and 8: no errors found. Conventions fixed here: critical damping is "fastest" for a release from rest, or in the late-time decay rate.
+
 ## 2026-12-14: Level 9 full audit
 Formulas (h, dh/dt, Noether C, gauge term C+G, boost tP - MR) re-read on Lemos renders (book pp. 71-75, 82): match. Challenge numbers re-checked by script. Fixed: "next lesson"/"we proved" references, "symmetry = leaves physics alone" (traps, intuition; contradicted the lessons), one wrong-answer feedback (proof, stretch charge), small undefined symbols (g, B, L_z), wording; added Taylor 7.6 to level references. Conventions fixed here: none new.
 
