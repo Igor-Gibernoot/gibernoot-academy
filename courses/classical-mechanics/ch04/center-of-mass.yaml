@@ -92,20 +92,26 @@ cards:
   - type: build
     id: build-cm
     prompt: |
-      Build the position of the center of mass of two particles with masses $m_1, m_2$ at positions $\mathbf{r}_1, \mathbf{r}_2$.
-    prefix: '\mathbf{R} ='
-    tiles: ['m_1\mathbf{r}_1', '+', 'm_2\mathbf{r}_2', '\over', 'm_1 + m_2', 'm_1 m_2', '\mathbf{r}_1', '\mathbf{r}_2']
+      Two particles with masses $m_1, m_2$ sit at positions $\mathbf{r}_1, \mathbf{r}_2$, and $\mathbf{R}$ is their center of mass. Build the step from the first particle to the center of mass, $\mathbf{R} - \mathbf{r}_1$.
+    prefix: '\mathbf{R} - \mathbf{r}_1 ='
+    tiles: ['\dfrac{m_2}{m_1 + m_2}', '\dfrac{m_1}{m_1 + m_2}', '\dfrac{m_2}{m_1}', '(\mathbf{r}_2 - \mathbf{r}_1)', '(\mathbf{r}_1 - \mathbf{r}_2)']
     answers:
-      - ['m_1\mathbf{r}_1', '+', 'm_2\mathbf{r}_2', '\over', 'm_1 + m_2']
+      - ['\dfrac{m_2}{m_1 + m_2}', '(\mathbf{r}_2 - \mathbf{r}_1)']
+      - ['(\mathbf{r}_2 - \mathbf{r}_1)', '\dfrac{m_2}{m_1 + m_2}']
     wrong:
-      - answer: ['m_1\mathbf{r}_1', '+', 'm_2\mathbf{r}_2', '\over', 'm_1 m_2']
+      - answer: ['\dfrac{m_1}{m_1 + m_2}', '(\mathbf{r}_2 - \mathbf{r}_1)']
         feedback: |
-          The denominator is the total mass $m_1 + m_2$, a sum, not a product. Check with equal masses at the same point $\mathbf{r}$: the average must give back $\mathbf{r}$, and only the sum in the denominator does that.
-      - answer: ['\mathbf{r}_1', '+', '\mathbf{r}_2', '\over', 'm_1 + m_2']
+          This moves the point farther from particle 1 when particle 1 is heavier. A heavy first particle must keep the center of mass close to itself, so the fraction of the way is set by the **other** mass.
+      - answer: ['\dfrac{m_2}{m_1}', '(\mathbf{r}_2 - \mathbf{r}_1)']
         feedback: |
-          Without the weights $m_1, m_2$ in the numerator this is not an average of the positions. The positions must be weighted by their masses.
+          $m_2/m_1$ is the ratio of the two distances from the center of mass, not the fraction of the whole separation. With equal masses it would put the point on top of particle 2.
+      - answer: ['\dfrac{m_2}{m_1 + m_2}', '(\mathbf{r}_1 - \mathbf{r}_2)']
+        feedback: |
+          The step from particle 1 toward particle 2 is $\mathbf{r}_2 - \mathbf{r}_1$. The reversed difference leads away from particle 2.
+    hint: Subtract $\mathbf{r}_1$ from the weighted average and put everything over the total mass.
     explanation: |
-      A weighted average: the weighted sum $m_1\mathbf{r}_1 + m_2\mathbf{r}_2$ divided by the total weight $m_1 + m_2$.
+      $$\mathbf{R} - \mathbf{r}_1 = \frac{m_2}{m_1 + m_2}\,(\mathbf{r}_2 - \mathbf{r}_1).$$
+      Starting at particle 1, you go the fraction $m_2/(m_1 + m_2)$ of the way to particle 2.
 
   - type: widget
     id: probe
@@ -176,7 +182,7 @@ cards:
 
       $$\mathbf{F}^{\text{ext}} = M\ddot{\mathbf{R}}.$$
 
-      The center of mass moves exactly as if it were a single particle of mass $M$ acted on by the net external force. This is the main reason an extended body such as a baseball or a planet can often be treated as a point particle: its CM follows the path of a point, as long as the body is small compared with that path.
+      The center of mass moves exactly as if it were a single particle of mass $M$ acted on by the net external force. This is the main reason an extended body such as a baseball or a planet can often be treated as a point particle: its CM follows the path of a point, and if the body is small compared with that path, the CM is a good stand-in for where the body is.
 
   - type: widget
     id: internal
@@ -212,7 +218,7 @@ cards:
           Their sizes are equal. The rod pulls each end with the force needed to keep it on its circle, and the heavy head sits closer to the center of mass, so a bigger mass at a smaller radius gives the same size $m\omega^2 r$.
       - text: They cancel in pairs only when the hammer does not spin
         feedback: |
-          They cancel whatever the spin, because the third law holds at each instant: the rod pushes on the head exactly as hard as it pulls on the handle end, opposite in direction.
+          They cancel whatever the spin, because the third law holds at each instant: the rod pulls on the head exactly as hard as on the handle end, in the opposite direction.
     explanation: |
       The third law makes every internal force pair cancel in the sum, so the rod can change how the hammer turns but never how its center of mass moves.
 
@@ -249,14 +255,14 @@ cards:
   - type: numeric
     id: range
     prompt: |
-      Use the same hammer, whose center of mass starts from the ground at $7\ \mathrm{m/s}$ and $55^\circ$ above the horizontal, with $g = 9.8\ \mathrm{m/s^2}$. If the hammer spins faster, how far from the launch point does its center of mass land, in metres? (Flat ground; the center of mass starts at ground level.)
-    answer: 4.70
-    tolerance: 0.01
+      The same hammer is now thrown from ground level so that its center of mass starts at $9\ \mathrm{m/s}$, $40^\circ$ above the horizontal, and it is given a much faster spin than before. On flat ground, with $g = 9.8\ \mathrm{m/s^2}$, how far from the launch point does its center of mass come back to ground level, in metres?
+    answer: 8.14
+    tolerance: 0.02
     wrong:
-      - { value: 4.4, feedback: "A faster spin does not shorten or lengthen the flight: the spin is internal, and only gravity changes the motion of the center of mass." }
-    hint: The result does not depend on the spin. Use the single-ball range $2V_{0x}V_{0y}/g$.
+      - { value: 4.07, feedback: "That is the horizontal distance to the top of the path. The fall back down takes as long as the climb, so the whole flight covers twice as much." }
+    hint: The spin does not enter. Treat the center of mass as a single ball.
     explanation: |
-      $2\cdot 4.015\cdot 5.734/9.8 = 4.70\ \mathrm{m}$, whatever the spin rate. The spin only changes the wiggles of the two ends.
+      $V_{0x} = 9\cos 40^\circ = 6.894$ and $V_{0y} = 9\sin 40^\circ = 5.785\ \mathrm{m/s}$, so the range is $2V_{0x}V_{0y}/g = 8.14\ \mathrm{m}$, whatever the spin rate. The spin only changes the wiggles of the two ends.
 
   - type: widget
     id: parabola
@@ -361,8 +367,8 @@ cards:
     answer: 4
     tolerance: 0.001
     wrong:
-      - { value: 5, feedback: "That would be the meeting point if they were equally strong or heavy. The lighter skater moves more." }
-      - { value: 6, feedback: "That is how far the $60\\ \\mathrm{kg}$ skater is from the meeting point if the roles of the masses are swapped. The heavier skater moves less." }
+      - { value: 5, feedback: "That would be the meeting point for equal masses. How strong each skater is does not matter, and the lighter skater moves more." }
+      - { value: 6, feedback: "That is how far the $40\\ \\mathrm{kg}$ skater travels. The heavier skater moves less." }
     hint: The rope forces are internal, so the center of mass stays at rest. Put the $60\ \mathrm{kg}$ skater at $x = 0$ and use $X = (m_1x_1 + m_2x_2)/(m_1 + m_2)$.
     explanation: |
       The net external force is zero, so $\ddot{\mathbf{R}} = 0$, and $\mathbf{R}$ stays where it started: $X = (60\cdot 0 + 40\cdot 10)/100 = 4\ \mathrm{m}$ from the heavier skater. They meet at the center of mass, because it is the only point both can reach.

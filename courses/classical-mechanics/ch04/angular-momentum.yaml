@@ -37,11 +37,13 @@ cards:
       mode: free
       view: 6
       sliders: [b, v]
+      ranges: { v: [0.5, 1, 0.1] }
       readouts: [t]
       show: { p: true }
       units: { length: m, time: s, mass: kg }
+      labels: { b: offset b of the line }
     body: |
-      A particle of mass $1\ \mathrm{kg}$ moves along a straight line with no force. The origin $O$ is the dot at the center. The slider $b$ is the distance from $O$ to the line, and $v$ is the speed. The arrow on the particle is its momentum.
+      A particle of mass $1\ \mathrm{kg}$ moves along a straight line with no force. The origin $O$ is the dot at the center. The slider $b$ sets how far the line passes from $O$ (a negative value puts the line below $O$), and $v$ is the speed. The arrow on the particle is its momentum.
 
       **Try:** press Play and imagine the line from $O$ to the particle turning like a clock hand. Is it sweeping area faster when the particle is closest to $O$, or when it is far away?
 
@@ -74,9 +76,11 @@ cards:
       view: 6
       wedge: { n: 5, dt: 1 }
       sliders: [b, v]
+      ranges: { v: [0.5, 1, 0.1] }
       readouts: [t, dAdt]
       show: { p: true, wedges: true, wedgeAreas: true, strobe: true, spokes: true }
       units: { length: m, time: s, mass: kg }
+      labels: { b: offset b of the line }
     body: |
       Now the area swept in each second is shaded, with its value printed, and the dots are the positions at equal time steps.
 
@@ -95,15 +99,15 @@ cards:
   - type: numeric
     id: area-rate
     prompt: |
-      A particle moves at $v = 1\ \mathrm{m/s}$ along a straight line that passes at a perpendicular distance $b = 0.8\ \mathrm{m}$ from $O$. Using $dA/dt = \tfrac12|\mathbf{r}\times\mathbf{v}|$, how much area does the line from $O$ sweep per second, in $\mathrm{m^2/s}$?
-    answer: 0.4
-    tolerance: 0.001
+      A particle moves at $v = 3\ \mathrm{m/s}$ along a straight line that passes at a perpendicular distance $b = 2.5\ \mathrm{m}$ from $O$. Using $dA/dt = \tfrac12|\mathbf{r}\times\mathbf{v}|$, how much area does the line from $O$ sweep per second, in $\mathrm{m^2/s}$?
+    answer: 3.75
+    tolerance: 0.005
     wrong:
-      - { value: 0.8, feedback: "That is $bv$, the full parallelogram. The swept region is a triangle, half of it." }
-      - { value: 0.5, feedback: "That uses the speed alone. The area rate also depends on how far the line of motion lies from $O$." }
+      - { value: 7.5, feedback: "That is $bv$, the full parallelogram. The swept region is a triangle, half of it." }
+      - { value: 1.5, feedback: "That uses the speed alone. The area rate also depends on how far the line of motion lies from $O$." }
     hint: "$|\\mathbf{r}\\times\\mathbf{v}|$ is the speed times the perpendicular distance from $O$ to the line."
     explanation: |
-      $dA/dt = \tfrac12\cdot 0.8\cdot 1 = 0.4\ \mathrm{m^2/s}$, so each wedge of one second in the widget has area $0.4\ \mathrm{m^2}$.
+      $dA/dt = \tfrac12\cdot 2.5\cdot 3 = 3.75\ \mathrm{m^2/s}$, the same in every second, near $O$ or far from it.
 
   - type: text
     id: definition
@@ -131,9 +135,11 @@ cards:
       mode: free
       view: 6
       sliders: [b, v]
+      ranges: { v: [0.5, 1, 0.1] }
       readouts: [t, L, dAdt, L2m]
       show: { p: true, parallelogram: true, lmark: true }
       units: { length: m, time: s, mass: kg }
+      labels: { b: offset b of the line }
     body: |
       The shaded parallelogram is spanned by the arrows $\mathbf{r}$ and $\mathbf{p}$; its area is proportional to $L$. The mark at the top left is a dot when $\mathbf{L}$ points out of the page and a cross when it points into it. For a line above $O$ and a particle moving to the right, the turn about $O$ is clockwise, so $\mathbf{L}$ points into the page and its $z$ component is negative: $L_z = m(xv_y - yv_x) = -mbv$ for $b > 0$.
 
@@ -165,10 +171,28 @@ cards:
     tolerance: 0.001
     wrong:
       - { value: 0.8, feedback: "That drops the mass. The momentum is $p = mv = 2$, not $1$." }
-      - { value: 0.4, feedback: "That is the area rate $L/2m$ of a unit mass particle. The question asks for $L$ itself." }
+      - { value: 0.4, feedback: "That is the area rate $L/2m$ of this particle, in $\\mathrm{m^2/s}$. The question asks for $L$ itself." }
     hint: Use $L = mbv$, that is, $|\mathbf{r}\times\mathbf{p}|$ with $r\sin\theta = b$.
     explanation: |
-      $L = mbv = 2\cdot 0.8\cdot 1 = 1.6\ \mathrm{kg\,m^2/s}$. The area rate would be $L/2m = 0.4\ \mathrm{m^2/s}$, as before.
+      $L = mbv = 2\cdot 0.8\cdot 1 = 1.6\ \mathrm{kg\,m^2/s}$. The area rate is $L/2m = 0.4\ \mathrm{m^2/s}$, the value the widget showed with a $1\ \mathrm{kg}$ particle: the mass cancels out of it.
+
+  - type: build
+    id: build-ldot
+    prompt: |
+      With a force acting, $\mathbf{L}$ can change. Before reading how, use the product rule, keeping the order of the vectors: build $\dot{\mathbf{L}}$ for $\mathbf{L} = \mathbf{r}\times\mathbf{p}$.
+    prefix: '\dot{\mathbf{L}} ='
+    tiles: ['\dot{\mathbf{r}}\times\mathbf{p}', '+', '\mathbf{r}\times\dot{\mathbf{p}}', '\dot{\mathbf{r}}\times\dot{\mathbf{p}}', '\mathbf{p}\times\dot{\mathbf{r}}']
+    answers:
+      - ['\dot{\mathbf{r}}\times\mathbf{p}', '+', '\mathbf{r}\times\dot{\mathbf{p}}']
+    wrong:
+      - answer: ['\dot{\mathbf{r}}\times\dot{\mathbf{p}}']
+        feedback: |
+          The product rule differentiates one factor at a time and keeps the other. Differentiating both together would give a second derivative-like term that is not in the rule.
+      - answer: ['\mathbf{p}\times\dot{\mathbf{r}}', '+', '\mathbf{r}\times\dot{\mathbf{p}}']
+        feedback: |
+          The order in a cross product matters, since $\mathbf{a}\times\mathbf{b} = -\mathbf{b}\times\mathbf{a}$. The first term must keep $\mathbf{r}$'s derivative on the left, as $\dot{\mathbf{r}}\times\mathbf{p}$.
+    explanation: |
+      Each term differentiates one factor and keeps the other in its place. The next card evaluates both terms.
 
   - type: text
     id: torque
@@ -184,24 +208,6 @@ cards:
 
       The vector $\mathbf{N}$ is the **torque** about $O$ (Taylor writes $\boldsymbol\Gamma$ and mentions $\boldsymbol\tau$ and $\mathbf{N}$ as other common symbols). This is the rotational form of Newton's second law, the partner of $\dot{\mathbf{p}} = \mathbf{F}$. In the plane, $N_z = xF_y - yF_x$, which equals the force times the **lever arm**, the perpendicular distance from $O$ to the line along which the force acts, with a sign for the sense of turning. A force that points through $O$ has zero lever arm and zero torque.
 
-  - type: build
-    id: build-ldot
-    prompt: |
-      Build the product-rule step for $\dot{\mathbf{L}}$ when $\mathbf{L} = \mathbf{r}\times\mathbf{p}$.
-    prefix: '\dot{\mathbf{L}} ='
-    tiles: ['\dot{\mathbf{r}}\times\mathbf{p}', '+', '\mathbf{r}\times\dot{\mathbf{p}}', '\dot{\mathbf{r}}\times\dot{\mathbf{p}}', '\mathbf{p}\times\dot{\mathbf{r}}']
-    answers:
-      - ['\dot{\mathbf{r}}\times\mathbf{p}', '+', '\mathbf{r}\times\dot{\mathbf{p}}']
-    wrong:
-      - answer: ['\dot{\mathbf{r}}\times\dot{\mathbf{p}}']
-        feedback: |
-          The product rule differentiates one factor at a time and keeps the other. Differentiating both together would give a second derivative-like term that is not in the rule.
-      - answer: ['\mathbf{p}\times\dot{\mathbf{r}}', '+', '\mathbf{r}\times\dot{\mathbf{p}}']
-        feedback: |
-          The order in a cross product matters, since $\mathbf{a}\times\mathbf{b} = -\mathbf{b}\times\mathbf{a}$. The first term must keep $\mathbf{r}$'s derivative on the left, as $\dot{\mathbf{r}}\times\mathbf{p}$.
-    explanation: |
-      The first term vanishes because $\mathbf{p}\parallel\dot{\mathbf{r}}$, leaving $\mathbf{r}\times\dot{\mathbf{p}} = \mathbf{r}\times\mathbf{F}$.
-
   - type: widget
     id: push
     title: An off-center push
@@ -214,26 +220,30 @@ cards:
       F: 1
       ang: 90
       sliders: [b, F, ang]
-      readouts: [t, Lz, tau]
+      ranges: { F: [0, 1, 0.25] }
+      tmax: 5
+      duration: 5000
+      readouts: [t, Lz]
       show: { p: true, force: true, torque: true, lever: true, lplot: true }
       units: { length: m, time: s, mass: kg }
+      labels: { b: offset b of the line }
     body: |
       The particle moves on a line as before. Between $t = 1$ and $t = 2\ \mathrm{s}$ a constant force $F$ acts. The curved arrow at $O$ is its torque, the dashed line is the lever arm, and the lower plot is $L_z$ against time.
 
-      **Try:** play, and watch $L_z$ in the plot. Then change the direction of the force with $\mathrm{ang}$ (its angle in degrees) so that it points straight along the line from the particle to $O$, and play again.
+      **Try:** play, and watch $L_z$ in the plot. Then turn the force with the push direction slider (an angle in degrees) until $L_z$ changes as little as you can make it, and see how close to $O$ the line of the force then passes.
 
   - type: numeric
     id: torque-number
     prompt: |
-      At $t = 1.5\ \mathrm{s}$ the particle in the widget is at $(x, y) = (-1,\ 0.8)\ \mathrm{m}$ and the force is $F = 1\ \mathrm{N}$ in the $+y$ direction, so $F_x = 0$ and $F_y = 1$. Using $N_z = xF_y - yF_x$, what is $|N_z|$ in $\mathrm{N\,m}$?
+      With the starting settings of the widget, at $t = 1.5\ \mathrm{s}$ the particle is at $(x, y) = (-1,\ 0.925)\ \mathrm{m}$ and the force is $F = 1\ \mathrm{N}$ in the $+y$ direction, so $F_x = 0$ and $F_y = 1$. Using $N_z = xF_y - yF_x$, what is $|N_z|$ in $\mathrm{N\,m}$?
     answer: 1
     tolerance: 0.001
     wrong:
-      - { value: 0.8, feedback: "The $y$ coordinate multiplies $F_x$, which is zero here. For a force along $y$ the lever arm is the horizontal distance $|x|$, not $b$." }
+      - { value: 0.925, feedback: "The $y$ coordinate multiplies $F_x$, which is zero here. For a force along $y$ the lever arm is the horizontal distance $|x|$, not the height." }
       - { value: 0, feedback: "The force is not along the line from $O$ to the particle, so it has a lever arm. Only a force through $O$ gives zero torque." }
     hint: With $F_x = 0$ the formula reduces to $N_z = xF_y$.
     explanation: |
-      $N_z = (-1)(1) - (0.8)(0) = -1\ \mathrm{N\,m}$, magnitude $1$: lever arm $1\ \mathrm{m}$ times force $1\ \mathrm{N}$. The torque changes during the push because the particle moves ($x$ runs from $-1.5$ to $-0.5$), and its average over the pulse is $-1$. So $L_z$ changes by $\int N_z\,dt = -1\ \mathrm{kg\,m^2/s}$, from $-0.8$ to $-1.8$, as the plot shows.
+      $N_z = (-1)(1) - (0.925)(0) = -1\ \mathrm{N\,m}$, magnitude $1$: lever arm $1\ \mathrm{m}$ times force $1\ \mathrm{N}$. The torque changes during the push because the particle moves ($x$ runs from $-1.5$ to $-0.5$), and its average over the pulse is $-1$. So $L_z$ changes by $\int N_z\,dt = -1\ \mathrm{kg\,m^2/s}$, from $-0.8$ to $-1.8$, as the plot shows.
 
   - type: text
     id: central
@@ -256,7 +266,8 @@ cards:
       v: 1
       k: 4
       wedge: { n: 5, dt: 1 }
-      sliders: [v, k]
+      sliders: [v]
+      ranges: { v: [0.7, 1.4, 0.1] }
       readouts: [t, r, speed, L, dAdt]
       show: { p: true, force: true, wedges: true, wedgeAreas: true, strobe: true, spokes: true, lplot: true }
       units: { length: m, time: s, mass: kg }
@@ -301,7 +312,7 @@ cards:
         feedback: |
           With $L = m\,r\,v_\perp$ fixed, a larger $r$ means a smaller $v_\perp$. Far from the sun the comet is slow.
     explanation: |
-      Constant area rate is not constant speed. At the closest and farthest points $\mathbf{v}\perp\mathbf{r}$, so $L = mrv$: halving $r$ doubles $v$. In terms of the angular speed $\omega = \dot\varphi$ about $O$, $L = mr^2\omega$, so halving $r$ makes $\omega$ four times larger.
+      Constant area rate is not constant speed. At the closest and farthest points $\mathbf{v}\perp\mathbf{r}$, so $L = mrv$ there: if one of these distances is half the other, the speed there is double. In terms of the angular speed $\omega = \dot\varphi$ about $O$, $L = mr^2\omega$, so halving $r$ makes $\omega$ four times larger.
 
   - type: text
     id: several
