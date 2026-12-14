@@ -1,0 +1,279 @@
+id: ch09-traps
+title: Symmetry Traps
+kind: traps
+cards:
+  - type: text
+    id: hook
+    title: Fast questions about symmetry
+    body: |
+      A system has independent coordinates $q_j$ and a **Lagrangian** $L$, usually kinetic minus potential energy, $T-V$. The **momentum** conjugate to $q_j$ and the **energy function** are
+      $$p_j=\frac{\partial L}{\partial\dot q_j}$$
+      $$h=\sum_jp_j\dot q_j-L$$
+      A dot means a time derivative. A **symmetry** is a change of coordinates or time that leaves the physics of $L$ alone, and **Noether's theorem** turns a continuous one into a conserved quantity.
+
+      The rules are short, so they are easy to stretch too far. Answer quickly, then read the feedback.
+
+  - type: numeric
+    id: cyclic-speed
+    prompt: |
+      A system has coordinates $x$ and $y$ and, in SI units,
+      $$L=\tfrac12(1+y^2)\dot x^2+\tfrac12\dot y^2$$
+      The coordinate $x$ does not appear in $L$. At one instant $y=0$ and $\dot x=4$. Later the system passes $y=1$. What is $\dot x$ there?
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: 4, feedback: 'A missing $x$ keeps the **momentum** $\partial L/\partial\dot x$ fixed. The velocity is free to change when the factor in front of it changes.' }
+    hint: |
+      Write $p_x$.
+    explanation: |
+      The constant is
+      $$p_x=(1+y^2)\,\dot x$$
+      It starts at $4$, so at $y=1$ it gives $2\dot x=4$.
+
+  - type: numeric
+    id: other-coordinate
+    prompt: |
+      A particle of mass $m=1$ kg moves in a plane with no force, at $\dot x=3$ and $\dot y=1$ (m/s). You choose the coordinates
+      $$u=x$$
+      $$v=x+y$$
+      What is the momentum $p_u=\partial L/\partial\dot u$, in kg m/s?
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: 3, feedback: '$u$ equals $x$, but $p_u$ is a derivative with $\dot v$ held fixed, not $\dot y$. Rewrite $L$ in $u$ and $v$ first.' }
+      - { value: 4, feedback: 'That is $\dot v=\dot x+\dot y$, a velocity. Since $y=v-u$, a change of $\dot u$ at fixed $\dot v$ lowers $\dot y$.' }
+    hint: |
+      Solve for $y$ in terms of $u$ and $v$, then write $L$.
+    explanation: |
+      $$L=\tfrac12\dot u^2+\tfrac12(\dot v-\dot u)^2$$
+      $$p_u=\dot u-(\dot v-\dot u)$$
+      This is $\dot x-\dot y=2$. A momentum depends on **which other coordinates are held fixed**, not only on its own coordinate.
+
+  - type: mcq
+    id: hidden-direction
+    prompt: |
+      Two coordinates obey
+      $$L=\tfrac12(\dot x^2+\dot y^2)-(x-2y)^2$$
+      Neither $x$ nor $y$ is cyclic (missing from $L$). Which combination is conserved?
+    options:
+      - text: '$2\dot x+\dot y$'
+        correct: true
+      - text: 'None, because no coordinate is missing'
+        feedback: |
+          A cyclic coordinate is one way to see a symmetry, in one choice of coordinates. A shift that mixes $x$ and $y$ can leave $L$ alone too.
+      - text: '$\dot x+\dot y$'
+        feedback: |
+          Shifting both coordinates by $\epsilon$ changes $x-2y$ by $-\epsilon$, so the potential changes.
+      - text: '$\dot x-2\dot y$'
+        feedback: |
+          That is the rate of the combination **inside** $V$. The conserved momentum points along the shift that leaves this combination fixed.
+    explanation: |
+      The shift $x\to x+2\epsilon$, $y\to y+\epsilon$ keeps $x-2y$. So $\Psi_x=2$, $\Psi_y=1$, and the constant is
+      $$p_x\Psi_x+p_y\Psi_y=2\dot x+\dot y$$
+
+  - type: numeric
+    id: substitute-back
+    prompt: |
+      A free particle of mass $m=1$ kg in a plane has
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)$$
+      with distance $r$ from the origin and polar angle $\varphi$. Its constant angular momentum is $\ell=mr^2\dot\varphi=2$ (SI). What is $\ddot r$, in m/s², when $r=1$ m?
+    answer: 4
+    tolerance: 0.001
+    wrong:
+      - { value: -4, feedback: 'You probably put $\dot\varphi=\ell/mr^2$ into $L$ and then differentiated in $r$. The partial derivative $\partial L/\partial r$ holds $\dot\varphi$ fixed, not $\ell$, and the swap flips the sign.' }
+      - { value: 0, feedback: 'The particle moves on a straight line, but its distance from the origin does not change at a steady rate. The radial equation has a term from the turning angle.' }
+    hint: |
+      Write the Lagrange equation of $r$ first, and substitute afterwards.
+    explanation: |
+      $$m\ddot r=mr\dot\varphi^2$$
+      $$m\ddot r=\frac{\ell^2}{mr^3}$$
+      So $\ddot r=4$. Use a conservation law **in the equations of motion**, not inside $L$ before differentiating.
+
+  - type: mcq
+    id: other-point
+    prompt: |
+      A particle is pulled toward the origin by a force that depends only on its distance from the origin. You measure its angular momentum about a **different** fixed point $A$. Is that constant in general?
+    options:
+      - text: No
+        correct: true
+      - text: Yes, because the force is central
+        feedback: |
+          The force is central about the origin alone. About $A$ it has a lever arm, so it produces a torque.
+      - text: Yes, because nothing in $L$ depends on time
+        feedback: |
+          No explicit time gives a constant energy function $h$. It says nothing about turning.
+    explanation: |
+      A turn about $A$ moves the origin of the force, so $V$ changes. The symmetry, and with it the conserved quantity, belongs to a particular **axis**.
+
+  - type: mcq
+    id: anchored-pair
+    prompt: |
+      Two bodies move in a plane. A spring joins them, and a second spring ties body 1 to the origin, pulling with a force proportional to its distance (zero natural length). Nothing depends on time. Select **all** quantities that are constant.
+    multiple: true
+    options:
+      - text: The energy function $h$
+        correct: true
+      - text: The total angular momentum about the origin
+        correct: true
+      - text: The total momentum along $x$
+        feedback: |
+          Shifting both bodies keeps the joining spring but stretches the spring to the origin. The anchor pushes on the pair from outside.
+      - text: The momentum of body 2 along $x$
+        feedback: |
+          The joining spring pushes on body 2. Shifting body 2 alone changes its length.
+    explanation: |
+      A turn of **both** bodies about the origin keeps both spring lengths, and a time shift keeps $L$. A translation does not. Losing one symmetry does not remove the others.
+
+  - type: widget
+    id: half-turn
+    title: A turn that fits
+    widget: symmetry-lab
+    config:
+      system: aniso
+      transform: rotate
+      eps: 180
+      guess: true
+      sliders: [eps]
+      quantity: Lz
+      readouts: [verdict, dL, quantity]
+    body: |
+      A particle moves in $V=\tfrac12(x^2+3y^2)$. The ghost copy is the motion turned by the angle $\epsilon$, set to $180^\circ$. The change of $L$ is called $\delta L$, and $L_z=xp_y-yp_x$ is the angular momentum.
+
+      Guess first whether $L_z$ stays constant. Then press Reveal, and move $\epsilon$ away from $180^\circ$.
+
+  - type: mcq
+    id: discrete
+    prompt: |
+      The potential $V=\tfrac12(x^2+3y^2)$ is unchanged by a turn of $180^\circ$ about the origin. What does this say about $L_z=xp_y-yp_x$?
+    options:
+      - text: 'Nothing: $L_z$ is free to change'
+        correct: true
+      - text: It is constant, since a symmetry gives a conserved quantity
+        feedback: |
+          Noether's theorem needs a change that can be made as small as we like. A half turn is a single jump, and turns by small angles do change this $V$.
+      - text: It returns to its value after each half turn of the particle
+        feedback: |
+          The half-turn symmetry compares two different motions, one the turned copy of the other. It puts no rule on one motion over time.
+    explanation: |
+      The theorem differentiates in $\epsilon$ at $\epsilon=0$. A **discrete** symmetry has no small version, so there is nothing to differentiate.
+
+  - type: numeric
+    id: screw-value
+    prompt: |
+      The potential of a particle of mass $1$ kg depends on $r$ and on $\varphi-z/b$ only, with cylindrical coordinates $(r,\varphi,z)$ and $b=0.5$ m. So turning by $\epsilon$ while rising by $b\epsilon$ is a symmetry. At one instant the particle is at $x=2$, $y=0$, $z=0$ (metres), with velocity $(0,3,4)$ m/s. What is the conserved $L_z+b\,p_z$, in SI units?
+    answer: 8
+    tolerance: 0.001
+    wrong:
+      - { value: 6, feedback: 'That is $L_z=xp_y-yp_x$ alone. A turn without the rise changes $V$, so $L_z$ by itself is not constant.' }
+      - { value: 10, feedback: 'The momentum $p_z$ carries the factor $b$, the rise per radian. Without it the two terms do not even share units.' }
+    hint: |
+      $L_z=xp_y-yp_x$.
+    explanation: |
+      $L_z=2\cdot3=6$ and $b\,p_z=0.5\cdot4=2$, so the sum is $8$. Neither term is constant alone.
+
+  - type: mcq
+    id: stretch-solutions
+    prompt: |
+      For a spring, $L=\tfrac12m\dot x^2-\tfrac12kx^2$. If $x(t)$ is a real motion, then $2x(t)$ is one too. Which conserved quantity does Noether's theorem get from this doubling?
+    options:
+      - text: None
+        correct: true
+      - text: The momentum $m\dot x$
+        feedback: |
+          Momentum belongs to a shift $x\to x+\epsilon$, and a spring is not shift invariant.
+      - text: The energy $\tfrac12m\dot x^2+\tfrac12kx^2$
+        feedback: |
+          The energy is constant, but because of the **time shift**. Doubling $x$ multiplies it by four.
+    explanation: |
+      Under $x\to\lambda x$ the Lagrangian becomes $\lambda^2L$. The action changes, and not by end values of some $G(x,t)$. Mapping solutions to solutions is **weaker** than a symmetry of the action.
+
+  - type: mcq
+    id: any-path
+    prompt: |
+      In a potential $V(r)$, rotations are a symmetry. Yet on the path $x=\cos t^2$, $y=\sin t^2$, a particle of mass $m$ has $L_z=2mt$, which grows. What is going on?
+    options:
+      - text: This path need not obey Lagrange's equations
+        correct: true
+      - text: The rotation symmetry fails on this path
+        feedback: |
+          Turning any path leaves $\dot x^2+\dot y^2$ and $r$ unchanged. The invariance holds for every path, real or not.
+      - text: A path with changing speed breaks Noether's theorem
+        feedback: |
+          Speeds change in many real motions with constant $L_z$, such as an eccentric orbit.
+    explanation: |
+      The invariance of $L$ holds for all paths. Constancy needs one more step, replacing $\partial L/\partial q_i$ by $\dot p_i$, and that is true on the **real motion** alone.
+
+  - type: numeric
+    id: magnetic-h
+    prompt: |
+      A charge in a uniform magnetic field has, in SI units with $m=2$ and $qB=3$,
+      $$L=\tfrac12m(\dot x^2+\dot y^2)+qBx\dot y$$
+      At one instant $x=2$, $\dot x=1$, $\dot y=2$. What is the energy function $h$?
+    answer: 5
+    tolerance: 0.001
+    wrong:
+      - { value: 17, feedback: 'That is $L$ itself. The energy function is $\sum p_j\dot q_j-L$, with $p_y=m\dot y+qBx$.' }
+      - { value: -7, feedback: 'You took kinetic minus the field term. In $\sum p_j\dot q_j-L$, the term $qBx\dot y$ appears twice with opposite signs and cancels.' }
+    hint: |
+      Find $p_x$ and $p_y$, then subtract $L$.
+    explanation: |
+      $p_x=2$ and $p_y=4+6=10$, so
+      $$h=2\cdot1+10\cdot2-17=5$$
+      This is the kinetic energy alone. A term with **one** velocity factor drops out of $h$.
+
+  - type: numeric
+    id: pulled-spring
+    prompt: |
+      A $1$ kg mass hangs on a spring of stiffness $4$ N/m along a line. The other end of the spring is pulled at speed $2$ m/s, so
+      $$L=\tfrac12\dot x^2-2(x-2t)^2$$
+      The mass starts at $x=0$, at rest. Here $L$ depends on $t$, but shifting $t$ by $\epsilon$ **and** $x$ by $2\epsilon$ keeps it. Later the mass has $\dot x=4$ m/s. What is $h$ then, in joules?
+    answer: 8
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: '$h$ starts at $0$, but $L$ contains $t$, so $h$ alone changes. The symmetry mixes time with position and conserves a combination.' }
+    hint: |
+      For $t'=t+\epsilon$, $x'=x+2\epsilon$ the constant is $h-2p$.
+    explanation: |
+      $$h-2p=\text{constant}$$
+      At the start $h=0$ and $p=0$, so the constant is $0$. With $p=4$ this gives $h=8$. Explicit time in $L$ does not rule out every constant.
+
+  - type: numeric
+    id: shifted-momentum
+    prompt: |
+      A free particle of mass $1$ kg on a line, at position $y$, is described by $L'=L+dF/dt$ with $L=\tfrac12\dot y^2$ and $F=y^2t$. The motion is the same as with $L$. At $t=3$ s it has $y=2$ m and $\dot y=5$ m/s. What is the momentum $\partial L'/\partial\dot y$, in SI units?
+    answer: 17
+    tolerance: 0.001
+    wrong:
+      - { value: 5, feedback: 'Same motion does not mean same momentum. The added term contains $\dot y$, so it shifts the derivative.' }
+    hint: |
+      $dF/dt=2yt\,\dot y+y^2$.
+    explanation: |
+      $$p'=\dot y+2yt$$
+      which is $5+12=17$. In general $p'=p+\partial F/\partial y$.
+
+  - type: mcq
+    id: shifted-h
+    prompt: |
+      A free particle moves at constant nonzero velocity, with position $y$. Take $L'=L+dF/dt$, where $L=\tfrac12\dot y^2$ and $F=y^2t$, so
+      $$L'=\tfrac12\dot y^2+2yt\,\dot y+y^2$$
+      Is the energy function built from $L'$ constant?
+    options:
+      - text: 'No'
+        correct: true
+      - text: Yes, because the motion is the same as for $L$
+        feedback: |
+          The equations of motion agree, but $h$ is built from the Lagrangian you choose, and the two differ.
+      - text: Yes, because it equals the kinetic energy
+        feedback: |
+          For $L$ that is so. For $L'$ there is an extra piece, $-\partial F/\partial t=-y^2$.
+    explanation: |
+      $$h'=\tfrac12\dot y^2-y^2$$
+      The first term is fixed, and $y$ keeps changing. $L'$ contains $t$, so this agrees with $dh'/dt=-\partial L'/\partial t$.
+
+  - type: text
+    id: summary
+    title: What to watch for
+    body: |
+      A cyclic coordinate fixes its momentum $\partial L/\partial\dot q$, which need not be a mass times that coordinate's velocity. A symmetry may mix coordinates, or coordinates with time. It must be continuous and must concern the action, and the constant holds on the real motion. The energy function $h$ depends on which Lagrangian and coordinates you use.
+
+      **Next:** matching each symmetry to its conserved quantity at a glance.
