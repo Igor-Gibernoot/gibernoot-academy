@@ -1,4 +1,5 @@
 # Status log
+- audit Level 3 (2026-12-14): all 9 lessons against Taylor 2.1-2.7 renders. Fixed wrong values/feedback (baseball cm slip, ln cosh pair, coasting wrong value, two challenge wrong values, map decoys), signed-q radius, clipped widget curves, answer leaks by widgets and earlier cards; new data in a few numeric cards. Conventions fixed here: radius with unspecified sign of charge is mv/(|q|B); drag widgets label v_ter or hide the line.
 
 - **2026-12-14, Level 2 audit:** all 10 lessons checked against Taylor 1.2-1.7 and Goldstein 1.1 renders. Fixed wrong-value feedbacks and several numbers, a free-particle claim in the challenge, the variable-mass wording in traps, and answer leaks (widgets, card order, hooks). Conventions fixed here: torque is $\mathbf{N}=\mathbf{r}\times\mathbf{F}$ from Chapter 2 on.
 
