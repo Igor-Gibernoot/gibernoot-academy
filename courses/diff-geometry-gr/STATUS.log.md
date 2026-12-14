@@ -1,5 +1,8 @@
 # Status log
 
+- **Audit `exam-final`** (2026-12-14): removed cross-card leaks, fixed wrong values that did not match their feedback and "inertial chart" used with gravity; Q3 now uses $G_NM=1.6$, $r=10$ (old numbers copied a lesson card); q2e now solves $\mathrm{Ric}_{22}=3r^2$; phone overflow fixed.
+  Conventions fixed here: an exam card never prints $f=1-2G_NM/r$ if another card asks for it; "inertial chart" only when all coefficients vanish.
+
 - **Audit `exam-partial`** (2026-12-14): transition map renamed to the book's $\text{ᛖ}_{\mathcal{U}\mathcal{V}} = \mathscr{Y}\circ\mathscr{X}^{-1}$; removed cross-card leaks and the answer-marking figures (Figs 3-6); `q2-transform` and `q3-geo` use fresh data; two review formulas fit phones.
   Conventions fixed here: exam follow-ups restate Φ and the charts, never an earlier result; the `torus` widget has no hide options, so only its domain and transition views are used.
 
