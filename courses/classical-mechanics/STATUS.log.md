@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: ch09-map
+Built `ch09/map.yaml` (content map, 7 boxes: cyclic, energy function, h = E, equivalent Lagrangians, Noether, shifts and turns, up to a total derivative). Validate and shots clean. Conventions fixed here: none new.
+
 - 2026-12-14: `ch09-intuition` built (16 cards: symmetry/quantity pairs, builds for h, C, C+G, L_z, limit checks, data-only problems; no widget). Validate clean, shots no problems. Conventions fixed here: none.
 
 - 2026-12-14: `ch09-traps` built (17 cards, one `symmetry-lab` half-turn widget). Validate and shots clean. Conventions fixed here: none.
