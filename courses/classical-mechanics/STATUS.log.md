@@ -1,5 +1,7 @@
 # Status log
 
+- **2026-12-14, `ch08-map`:** 7 boxes (constraints/coordinates, Hamilton, d'Alembert, Lagrange, spinning hoop, multipliers, charge in a field), 2 decoys each. Validate and shots clean. Conventions fixed here: none.
+
 - 2026-12-14: built `ch08-intuition` (17 cards: 5 builds, 3 limit checks, 7 numeric with data only; no widget). Conventions fixed here: none.
 
 ## 2026-12-14: ch08-traps built
