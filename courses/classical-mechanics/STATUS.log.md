@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: Level 9 full audit
+Formulas (h, dh/dt, Noether C, gauge term C+G, boost tP - MR) re-read on Lemos renders (book pp. 71-75, 82): match. Challenge numbers re-checked by script. Fixed: "next lesson"/"we proved" references, "symmetry = leaves physics alone" (traps, intuition; contradicted the lessons), one wrong-answer feedback (proof, stretch charge), small undefined symbols (g, B, L_z), wording; added Taylor 7.6 to level references. Conventions fixed here: none new.
+
 - 2026-12-14: built `ch09-challenge-2` (25 cards, `ch09/challenge2.yaml`): two bodies in uniform gravity (shifts, turns about the vertical and about the CM) and the scale symmetry of V = k/r^2. Validate and shots clean. Conventions fixed here: y up; L_cm = mu rho x rhodot (rho = r1 - r2, mu = m1 m2/M) turns about the CM; scale symmetry t' = lambda^2 t, r' = lambda r (X = t, Psi = r/2), C = Et - m r.rdot/2, potential V = k/r^2; V ~ r^n gives tau = lambda^(1-n/2).
 
 - 2026-12-14: built `ch09-challenge` part 1 (23 cards): charge in a uniform B (L with qBx ydot), spiral potential V(r, phi - z/beta), spring to a circling pin. Part 2 added as planned node `ch09-challenge-2`. Conventions fixed here: challenge constants written K = m xdot - qBy = -(C+G), J = L_z + qB(x^2+y^2)/2 = -(C+G); spiral pitch beta, P_z = m zdot + L_z/beta in psi = phi - z/beta; rotating potential constant E - Omega L_z, frame-of-pin form h = m u^2/2 + V_eff.
