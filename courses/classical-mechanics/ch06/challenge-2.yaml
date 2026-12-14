@@ -1,0 +1,357 @@
+id: ch06-challenge-2
+title: 'Level Challenge: Part 2'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Recall the toolkit
+    body: |
+      Two problems on forces that repeat without being cosines. Guess first and use a pencil.
+
+      **Recall.** An oscillator with natural angular frequency $\omega_0$ and damping constant $\beta$, pushed by a force per unit mass $f(t)$, obeys
+      $$\ddot x+2\beta\dot x+\omega_0^2x=f(t).$$
+      With no force and weak damping it swings at nearly $\omega_0$ with an amplitude proportional to $e^{-\beta t}$.
+
+      If $f$ is even and repeats with period $\tau$, then with $\omega=2\pi/\tau$
+      $$f=\sum_{n=0}^{\infty}a_n\cos n\omega t.$$
+      After a long time each term has produced its own motion, and
+      $$x=\sum_{n=0}^{\infty}A_n\cos(n\omega t-\delta_n),$$
+      where
+      $$A_n=\frac{a_n}{\sqrt{D_n}},$$
+      $$\begin{aligned}D_n&=(\omega_0^2-n^2\omega^2)^2\\&\quad+4\beta^2n^2\omega^2,\end{aligned}$$
+      $$\tan\delta_n=\frac{2\beta n\omega}{\omega_0^2-n^2\omega^2},$$
+      with $\delta_n$ between $0$ and $\pi$.
+
+  - type: text
+    id: recall-pulses
+    title: 'Recall: a train of pulses'
+    body: |
+      Take rectangular pulses of height $f_{\max}$ and duration $\Delta\tau$, one centred on $t=0$ in each period $\tau$. Their constant term is the average force,
+      $$a_0=f_{\max}\,\frac{\Delta\tau}{\tau},$$
+      and for $n\ge1$
+      $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n\,\Delta\tau}{\tau}.$$
+
+  # ---------------------------------------------------------------- Problem 4
+  - type: text
+    id: p4-setup
+    title: 'Problem 4: a tap every fourth swing'
+    body: |
+      A block on a spring swings freely with period $1.0\ \mathrm{s}$, and its damping constant is $\beta=0.05\ \mathrm{s^{-1}}$. A small hammer taps it once every $4.0\ \mathrm{s}$, always in the same direction. Each tap is very short and adds $\Delta v=0.20\ \mathrm{m/s}$ to the velocity.
+
+      **Guess now:** after a long time, is the swing about the size that one tap gives, twice that, or five times that? Write your guess down.
+
+  - type: numeric
+    id: p4-one
+    prompt: |
+      A block on a spring has period $1.0\ \mathrm{s}$ and hangs at rest. One short tap gives it the velocity $0.20\ \mathrm{m/s}$. Ignoring damping over the first swing, what is the amplitude of the motion, in metres?
+    answer: 0.0318
+    tolerance: 0.0003
+    answerText: '0.0318'
+    wrong:
+      - { value: 0.2, feedback: 'That is the velocity. For a swing that starts at the equilibrium position, the top speed is $\omega_0A$, so divide by $\omega_0$.' }
+      - { value: 0.0637, feedback: 'The angular frequency is $\omega_0=2\pi/(1.0\ \mathrm{s})$, not $\pi$.' }
+    hint: |
+      The tap happens at the equilibrium position, so $\Delta v$ is the top speed, $\omega_0A$.
+    explanation: |
+      $\omega_0=2\pi\ \mathrm{rad/s}$, so
+      $$A=\frac{\Delta v}{\omega_0}=\frac{0.20}{2\pi}=0.0318\ \mathrm{m}.$$
+      This is the yardstick for your guess.
+
+  - type: build
+    id: p4-coeff
+    prompt: |
+      Pulses of height $f_{\max}$ and duration $\Delta\tau$, repeating with period $\tau$, have the cosine coefficients
+      $$a_n=\frac{2f_{\max}}{\pi n}\sin\frac{\pi n\,\Delta\tau}{\tau}.$$
+      A tap is a pulse so short that $\pi n\Delta\tau/\tau$ is small, and it changes the velocity by $\Delta v=f_{\max}\Delta\tau$. Build $a_n$ for the small $n$.
+    prefix: 'a_n \approx'
+    tiles: ['\dfrac{2\Delta v}{\tau}', '\dfrac{\Delta v}{\tau}', '\dfrac{2\Delta v}{\pi n}', '2\Delta v', '\dfrac{2\Delta v}{n\tau}']
+    answers:
+      - ['\dfrac{2\Delta v}{\tau}']
+    wrong:
+      - { answer: ['\dfrac{\Delta v}{\tau}'], feedback: 'That is the average force, $a_0$. A cosine coefficient of a short pulse is twice the average.' }
+      - { answer: ['\dfrac{2\Delta v}{\pi n}'], feedback: 'The small angle rule $\sin\theta\approx\theta$ brings a factor $\pi n\Delta\tau/\tau$, which cancels the $\pi n$ below.' }
+    hint: |
+      Use $\sin\theta\approx\theta$ and then put $f_{\max}\Delta\tau=\Delta v$.
+    explanation: |
+      $$\begin{aligned} a_n&\approx\frac{2f_{\max}}{\pi n}\cdot\frac{\pi n\,\Delta\tau}{\tau} \\ &=\frac{2\Delta v}{\tau}. \end{aligned}$$
+      All the low harmonics of a tap have the same size. Only $\Delta v$ matters, not the height or the duration separately. With $\Delta v=0.20\ \mathrm{m/s}$ and $\tau=4.0\ \mathrm{s}$, $a_n\approx0.10\ \mathrm{m/s^2}$.
+
+  - type: mcq
+    id: p4-which
+    prompt: |
+      A block with free period $1.0\ \mathrm{s}$ is tapped every $4.0\ \mathrm{s}$. The force is a sum of harmonics $\cos n\omega t$, with $\omega=2\pi/(4.0\ \mathrm{s})$. Which harmonic is at resonance?
+    options:
+      - text: $n=4$
+        correct: true
+      - text: $n=1$
+        feedback: |
+          The first harmonic repeats once per tap, every $4\ \mathrm{s}$. That is four times slower than the block's own swing.
+      - text: None, since the tap comes only once in four swings
+        feedback: |
+          A short tap contains many harmonics of nearly equal size, and the fourth one has the period $4.0/4=1.0\ \mathrm{s}$.
+      - text: All of them, since a tap contains every harmonic equally
+        feedback: |
+          The force contains them with equal size, but the block answers strongly only near its own frequency.
+    explanation: |
+      $4\omega=2\pi/(1.0\ \mathrm{s})=\omega_0$. In general the harmonic $n=\tau/\tau_0$ is resonant, where $\tau_0$ is the free period.
+
+  - type: numeric
+    id: p4-fourier
+    prompt: |
+      A block has $\omega_0=2\pi\ \mathrm{rad/s}$ and $\beta=0.05\ \mathrm{s^{-1}}$. A periodic force has the resonant harmonic $a_4\cos(\omega_0t)$ with $a_4=0.10\ \mathrm{m/s^2}$. What is the amplitude $A_4$ of the motion it produces, in metres? Recall $A_n=a_n/\sqrt{D_n}$ with $D_n=(\omega_0^2-n^2\omega^2)^2+4\beta^2n^2\omega^2$.
+    answer: 0.159
+    tolerance: 0.002
+    answerText: '0.159'
+    wrong:
+      - { value: 0.318, feedback: 'At resonance $\sqrt{D_4}=2\beta\omega_0$. Keep the factor 2.' }
+      - { value: 0.00253, feedback: 'That is $a_4/\omega_0^2$, the response to a very slow force. At resonance only the damping term of $D_4$ survives.' }
+    hint: |
+      At resonance $4\omega=\omega_0$, so the first term of $D_4$ is zero.
+    explanation: |
+      $$\begin{aligned} A_4&=\frac{a_4}{2\beta\omega_0} \\ &=\frac{0.10}{2(0.05)(2\pi)} \\ &=0.159\ \mathrm{m}. \end{aligned}$$
+      That is five times the swing from one tap. The other harmonics are small: $A_3$, for example, is below $6\ \mathrm{mm}$.
+
+  - type: numeric
+    id: p4-kicks
+    prompt: |
+      Now check without Fourier series. A block with $\omega_0=2\pi\ \mathrm{rad/s}$ and $\beta=0.05\ \mathrm{s^{-1}}$ is tapped every $4.0\ \mathrm{s}$, four free periods, and each tap adds $0.20\ \mathrm{m/s}$. In the steady state each tap finds the block at equilibrium, moving in the tap's direction. Between taps the amplitude is multiplied by $e^{-\beta\tau}$. What is the amplitude **just after** a tap, in metres?
+    answer: 0.176
+    tolerance: 0.002
+    answerText: '0.176'
+    wrong:
+      - { value: 0.144, feedback: 'That is the amplitude just before the next tap. Add the tap, $\Delta v/\omega_0$.' }
+      - { value: 0.0318, feedback: 'That is one tap on a block at rest. The earlier taps have not died out: only $18\%$ of the amplitude is lost in $4\ \mathrm{s}$.' }
+    hint: |
+      Call the amplitude just after a tap $A_+$. It decays to $A_+e^{-\beta\tau}$, and the next tap must bring it back to $A_+$.
+    explanation: |
+      Just before the next tap the amplitude is $A_+e^{-\beta\tau}$, and the tap adds $\Delta v/\omega_0$ because it arrives in step:
+      $$A_+=A_+e^{-\beta\tau}+\frac{\Delta v}{\omega_0}.$$
+      With $e^{-0.2}=0.819$,
+      $$A_+=\frac{0.0318}{1-0.819}=0.176\ \mathrm{m}.$$
+      Just before a tap it is $0.144\ \mathrm{m}$.
+
+  - type: mcq
+    id: p4-reconcile
+    prompt: |
+      A tapped block has an amplitude that drops from $0.176\ \mathrm{m}$ after each tap to $0.144\ \mathrm{m}$ before the next, decaying as $e^{-\beta t}$. The resonant Fourier harmonic alone has the constant amplitude $0.159\ \mathrm{m}$. How do the two fit together?
+    options:
+      - text: The resonant harmonic gives the average swing, and the other harmonics make the sawtooth rise and fall
+        correct: true
+      - text: The Fourier result is wrong, since the amplitude is not constant
+        feedback: |
+          The full series is the sum of all harmonics. The resonant term is only the largest one.
+      - text: The tap calculation is wrong, since a steady state has a constant amplitude
+        feedback: |
+          A steady state repeats with the period of the force, $4\ \mathrm{s}$. It may change within that period.
+      - text: They describe different times, one before and one after the transient dies
+        feedback: |
+          Both describe the motion after the transient. They differ in how many harmonics they keep.
+    explanation: |
+      The average of the decaying envelope over one period is
+      $$\bar A=\frac1\tau\int_0^{\tau}A_+e^{-\beta t}\,dt.$$
+      The integral is $A_+(1-e^{-\beta\tau})/\beta$, and the tap rule turns $A_+(1-e^{-\beta\tau})$ into $\Delta v/\omega_0$. So
+      $$\bar A=\frac{\Delta v}{\beta\tau\,\omega_0}.$$
+      The series gives $a_4/2\beta\omega_0$ with $a_4=2\Delta v/\tau$, which is the same expression. Two roads, one number.
+
+  - type: numeric
+    id: p4-half
+    prompt: |
+      A block with $\omega_0=2\pi\ \mathrm{rad/s}$ and $\beta=0.05\ \mathrm{s^{-1}}$ is now tapped every $4.5\ \mathrm{s}$, and each tap adds $0.20\ \mathrm{m/s}$. Between taps it makes four and a half swings. What is the amplitude just after a tap in the steady state, in metres?
+    answer: 0.0177
+    tolerance: 0.0002
+    answerText: '0.0177'
+    wrong:
+      - { value: 0.158, feedback: 'That adds the taps in step. After four and a half swings the block passes equilibrium going the **opposite** way, so the tap now takes speed away.' }
+      - { value: 0.0318, feedback: 'That is one tap on a block at rest. The motion left over from earlier taps opposes each new tap.' }
+    hint: |
+      The tap still finds the block at equilibrium, but before the tap its velocity points against the tap.
+    explanation: |
+      Half a swing reverses the velocity. Before the tap the amplitude is $A_+e^{-\beta\tau}$ in the backward direction, and the tap turns it into $A_+$ forward:
+      $$A_+=\frac{\Delta v}{\omega_0}-A_+e^{-\beta\tau}.$$
+      With $e^{-0.225}=0.799$,
+      $$A_+=\frac{0.0318}{1.799}=0.0177\ \mathrm{m}.$$
+      That is about ten times less than with $4.0\ \mathrm{s}$. In Fourier terms no harmonic of the taps sits at $\omega_0$, since $\omega_0=4.5\,\omega$.
+
+  # ---------------------------------------------------------------- Problem 5
+  - type: text
+    id: p5-setup
+    title: 'Problem 5: what is pushing it?'
+    body: |
+      An oscillator with $\omega_0=10\ \mathrm{rad/s}$ and $\beta=0.5\ \mathrm{s^{-1}}$ sits in a closed box, pushed by a hidden force that repeats every $\tau=1.257\ \mathrm{s}$, so $\omega=5.0\ \mathrm{rad/s}$. We record the steady motion and split it into harmonics. In centimetres,
+      $$\begin{aligned} x={}&1.00 \\ &+2.40\cos(\omega t-0.07) \\ &+12.73\cos(2\omega t-1.57) \\ &+0.48\cos(3\omega t-3.02) \end{aligned}$$
+      and no term with $4\omega$ can be seen. Higher terms are below $0.1\ \mathrm{cm}$.
+
+      **The task:** recover the force, and say what shape it has.
+
+  - type: mcq
+    id: p5-guess
+    prompt: |
+      The motion of an oscillator with $\omega_0=10\ \mathrm{rad/s}$ has harmonic amplitudes $2.40\ \mathrm{cm}$ at $5\ \mathrm{rad/s}$ and $12.73\ \mathrm{cm}$ at $10\ \mathrm{rad/s}$. Guess which harmonic of the hidden force is stronger.
+    options:
+      - text: The one at $5\ \mathrm{rad/s}$, because the oscillator favours $10\ \mathrm{rad/s}$
+        correct: true
+      - text: The one at $10\ \mathrm{rad/s}$, about five times stronger
+        feedback: |
+          That reads the motion as if it copied the force. At its natural frequency the oscillator turns a small force into a large swing.
+      - text: They are equal, since the oscillator only delays the force
+        feedback: |
+          It delays each harmonic and also multiplies it by $1/\sqrt{D_n}$, which depends strongly on the frequency.
+    explanation: |
+      Resonance makes the harmonic at $\omega_0$ look large. To find the force we must divide that advantage out. The next cards check this with numbers.
+
+  - type: build
+    id: p5-invert
+    prompt: |
+      A force harmonic $a_n\cos n\omega t$ produces a motion of amplitude $A_n=a_n/\sqrt{D_n}$, with $D_n=(\omega_0^2-n^2\omega^2)^2+4\beta^2n^2\omega^2$. Build the force coefficient from a measured $A_n$.
+    prefix: 'a_n ='
+    tiles: ['A_n', '\sqrt{D_n}', 'D_n', '\dfrac{1}{\sqrt{D_n}}', '\omega_0^2']
+    answers:
+      - ['A_n', '\sqrt{D_n}']
+      - ['\sqrt{D_n}', 'A_n']
+    wrong:
+      - { answer: ['A_n', '\dfrac{1}{\sqrt{D_n}}'], feedback: 'That applies the response a second time. To undo a division, multiply.' }
+      - { answer: ['A_n', '\omega_0^2'], feedback: 'That is right only for the constant term, where $\sqrt{D_0}=\omega_0^2$. A moving force meets a different factor.' }
+    hint: |
+      Solve the relation for $a_n$.
+    explanation: |
+      $a_n=A_n\sqrt{D_n}$. Each frequency is inverted on its own, with no equations to solve together. That is what linearity buys.
+
+  - type: numeric
+    id: p5-a0
+    prompt: |
+      The recorded motion of an oscillator with $\omega_0=10\ \mathrm{rad/s}$ has the average position $1.00\ \mathrm{cm}$. What is the average force per unit mass, $a_0$, in $\mathrm{m/s^2}$?
+    answer: 1.0
+    tolerance: 0.01
+    answerText: '1.00'
+    wrong:
+      - { value: 100, feedback: 'The position must be in metres: $1.00\ \mathrm{cm}=0.0100\ \mathrm{m}$.' }
+      - { value: 0.1, feedback: 'The factor is $\omega_0^2=100\ \mathrm{s^{-2}}$, not $\omega_0$.' }
+    hint: |
+      A constant force gives no velocity or acceleration, so $\omega_0^2x=a_0$.
+    explanation: |
+      $a_0=\omega_0^2x_{\rm mean}=100\times0.0100=1.00\ \mathrm{m/s^2}$.
+
+  - type: numeric
+    id: p5-a1
+    prompt: |
+      An oscillator with $\omega_0=10\ \mathrm{rad/s}$ and $\beta=0.5\ \mathrm{s^{-1}}$ has a motion harmonic of amplitude $2.40\ \mathrm{cm}$ at $5.0\ \mathrm{rad/s}$. With $D=(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2$ at the frequency $\Omega$ of the harmonic, what is the force coefficient at that frequency, in $\mathrm{m/s^2}$?
+    answer: 1.80
+    tolerance: 0.02
+    answerText: '1.80'
+    wrong:
+      - { value: 2.4, feedback: 'That is $\omega_0^2A$, which is right only for a very slow force. Here $\sqrt D$ is about $75\ \mathrm{s^{-2}}$.' }
+      - { value: 180, feedback: 'Put the amplitude in metres, $0.0240\ \mathrm{m}$.' }
+    hint: |
+      Here $\Omega=5\ \mathrm{rad/s}$, so $\omega_0^2-\Omega^2=75$.
+    explanation: |
+      $$\begin{aligned} \sqrt{D}&=\sqrt{75^2+5^2} \\ &=75.17\ \mathrm{s^{-2}}, \\ a_1&=0.0240\times75.17 \\ &=1.80\ \mathrm{m/s^2}. \end{aligned}$$
+
+  - type: numeric
+    id: p5-a2
+    prompt: |
+      An oscillator with $\omega_0=10\ \mathrm{rad/s}$ and $\beta=0.5\ \mathrm{s^{-1}}$ has a motion harmonic of amplitude $12.73\ \mathrm{cm}$ at $10\ \mathrm{rad/s}$. What is the force coefficient at that frequency, in $\mathrm{m/s^2}$?
+    answer: 1.27
+    tolerance: 0.01
+    answerText: '1.27'
+    wrong:
+      - { value: 12.73, feedback: 'That is $\omega_0^2A$, the slow force rule. At resonance $\sqrt D=2\beta\omega_0$.' }
+      - { value: 0.637, feedback: 'At resonance $\sqrt D=2\beta\omega_0=10\ \mathrm{s^{-2}}$. Keep the factor 2.' }
+    hint: |
+      At resonance the first term of $D=(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2$ vanishes.
+    explanation: |
+      $\sqrt D=2\beta\omega_0=10\ \mathrm{s^{-2}}$, so $a_2=0.1273\times10=1.27\ \mathrm{m/s^2}$. It is smaller than $a_1=1.80$, although it makes a swing five times larger.
+
+  - type: mcq
+    id: p5-phase
+    prompt: |
+      A force harmonic $a_n\cos(n\omega t-\varphi_n)$, with $a_n>0$, gives the motion $A_n\cos(n\omega t-\varphi_n-\delta_n)$. Here $\delta_n$ is the lag of the oscillator, with $\tan\delta_n=2\beta n\omega/(\omega_0^2-n^2\omega^2)$. With $\omega_0=10$, $\beta=0.5$ and $\omega=5$, the lags are $\delta_1=0.07$, $\delta_2=1.57$, $\delta_3=3.02$. The measured motion is $\cos(\omega t-0.07)$, $\cos(2\omega t-1.57)$ and $\cos(3\omega t-3.02)$, each times a positive amplitude. What are the force phases $\varphi_n$?
+    options:
+      - text: All zero, so the force is a sum of cosines and even in $t$
+        correct: true
+      - text: They equal the measured lags, $0.07$, $1.57$ and $3.02$
+        feedback: |
+          The measured lag is the sum $\varphi_n+\delta_n$. The oscillator produces $\delta_n$ by itself, so subtract it.
+      - text: Twice the measured lags
+        feedback: |
+          To remove the oscillator's delay we subtract $\delta_n$. Adding it counts the delay twice.
+    explanation: |
+      The measured phase of each term is $\varphi_n+\delta_n$, and it equals $\delta_n$ for all three. So $\varphi_n=0$. The strange looking lags all come from the oscillator.
+
+  - type: mcq
+    id: p5-shape
+    prompt: |
+      A periodic force has $a_0=1.00$, $a_1=1.80$, $a_2=1.27$, $a_3=0.60$ and $a_4=0$ (all in $\mathrm{m/s^2}$), with no sine terms. Which shape fits? Recall that rectangular pulses have $a_0=f_{\max}d$ and $a_n=\dfrac{2f_{\max}}{\pi n}\sin(\pi nd)$, where $d=\Delta\tau/\tau$ is the fraction of each period that the pulse lasts.
+    options:
+      - text: Pulses that are on for a quarter of each period
+        correct: true
+      - text: A constant plus a single cosine
+        feedback: |
+          Then $a_2$ and $a_3$ would be zero.
+      - text: Pulses that are on for half of each period
+        feedback: |
+          For $d=\tfrac12$ we get $a_2=\frac{f_{\max}}{\pi}\sin\pi=0$, but $a_2$ is large.
+      - text: Pulses that are on for three quarters of each period
+        feedback: |
+          That also gives $a_4=0$, but $\sin(3\pi/2)=-1$, so $a_2$ would be negative.
+    explanation: |
+      $a_4=0$ means $\sin(4\pi d)=0$, so $d$ is $\tfrac14$, $\tfrac12$ or $\tfrac34$. The sign and size of $a_2$ leave $d=\tfrac14$. Then $a_1/a_0=\frac{2\sin(\pi/4)}{\pi/4}=1.80$, as measured.
+
+  - type: numeric
+    id: p5-height
+    prompt: |
+      A hidden force is a train of rectangular pulses that are on for a quarter of each period. Its average is $a_0=1.00\ \mathrm{m/s^2}$. What is the height $f_{\max}$ of the pulses, in $\mathrm{m/s^2}$?
+    answer: 4
+    tolerance: 0.05
+    answerText: '4'
+    wrong:
+      - { value: 0.25, feedback: 'The average is the height times the fraction, so the height is the average divided by the fraction.' }
+      - { value: 1, feedback: 'That is the average over the whole period, including the time when the force is zero.' }
+    hint: |
+      $a_0=f_{\max}\,\Delta\tau/\tau$.
+    explanation: |
+      $f_{\max}=a_0/d=1.00/0.25=4\ \mathrm{m/s^2}$. The box holds a pusher that gives $4\ \mathrm{m/s^2}$ for $0.31\ \mathrm{s}$ out of every $1.26\ \mathrm{s}$.
+
+  - type: numeric
+    id: p5-noise
+    prompt: |
+      Each measured amplitude of an oscillator ($\omega_0=10\ \mathrm{rad/s}$, $\beta=0.5\ \mathrm{s^{-1}}$) is uncertain by $0.05\ \mathrm{cm}$. The force coefficient is $a=A\sqrt D$, with $D=(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2$. What is the uncertainty of the force coefficient at $\Omega=25\ \mathrm{rad/s}$, in $\mathrm{m/s^2}$?
+    answer: 0.263
+    tolerance: 0.004
+    answerText: '0.263'
+    wrong:
+      - { value: 0.05, feedback: 'That applies the slow force factor $\omega_0^2$. At $25\ \mathrm{rad/s}$ the factor $\sqrt D$ is much larger.' }
+      - { value: 26.3, feedback: 'Put the uncertainty in metres, $0.0005\ \mathrm{m}$.' }
+    hint: |
+      The uncertainty of $a$ is $\sqrt D$ times the uncertainty of $A$. Here $\omega_0^2-\Omega^2=-525$.
+    explanation: |
+      $$\begin{aligned} \sqrt D&=\sqrt{525^2+25^2} \\ &=526\ \mathrm{s^{-2}}, \\ \Delta a&=0.0005\times526 \\ &=0.263\ \mathrm{m/s^2}. \end{aligned}$$
+      The pulses above have $a_5=-0.36\ \mathrm{m/s^2}$ at this frequency, so the error is $73\%$ of the value. The oscillator barely answers fast harmonics, so the sharp edges of the force are nearly lost. At $10\ \mathrm{rad/s}$ the same error in $A$ costs only $0.005\ \mathrm{m/s^2}$.
+
+  - type: mcq
+    id: p5-beta
+    prompt: |
+      To recover a force from the motion of an oscillator with $\omega_0=10\ \mathrm{rad/s}$, we assumed $\beta=0.5\ \mathrm{s^{-1}}$, but the true value is $10\%$ larger. Which recovered coefficient is wrong by about $10\%$?
+    options:
+      - text: Only the one at $10\ \mathrm{rad/s}$, on resonance
+        correct: true
+      - text: All of them equally, since $\beta$ enters every $D$
+        feedback: |
+          It enters every $D$, but away from resonance the term $(\omega_0^2-\Omega^2)^2$ dominates. At $5\ \mathrm{rad/s}$ the change is below $0.1\%$.
+      - text: Only the one at $5\ \mathrm{rad/s}$, the largest force term
+        feedback: |
+          The size of the force term does not matter. What matters is how much of $D$ comes from damping.
+      - text: None, since the damping affects only the lag
+        feedback: |
+          At resonance $\sqrt D=2\beta\omega_0$, so the amplitude depends directly on $\beta$.
+    explanation: |
+      On resonance $a=2\beta\omega_0A$, proportional to $\beta$. The oscillator is most sensitive to the force there, and also most sensitive to how well we know its own damping.
+
+  - type: text
+    id: wrap
+    title: What these two problems used
+    body: |
+      A short tap has harmonics of nearly equal size, $2\Delta v/\tau$. The oscillator picks out the one near $\omega_0$, so what matters is whether the taps come a whole number of swings apart. Tap-by-tap bookkeeping gives the same average swing as that single harmonic.
+
+      Run backwards, the same filter recovers a force: $a_n=A_n\sqrt{D_n}$, with the lag $\delta_n$ subtracted from each phase. It works well near $\omega_0$ if $\beta$ is known, and poorly far above it.
+
+      **Next:** the partial exam on Newtonian mechanics.

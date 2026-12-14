@@ -36,7 +36,8 @@
 - **Built:** `ch06-intuition` (Level 6, intuition, 22 cards, no widget, no image).
 - **Built:** `ch06-map` (Level 6, content map, 7 boxes).
 - **Built:** `ch06-challenge` part 1 (problems 1-3, 23 cards: block on a spring, washboard road, pendulum clock; no widget, no image).
-- **Next unit:** `ch06-challenge-2` (problems 4-5, Fourier: periodic kicks, unknown periodic force); then `exam-partial1`.
+- **Built:** `ch06-challenge-2` (problems 4-5, 22 cards: periodic kicks, unknown periodic force; no widget, no image). Level 6 content built.
+- **Next unit:** Level 6 light audit; then `exam-partial1`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
