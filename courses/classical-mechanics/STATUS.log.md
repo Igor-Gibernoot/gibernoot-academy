@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch07-intuition` (18 cards: recall builds, variation-lab fastest-slide guess, data-only numerics). Conventions fixed here: none new.
+
 - 2026-12-14: `ch07-traps` built (15 cards), with a `least-action-path` saddle card (k = 1, T = 4). Conventions fixed here: saddle example S = int (ydot^2/2 - y^2/2) dt, y(0) = y(4) = 1: E-L path 2.19, bulge 2.09, S-shaped wiggle 2.63.
 
 ## 2026-12-14: ch07-first-integrals (concept, 22 cards)
