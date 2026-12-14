@@ -1,0 +1,384 @@
+id: ch08-spinning-hoop
+title: 'Guided Problem: The Bead on a Spinning Hoop'
+kind: guided
+cards:
+  - type: text
+    id: hook
+    title: A ring that spins
+    body: |
+      A bead slides without friction on a circular wire hoop of radius $R$. The hoop stands vertically, and a motor spins it about its vertical diameter at a constant rate $\omega$.
+
+      With the hoop at rest, the bead sits at the bottom. Now spin the hoop faster and faster. **Does the bead stay at the bottom?** If it leaves, where does it go? Could it end up level with the centre, or at the top?
+
+      Make a guess before you try it.
+
+  - type: widget
+    id: spin
+    title: Spin it
+    widget: linkage-lab
+    config:
+      system: hoop
+      dynamics: true
+      R: 0.392
+      omega: 4
+      damping: 1.5
+      q: {theta: 20}
+      duration: 8
+      view: {x: -0.55, y: -0.52, w: 1.1, h: 1.04}
+      sliders: [omega, damping]
+      ranges: {omega: [0, 10], damping: [0, 3]}
+      qsliders: [theta]
+      qdsliders: []
+      dqsliders: []
+      toggles: []
+      show: {motion: true, readouts: false, toggles: false}
+      presets:
+        - {label: Slow spin, omega: 4}
+        - {label: Fast spin, omega: 10}
+    body: |
+      The bead starts at rest (relative to the hoop) $20^\circ$ from the bottom, with a little friction so that it settles. Press Play with the slow spin, then with the fast one. The angle $\theta$ of the bead is measured from the bottom.
+
+  - type: mcq
+    id: seen
+    review: false
+    prompt: |
+      What did the bead do on the fast spinning hoop?
+    options:
+      - text: It climbed the side and settled part of the way up, below the level of the centre
+        correct: true
+      - text: It settled at the bottom, as on the slow hoop
+        feedback: |
+          Play the fast preset again. The angle in the plot settles far from zero.
+      - text: It was flung up to the level of the centre
+        feedback: |
+          At $90^\circ$ gravity is still pulling down along the wire and nothing opposes it. Check where the plot settles.
+    explanation: |
+      A new resting place appears on the side of the hoop. We now find where it is, when it exists and whether it is stable.
+
+  - type: mcq
+    id: dof
+    prompt: |
+      A bead moves on a circular hoop that a motor turns about its vertical diameter at the fixed rate $\omega$. How many generalized coordinates does the bead need?
+    options:
+      - text: 'One: the angle $\theta$ along the hoop'
+        correct: true
+      - text: 'Two: $\theta$ and the angle $\omega t$ of the hoop'
+        feedback: |
+          The angle of the hoop is not free. The motor fixes it as a known function of time, so it is no unknown.
+      - text: 'Three: the bead moves in space'
+        feedback: |
+          Two constraints act: the bead stays on the circle, and in the plane of the hoop at each instant. That leaves $3-2=1$.
+    explanation: |
+      $\theta$ fixes the position of the bead at every time $t$. The position depends on $t$ as well as on $\theta$, so this is a system with a moving constraint.
+
+  - type: numeric
+    id: spin-speed
+    prompt: |
+      Our hoop has $R=0.392$ m and spins at $\omega=10$ rad/s. The bead is held still on the wire at $\theta=30^\circ$ from the bottom. The hoop carries it round a horizontal circle. How fast does the bead move, in m/s?
+    answer: 1.96
+    tolerance: 0.01
+    wrong:
+      - { value: 3.92, feedback: 'That is $\omega R$. The radius of the horizontal circle is the distance from the axis, not the radius of the hoop.' }
+    hint: The distance from the spin axis is $\rho=R\sin\theta$.
+    explanation: |
+      $$\rho=R\sin\theta=0.196\ \text{m}$$
+      $$v=\omega\rho=1.96\ \text{m/s}$$
+
+  - type: build
+    id: kinetic
+    prompt: |
+      A bead of mass $m$ slides on a hoop of radius $R$ that spins about its vertical diameter at rate $\omega$. It has speed $R\dot\theta$ along the wire and speed $\omega R\sin\theta$ around the axis, at right angles to each other. Assemble the kinetic energy.
+    prefix: 'T=\tfrac12mR^2\big('
+    suffix: '\big)'
+    tiles: ['\dot\theta^2', '+\,\omega^2\sin^2\theta', '+\,\omega^2', '+\,2\,\omega\dot\theta\sin\theta']
+    answers:
+      - ['\dot\theta^2', '+\,\omega^2\sin^2\theta']
+    wrong:
+      - { answer: ['\dot\theta^2', '+\,\omega^2'], feedback: 'The distance from the axis is $R\sin\theta$, not $R$.' }
+    hint: Two velocities at right angles add as squares.
+    explanation: |
+      There is no cross term because the two velocities are perpendicular.
+
+  - type: build
+    id: eom
+    prompt: |
+      For the bead on the spinning hoop, with $\theta$ measured from the bottom,
+      $$L=T-V$$
+      $$T=\tfrac12mR^2\big(\dot\theta^2+\omega^2\sin^2\theta\big)$$
+      $$V=mgR\,(1-\cos\theta)$$
+      Apply Lagrange's equation $\frac{d}{dt}\frac{\partial L}{\partial\dot\theta}=\frac{\partial L}{\partial\theta}$ and assemble the result.
+    prefix: '\ddot\theta=\big('
+    suffix: '\big)\sin\theta'
+    tiles: ['\omega^2\cos\theta', '-\,\dfrac{g}{R}', '\omega^2\sin\theta', '+\,\dfrac{g}{R}', '-\,\omega^2\cos\theta']
+    answers:
+      - ['\omega^2\cos\theta', '-\,\dfrac{g}{R}']
+    wrong:
+      - { answer: ['\omega^2\cos\theta', '+\,\dfrac{g}{R}'], feedback: 'Gravity pulls the bead back to the bottom, so its term must be negative for small positive $\theta$.' }
+    hint: Differentiate both $T$ and $V$ with respect to $\theta$, then divide by $mR^2$.
+    explanation: |
+      $$mR^2\ddot\theta=mR^2\omega^2\sin\theta\cos\theta-mgR\sin\theta$$
+      Dividing by $mR^2$ removes the mass, so the motion is the same for any bead.
+
+  - type: mcq
+    id: equilibria
+    multiple: true
+    prompt: |
+      The bead on the spinning hoop obeys
+      $$\ddot\theta=\Big(\omega^2\cos\theta-\frac gR\Big)\sin\theta$$
+      An equilibrium is an angle where the bead can stay at rest on the wire, $\ddot\theta=0$. Which angles qualify? Select all that apply.
+    options:
+      - text: '$\theta=0$, the bottom'
+        correct: true
+      - text: '$\theta=\pi$, the top'
+        correct: true
+      - text: 'Angles with $\cos\theta=g/(\omega^2R)$, when such angles exist'
+        correct: true
+      - text: '$\theta=\pi/2$, level with the centre'
+        feedback: |
+          There $\cos\theta=0$ and $\ddot\theta=-g/R$. Gravity pulls down along the wire with nothing to balance it.
+    explanation: |
+      Either factor can vanish. $\sin\theta=0$ gives the bottom and top. The bracket vanishes when $\cos\theta=g/(\omega^2R)$, a pair of angles $\pm\theta_0$, one on each side.
+
+  - type: numeric
+    id: side-angle
+    prompt: |
+      The hoop has $R=0.392$ m and $g=9.8$ m/s², so $g/R=25\ \text{s}^{-2}$. It spins at $\omega=10$ rad/s. The side equilibria obey $\cos\theta_0=g/(\omega^2R)$. Find $\theta_0$ in degrees.
+    answer: 75.5
+    tolerance: 0.3
+    wrong:
+      - { value: 14.5, feedback: 'That is the angle whose sine is $0.25$. The formula gives the cosine.' }
+    hint: First compute $25/\omega^2$.
+    explanation: |
+      $$\cos\theta_0=\frac{25}{100}=\frac14$$
+      $$\theta_0\approx75.5^\circ$$
+
+  - type: numeric
+    id: critical
+    prompt: |
+      The side equilibria of a bead on a spinning hoop obey $\cos\theta_0=g/(\omega^2R)$. With $g/R=25\ \text{s}^{-2}$, below what spin rate $\omega_c$ (rad/s) do they not exist?
+    answer: 5
+    wrong:
+      - { value: 25, feedback: 'That is $\omega_c^2$. Take the square root.' }
+    hint: A cosine cannot exceed 1.
+    explanation: |
+      We need $25/\omega^2\le1$, so
+      $$\omega_c=\sqrt{g/R}=5\ \text{rad/s}$$
+      This is the frequency of small swings of a pendulum of length $R$. At $\omega=4$ rad/s only the bottom and top are left.
+
+  - type: mcq
+    id: centrifugal
+    prompt: |
+      There is a second way to find $\theta_0$. A fly riding the hoop sees the bead at rest, and in that rotating view there is also a **centrifugal force** $m\omega^2\rho$ pointing straight away from the axis, with $\rho=R\sin\theta$. What is its component along the wire, in the direction of increasing $\theta$ (from the bottom)?
+    options:
+      - text: '$m\omega^2R\sin\theta\cos\theta$'
+        correct: true
+      - text: '$m\omega^2R\sin^2\theta$'
+        feedback: |
+          That is the part pushing across the wire, which the wire cancels. The tangent to the circle makes the angle $\theta$ with the horizontal.
+      - text: '$m\omega^2R\sin\theta$'
+        feedback: |
+          That is the full horizontal force. Only part of it lies along the wire.
+    explanation: |
+      Gravity has the component $-mg\sin\theta$ along the wire. Balance requires
+      $$m\omega^2R\sin\theta\cos\theta=mg\sin\theta$$
+      which gives the same angles as the Lagrangian. The wire supplies the rest of the forces at right angles to itself.
+
+  - type: mcq
+    id: energy
+    prompt: |
+      A motor keeps a hoop spinning at the fixed rate $\omega$, and a bead slides on it without friction. Is $T+V$ of the bead conserved?
+    options:
+      - text: No, the motor can do work on the bead through the moving wire
+        correct: true
+      - text: Yes, there is no friction
+        feedback: |
+          The force of the wire is normal to the wire, but the wire itself moves, so this force can do work on the bead.
+      - text: Yes, the constraint forces never do work
+        feedback: |
+          They do no work in a virtual displacement, with time frozen. In the real motion the wire moves and they can.
+    explanation: |
+      Moving the bead up the side takes it farther from the axis, so its speed around the axis grows. The motor pays for that. Something else is conserved.
+
+  - type: build
+    id: effective
+    prompt: |
+      The equation $\ddot\theta=(\omega^2\cos\theta-g/R)\sin\theta$ has the form of one-dimensional motion, $\ddot\theta=-dV_{\rm eff}/d\theta$, where $V_{\rm eff}$ is called the **effective potential**. Assemble it, taking $V_{\rm eff}=0$ at the bottom.
+    prefix: 'V_{\rm eff}='
+    tiles: ['\dfrac gR(1-\cos\theta)', '-\,\tfrac12\omega^2\sin^2\theta', '+\,\tfrac12\omega^2\sin^2\theta', '-\,\omega^2\cos\theta']
+    answers:
+      - ['\dfrac gR(1-\cos\theta)', '-\,\tfrac12\omega^2\sin^2\theta']
+    wrong:
+      - { answer: ['\dfrac gR(1-\cos\theta)', '+\,\tfrac12\omega^2\sin^2\theta'], feedback: 'Check the sign: $-dV_{\rm eff}/d\theta$ must contain $+\omega^2\sin\theta\cos\theta$.' }
+    hint: Integrate $-\ddot\theta$ with respect to $\theta$.
+    explanation: |
+      Multiply $\ddot\theta=-dV_{\rm eff}/d\theta$ by $\dot\theta$ and integrate in time. The constant that results is
+      $$C=\tfrac12\dot\theta^2+V_{\rm eff}(\theta)$$
+      The spin part of $T$ enters $V_{\rm eff}$ with a minus sign, so $C$ is not $(T+V)/mR^2$.
+
+  - type: widget
+    id: potential
+    title: Watch the valley split
+    widget: energy-diagram
+    config:
+      potential: {type: hoop, g: 25, w: 3, x: 0.4}
+      sliders: [w]
+      readouts: [x]
+      speed: 0.3
+      autoplay: false
+      labels: {V: Veff, E: C}
+      show: {equilibria: false, eqLabels: false, turning: false, turnLines: false, region: false, axisBand: false, line: false, handle: false, bars: false, forceArrow: false}
+    body: |
+      This is $V_{\rm eff}(\theta)$ for $g/R=25\ \text{s}^{-2}$, with $\theta$ in radians. Raise the spin $\omega$ slowly from 3 to 10 rad/s. Watch the shape of the curve at $\theta=0$ and on both sides of it.
+
+  - type: mcq
+    id: bottom
+    prompt: |
+      A bead on a spinning hoop has $V_{\rm eff}=\frac gR(1-\cos\theta)-\tfrac12\omega^2\sin^2\theta$. For $\omega^2>g/R$, what happens at the bottom, $\theta=0$?
+    options:
+      - text: '$V_{\rm eff}$ has a local maximum there, so the bottom is unstable'
+        correct: true
+      - text: '$V_{\rm eff}$ has a minimum there, so the bottom is stable'
+        feedback: |
+          Compute $V_{\rm eff}''(0)=g/R-\omega^2$. It is negative for this spin.
+      - text: The bottom is no longer an equilibrium
+        feedback: |
+          $\sin0=0$ makes $\ddot\theta=0$ at every spin. It stays an equilibrium but changes character.
+    explanation: |
+      The second derivative is
+      $$V_{\rm eff}''(0)=\frac gR-\omega^2$$
+      A nudge grows when this is negative. The stable places are now the two valleys at $\pm\theta_0$.
+
+  - type: numeric
+    id: freq-bottom
+    prompt: |
+      Near a stable equilibrium $\theta_{\rm e}$, a bead oscillates with angular frequency $\Omega$, where $\Omega^2=V_{\rm eff}''(\theta_{\rm e})$. The hoop has $g/R=25\ \text{s}^{-2}$ and spins at $\omega=4$ rad/s, and $V_{\rm eff}''(0)=g/R-\omega^2$. Find $\Omega$ for small swings about the bottom (rad/s).
+    answer: 3
+    wrong:
+      - { value: 9, feedback: 'That is $\Omega^2$.' }
+      - { value: 5, feedback: 'That is the value for a hoop at rest. The spin weakens the restoring effect.' }
+    hint: Take the square root of $25-16$.
+    explanation: |
+      $$\Omega=\sqrt{25-16}=3\ \text{rad/s}$$
+      The swings get slower as $\omega$ approaches 5, where they would take forever in this approximation.
+
+  - type: numeric
+    id: freq-side
+    prompt: |
+      For a bead on a spinning hoop,
+      $$V_{\rm eff}''=\frac gR\cos\theta-\omega^2\cos2\theta$$
+      With $g/R=25\ \text{s}^{-2}$ and $\omega=10$ rad/s, a valley sits where $\cos\theta_0=1/4$. Recall that $\cos2\theta=2\cos^2\theta-1$. Find the frequency $\Omega=\sqrt{V_{\rm eff}''(\theta_0)}$ of small swings about it (rad/s).
+    answer: 9.68
+    tolerance: 0.05
+    wrong:
+      - { value: 93.75, tolerance: 0.3, feedback: 'That is $\Omega^2$.' }
+    hint: Here $\cos2\theta_0=-7/8$.
+    explanation: |
+      $$V_{\rm eff}''=\frac{25}{4}+\frac{700}{8}=93.75$$
+      $$\Omega\approx9.68\ \text{rad/s}$$
+      In general this is $\Omega^2=\omega^2-(g/R)^2/\omega^2$. There is a second way. Put $\theta=\theta_0+\epsilon$ in the equation of motion and keep the first order in $\epsilon$. It gives $\ddot\epsilon=-\omega^2\sin^2\theta_0\,\epsilon$, so $\Omega=\omega\sin\theta_0$, the same number.
+
+  - type: widget
+    id: release
+    title: One valley or both
+    widget: energy-diagram
+    config:
+      potential: {type: hoop, g: 25, w: 10, x: 1.3}
+      E: -15
+      sliders: [E]
+      readouts: [period]
+      speed: 0.3
+      autoplay: false
+      labels: {V: Veff, E: C}
+      show: {trace: true, bars: false, forceArrow: false}
+    body: |
+      The hoop spins at $\omega=10$ rad/s. The line is $C=\tfrac12\dot\theta^2+V_{\rm eff}$. Press Play, then raise $C$ until the bead crosses the bottom and visits both sides.
+
+  - type: numeric
+    id: cross
+    prompt: |
+      A bead on a hoop spinning at $\omega=10$ rad/s, with $g/R=25\ \text{s}^{-2}$, has
+      $$V_{\rm eff}=25(1-\cos\theta)-50\sin^2\theta$$
+      It is released at rest relative to the hoop at an angle $\theta_1$. What is the angle $\theta_1$ (degrees, between $90^\circ$ and $180^\circ$) above which it can cross the bottom to the other side?
+    answer: 120
+    tolerance: 0.5
+    wrong:
+      - { value: 60, feedback: 'That is where $\cos\theta=+1/2$. The root you need has a negative cosine.' }
+      - { value: 180, feedback: 'The bead can cross well before starting at the top. Find where $V_{\rm eff}(\theta_1)=V_{\rm eff}(0)$.' }
+    hint: It crosses if $C=V_{\rm eff}(\theta_1)$ exceeds $V_{\rm eff}(0)=0$. Write $\sin^2\theta=(1-\cos\theta)(1+\cos\theta)$.
+    explanation: |
+      $$V_{\rm eff}=(1-\cos\theta)\big(25-50(1+\cos\theta)\big)$$
+      This vanishes, away from $\theta=0$, at $\cos\theta_1=-\tfrac12$, so $\theta_1=120^\circ$. Released lower than that, the bead stays on its own side.
+
+  - type: mcq
+    id: flat
+    prompt: |
+      At the critical spin $\omega^2=g/R$ the second derivative $V_{\rm eff}''(0)$ is zero. Expanding $V_{\rm eff}=\frac gR(1-\cos\theta)-\tfrac12\omega^2\sin^2\theta$ for small $\theta$ then gives
+      $$V_{\rm eff}\approx\frac{g}{8R}\,\theta^4$$
+      What is the bottom at this spin?
+    options:
+      - text: Stable, with a very flat minimum
+        correct: true
+      - text: Unstable, since the second derivative is not positive
+        feedback: |
+          A zero second derivative decides nothing. The next term, $\theta^4$ with a positive factor, rises on both sides.
+      - text: Neutral, every nearby angle is an equilibrium
+        feedback: |
+          That would need $V_{\rm eff}$ to be constant. It grows like $\theta^4$.
+    explanation: |
+      The restoring effect is $-dV_{\rm eff}/d\theta\approx-\frac{g}{2R}\theta^3$, very weak near the bottom. The swings are not harmonic and their period grows as they get smaller.
+
+  - type: widget
+    id: bifurcation
+    title: The whole story in one plot
+    widget: energy-diagram
+    config:
+      potential: {type: hoop, g: 25, w: 3, x: 0.4}
+      sliders: [w]
+      readouts: [x]
+      speed: 0.3
+      autoplay: false
+      labels: {V: Veff, E: C, critical: 'ω² = g/R'}
+      show: {bifurcation: true, bars: false}
+    body: |
+      The lower plot shows each equilibrium angle against the spin $\omega$, solid where stable and dashed where unstable. Move $\omega$ across 5 rad/s. One stable branch splits into two, while the bottom turns unstable. This is called a **bifurcation**.
+
+  - type: mcq
+    id: governor
+    prompt: |
+      James Watt's steam engines carried a **governor** that works on this idea: two balls on arms turn with the engine and rise as it speeds up, closing the steam valve. Model each arm as rigid, of length $R$, so that each ball moves on a circle like our bead. What happens if the engine turns slower than $\sqrt{g/R}$?
+    options:
+      - text: The balls hang at the bottom, and the governor does not respond to changes in speed
+        correct: true
+      - text: The balls ride at $90^\circ$, level with the pivot
+        feedback: |
+          That angle needs an infinite spin, since $\cos\theta_0=g/(\omega^2R)$ tends to zero only as $\omega$ grows without bound.
+      - text: The balls rise in proportion to the speed
+        feedback: |
+          Below $\omega_c$ the only stable place is $\theta=0$. The lift starts at the critical speed.
+    explanation: |
+      Above $\sqrt{g/R}$ the height of the balls reads the speed. They approach the level of the pivot but never reach it.
+    image:
+      src: img/watt-governor.webp
+      alt: "Line drawing of a centrifugal governor: two balls on hinged arms around a vertical shaft, linked to a valve"
+      caption: "As the shaft turns faster, balls A and B swing outwards and the linkage below them moves the steam valve."
+      credit: "Andy Dingley (scanner), Public domain, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:Watts_governor_and_throttle_valve_(Steam_and_the_Steam_Engine_-_Land_and_Marine,_1875).jpg"
+      place: bottom
+
+  - type: text
+    id: owned
+    title: What you now own
+    body: |
+      **Problem.** A bead slides without friction on a hoop of radius $R$ that a motor spins at rate $\omega$ about its vertical diameter. The one coordinate is the angle $\theta$ from the bottom.
+
+      **Method.** Write $L=T-V$ with the speed seen from the ground, and apply Lagrange's equation:
+      $$\ddot\theta=\Big(\omega^2\cos\theta-\frac gR\Big)\sin\theta$$
+      Then read it as one-dimensional motion in an **effective potential**:
+      $$V_{\rm eff}=\frac gR(1-\cos\theta)-\tfrac12\omega^2\sin^2\theta$$
+      Its minima are stable equilibria and its maxima unstable ones.
+
+      **Result.** Below $\omega^2=g/R$ the bottom is stable. Above it the bottom is unstable and two stable places appear, at
+      $$\cos\theta_0=\frac{g}{\omega^2R}$$
+      For our hoop with $g/R=25\ \text{s}^{-2}$ and $\omega=10$ rad/s, $\theta_0\approx75.5^\circ$.
+
+      **Next:** the Lagrangian never asked for the force of the wire on the bead. What if we want it?

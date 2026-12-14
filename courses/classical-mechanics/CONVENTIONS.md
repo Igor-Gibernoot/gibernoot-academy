@@ -95,6 +95,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Widget `linkage-lab`: pendulum angles $\varphi$, hoop angle $\theta$ from the bottom; constraint forces $\lambda\nabla f$, rod/string $f$ = length minus $l$, so $T=-\lambda$.
 - linkage-lab plots signed forces: tension positive when pulling, normals positive along the constraint gradient.
 - Spinning hoop (Taylor 7.6; widget `energy-diagram` `type: hoop`): $\theta$ from the bottom, spin $\omega$, $\ddot\theta=(\omega^2\cos\theta-g/R)\sin\theta$; side equilibria $\cos\theta_0=g/(\omega^2R)$; $\Omega^2=g/R-\omega^2$ (bottom), $\omega^2-(g/R)^2/\omega^2$ (sides).
+- Hoop numbers (`ch08-spinning-hoop`): $R=0.392$ m, $g/R=25$ s$^{-2}$, $\omega_c=5$ rad/s, $\omega=10$: $\theta_0=75.5^\circ$. $V_{\rm eff}=(g/R)(1-\cos\theta)-\tfrac12\omega^2\sin^2\theta$ (per $mR^2$), constant $C=\tfrac12\dot\theta^2+V_{\rm eff}$.
 - Pendulum with $y$ up: $x=l\sin\varphi$, $y=-l\cos\varphi$ (Taylor has $y$ down). $N$ particles (index $\alpha$), $k$ holonomic constraints $f=0$, $n=3N-k$ degrees of freedom. **Natural** = no explicit $t$ in $\mathbf r_\alpha(q,t)$ (scleronomous; rheonomous otherwise). Moving support: $X(t)$; car $x_s=\tfrac12at^2$.
 - d'Alembert: particle index $\alpha$ (Goldstein $i$); $\mathbf F_\alpha=\mathbf F^{(a)}_\alpha+\mathbf f_\alpha$ (applied, constraint); $\delta\mathbf r_\alpha$ virtual (time frozen), $d\mathbf r_\alpha$ real; $Q_j=\sum_\alpha\mathbf F^{(a)}_\alpha\cdot\partial\mathbf r_\alpha/\partial q_j$.
 
