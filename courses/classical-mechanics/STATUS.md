@@ -34,7 +34,8 @@
 - **Built:** `ch06-fourier` (Level 6, concept, 24 cards, fourier-drive x4, Fourier portrait). Fourier series, coefficients, pulse a_n, response harmonic by harmonic, Table 5.1.
 - **Built:** `ch06-traps` (Level 6, traps, 20 cards, no widget, no image).
 - **Built:** `ch06-intuition` (Level 6, intuition, 22 cards, no widget, no image).
-- **Next unit:** `ch06-map`, then the Level 6 challenge; the exam (`exam-partial1`) comes only after Level 6.
+- **Built:** `ch06-map` (Level 6, content map, 7 boxes).
+- **Next unit:** `ch06-challenge` part 1 (problems 1-3), then part 2 (4-5); after Level 6 is complete, `exam-partial1`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.

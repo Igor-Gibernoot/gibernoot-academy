@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch06-map` (7 boxes: SHM, phase/complex amplitude, two dimensions, damped, driven, resonance, Fourier). Validate and shots clean. Conventions fixed here: none new.
+
 ## 2026-12-13: lesson `ch06-intuition`
 Intuition round for Level 6, 22 cards (period, start values, forms, 2D paths and L, damping, driven D and phase, Q, a_n, limits; 7 data-only numerics). Autonomous choices: summary keeps the two-dimensional result; no images (recall round, nothing to show).
 Conventions fixed here: in recall cards the natural period is $\tau_0$ and the natural angular frequency $\omega_0$; the steady-amplitude denominator is written $D$, $A=f_0/\sqrt D$.
