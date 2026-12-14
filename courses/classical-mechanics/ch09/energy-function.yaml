@@ -1,0 +1,400 @@
+id: ch09-energy-function
+title: When Is Energy Conserved?
+kind: concept
+own: |
+  Setting: $q_1,\dots,q_n$ are independent generalized coordinates, $\dot q_j$ their rates of change, $t$ the time, and $L(q,\dot q,t)$ the Lagrangian, here $T-V$ with $T$ the kinetic and $V$ a velocity-independent potential energy. $E=T+V$ is the total energy. $\partial L/\partial t$ differentiates only the $t$ written explicitly in $L$, holding $q$ and $\dot q$ fixed.
+  - **Energy function** (Jacobi's integral):
+    {{ $$h=\sum_j\dot q_j\frac{\partial L}{\partial\dot q_j}-L$$ }}
+  - **Its rate of change** along a motion obeying Lagrange's equations:
+    {{ $$\frac{dh}{dt}=-\frac{\partial L}{\partial t}$$ }}
+    So $h$ is constant when $L$ has no explicit time.
+  - **Kinetic energy in three parts.** With particle positions $\mathbf r_\alpha(q,t)$, write $T=T_2+T_1+T_0$, the terms with two, one and no factors of $\dot q$. Then
+    {{ $$h=T_2-T_0+V$$ }}
+  - **Natural coordinates** (each $\mathbf r_\alpha$ has no explicit $t$): $T_1=T_0=0$, and
+    {{ $$h=T+V=E$$ }}
+  - **Bead on a spinning hoop.** Bead of mass $m$ on a hoop of radius $R$ turned at fixed rate $\omega$ about its vertical diameter, $\theta$ the angle from the bottom, $V=-mgR\cos\theta$. Here $h$ is constant and the motor changes $E$:
+    {{ $$E-h=mR^2\omega^2\sin^2\theta$$ }}
+  - **Two separate questions.** Whether $h$ is constant depends on explicit time in $L$. Whether $h=E$ depends on explicit time in $\mathbf r_\alpha(q,t)$. Either can hold without the other.
+  - **Drag** $Q_j$ (a generalized force left out of $L$) adds a term:
+    $$\frac{dh}{dt}=\sum_j Q_j\dot q_j-\frac{\partial L}{\partial t}$$
+
+cards:
+  - type: text
+    id: hook
+    title: A motor in the problem
+    body: |
+      A circular hoop stands upright. A motor turns it about its vertical diameter at a steady rate. A bead slides on the hoop without friction. You hold the bead part of the way up and let go.
+
+      The bead slides back and forth along the turning hoop. Nothing rubs, and gravity is the only force you put in by hand.
+
+      **Is the bead's kinetic plus potential energy constant?** Decide before you press play.
+
+  - type: widget
+    id: hoop-watch
+    title: Watch two quantities
+    widget: linkage-lab
+    config:
+      system: hoop
+      dynamics: true
+      duration: 8
+      energyTerms: [E, h]
+      sliders: [omega, damping]
+      ranges: {damping: [0, 2]}
+      toggles: [energy, energyFunction, motion, constraint]
+      show: {energy: true, energyFunction: true}
+      presets:
+        - {label: Spinning hoop, omega: 3.5}
+        - {label: Hoop at rest, omega: 0}
+        - {label: With drag, omega: 3.5, damping: 0.5}
+    body: |
+      Press play. One curve is the total energy $T+V$ of the bead. The other is a second quantity $h$, the **energy function**, which you will build below. Compare the spinning hoop with the hoop at rest.
+
+  - type: mcq
+    id: what-stayed
+    review: false
+    prompt: |
+      For the frictionless bead on the **spinning** hoop, what did the plot show?
+    options:
+      - text: '$h$ stayed constant while $T+V$ went up and down'
+        correct: true
+      - text: '$T+V$ stayed constant while $h$ went up and down'
+        feedback: It is tempting, since nothing rubs. But the total energy curve is the one that swings.
+      - text: Both stayed constant
+        feedback: That happens for the hoop at rest, where the two curves coincide.
+      - text: Neither stayed constant
+        feedback: One of the two curves is flat.
+    explanation: |
+      Without friction, $T+V$ still changes on the spinning hoop. Some other quantity is conserved. We now find out what it is and why.
+
+  - type: text
+    id: time-missing
+    title: The variable we have not tried
+    body: |
+      A coordinate that is missing from $L$ gives a conserved momentum. There is one more thing $L(q,\dot q,t)$ can fail to depend on: the time $t$. Here $q$ stands for the generalized coordinates $q_1,\dots,q_n$ and $\dot q$ for their rates of change.
+
+      The symbol $\partial L/\partial t$ means: differentiate only the $t$ that is written in the formula, holding $q$ and $\dot q$ fixed. For $L=\tfrac12m\dot x^2+F_0x\cos\Omega t$, with constants $m$, $F_0$, $\Omega$, it is $-F_0x\,\Omega\sin\Omega t$. For $L=\tfrac12m\dot x^2-\tfrac12kx^2$ it is zero, even though $x$ and $\dot x$ change as time passes.
+
+  - type: mcq
+    id: chain
+    title: How L changes along a motion
+    prompt: |
+      A system has one coordinate $q(t)$ and Lagrangian $L(q,\dot q,t)$. What is the total rate of change $dL/dt$ along the motion?
+    options:
+      - text: '$\dfrac{\partial L}{\partial q}\dot q+\dfrac{\partial L}{\partial\dot q}\ddot q+\dfrac{\partial L}{\partial t}$'
+        correct: true
+      - text: '$\dfrac{\partial L}{\partial t}$'
+        feedback: That is only the explicit dependence. $L$ also changes because $q$ and $\dot q$ change.
+      - text: '$\dfrac{\partial L}{\partial q}\dot q+\dfrac{\partial L}{\partial\dot q}\ddot q$'
+        feedback: This drops the $t$ written in the formula, which matters when a force is switched by a clock.
+    explanation: |
+      $L$ depends on time three ways: through $q$, through $\dot q$ and directly. The chain rule adds the three.
+
+  - type: text
+    id: define-h
+    title: The energy function
+    image:
+      src: img/jacobi.webp
+      alt: Engraved portrait of Carl Gustav Jacob Jacobi
+      caption: The energy function is sometimes called Jacobi's integral, after Carl Gustav Jacob Jacobi.
+      credit: August Kaselowsky ; Giesecke u. Devrient (heliogr.), Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Carl_Gustav_Jacob_Jacobi_portrait_1843_(cropped).jpg
+    body: |
+      With the generalized momentum $p_j=\partial L/\partial\dot q_j$, define the **energy function**
+      $$h=\sum_j\dot q_j\frac{\partial L}{\partial\dot q_j}-L.$$
+      The sum runs over all the coordinates. In words: each velocity times its momentum, added up, minus $L$.
+
+      You may also meet it as the **Hamiltonian**, written $H$. We keep that name for later, when it is rewritten in terms of momenta.
+
+  - type: numeric
+    id: h-spring
+    title: Try it on a spring
+    prompt: |
+      A mass $m=2$ kg on a spring of stiffness $k=8$ N/m has
+      $$L=\tfrac12m\dot x^2-\tfrac12kx^2.$$
+      With $h=\dot x\,\partial L/\partial\dot x-L$, find $h$ in joules when $x=0.5$ m and $\dot x=3$ m/s.
+    answer: 10
+    tolerance: 0.01
+    wrong:
+      - { value: 8, feedback: 'That is $L$ itself, $9-1$. $h$ is $\dot x\,\partial L/\partial\dot x$ minus $L$.' }
+      - { value: 18, feedback: 'That is only $\dot x\,\partial L/\partial\dot x=m\dot x^2$. Subtract $L$.' }
+      - { value: 26, feedback: '$L$ is subtracted, not added.' }
+    hint: Differentiate $L$ with respect to $\dot x$ first.
+    explanation: |
+      $$h=m\dot x^2-L$$
+      $$h=\tfrac12m\dot x^2+\tfrac12kx^2$$
+      This is $9+1=10$ J, the kinetic plus the spring energy.
+
+  - type: order
+    id: dhdt
+    title: When does h stay put?
+    prompt: |
+      The energy function is $h=\sum_j\dot q_j\,\partial L/\partial\dot q_j-L$. Put the computation of $dh/dt$ in order.
+    steps:
+      - 'Differentiate $h$: the product rule gives two terms per coordinate, and then $-dL/dt$.'
+      - 'Expand $dL/dt$ by the chain rule; its $\ddot q_j$ terms cancel those of the product rule.'
+      - 'In what is left, use Lagrange''s equation to turn $\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}$ into $\partial L/\partial q_j$.'
+      - 'The terms with $\dot q_j\,\partial L/\partial q_j$ cancel, leaving $dh/dt=-\partial L/\partial t$.'
+    hint: Lagrange's equation is applied to what survives the first cancellation.
+    explanation: |
+      For one coordinate:
+      $$\begin{aligned}
+      \frac{dh}{dt}&=\ddot q\frac{\partial L}{\partial\dot q}+\dot q\frac{d}{dt}\frac{\partial L}{\partial\dot q}\\
+      &\quad-\frac{\partial L}{\partial q}\dot q-\frac{\partial L}{\partial\dot q}\ddot q-\frac{\partial L}{\partial t}\\
+      &=-\frac{\partial L}{\partial t}
+      \end{aligned}$$
+      If $L$ has no explicit time, $h$ is constant. It is a first integral: it holds only velocities, with no accelerations.
+
+  - type: mcq
+    id: which-h
+    prompt: |
+      $x$ is a coordinate, $m$, $k$, $F_0$, $\Omega$ are constants, and $V(x)$ is a potential. For which of these is $h$ **not** guaranteed to be constant?
+    options:
+      - text: '$L=\tfrac12m\dot x^2+F_0x\cos\Omega t$'
+        correct: true
+      - text: '$L=\tfrac12m\dot x^2-V(x)$'
+        feedback: '$x$ changes in time, but no $t$ is written in $L$, so $\partial L/\partial t=0$.'
+      - text: '$L=\tfrac12m\dot x^2-\tfrac12kx^2+F_0x$'
+        feedback: A constant force does not bring in the time.
+    explanation: |
+      Only the first contains $t$ itself. There $dh/dt=-\partial L/\partial t=F_0x\,\Omega\sin\Omega t$.
+
+  - type: text
+    id: three-parts
+    title: Is h the total energy?
+    body: |
+      For the spring it was. To see when, write the position of particle $\alpha$ as $\mathbf r_\alpha(q,t)$. Its velocity is
+      $$\mathbf v_\alpha=\sum_k\frac{\partial\mathbf r_\alpha}{\partial q_k}\dot q_k+\frac{\partial\mathbf r_\alpha}{\partial t}.$$
+      The last term is there when something outside moves the system by a clock. Squaring and adding $\tfrac12m_\alpha v_\alpha^2$ gives
+      $$T=T_2+T_1+T_0,$$
+      where $T_2$ has two factors of $\dot q$, $T_1$ has one, and $T_0$ has none.
+
+      $h$ needs $\dot q\,\partial/\partial\dot q$ of each part. **Euler's theorem** does it: if $f$ is a homogeneous function of degree $n$ in the velocities (scaling them all by $\lambda$ scales $f$ by $\lambda^n$), then
+      $$\sum_j\dot q_j\frac{\partial f}{\partial\dot q_j}=nf.$$
+
+  - type: numeric
+    id: euler
+    prompt: |
+      One coordinate, with $T_2=3\dot q^2$, $T_1=4\dot q$ and $T_0=5$ in joules. Find $\dot q\,\partial T/\partial\dot q$ for $T=T_2+T_1+T_0$ at $\dot q=2$ (units of s⁻¹ for $\dot q$).
+    answer: 32
+    tolerance: 0.01
+    wrong:
+      - { value: 25, feedback: 'That is $T$ itself. The operation counts each part by its number of velocity factors.' }
+      - { value: 50, feedback: 'The constant $T_0$ counts zero times, and $T_1$ once, not twice.' }
+      - { value: 16, feedback: 'That is $\partial T/\partial\dot q$. Multiply by $\dot q$.' }
+    hint: Degree 2 counts twice, degree 1 once, degree 0 not at all.
+    explanation: |
+      $$\dot q\frac{\partial T}{\partial\dot q}=2T_2+T_1$$
+      That is $24+8=32$ J.
+
+  - type: build
+    id: h-parts
+    prompt: |
+      $L=T_2+T_1+T_0-V$, where $T_2,T_1,T_0$ have two, one and no velocity factors and $V$ has no velocities. Euler's theorem gives
+      $$\sum_j\dot q_j\frac{\partial L}{\partial\dot q_j}=2T_2+T_1.$$
+      Subtract $L$ and build $h$.
+    prefix: 'h ='
+    tiles: ['T_2', '-', 'T_0', '+', 'V', 'T_1', '2T_2']
+    answers:
+      - ['T_2', '-', 'T_0', '+', 'V']
+      - ['T_2', '+', 'V', '-', 'T_0']
+      - ['V', '+', 'T_2', '-', 'T_0']
+    wrong:
+      - answer: ['2T_2', '-', 'T_0', '+', 'V']
+        feedback: Subtracting $L$ also removes one $T_2$ from $2T_2$.
+      - answer: ['T_2', '+', 'V']
+        feedback: $T_0$ is part of $L$, so it survives the subtraction, with a minus sign.
+    hint: Collect the terms of each type in $2T_2+T_1-L$.
+    explanation: |
+      $$h=T_2-T_0+V$$
+      The part linear in the velocities drops out.
+
+  - type: mcq
+    id: natural
+    title: Natural coordinates
+    prompt: |
+      Coordinates are **natural** when no position $\mathbf r_\alpha(q)$ contains $t$ explicitly. With $\mathbf v_\alpha=\sum_k(\partial\mathbf r_\alpha/\partial q_k)\dot q_k+\partial\mathbf r_\alpha/\partial t$ and $h=T_2-T_0+V$, what is $h$ then?
+    options:
+      - text: '$T+V$, the total energy'
+        correct: true
+      - text: '$T-V$'
+        feedback: That is $L$. The sign of $V$ flips when $L$ is subtracted.
+      - text: '$T+V$ only if $V$ is zero'
+        feedback: The potential passes into $h$ unchanged, whatever it is.
+    explanation: |
+      With $\partial\mathbf r_\alpha/\partial t=0$ only $T_2$ survives, so $T=T_2$ and
+      $$h=T+V=E.$$
+      A direct route gives the same. Here $T=\tfrac12\sum_{jk}A_{jk}\dot q_j\dot q_k$ with $A_{jk}(q)=A_{kj}(q)$, so $p_j=\sum_kA_{jk}\dot q_k$ and $\sum_j\dot q_jp_j=2T$. Then $h=2T-(T-V)$.
+
+  - type: build
+    id: hoop-h
+    title: Back to the hoop
+    prompt: |
+      A bead of mass $m$ on a hoop of radius $R$ turned at fixed rate $\omega$, with $\theta$ the angle from the bottom, has
+      $$\begin{aligned}
+      L&=\tfrac12mR^2\dot\theta^2\\
+      &\quad+\tfrac12mR^2\omega^2\sin^2\theta\\
+      &\quad+mgR\cos\theta.
+      \end{aligned}$$
+      Build $h/mR^2$.
+    prefix: ''
+    tiles: ['\tfrac12\dot\theta^2', '-', '\tfrac12\omega^2\sin^2\theta', '-', '\tfrac{g}{R}\cos\theta', '+']
+    answers:
+      - ['\tfrac12\dot\theta^2', '-', '\tfrac12\omega^2\sin^2\theta', '-', '\tfrac{g}{R}\cos\theta']
+      - ['\tfrac12\dot\theta^2', '-', '\tfrac{g}{R}\cos\theta', '-', '\tfrac12\omega^2\sin^2\theta']
+    wrong:
+      - answer: ['\tfrac12\dot\theta^2', '+', '\tfrac12\omega^2\sin^2\theta', '-', '\tfrac{g}{R}\cos\theta']
+        feedback: That is the total energy. The term with no velocity $\dot\theta$ is $T_0$, and $h$ takes it with a minus sign.
+    hint: Which terms of $L$ are $T_2$, $T_0$ and $-V$? Then $h=T_2-T_0+V$.
+    explanation: |
+      $$\begin{aligned}
+      h&=\tfrac12mR^2\dot\theta^2\\
+      &\quad-\tfrac12mR^2\omega^2\sin^2\theta\\
+      &\quad-mgR\cos\theta
+      \end{aligned}$$
+      $L$ has no explicit $t$, so this is constant. The position of the bead does depend on $t$, through the angle $\omega t$ of the hoop, so it need not equal $E$.
+
+  - type: numeric
+    id: gap
+    prompt: |
+      On the spinning hoop $T_2=\tfrac12mR^2\dot\theta^2$ and $T_0=\tfrac12mR^2\omega^2\sin^2\theta$, with $E=T_2+T_0+V$ and $h=T_2-T_0+V$. For $m=1$ kg, $R=1.2$ m, $\omega=3.5$ rad/s, find $E-h$ in joules when $\theta=30^\circ$.
+    answer: 4.41
+    tolerance: 0.01
+    wrong:
+      - { value: 2.205, feedback: 'That is $T_0$. The difference is $2T_0$.' }
+      - { value: 8.82, feedback: 'Square the sine: $\sin^230^\circ=\tfrac14$.' }
+    hint: Subtract the two expressions before putting in numbers.
+    explanation: |
+      $$E-h=mR^2\omega^2\sin^2\theta$$
+      That is $1.44\times12.25\times0.25=4.41$ J. The gap changes as $\theta$ changes, so with $h$ fixed, $E$ must change.
+
+  - type: mcq
+    id: motor
+    title: Where the energy comes from
+    prompt: |
+      A motor keeps a hoop turning at a steady rate. A frictionless bead slides on it, and the bead's $T+V$ changes. Which force does the work?
+    options:
+      - text: The push of the hoop on the bead, fed by the motor
+        correct: true
+      - text: Gravity
+        feedback: Gravity's work is already counted in $V$.
+      - text: No force, since a constraint force does no work
+        feedback: |
+          It does no work in a virtual displacement, with time frozen. The real displacement includes the motion of the hoop.
+    explanation: |
+      The push across the plane of the hoop is perpendicular to the hoop but not to the bead's real path, which turns with the hoop. When the constraints change with time, constraint forces can do real work, and $E$ is not conserved.
+
+  - type: widget
+    id: veff
+    title: h as an energy in one dimension
+    widget: energy-diagram
+    config:
+      potential: {type: hoop, g: 8.17, w: 3.5, x: 0.96}
+      sliders: [w]
+      ranges: {w: [0, 4.5, 0.05]}
+      view: [-2, 2, -4, 5]
+      autoplay: false
+      labels: {V: 'V_eff', E: 'C'}
+      show: {bars: false}
+    body: |
+      Divide $h$ by $mR^2$ and add the constant $g/R$:
+      $$C=\tfrac12\dot\theta^2+V_{\rm eff}(\theta).$$
+      Here $V_{\rm eff}=(g/R)(1-\cos\theta)-\tfrac12\omega^2\sin^2\theta$. So $h$ is the conserved energy of a one-dimensional motion in $V_{\rm eff}$. Play, then change the spin $\omega$. It is not the bead's $T+V$.
+
+  - type: widget
+    id: supports
+    title: Four supports for a pendulum
+    widget: linkage-lab
+    config:
+      system: pendulum
+      dynamics: true
+      duration: 4
+      energyTerms: [E, h]
+      toggles: [energy, energyFunction, motion, constraint]
+      show: {energy: true, energyFunction: true}
+      presets:
+        - {label: Fixed support, support: fixed}
+        - {label: Steady support, support: accelerating, a: 0, v0: 1, duration: 2}
+        - {label: Accelerating support, support: accelerating, duration: 2}
+        - {label: Shaken support, support: oscillating, Omega: 3, A: 0.15}
+    body: |
+      The support of a pendulum is held still, moved sideways at constant velocity, accelerated, or shaken. For each case, note whether $h$ is flat, and whether it lies on top of $E=T+V$.
+
+  - type: mcq
+    id: steady
+    title: Constant, but not the energy
+    prompt: |
+      The support of a pendulum moves sideways at constant velocity $v$. With $\varphi$ the angle from the downward vertical and rod length $l$,
+      $$\begin{aligned}
+      L&=\tfrac12m\left(v^2+2vl\dot\varphi\cos\varphi+l^2\dot\varphi^2\right)\\
+      &\quad+mgl\cos\varphi.
+      \end{aligned}$$
+      Which statement holds?
+    options:
+      - text: '$h$ is constant, though $h\ne T+V$'
+        correct: true
+      - text: '$h$ is constant and equals $T+V$'
+        feedback: The bob's position contains $t$, through the moving support, so $T$ has parts $T_1$ and $T_0$.
+      - text: '$h$ is not constant, since the support moves'
+        feedback: The position depends on $t$, but with $v$ constant no $t$ is written in $L$.
+    explanation: |
+      $$h=\tfrac12ml^2\dot\varphi^2-\tfrac12mv^2-mgl\cos\varphi$$
+      No $t$ appears in $L$, so $h$ is constant. The motor holding the velocity steady does work, so $T+V$ changes.
+
+  - type: mcq
+    id: forced
+    title: The energy, but not constant
+    prompt: |
+      A particle on a line, with ordinary position $x$, feels a force $F(t)$ that changes in time:
+      $$L=\tfrac12m\dot x^2+F(t)\,x.$$
+      Take $V=-F(t)\,x$. Which statement holds?
+    options:
+      - text: '$h=T+V$, and $h$ is not constant in general'
+        correct: true
+      - text: '$h=T+V$, so it is constant'
+        feedback: Being the total energy does not make it conserved. Here $dh/dt=-\dot F x$.
+      - text: '$h\ne T+V$, because time appears'
+        feedback: The time is in $V$, not in the position $x$. The coordinate is natural.
+    explanation: |
+      Explicit time in the positions decides whether $h=E$. Explicit time in $L$ decides whether $h$ is constant. These are two separate tests.
+
+  - type: numeric
+    id: sliding
+    title: Another coordinate, another h
+    prompt: |
+      A free particle of mass $m=2$ kg is described by $s=x-ut$, its position measured from a marker moving at $u=3$ m/s. Then
+      $$L=\tfrac12m(\dot s+u)^2.$$
+      Find $h=\dot s\,\partial L/\partial\dot s-L$ in joules when $\dot s=1$ m/s.
+    answer: -8
+    tolerance: 0.01
+    wrong:
+      - { value: 16, feedback: 'That is the energy $\tfrac12m\dot x^2$, with $\dot x=4$ m/s. $h$ differs from it here.' }
+      - { value: 8, feedback: 'Check the sign: $\dot s\,\partial L/\partial\dot s=8$ and $L=16$.' }
+      - { value: 1, feedback: 'That is $\tfrac12m\dot s^2$. There is also the part $-\tfrac12mu^2$.' }
+    hint: '$\partial L/\partial\dot s=m(\dot s+u)$.'
+    explanation: |
+      $$h=\tfrac12m\dot s^2-\tfrac12mu^2=1-9=-8$$
+      With the coordinate $x$ one would get $h=16$ J. $L$ has one value in both descriptions, but $h$ depends on which coordinates you choose.
+
+  - type: mcq
+    id: drag
+    title: Add some friction
+    prompt: |
+      A bead on a spinning hoop now feels a drag proportional to its speed along the hoop. The drag is not part of $L$, which still has no explicit $t$. Let $Q_\theta=-bmR^2\dot\theta$ be its generalized force ($b>0$ a constant), so that
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot\theta}-\frac{\partial L}{\partial\theta}=Q_\theta.$$
+      What is $dh/dt$?
+    options:
+      - text: '$-bmR^2\dot\theta^2$'
+        correct: true
+      - text: Zero, since $L$ has no explicit $t$
+        feedback: The proof used Lagrange's equation without extra forces. Now there is one.
+      - text: '$-bmR^2\dot\theta$'
+        feedback: That is the force. In the proof it is multiplied by the velocity $\dot\theta$.
+    explanation: |
+      Redoing the proof keeps one extra term:
+      $$\frac{dh}{dt}=Q_\theta\,\dot\theta-\frac{\partial L}{\partial t}.$$
+      Here $h$ falls while the bead moves along the hoop, and stops falling once it rests at one angle. The motor still turns the hoop.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** two different Lagrangians can describe the same motion, and that freedom matters for what a symmetry is.
