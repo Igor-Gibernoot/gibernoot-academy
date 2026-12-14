@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch06-challenge` part 1 (problems 1-3, 23 cards); added planned node `ch06-challenge-2`. Validate and shots clean. Conventions fixed here: relative stretch z = x - y for a moving support, z'' + 2 beta z' + w0^2 z = w^2 h cos wt; Q = 2 pi E / (energy lost per period).
+
 - 2026-12-14: built `ch06-map` (7 boxes: SHM, phase/complex amplitude, two dimensions, damped, driven, resonance, Fourier). Validate and shots clean. Conventions fixed here: none new.
 
 ## 2026-12-13: lesson `ch06-intuition`

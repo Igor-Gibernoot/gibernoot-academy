@@ -1,0 +1,393 @@
+id: ch06-challenge
+title: 'Level Challenge: Part 1'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Harder, still guess first
+    body: |
+      Problems that **combine** what the level taught. Guess first, use a pencil, and check each number. Every answer comes with its reason. All systems here are toy systems with the data given.
+
+      The toolkit. A mass $m$ on a spring of constant $k$, with damping force $-b\dot x$, driven by a force per unit mass $f_0\cos\omega t$, obeys
+      $$\ddot x+2\beta\dot x+\omega_0^2x=f_0\cos\omega t,$$
+      with $\beta=b/2m$ and $\omega_0=\sqrt{k/m}$. The free motion ($f_0=0$) with weak damping is $A e^{-\beta t}\cos(\omega_1 t-\delta)$, where $\omega_1=\sqrt{\omega_0^2-\beta^2}$. The driven motion that survives (the steady state) is $A\cos(\omega t-\delta)$ with
+      $$A=\frac{f_0}{\sqrt D},$$
+      $$D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2.$$
+      The quality factor is $Q=\omega_0/2\beta$.
+
+      Three problems here: a block on a spring, a car on a bumpy road and a pendulum clock.
+
+  # ---------------------------------------------------------------- Problem 1
+  - type: text
+    id: p1-setup
+    title: 'Problem 1: listen, then push'
+    body: |
+      A block of mass $0.40\ \mathrm{kg}$ hangs from a spring. Hanging at rest, it stretches the spring by $9.8\ \mathrm{cm}$ ($g=9.8\ \mathrm{m/s^2}$). Pulled down and released, it swings up and down, and its amplitude falls to **half after 8 full oscillations**.
+
+      Then a motor pushes it with the force $F_0\cos\omega t$, where $F_0=0.20\ \mathrm{N}$. A steady force of $0.20\ \mathrm{N}$ would stretch this spring by only $5\ \mathrm{mm}$.
+
+      **Guess now:** if the motor pushes at the natural frequency, how large is the final amplitude? Write your guess down.
+
+  - type: numeric
+    id: p1-omega0
+    prompt: |
+      A $0.40\ \mathrm{kg}$ block hanging at rest stretches a spring by $d=9.8\ \mathrm{cm}$ ($g=9.8\ \mathrm{m/s^2}$). What is the natural angular frequency $\omega_0$ of its up and down oscillations, in $\mathrm{rad/s}$?
+    answer: 10
+    tolerance: 0.05
+    answerText: '10'
+    wrong:
+      - { value: 1.59, feedback: 'That is the frequency in cycles per second, $\omega_0/2\pi$. The question asks for the angular frequency.' }
+      - { value: 100, feedback: 'That is $\omega_0^2=g/d$. Take the square root.' }
+    hint: |
+      At rest the spring force balances the weight, $kd=mg$. Then use $\omega_0=\sqrt{k/m}$.
+    explanation: |
+      At rest $kd=mg$, so the mass cancels:
+      $$\begin{aligned} \omega_0&=\sqrt{\frac{k}{m}}=\sqrt{\frac{g}{d}} \\ &=\sqrt{\frac{9.8}{0.098}}=10\ \mathrm{rad/s}. \end{aligned}$$
+      So $k=m\omega_0^2=40\ \mathrm{N/m}$, and one oscillation takes $2\pi/10=0.628\ \mathrm{s}$.
+
+  - type: numeric
+    id: p1-beta
+    prompt: |
+      A block on a spring has natural angular frequency $10\ \mathrm{rad/s}$. In free motion its amplitude falls to half after 8 full oscillations. The damping is weak, so take each oscillation to last $2\pi/10\ \mathrm{s}$. What is the damping constant $\beta$, in $\mathrm{s^{-1}}$?
+    answer: 0.138
+    tolerance: 0.002
+    answerText: '0.138'
+    wrong:
+      - { value: 0.0866, feedback: 'That is $\ln 2$ divided by the number of oscillations, $\ln2/8$, which counts time in oscillations. Divide by the time in seconds, $8\times0.628\ \mathrm{s}$.' }
+      - { value: 0.0995, feedback: 'That is $\tfrac12$ divided by the time. The amplitude decays exponentially, so half amplitude means $e^{-\beta t}=\tfrac12$.' }
+      - { value: 0.069, feedback: 'That is half of the right value. The amplitude goes as $e^{-\beta t}$; it is the energy that goes as $e^{-2\beta t}$.' }
+    hint: |
+      The amplitude of free damped motion is proportional to $e^{-\beta t}$. Set it to one half at the time of the 8th oscillation.
+    explanation: |
+      The 8 oscillations take $t=8\times0.6283=5.03\ \mathrm{s}$. Then
+      $$\begin{aligned} e^{-\beta t}&=\tfrac12, \\ \beta&=\frac{\ln 2}{t}=0.138\ \mathrm{s^{-1}}. \end{aligned}$$
+      So $\beta/\omega_0=0.014$, very weak damping.
+
+  - type: mcq
+    id: p1-shift
+    prompt: |
+      A damped block has $\omega_0=10\ \mathrm{rad/s}$ and $\beta=0.138\ \mathrm{s^{-1}}$. We timed its free oscillations as if the period were $2\pi/\omega_0$. By about how much is the true period $2\pi/\omega_1$ longer?
+    options:
+      - text: About $0.01\%$
+        correct: true
+      - text: About $1.4\%$, the size of $\beta/\omega_0$
+        feedback: |
+          Damping does not enter the frequency at first order. It appears as $\beta^2$ in $\omega_1=\sqrt{\omega_0^2-\beta^2}$, so the effect is the square of the small ratio.
+      - text: About $14\%$
+        feedback: |
+          That is $\beta$ read as a fraction. $\beta$ has units of $1/\mathrm{s}$, and only its ratio to $\omega_0$ can be a relative change.
+      - text: Not at all, since damping changes the amplitude only
+        feedback: |
+          It changes the frequency too, since $\omega_1=\sqrt{\omega_0^2-\beta^2}$ is smaller than $\omega_0$. The change is tiny here but not zero.
+    explanation: |
+      For small $\beta$,
+      $$\frac{\omega_0}{\omega_1}\approx1+\frac{\beta^2}{2\omega_0^2}=1.000095.$$
+      The period is longer by about $0.01\%$, so the estimate of $\beta$ is safe. The amplitude feels the damping much sooner than the clock does.
+
+  - type: numeric
+    id: p1-resonance
+    prompt: |
+      A $0.40\ \mathrm{kg}$ block on a spring has $\omega_0=10\ \mathrm{rad/s}$ and $\beta=0.138\ \mathrm{s^{-1}}$. A motor drives it with the force $(0.20\ \mathrm{N})\cos\omega t$, at $\omega=\omega_0$. What is the steady-state amplitude, in metres?
+    answer: 0.181
+    tolerance: 0.002
+    answerText: '0.181'
+    wrong:
+      - { value: 0.005, feedback: 'That is the stretch under a steady force, $F_0/k$. At resonance each push adds to the motion, and the amplitude is much larger.' }
+      - { value: 0.0725, feedback: 'That uses the force $0.20\ \mathrm{N}$ where the force per unit mass belongs. Here $f_0=F_0/m$.' }
+      - { value: 0.363, feedback: 'That is twice the answer. At $\omega=\omega_0$ we have $\sqrt D=2\beta\omega_0$, so keep the factor 2.' }
+    hint: |
+      Use $f_0=F_0/m$. At $\omega=\omega_0$ the first term of $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$ vanishes.
+    explanation: |
+      $$\begin{aligned} f_0&=\frac{0.20}{0.40}=0.50\ \mathrm{m/s^2}, \\ A&=\frac{f_0}{2\beta\omega_0} \\ &=\frac{0.50}{2(0.138)(10)} \\ &=0.181\ \mathrm{m}. \end{aligned}$$
+      That is $18\ \mathrm{cm}$, from a force that would hold the spring stretched by $5\ \mathrm{mm}$. The ratio is $Q=\omega_0/2\beta=36$. Compare with your first guess.
+
+  - type: numeric
+    id: p1-detune
+    prompt: |
+      A block on a spring has $\omega_0=10\ \mathrm{rad/s}$, $\beta=0.138\ \mathrm{s^{-1}}$ and is driven with force per unit mass $(0.50\ \mathrm{m/s^2})\cos\omega t$. The motor runs $2\%$ fast, at $\omega=10.2\ \mathrm{rad/s}$. What is the steady-state amplitude, in metres?
+    answer: 0.102
+    tolerance: 0.002
+    answerText: '0.102'
+    wrong:
+      - { value: 0.181, feedback: 'That is the amplitude at $\omega=\omega_0$. This resonance is narrow, so $2\%$ matters. Work out $D$ with $\omega=10.2$.' }
+      - { value: 0.124, feedback: 'That drops the damping term $4\beta^2\omega^2$ from $D$. This close to resonance it still counts.' }
+    hint: |
+      Compute $\omega_0^2-\omega^2=100-104.04$ and then $D$.
+    explanation: |
+      $$\begin{aligned} D&=(100-104.04)^2 \\ &\quad+4(0.138)^2(10.2)^2 \\ &=16.32+7.93=24.25, \\ A&=\frac{0.50}{\sqrt{24.25}}=0.102\ \mathrm{m}. \end{aligned}$$
+      A $2\%$ mistake in the motor speed loses $44\%$ of the amplitude. The half-width of the peak is about $\beta=0.14\ \mathrm{rad/s}$, and we are $0.2\ \mathrm{rad/s}$ away.
+
+  - type: mcq
+    id: p1-buildup
+    prompt: |
+      A very weakly damped block ($\omega_0=10\ \mathrm{rad/s}$, $\beta=0.138\ \mathrm{s^{-1}}$) starts at rest, and a drive at $\omega=\omega_0$ is switched on. About how many oscillations pass before the amplitude reaches roughly $63\%$ of its final value?
+    options:
+      - text: About 12
+        correct: true
+      - text: About 1, since a resonant drive acts at once
+        feedback: |
+          Each push adds only a little. The large final amplitude is stored energy, collected over many cycles.
+      - text: About 36, the value of $Q$
+        feedback: |
+          Close in spirit, but the time constant of the amplitude is $1/\beta$, which holds $Q/\pi$ oscillations, not $Q$.
+      - text: About 7, the number of seconds
+        feedback: |
+          $1/\beta=7.25\ \mathrm{s}$ is the right time. The question counts oscillations, each of $0.628\ \mathrm{s}$.
+    explanation: |
+      The motion is the steady state plus a free (transient) part that starts it from rest and dies as $e^{-\beta t}$. For weak damping at resonance the amplitude grows as
+      $$A\,(1-e^{-\beta t}),$$
+      with $A$ the final amplitude. It reaches $63\%$ at $t=1/\beta=7.25\ \mathrm{s}$, which is $7.25/0.628\approx12$ oscillations, or $Q/\pi$. A sharp resonance is also a slow one.
+
+  # ---------------------------------------------------------------- Problem 2
+  - type: text
+    id: p2-setup
+    title: 'Problem 2: a car on a washboard road'
+    body: |
+      A quarter of a car is a body of mass $m=300\ \mathrm{kg}$ resting on a spring ($k=19200\ \mathrm{N/m}$) and a shock absorber ($b=1920\ \mathrm{kg/s}$). Below them the wheel follows the road. The road has smooth bumps $h=2.0\ \mathrm{cm}$ high above and below the mean level, one every $\lambda=5.0\ \mathrm{m}$.
+
+      At speed $v$ the wheel is at height $y=h\cos\omega t$ with $\omega=2\pi v/\lambda$. Let $x$ be the height of the body, measured from its resting position. Spring and absorber only feel the **relative** motion $z=x-y$, so
+      $$m\ddot x=-kz-b\dot z.$$
+
+      Nobody pushes the body. What drives it?
+
+  - type: mcq
+    id: p2-guess
+    prompt: |
+      A car body rests on a spring and a shock absorber above a wheel that follows a bumpy road. Guess: if the car drives **very fast** over the bumps, what does the body do?
+    options:
+      - text: It stays almost still, while the spring takes up nearly the whole bump
+        correct: true
+      - text: It follows the road, up and down by the full bump height
+        feedback: |
+          That happens when the car moves very slowly. Then there is time for the body to move with the wheel. At high speed the body, being heavy, cannot keep up.
+      - text: It bounces higher and higher as the speed grows
+        feedback: |
+          Large bouncing happens near the natural frequency. Far above it the response falls again.
+      - text: It bounces by twice the bump height
+        feedback: |
+          Doubling is not a limit of this system. Ask what a heavy body can do when the wheel moves up and down very quickly.
+    explanation: |
+      A heavy body cannot follow a fast wiggle, so it stays near its mean height and the spring compresses and stretches by almost $h$.
+
+  - type: build
+    id: p2-equation
+    prompt: |
+      A body on a spring $k$ and absorber $b$ sits above a wheel at height $y=h\cos\omega t$. With $x$ the body height and $z=x-y$ the spring stretch, $m\ddot x=-kz-b\dot z$. Write the right-hand side of the equation for $z$.
+    prefix: 'm\ddot z+b\dot z+kz='
+    tiles: ['m', '\omega^2', 'h', '\cos\omega t', 'k', '\omega']
+    answers:
+      - ['m', '\omega^2', 'h', '\cos\omega t']
+      - ['m', 'h', '\omega^2', '\cos\omega t']
+      - ['h', 'm', '\omega^2', '\cos\omega t']
+      - ['\omega^2', 'm', 'h', '\cos\omega t']
+      - ['h', '\omega^2', 'm', '\cos\omega t']
+      - ['\omega^2', 'h', 'm', '\cos\omega t']
+    wrong:
+      - { answer: ['k', 'h', '\cos\omega t'], feedback: 'That would be the force if the absorber did not exist and the unknown were $x$. For $z$, substitute $\ddot x=\ddot z+\ddot y$ on the left.' }
+    hint: |
+      Put $x=z+y$ into $m\ddot x$, and move the $y$ term to the right.
+    explanation: |
+      Since $x=z+y$,
+      $$m\ddot z+m\ddot y=-kz-b\dot z,$$
+      and $\ddot y=-\omega^2h\cos\omega t$. Hence
+      $$m\ddot z+b\dot z+kz=m\omega^2h\cos\omega t.$$
+      The stretch is a driven oscillator with $f_0=\omega^2h$. The faster the car, the stronger the drive.
+
+  - type: numeric
+    id: p2-speed
+    prompt: |
+      A car body of $300\ \mathrm{kg}$ sits on a spring of $19200\ \mathrm{N/m}$. It drives over bumps spaced $5.0\ \mathrm{m}$ apart, so the drive frequency is $\omega=2\pi v/(5.0\ \mathrm{m})$. At what speed $v$, in metres per second, does $\omega$ equal the natural angular frequency $\omega_0$?
+    answer: 6.37
+    tolerance: 0.03
+    answerText: '6.37'
+    wrong:
+      - { value: 40, feedback: 'That is $\omega_0\lambda$. One bump passes per period, so $v=\lambda\,\omega_0/2\pi$.' }
+      - { value: 1.27, feedback: 'That is the frequency $\omega_0/2\pi$ in hertz. Multiply by the bump spacing to get a speed.' }
+    hint: |
+      First $\omega_0=\sqrt{k/m}$. One bump per period means $v=\lambda\,\omega_0/2\pi$.
+    explanation: |
+      $$\begin{aligned} \omega_0&=\sqrt{19200/300}=8\ \mathrm{rad/s}, \\ v&=\frac{\lambda\,\omega_0}{2\pi}=6.37\ \mathrm{m/s}. \end{aligned}$$
+      That is about $23\ \mathrm{km/h}$, a speed you meet on a dirt road.
+
+  - type: numeric
+    id: p2-stretch-res
+    prompt: |
+      The spring stretch $z$ of a car corner obeys $\ddot z+2\beta\dot z+\omega_0^2z=\omega^2h\cos\omega t$, with $\omega_0=8\ \mathrm{rad/s}$, $\beta=3.2\ \mathrm{s^{-1}}$ and bump height $h=2.0\ \mathrm{cm}$. What is the steady amplitude of $z$ when $\omega=\omega_0$, in centimetres?
+    answer: 2.5
+    tolerance: 0.02
+    answerText: '2.5'
+    wrong:
+      - { value: 0.039, feedback: 'That uses $f_0=h$. The drive per unit mass is $f_0=\omega^2h$.' }
+      - { value: 2, feedback: 'That is the bump height itself. Divide $f_0=\omega^2h$ by $2\beta\omega_0$.' }
+    hint: |
+      At $\omega=\omega_0$, $\sqrt D=2\beta\omega_0$.
+    explanation: |
+      $$\begin{aligned} |z|&=\frac{\omega_0^2h}{2\beta\omega_0}=Q\,h, \\ Q&=\frac{\omega_0}{2\beta}=1.25, \\ |z|&=2.5\ \mathrm{cm}. \end{aligned}$$
+      A car absorber is chosen to make $Q$ small, close to 1. A value like the 36 of a lab spring would be a disaster on this road.
+
+  - type: numeric
+    id: p2-stretch-fast
+    prompt: |
+      For a car corner the spring stretch has steady amplitude $\omega^2h/\sqrt D$, with $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$. Take $\omega_0=8\ \mathrm{rad/s}$, $\beta=3.2\ \mathrm{s^{-1}}$, $h=2.0\ \mathrm{cm}$. The car now goes four times faster than at resonance, so $\omega=32\ \mathrm{rad/s}$. What is the amplitude of the stretch, in centimetres?
+    answer: 2.09
+    tolerance: 0.02
+    answerText: '2.09'
+    wrong:
+      - { value: 0.13, feedback: 'That uses $f_0=h\,\omega_0^2$. The drive grows with speed, $f_0=\omega^2h$ with $\omega=32$.' }
+    hint: |
+      $D=(64-1024)^2+4(3.2)^2(32)^2$.
+    explanation: |
+      $$\begin{aligned} D&=921600+41943=963543, \\ |z|&=\frac{1024\times2.0}{\sqrt{D}} \\ &=2.09\ \mathrm{cm}. \end{aligned}$$
+      This is already close to $h=2.0\ \mathrm{cm}$. As $\omega\to\infty$ the drive $\omega^2h$ and $\sqrt D\approx\omega^2$ cancel, and $|z|\to h$.
+
+  - type: numeric
+    id: p2-body
+    prompt: |
+      A car body at height $x=y+z$ rides over a road $y=h\cos\omega t$. In complex form, $y$ has amplitude $h$ and the stretch $z$ has amplitude
+      $$C_z=\frac{\omega^2h}{\omega_0^2-\omega^2+2i\beta\omega}.$$
+      With $\omega_0=8$, $\beta=3.2$, $\omega=32$ (SI units) and $h=2.0\ \mathrm{cm}$, what is the amplitude of the **body** motion $x$, in millimetres?
+    answer: 4.37
+    tolerance: 0.05
+    answerText: '4.37'
+    wrong:
+      - { value: 40.9, feedback: 'The two amplitudes $h$ and $|z|$ were added as plain numbers. They are not in step, so add the complex amplitudes $h+C_z$ first and take the size after.' }
+      - { value: 0.86, feedback: 'That is $h-|z|$, which assumes $y$ and $z$ are exactly opposite in phase. Add the complex numbers.' }
+    hint: |
+      Put $h+C_z$ over one denominator. The numerator becomes $h\,(\omega_0^2+2i\beta\omega)$.
+    explanation: |
+      $$X=h+C_z=h\,\frac{\omega_0^2+2i\beta\omega}{\omega_0^2-\omega^2+2i\beta\omega}.$$
+      The sizes are
+      $$\begin{aligned} |\omega_0^2+2i\beta\omega|&=\sqrt{64^2+204.8^2} \\ &=214.6, \\ \sqrt D&=981.6, \\ |X|&=2.0\times\frac{214.6}{981.6}\ \mathrm{cm} \\ &=4.4\ \mathrm{mm}. \end{aligned}$$
+      The wheel moves $20\ \mathrm{mm}$ each way and the body about $4\ \mathrm{mm}$. That is what a suspension is for.
+
+  - type: mcq
+    id: p2-damper
+    prompt: |
+      A car corner has $\omega_0=8\ \mathrm{rad/s}$. The body amplitude is $h\,|\omega_0^2+2i\beta\omega|/\sqrt D$, where $h$ is the bump height and $D=(\omega_0^2-\omega^2)^2+4\beta^2\omega^2$. A mechanic doubles the absorber strength, from $\beta=3.2$ to $6.4\ \mathrm{s^{-1}}$. What happens to the body?
+    options:
+      - text: It moves less at resonance ($\omega=8$) but more at high speed ($\omega=32$)
+        correct: true
+      - text: It moves less at both speeds, since more damping always calms the motion
+        feedback: |
+          At high speed the absorber is the main path that carries the road's motion up to the body, through the term $2i\beta\omega$ in the numerator. A stiffer absorber passes on more.
+      - text: It moves more at resonance and less at high speed
+        feedback: |
+          It is the other way round. At resonance the damping is what limits the peak.
+      - text: Nothing changes at high speed, since the body is too heavy to follow
+        feedback: |
+          The body follows little, but how little depends on $\beta$, because the absorber force $b\dot z$ grows with the speed of the bumps.
+    explanation: |
+      | $\beta$ | at $\omega=8$ | at $\omega=32$ |
+      |---|---|---|
+      | 3.2 | 3.2 cm | 4.4 mm |
+      | 6.4 | 2.4 cm | 7.9 mm |
+
+      No single $\beta$ is best at all speeds. That is the trade-off between a soft ride and a car that does not wallow.
+
+  # ---------------------------------------------------------------- Problem 3
+  - type: text
+    id: p3-setup
+    title: 'Problem 3: the clock that runs for a week'
+    body: |
+      A pendulum clock has a bob of mass $m=1.0\ \mathrm{kg}$ with period $2.0\ \mathrm{s}$. The bob swings $A=5.0\ \mathrm{cm}$ to each side. Small swings make it a harmonic oscillator with $\omega_0=2\pi/(2.0\ \mathrm{s})$.
+
+      A weight of $4.0\ \mathrm{kg}$ sinks $1.0\ \mathrm{m}$ in 8 days and keeps the swing steady. In this toy clock all of the energy it gives goes into the pendulum, where air drag $-b\dot x$ removes it ($g=9.8\ \mathrm{m/s^2}$).
+
+      **Guess:** what is the quality factor $Q$ of this pendulum, about 7, 700 or 700 000?
+
+  - type: numeric
+    id: p3-energy
+    prompt: |
+      A pendulum bob of mass $1.0\ \mathrm{kg}$ swings as a harmonic oscillator with period $2.0\ \mathrm{s}$ and amplitude $5.0\ \mathrm{cm}$. What is its total energy, in joules?
+    answer: 0.01234
+    tolerance: 0.0002
+    answerText: '0.0123'
+    wrong:
+      - { value: 0.0247, feedback: 'The factor $\tfrac12$ is missing. The energy of a harmonic oscillator is $\tfrac12 m\omega_0^2A^2$.' }
+      - { value: 0.000313, feedback: 'That uses the frequency $0.5\ \mathrm{Hz}$ in place of the angular frequency $\omega_0=\pi\ \mathrm{rad/s}$.' }
+    hint: |
+      $E=\tfrac12 kA^2$ with $k=m\omega_0^2$.
+    explanation: |
+      $$\begin{aligned} E&=\tfrac12 m\omega_0^2A^2 \\ &=\tfrac12(1.0)\,\pi^2(0.050)^2 \\ &=0.0123\ \mathrm{J}. \end{aligned}$$
+
+  - type: mcq
+    id: p3-loss
+    prompt: |
+      An undriven, weakly damped oscillator has amplitude proportional to $e^{-\beta t}$ and period $\tau\approx2\pi/\omega_0$. With $Q=\omega_0/2\beta$, what fraction of its energy does it lose in one period?
+    options:
+      - text: '$2\pi/Q$'
+        correct: true
+      - text: '$\pi/Q$'
+        feedback: |
+          That is the fraction of the **amplitude** lost per period, $\beta\tau$. The energy goes as the amplitude squared, so it decays twice as fast.
+      - text: '$1/Q$'
+        feedback: |
+          $1/Q$ is the loss per radian of the cycle. One period is $2\pi$ radians.
+      - text: '$Q/2\pi$'
+        feedback: |
+          A larger $Q$ means less loss. The fraction must fall as $Q$ grows.
+    explanation: |
+      The energy goes as amplitude squared, $E\propto e^{-2\beta t}$. Over one short loss step,
+      $$\begin{aligned} \frac{\Delta E}{E}&\approx2\beta\tau=\frac{4\pi\beta}{\omega_0} \\ &=\frac{2\pi}{Q}. \end{aligned}$$
+      A second road uses the drag force. Its average power on a steady swing is $\langle b\dot x^2\rangle=m\beta\omega^2A^2$. Over one period, at $\omega=\omega_0$, that is $\Delta E=2\pi m\beta\omega_0A^2$, and dividing by $E=\tfrac12 m\omega_0^2A^2$ gives the same $2\pi/Q$.
+
+  - type: numeric
+    id: p3-q
+    prompt: |
+      A clock's pendulum stores $E=0.01234\ \mathrm{J}$ and has period $2.0\ \mathrm{s}$. A $4.0\ \mathrm{kg}$ weight sinking $1.0\ \mathrm{m}$ in 8 days ($g=9.8\ \mathrm{m/s^2}$) supplies all the energy that drag removes. The fraction of $E$ lost per period is $2\pi/Q$. What is $Q$?
+    answer: 683
+    tolerance: 5
+    answerText: '683'
+    wrong:
+      - { value: 109, feedback: 'That is $E/\Delta E$, without the $2\pi$. The rule is $Q=2\pi E/\Delta E$.' }
+      - { value: 1367, feedback: 'That takes $\Delta E$ as the loss in one second. One period is $2.0\ \mathrm{s}$.' }
+    hint: |
+      The power is $Mgh$ divided by the time in seconds. The loss per period is that power times $2.0\ \mathrm{s}$.
+    explanation: |
+      $$\begin{aligned} P&=\frac{4.0\times9.8\times1.0}{8\times86400} \\ &=5.67\times10^{-5}\ \mathrm{W}, \\ \Delta E&=P\tau=1.134\times10^{-4}\ \mathrm{J}, \\ Q&=\frac{2\pi E}{\Delta E}=683. \end{aligned}$$
+      A drop of one metre in 8 days is enough to keep a heavy pendulum going, because so little is lost in each swing.
+
+  - type: numeric
+    id: p3-halve
+    prompt: |
+      A pendulum with $\omega_0=\pi\ \mathrm{rad/s}$ and $Q=683$ is left to swing with no weight driving it. How long until its amplitude has fallen to half, in seconds?
+    answer: 302
+    tolerance: 3
+    answerText: '302'
+    wrong:
+      - { value: 151, feedback: 'That is the time for the **energy** to halve, or the number of swings. The amplitude goes as $e^{-\beta t}$.' }
+      - { value: 435, feedback: 'That is $1/\beta$, the time to fall to $1/e$ (about $37\%$). Half takes $\ln2/\beta$.' }
+    hint: |
+      Find $\beta=\omega_0/2Q$, then solve $e^{-\beta t}=\tfrac12$.
+    explanation: |
+      $$\begin{aligned} \beta&=\frac{\omega_0}{2Q}=2.30\times10^{-3}\ \mathrm{s^{-1}}, \\ t&=\frac{\ln2}{\beta}=302\ \mathrm{s}. \end{aligned}$$
+      About five minutes, or 151 full periods. Without the weight the clock would not last the hour.
+
+  - type: mcq
+    id: p3-mass
+    prompt: |
+      A clock pendulum with drag force $-b\dot x$ is given a bob of twice the mass. The size and shape of the bob (so $b$), the period and the amplitude stay the same. The same weight drives it. How long does the weight now take to sink one metre?
+    options:
+      - text: The same 8 days
+        correct: true
+      - text: 4 days, since there is twice as much energy to keep up
+        feedback: |
+          The stored energy doubles, but the fraction lost per period halves, because $\beta=b/2m$ is halved.
+      - text: 16 days, since $Q$ is twice as large
+        feedback: |
+          $Q$ does double. But the loss per period is $2\pi E/Q$, and $E$ doubled too.
+      - text: 2 days, since both energy and $Q$ double
+        feedback: |
+          The two effects work against each other and do not multiply.
+    explanation: |
+      The power needed is what drag takes:
+      $$P=2\beta E=\tfrac12 b\,\omega_0^2A^2.$$
+      The mass cancels, since $\beta=b/2m$ and $E\propto m$. A heavier bob does not save weight energy at a fixed amplitude. It gives a larger $Q$, and so a longer free swing.
+
+  - type: text
+    id: wrap
+    title: What these three problems used
+    body: |
+      The ring-down of a free oscillator gives $\beta$, from $e^{-\beta t}$. The same $\beta$ then fixes the resonant response, $f_0/2\beta\omega_0$, and the build-up time $1/\beta$. A moving support turns into a drive $\omega^2h$ on the stretch, and complex amplitudes add the wheel back to get the body. The energy view gives $Q=2\pi E/\Delta E$, with $\Delta E$ the energy lost per period.
+
+      **Next:** part 2 drives the oscillator with forces that are periodic but not sinusoidal, and uses Fourier series.
