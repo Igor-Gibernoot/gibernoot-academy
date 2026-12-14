@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-14: audit of exam-partial3
+Fixed a printed answer (q4a), lesson cases reused (q2c, q3a, q3d, q4b to q4e), a two-answer school question (q3b), a non-unique order (q5a), a self-undermining option (q5d), and small wording and wrong-value errors. validate, shots, exam-check 10/10 at both widths, no leak lines.
+Conventions fixed here: exam-partial3 cases not to reuse: Peter's denial, kiln and shimmering air, Oren's loan, river crossing, Juma and Zawadi.
+
 - 2026-12-14 Audit of `exam-partial2`: fixed the q5d leak (printed the q5c ratio) and the order card that printed the odds method; replaced copied numbers and cases (q1a, q1c, q1d, q2b, q2c, q2d, q3a, q3c to q3f, q4b, q4d, q5c); fixed wrong-value feedback (q3a, q3b, q4d), a self-contradictory option in q4c and one phone overflow. Conventions fixed here: exam order steps carry no formulas used by another card.
 
 - 2026-12-14 Audit of `exam-partial1`: fixed the q3d leak of the q3c answer, fresh numbers in q4d (were a lesson copy), logic fixes in q1b, q2a, q5a, q5c. Conventions fixed here: none.
