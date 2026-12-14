@@ -21,8 +21,15 @@
 //   start: [..]                                start heights of the control points (default: straight line, shifted by startOffset)
 //   startOffset: 1                             shift of the default start (alternating sign for several points)
 //   hideTrue: false                            true = true path and S_true hidden until the Reveal button is pressed
-//   sliders: ['m','g','k']                     which sliders to show (default none)
-//   ranges: { m: [0.5,3,0.5], g: [0,12,1], k: [0,8,0.5] }
+//   sliders: ['m','g','k','u']                 which sliders to show (default none)
+//   ranges: { m: [0.5,3,0.5], g: [0,12,1], k: [0,8,0.5], u: [-2,2,0.5] }
+//  -- path: a second action S' (both absent by default) --
+//   addTerm: { y, t, yt, y2, t2 }              coefficients of F = a y + b t + c y t + d y^2 + e t^2 with a..e = y, t, yt, y2, t2:
+//                                              L' = L + dF/dt, S' = S + F(y1,t1) - F(y0,t0). Also switchable by presets
+//                                              (field addTerm; null = none). Ignored when a boost is configured.
+//   boost: u                                   Galilean boost y' = y - u t, t' = t (boost: 0 or sliders ['u'] turns it on);
+//                                              S' = action of the boosted path, same Lagrangian. For k = 0, S' - S =
+//                                              F(end) - F(start) with F = -m u y + m u^2 t/2 + m g u t^2/2; a spring breaks it.
 //  -- fermat --
 //   A: [0, 3], B: [6, -3]                      the two points (x, y): A above the boundary (y > 0), B below (y < 0)
 //   xRange: [-1, 7]                            horizontal range of the picture and of the crossing point
@@ -32,18 +39,22 @@
 //   sliders: ['v1','v2']                       which sliders to show; ranges: { v1: [0.2,3,0.1], v2: [0.2,3,0.1] }
 //  -- both --
 //   units: { time: 's', distance: 'm', action: 'J s' }
-//   show: { truePath, readouts, bar, labels, grid, points, snap, reveal, parts, angles, snell, timeCurve, media, reset }
+//   show: { truePath, readouts, bar, labels, grid, points, snap, reveal, parts, angles, snell, timeCurve, media, reset,
+//             boostPath, boostTrue }           (boost: the boosted path with its endpoints; the boosted true path, dashed)
 //       path: truePath = dashed true path (and S_true), bar = action gauge with the true value marked, labels = axis names and
 //       endpoint letters, grid, points = the drag handles shown as dots (the line still can be set by presets), snap = button
 //       'snap to true path', reveal = the Reveal button (only with hideTrue), parts = readouts T and V integrals,
 //       reset = Reset button. fermat: truePath = dashed best path and the minimum, angles = angle marks and readouts,
 //       snell = readout sin/v of both media, timeCurve = small plot of time against crossing point (default false),
 //       media = shaded media and their names. readouts = all readout cells. Defaults true except grid and timeCurve.
-//   readouts: path ['S','Strue','diff','T','V'] default ['S','Strue']; fermat ['time','best','theta1','theta2','snell1','snell2']
+//   readouts: path ['S','Strue','diff','T','V'] default ['S','Strue'];
+//       with addTerm or boost also 'Sp' (S'), 'dS' (S' - S), 'ends' (F(end) - F(start)), 'term' (name of the added F,
+//       addTerm only), default ['S','Sp','dS']; fermat ['time','best','theta1','theta2','snell1','snell2']
 //       default ['time','best']
-//   presets: [{ label, ...fields }]   path fields: start, g, m, k, curve; fermat fields: x, v1, v2
+//   presets: [{ label, ...fields }]   path fields: start, g, m, k, curve, u, addTerm (its label names F); fermat fields: x, v1, v2
 //   labels: { S, Strue, diff, T, V, time, best, theta1, theta2, snell1, snell2, snap, reveal, hide, reset, t, y, start, end,
-//             medium1, medium2, m, g, k, v1, v2, truePath, yours, figure }
+//             medium1, medium2, m, g, k, v1, v2, truePath, yours, figure,
+//             Sp, dS, ends, term, none, u, boosted }
 
 import { h } from '../dom.js';
 import { mdInline } from '../render.js';
@@ -71,6 +82,21 @@ export function actionOf(y, { t0, t1, m = 1, g = 0, k = 0 }) {
   Tk *= dt / 3; Vp *= dt / 3;
   return { S: Tk - Vp, T: Tk, V: Vp };
 }
+// Total-derivative term: F(y,t) = a y + b t + c y t + d y^2 + e t^2, with coefficients F = { y: a, t: b, yt: c, y2: d, t2: e }.
+export function termValue(F, y, t) { const { y: a = 0, t: b = 0, yt: c = 0, y2: d = 0, t2: e = 0 } = F ?? {}; return a * y + b * t + c * y * t + d * y * y + e * t * t; }
+// Change of the action when S' = integral of (L + dF/dt): F at the last event minus F at the first.
+export function termShift(F, { t0, t1, y0, y1 }) { return termValue(F, y1, t1) - termValue(F, y0, t0); }
+// Galilean boost y -> y - u t: S[y - u t] - S[y]. The kinetic and gravity parts depend on the endpoints only (y(t0), y(t1));
+// the spring part needs the integral of t y over the whole path.
+export function boostShift(y, { t0, t1, m = 1, g = 0, k = 0 }, u) {
+  let dS = -m * u * (y(t1) - y(t0)) + 0.5 * m * u * u * (t1 - t0) + 0.5 * m * g * u * (t1 * t1 - t0 * t0);
+  if (k) {
+    const N = 800, dt = (t1 - t0) / N; let ty = 0;
+    for (let i = 0; i <= N; i++) { const t = t0 + i * dt; ty += (i === 0 || i === N ? 1 : i % 2 ? 4 : 2) * t * y(t); }
+    dS += k * (u * ty * dt / 3 - u * u * (t1 ** 3 - t0 ** 3) / 6);
+  }
+  return dS;
+}
 // True path: m y'' = -m g - k y with y(t0) = y0, y(t1) = y1. Returns y(t) or null if it is not unique.
 export function truePathOf({ t0, t1, y0, y1, m = 1, g = 0, k = 0 }) {
   const T = t1 - t0;
@@ -91,7 +117,7 @@ export function fermatBest(c, lo, hi) {
 
 export function leastActionPath(el, cfg) {
   const mode = cfg.mode === 'fermat' ? 'fermat' : 'path';
-  const show = { truePath: true, readouts: true, bar: true, labels: true, grid: false, points: true, snap: false, reveal: true, parts: true, angles: true, snell: true, timeCurve: false, media: true, reset: true, ...(cfg.show ?? {}) };
+  const show = { truePath: true, readouts: true, bar: true, labels: true, grid: false, points: true, snap: false, reveal: true, parts: true, angles: true, snell: true, timeCurve: false, media: true, reset: true, boostPath: true, boostTrue: true, ...(cfg.show ?? {}) };
   const U = { time: 's', distance: 'm', action: 'J s', ...(cfg.units ?? {}) };
   const sliderKeys = cfg.sliders ?? [];
   const hideTrue = !!cfg.hideTrue;
@@ -115,18 +141,25 @@ export function leastActionPath(el, cfg) {
   const slider = (key, lo, hi, step, label, fmtv) => {
     const inp = inps[key] = h('input', { type: 'range', min: lo, max: hi, step, 'aria-label': label });
     inp.addEventListener('input', () => { model.set(key, +inp.value); model.redraw(); });
-    return h('label', { class: 'fs-slide' }, h('span', { class: 'fs-lab' }, mdInline(label)), inp, vals[key] = h('span', { class: 'fs-num' }));
+    return h('label', { class: cfg.boost != null || sliderKeys.includes('u') ? 'fs-slide stack' : 'fs-slide' }, h('span', { class: 'fs-lab' }, mdInline(label)), inp, vals[key] = h('span', { class: 'fs-num' }));
   };
 
   // =============== PATH MODE ===============
   function pathMode() {
     const Lb = { S: 'Action S', Strue: 'Action of the true path', diff: 'S minus S of the true path', T: 'Integral of kinetic energy', V: 'Integral of potential energy',
       snap: 'Snap to true path', reveal: 'Show true path', hide: 'Hide true path', reset: 'Reset', t: 'time t', y: 'height y', start: 'start', end: 'end',
-      m: 'Mass m', g: 'Gravity g', k: 'Spring k', truePath: 'true path', yours: 'your path', ...(cfg.labels ?? {}) };
+      m: 'Mass m', g: 'Gravity g', k: 'Spring k', Sp: 'Action S′', dS: 'S′ − S', ends: 'F(end) − F(start)', term: 'Added F', none: 'none',
+      u: 'Boost speed u', boosted: 'boosted', truePath: 'true path', yours: 'your path', ...(cfg.labels ?? {}) };
     const c = { t0: cfg.t0 ?? 0, t1: cfg.t1 ?? 2, y0: cfg.y0 ?? 0, y1: cfg.y1 ?? 2 };
     const yMin = cfg.yMin ?? -1, yMax = cfg.yMax ?? 4, n = Math.max(1, Math.min(5, cfg.points ?? 1));
-    const R = { m: [0.5, 3, 0.5], g: [0, 12, 1], k: [0, 8, 0.5], ...(cfg.ranges ?? {}) };
+    const R = { m: [0.5, 3, 0.5], g: [0, 12, 1], k: [0, 8, 0.5], u: [-2, 2, 0.5], ...(cfg.ranges ?? {}) };
     const st = { m: cfg.m ?? 1, g: cfg.g ?? 0, k: cfg.k ?? 0, curve: cfg.curve === 'linear' ? 'linear' : 'smooth' };
+    // second action S': a Galilean boost, or an added total derivative dF/dt (not both)
+    const boosting = cfg.boost != null || sliderKeys.includes('u');
+    const adding = !boosting && (cfg.addTerm != null || (cfg.presets ?? []).some(p => 'addTerm' in p));
+    const initU = +cfg.boost || 0, initF = adding ? cfg.addTerm ?? null : null;
+    const initName = initF ? (cfg.presets ?? []).find(p => JSON.stringify(p.addTerm) === JSON.stringify(initF))?.label ?? null : null;
+    st.u = initU; st.F = initF; st.Fname = initName;
     const ts = Array.from({ length: n }, (_, i) => c.t0 + (c.t1 - c.t0) * (i + 1) / (n + 1));
     const lin = t => c.y0 + (c.y1 - c.y0) * (t - c.t0) / (c.t1 - c.t0);
     const off = cfg.startOffset ?? 1;
@@ -159,6 +192,22 @@ export function leastActionPath(el, cfg) {
         s('text', { x: xOf(c.t0) + 6, y: yOf(c.y0) + 18, 'font-size': 10, fill: 'var(--ink)', 'font-weight': 650 }, Lb.start),
         s('text', { x: xOf(c.t1) - 6, y: yOf(c.y1) + 18, 'font-size': 10, 'text-anchor': 'end', fill: 'var(--ink)', 'font-weight': 650 }, Lb.end));
       if (tp && trueVisible()) g0.append(s('path', { d: curveD(tp), fill: 'none', stroke: 'var(--basis)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }));
+      if (boosting && st.u) {
+        // boosted curves can leave the plot: clip them instead of flattening them at the edge
+        const box = { x: PL - 6, y: PT - 6, width: PR - PL + 12, height: PH + 12 };
+        const clip = s('svg', { ...box, viewBox: `${box.x} ${box.y} ${box.width} ${box.height}`, overflow: 'hidden' });
+        const boosted = q => t => q(t) - st.u * t;
+        const d = q => { const N = 120, p = []; for (let i = 0; i <= N; i++) { const t = c.t0 + (c.t1 - c.t0) * i / N; p.push(`${i ? 'L' : 'M'}${xOf(t).toFixed(1)} ${yOf(q(t)).toFixed(1)}`); } return p.join(' '); };
+        if (tp && trueVisible() && show.boostTrue) clip.append(s('path', { d: d(boosted(tp)), fill: 'none', stroke: 'var(--good)', 'stroke-width': 2, 'stroke-dasharray': '3 4' }));
+        if (show.boostPath) {
+          clip.append(s('path', { d: d(boosted(f)), fill: 'none', stroke: 'var(--good)', 'stroke-width': 2.2 }));
+          for (const tt of [c.t0, c.t1]) clip.append(s('circle', { cx: xOf(tt), cy: yOf(boosted(f)(tt)), r: 4.5, fill: 'var(--bg, #fff)', stroke: 'var(--good)', 'stroke-width': 2 }));
+          // named at mid-time, on the side away from the unboosted path, clear of the endpoint letters
+          const tm = (c.t0 + c.t1) / 2, ly = yOf(boosted(f)(tm)) + (st.u > 0 ? 14 : -8);
+          if (show.labels && ly > PT && ly < PB) g0.append(s('text', { x: xOf(tm), y: ly, 'font-size': 10, 'text-anchor': 'middle', fill: 'var(--good)', 'font-weight': 650 }, Lb.boosted));
+        }
+        g0.append(clip);
+      }
       g0.append(s('path', { d: curveD(f), fill: 'none', stroke: 'var(--vec)', 'stroke-width': 3 }));
       for (const [tt, yy] of [[c.t0, c.y0], [c.t1, c.y1]]) g0.append(s('circle', { cx: xOf(tt), cy: yOf(yy), r: 5.5, fill: 'var(--ink)', stroke: 'var(--bg, #fff)', 'stroke-width': 1.5 }));
       svg.append(g0);
@@ -180,24 +229,34 @@ export function leastActionPath(el, cfg) {
       }
       const val = { S: `${num(A.S, 2)} ${U.action}`, Strue: At && trueVisible() ? `${num(At.S, 2)} ${U.action}` : '–', T: `${num(A.T, 2)} ${U.action}`, V: `${num(A.V, 2)} ${U.action}`,
         diff: At && trueVisible() ? `${A.S - At.S >= 0 ? '+' : ''}${num(A.S - At.S, 2)} ${U.action}` : '–' };
+      if (ext) {
+        const dS = boosting ? boostShift(f, pars(), st.u) : termShift(st.F, c);
+        // for a boost F exists only without a spring
+        const ends = !boosting ? dS : st.k ? null : boostShift(f, pars(), st.u);
+        Object.assign(val, { Sp: `${num(A.S + dS, 2)} ${U.action}`, dS: `${num(dS, 2) > 0 ? '+' : ''}${num(dS, 2)} ${U.action}`,
+          ends: ends == null ? '–' : `${num(ends, 2) > 0 ? '+' : ''}${num(ends, 2)} ${U.action}` });
+      }
       for (const key of reads) if (rd[key]) rd[key].textContent = val[key] ?? '';
+      if (rd.term) rd.term.replaceChildren(h('span', {}, mdInline(st.Fname ?? Lb.none)));
       for (const [key, inp] of Object.entries(inps)) { inp.value = st[key]; vals[key].textContent = num(st[key], 1); }
       if (revBtn) revBtn.textContent = revealed ? Lb.hide : Lb.reveal;
     }
-    const reads = cfg.readouts ?? ['S', 'Strue'];
-    const names = { S: Lb.S, Strue: Lb.Strue, diff: Lb.diff, T: Lb.T, V: Lb.V };
+    const ext = boosting || adding;
+    const reads = cfg.readouts ?? (ext ? ['S', 'Sp', 'dS'] : ['S', 'Strue']);
+    const names = { S: Lb.S, Strue: Lb.Strue, diff: Lb.diff, T: Lb.T, V: Lb.V, Sp: Lb.Sp, dS: Lb.dS, ends: Lb.ends, term: Lb.term };
     const redraw = () => { svg.replaceChildren(); paint(); };
     const revBtn = hideTrue && show.reveal ? btn(Lb.reveal, () => { revealed = !revealed; redraw(); }) : null;
     const snapBtn = show.snap ? btn(Lb.snap, () => { const tp = trueP(); if (tp) { ys.forEach((_, i) => { ys[i] = clampY(tp(ts[i])); }); redraw(); } }) : null;
     const apply = p => {
-      for (const key of ['g', 'm', 'k', 'curve']) if (p[key] != null) st[key] = p[key];
+      for (const key of ['g', 'm', 'k', 'curve', 'u']) if (p[key] != null) st[key] = p[key];
+      if ('addTerm' in p) { st.F = p.addTerm; st.Fname = p.addTerm ? p.label : null; }
       if (p.start) p.start.forEach((v, i) => { if (i < n) ys[i] = clampY(v); });
       redraw();
     };
     model = { set: (k, v) => { st[k] = v; }, redraw };
     const sliderEls = sliderKeys.filter(k => R[k]).map(k => slider(k, ...R[k], Lb[k]));
     const cells = reads.map(k => h('div', { class: 'fs-cell' }, h('div', { class: 'fs-lab' }, mdInline(names[k] ?? k)), rd[k] = h('div', { class: 'fs-num', role: 'status' })));
-    const btns = h('div', { class: 'wbtns' }, revBtn ?? '', snapBtn ?? '', show.reset ? btn(Lb.reset, () => { ys.splice(0, n, ...initYs); revealed = !hideTrue; redraw(); }) : '', (cfg.presets ?? []).map(pr => btn(pr.label, () => apply(pr))));
+    const btns = h('div', { class: 'wbtns' }, revBtn ?? '', snapBtn ?? '', show.reset ? btn(Lb.reset, () => { ys.splice(0, n, ...initYs); st.u = initU; st.F = initF; st.Fname = initName; revealed = !hideTrue; redraw(); }) : '', (cfg.presets ?? []).map(pr => btn(pr.label, () => apply(pr))));
     el.append(h('div', { class: 'fs-fig' }, svg), show.readouts && reads.length ? h('div', { class: 'fs-reads' }, cells) : '', sliderEls.length ? h('div', { class: 'fs-sliders' }, sliderEls) : '', btns);
     redraw();
   }

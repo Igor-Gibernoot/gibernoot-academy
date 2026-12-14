@@ -8,6 +8,12 @@ Two modes in `js/widgets/least-action-path.js` (plain SVG + HTML, all wording fr
 button `snap` (control points jump onto the true path). `hideTrue: true` hides the true path and `S_true` until the Reveal button.
 Config: `t0 0, t1 2, y0 0, y1 2, yMin -1, yMax 4, points 1, curve, m 1, g 0, k 0, start [..], startOffset 1, hideTrue false, sliders [m, g, k], ranges`.
 
+**A second action S′ (path mode, absent by default).** Two alternatives; a boost, if configured, wins over `addTerm`.
+- **Added total derivative.** `addTerm: {y, t, yt, y2, t2}` give F(y,t) = a y + b t + c y t + d y² + e t² with (a, b, c, d, e) = (y, t, yt, y2, t2), so L′ = L + dF/dt and S′ = S + F(end) − F(start) (Lemos 2.50-2.51). Switch F with `presets: [{label: "$F=y^2$", addTerm: {y2: 1}}, {label: No term, addTerm: null}]`. The dragged path, true path and gauge are those of L; the point is that S′ − S does not move while dragging.
+- **Galilean boost** y′ = y − u t, t′ = t. `boost: u` (initial speed; `boost: 0` or `sliders: [u]` turns it on), `ranges.u` (default [-2, 2, 0.5]), preset field `u`. The boosted path (green, hollow endpoints, clipped to the plot) and the boosted true path (green dashed) are drawn for u ≠ 0. S′ is the action of the boosted path with the same L. For k = 0, S′ − S = F(end) − F(start) with F = −m u y + m u² t/2 + m g u t²/2 (gravity included). With a spring (k ≠ 0) S′ − S depends on the path and the `ends` readout shows a dash.
+
+Readouts `Sp` (S′), `dS` (S′ − S), `ends` (F(end) − F(start)), `term` (label of the active F preset, addTerm only); default `S, Sp, dS`. Labels `Sp, dS, ends, term, none, u, boosted`. Hideable: `show.boostPath`, `show.boostTrue`; each readout through `readouts`; "boosted" text through `show.labels`.
+
 **`mode: fermat`.** Light from A (above the boundary y = 0, speed `v1`) to B (below, speed `v2`); the reader drags the crossing point X along
 the boundary. Live travel time, angles from the normal (marks and readouts), Snell quantities sin(theta)/v of both media (equal at the minimum),
 the minimum time and crossing point (golden-section search; dashed best path), optional small plot of time against X. Config: `A [0,3], B [6,-3],
@@ -17,7 +23,7 @@ Both: `units {time, distance, action}`, `show {truePath, readouts, bar, labels, 
 (true except `grid`, `snap`, `timeCurve`; `snap` is false by default and in fermat it is a "go to the best point" button), `readouts` (path:
 `S, Strue, diff, T, V`, default `S, Strue`; fermat: `time, best, theta1, theta2, snell1, snell2`, default `time, best`), `presets: [{label, ...}]`
 (path fields `start, g, m, k, curve`; fermat `x, v1, v2`), `labels {...}` (see header). Reports nothing to the card. Pure helpers exported:
-`makePath, actionOf, truePathOf, fermatTime, fermatBest`.
+`makePath, actionOf, truePathOf, fermatTime, fermatBest, termValue, termShift, boostShift`.
 
 Script check (all by `actionOf`, m = 1, T = 2): free ball y0 = 0, y1 = 2: straight line S = 1; smooth path through (1, 2) (parabola) S = 2.333, straight
 pieces through (1, 2) S = 2 (all larger: second variation `int m dy'^2 > 0`). Thrown ball g = 10, y0 = y1 = 0: parabola `10 t - 5 t^2` (peak 5 at t = 1)
@@ -26,6 +32,80 @@ T = 4 (> pi sqrt(m/k)), y0 = y1 = 1: true S = 2.185; adding 0.3 sin(pi t / 4) lo
 path is a saddle, stationary but not a minimum. Fermat glass (v1 1, v2 0.67, A (0,3), B (6,-3)): best x = 4.077, time 10.380 (straight line x = 3: 10.575),
 sin(theta)/v = 0.8054 in both. Fermat water (v1 5, v2 1.5): best x = 5.193, time 3.271 (x = 3: 3.677), sin(theta)/v = 0.1732 in both.
 Piecewise linear action has a small numeric error at the kinks (about 1e-3).
+
+Script check of S′ (m = 1, T = 2, y0 = 0, y1 = 2, parabola through (1, h) for h = 1, 3, −1; independent integration of L + dF/dt and of the boosted path agrees). S = 1, 6.33, 6.33. F = y²: S′ − S = 4 for all three; F = 3y: 6; F = y t: 4; F = t² − 2y: 0. Boost u = 1, g = k = 0: S′ − S = −1 (u = −1: +3) for all three. g = 10, y1 = 0, u = 1: +21 for all three. Spring k = 1, g = 0, u = 1: +0.33, +3.00, −2.33 (path dependent).
+
+### Presets for `ch09-equivalent-lagrangians`
+```smoke
+mode: path
+t1: 2
+y0: 0
+y1: 2
+yMin: -2
+yMax: 5
+start: [3]
+readouts: [term, S, Sp, dS]
+show: {bar: false, truePath: false, grid: true}
+presets: [{label: No term, addTerm: null}, {label: "$F=y^2$", addTerm: {y2: 1}}, {label: "$F=3y$", addTerm: {y: 3}}, {label: "$F=yt$", addTerm: {yt: 1}}, {label: "$F=t^2-2y$", addTerm: {t2: 1, y: -2}}]
+```
+With the true path (same dashed curve for every F):
+```smoke
+mode: path
+t1: 2
+y1: 2
+yMin: -2
+yMax: 7
+g: 10
+points: 2
+start: [2, 3]
+addTerm: {y2: 1, y: 3}
+readouts: [S, Sp, dS]
+show: {bar: false, snap: true}
+```
+
+### Presets for `ch09-galilean-boost`
+Free particle, slider for u:
+```smoke
+mode: path
+t1: 2
+y0: 0
+y1: 2
+yMin: -3
+yMax: 7
+boost: 1
+start: [3]
+sliders: [u]
+readouts: [S, Sp, dS, ends]
+show: {bar: false, grid: true, snap: true}
+```
+Uniform gravity (still depends on the endpoints only), then a spring (slider k; k > 0 breaks it):
+```smoke
+mode: path
+t1: 2
+y1: 0
+yMin: -4
+yMax: 8
+g: 10
+boost: 1
+start: [4]
+sliders: [u]
+readouts: [S, Sp, dS, ends]
+show: {bar: false, snap: true}
+```
+```smoke
+mode: path
+t1: 2
+y0: 0
+y1: 2
+yMin: -3
+yMax: 7
+boost: 1
+start: [3]
+sliders: [u, k]
+ranges: {k: [0, 2, 0.5]}
+readouts: [S, Sp, dS, ends]
+show: {bar: false, truePath: false}
+```
 
 Example (smoke configs below also run in `widget-smoke`):
 ```smoke

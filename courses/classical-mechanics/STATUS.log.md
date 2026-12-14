@@ -1,5 +1,9 @@
 # Status log
 
+- 2026-12-14: extended widget `least-action-path` with a second action S′ (`addTerm` dF/dt presets; `boost` with `u`
+  slider), Lemos 2.50-2.51, 2.170, Problem 2.15 checked on the render. Conventions fixed here: $L'=L+dF/dt$,
+  $S'=S+F(\text{end})-F(\text{start})$; boost $y'=y-ut$, $t'=t$, $F=-muy+\tfrac12mu^2t$ (plus $\tfrac12mgut^2$ in uniform gravity).
+
 - 2026-12-14: built `ch09-energy-function` (23 cards, Lemos 2.6, Taylor 7.8, Goldstein 2.7), with `linkage-lab` and
   `energy-diagram` hoop cards and a Jacobi portrait. Conventions fixed here: $h=T_2-T_0+V$; natural coordinates give
   $h=E$; spinning hoop with $V=-mgR\cos\theta$, $E-h=mR^2\omega^2\sin^2\theta$, $C=h/mR^2+g/R$; drag $dh/dt=\sum_jQ_j\dot q_j-\partial L/\partial t$.
