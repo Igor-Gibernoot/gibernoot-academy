@@ -1,0 +1,356 @@
+id: ch07-shortest-path
+title: The Shortest Path
+kind: concept
+own: |
+  Setting: in the plane with coordinates $x,y$, a curve is the graph $y=y(x)$ of a function with fixed ends, $y(x_1)=y_1$ and $y(x_2)=y_2$, and $y'=dy/dx$ is its slope.
+  - **Functional.** A rule that takes a whole curve and returns one number. The typical form, with $f$ (the integrand) a known function of height, slope and position, is
+    {{ $$S=\int_{x_1}^{x_2}f\big[y,y',x\big]\,dx$$ }}
+    Goldstein writes $J$ for $S$ and $\dot y$ for $y'$.
+  - **Length of a curve.** From $ds=\sqrt{dx^2+dy^2}$, the length of the graph is
+    {{ $$S=\int_{x_1}^{x_2}\sqrt{1+y'^2}\,dx$$ }}
+  - **Fermat's principle.** Light takes the path of stationary (often least) travel time. In a medium of refractive index $n$ its speed is $v=c/n$, where $c$ is the speed in vacuum, so a piece of length $ds$ takes $ds/v$ and the travel time is
+    {{ $$T=\frac1c\int n\,ds$$ }}
+  - **The wiggle.** Compare a curve $y$ with the neighbours $Y=y+\alpha\eta$, where $\alpha$ is a number and $\eta(x)$ is any smooth function vanishing at both ends. Then $S$ becomes an ordinary function $S(\alpha)$, and $y$ is **stationary** when, for every such $\eta$,
+    {{ $$\left.\frac{dS}{d\alpha}\right|_{\alpha=0}=0$$ }}
+    Stationary means minimum, maximum or neither; which one needs a separate check.
+  - **The straight line.** For the length, a line of constant slope $m$ has $dS/d\alpha=0$ at $\alpha=0$ because {{ $\int\eta'\,dx=\eta(x_2)-\eta(x_1)=0$ }}. Its second derivative in $\alpha$ is never negative, so no other graph with the same ends is shorter.
+
+cards:
+  - type: text
+    id: hook
+    title: Which curve is best?
+    body: |
+      Ordinary calculus finds the best **number**. To find the minimum of $f(x)$ you solve $df/dx=0$ and get a point $x$.
+
+      Many questions ask for the best **curve** instead. Which road between two towns is shortest? Which path does light take through air and water? Which slide gets a bead to the bottom fastest? The unknown is now a whole function $y(x)$, with a value to choose at every $x$: infinitely many unknowns at once.
+
+      We start with the one case where you already know the answer. Join the points $(0,0)$ and $(4,3)$ by the shortest curve. It is the straight line, of length $5$. The interesting part is how you would **prove** it, against every possible curve, with a method that still works when nobody knows the answer.
+
+  - type: widget
+    id: drag
+    title: Beat the curve
+    widget: variation-lab
+    config:
+      functional: length
+      ends: [[0, 0], [4, 3]]
+      xRange: [-0.4, 4.4]
+      yRange: [-0.8, 4]
+      start: parabola
+      sag: 1.2
+      hideTrue: true
+      readouts: [S, Strue]
+      labels: { reveal: Show the best curve, hide: Hide the best curve, Strue: Length of the best curve }
+    body: |
+      The curve starts bent. Drag its three handles and watch its length. Each shape of the curve gives **one number**. Try to make that number as small as you can, then press the button to see the best curve.
+
+  - type: mcq
+    id: guess
+    prompt: |
+      Guess before computing. Take the straight line of length $5$ from $(0,0)$ to $(4,3)$ and add a smooth bulge: raise it by $\alpha\sin(\pi x/4)$, so the middle moves up by $\alpha$ and the ends stay put. With $\alpha=0.4$ the length is about $5.051$, so the excess is $0.051$. Roughly what is the excess with half the bulge, $\alpha=0.2$?
+    options:
+      - text: 'About $0.013$, a quarter'
+        correct: true
+      - text: 'About $0.025$, a half'
+        feedback: |
+          Proportional to $\alpha$ is the natural first guess. But then pushing the other way ($\alpha<0$) would make the excess negative, a curve shorter than the straight line.
+      - text: 'About $0.051$, the same'
+        feedback: |
+          The excess must go to zero as the bulge disappears, so it cannot stay fixed while $\alpha$ is halved.
+    explanation: |
+      The excess behaves like $\alpha^2$ for small bulges. That means the length is **flat** at the straight line: to first order, a small wiggle changes nothing. That flatness is the key to the whole method, and we come back to it below.
+
+  - type: text
+    id: ds
+    title: Length of a short piece
+    body: |
+      To compare curves we need a formula for the length of the graph $y=y(x)$ between $x_1$ and $x_2$. Cut it into very short pieces. A piece is nearly straight, with horizontal step $dx$ and vertical step $dy$, so by Pythagoras its length is
+
+      $$ds=\sqrt{dx^2+dy^2}$$
+
+      The vertical step follows from the slope, written $y'=dy/dx$:
+
+      $$dy=y'(x)\,dx$$
+
+      The total length is the sum of all the pieces, which is an integral over $x$.
+
+  - type: build
+    id: length-integral
+    prompt: |
+      Assemble the length $S$ of the graph $y=y(x)$ between $x=x_1$ and $x=x_2$, using $ds=\sqrt{dx^2+dy^2}$ and $dy=y'\,dx$.
+    prefix: 'S='
+    tiles: ['\int_{x_1}^{x_2}', '\sqrt{1+y''^2}', 'dx', '\sqrt{1+y^2}', '(1+y'')', 'dy']
+    answers:
+      - ['\int_{x_1}^{x_2}', '\sqrt{1+y''^2}', 'dx']
+    wrong:
+      - { answer: ['\int_{x_1}^{x_2}', '(1+y'')', 'dx'], feedback: 'That adds the horizontal and vertical steps. The piece is the diagonal, so the steps combine by Pythagoras, under a square root.' }
+      - { answer: ['\int_{x_1}^{x_2}', '\sqrt{1+y^2}', 'dx'], feedback: 'The length depends on how steep the curve is (the slope), not on how high it is. Moving the whole curve up does not change its length.' }
+    hint: Factor $dx$ out of the square root.
+    explanation: |
+      $$S=\int_{x_1}^{x_2}\sqrt{1+y'(x)^2}\,dx$$
+      Put a curve $y(x)$ in, get its length out. (Some books call this length $L$; here $L$ is kept for the Lagrangian of mechanics.)
+
+  - type: numeric
+    id: line-length
+    prompt: |
+      The length of a graph is $S=\int_{x_1}^{x_2}\sqrt{1+y'^2}\,dx$. Use it for the straight line $y=\tfrac34x$ from $x=0$ to $x=4$. What is $S$?
+    answer: 5
+    wrong:
+      - { value: 4, feedback: 'That is only the horizontal distance, $\int dx$. The square root contributes $\sqrt{1+(3/4)^2}$.' }
+      - { value: 7, feedback: 'That adds the horizontal and vertical sides, $4+3$. The line is the diagonal.' }
+    hint: The slope is constant, so the square root comes out of the integral.
+    explanation: |
+      The slope is $y'=3/4$, so $\sqrt{1+9/16}=5/4$, and $S=\tfrac54\times4=5$, as Pythagoras says. For a curved graph the slope changes with $x$ and the integral has to be done point by point.
+
+  - type: text
+    id: functional
+    title: A function of a function
+    body: |
+      An ordinary function takes a number and returns a number. The length is different: it takes a whole **function** $y(x)$ and returns a number. Such a rule is called a **functional**.
+
+      The question "which curve is shortest?" now reads: among all functions $y(x)$ with fixed end values, which one makes the functional $S$ smallest?
+
+  - type: mcq
+    id: which-functionals
+    multiple: true
+    prompt: |
+      A curve $y(x)$ is defined for $0\le x\le 4$. Which of these take a whole curve and return one number?
+    options:
+      - text: The area under the curve, $\int_0^4 y\,dx$
+        correct: true
+      - text: The time a bead takes to slide down a wire bent in the shape of the curve
+        correct: true
+      - text: The slope $y'(x)$
+        feedback: |
+          Differentiating takes a function and returns another **function** (a slope at each $x$), not a single number.
+      - text: The function $f(x)=x^2$ evaluated at $x=4$
+        feedback: |
+          This gives $16$ whatever curve you draw. It takes a number as input, not the curve.
+    explanation: |
+      The area and the sliding time change when any part of the curve is reshaped, and each shape gives one number.
+
+  - type: text
+    id: general-form
+    title: The general problem
+    body: |
+      Most functionals of interest are integrals along the curve:
+
+      $$S=\int_{x_1}^{x_2}f\big[y(x),y'(x),x\big]\,dx$$
+
+      The **integrand** $f$ is a known function of three variables: the height $y$, the slope $y'$ and the position $x$. For the length, $f=\sqrt{1+y'^2}$. The curve is unknown, but its ends are given:
+
+      $$y(x_1)=y_1$$
+
+      and $y(x_2)=y_2$. The task is to find, among all curves with these ends, the one that makes $S$ a minimum (or a maximum, or at least stationary, a word explained shortly).
+
+      Some books, Goldstein's among them, write $J$ for this integral and $\dot y$ for $y'$. Here the overdot is kept for time derivatives.
+
+  - type: text
+    id: fermat
+    title: 'A second example: light'
+    image:
+      src: img/fermat.webp
+      alt: "Engraved portrait of Pierre de Fermat"
+      caption: "Fermat, a French mathematician, proposed that light takes the path of least travel time."
+      credit: "François de Poilly, Public domain, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat_(F._Poilly).jpg"
+    body: |
+      **Fermat's principle** says that light going between two points takes the path that needs the least time. In a material of **refractive index** $n$, light moves at speed $v=c/n$, where $c$ is its speed in vacuum. A short piece of path of length $ds$ takes a time $ds/v$, so the whole trip takes
+
+      $$T=\int\frac{ds}{v}=\frac1c\int n\,ds$$
+
+      If $n$ is the same everywhere, it comes out of the integral, and least time means least length: a straight line. If $n$ changes from place to place, $n=n(x,y)$, the integrand is
+
+      $$f=n(x,y)\,\sqrt{1+y'^2}$$
+
+      (times $1/c$), and the best path is no longer obvious. A functional of the same kind, with one more factor.
+
+  - type: widget
+    id: fermat-lab
+    title: Light across a boundary
+    widget: least-action-path
+    config:
+      mode: fermat
+      A: [0, 3]
+      B: [6, -3]
+      v1: 1
+      v2: 0.67
+      x: 3
+      hideTrue: true
+      readouts: [time, best]
+      show: { angles: false }
+    body: |
+      Light goes from A to B and slows down below the boundary (as in glass). Inside each material it goes straight, so the only freedom is **where it crosses**. Drag the crossing point, starting from the straight line, and find the least time.
+
+  - type: mcq
+    id: fermat-why
+    prompt: |
+      Light goes from a point in a fast material to a point in a slow one. The fastest route is not the straight line between them. Why?
+    options:
+      - text: A slightly longer path can spend less of its length in the slow material
+        correct: true
+      - text: The straight line is not the shortest path when there are two materials
+        feedback: |
+          The straight line is still the shortest in length. Shortest length and least time are different functionals once the speed varies.
+      - text: Light speeds up when it is bent at the boundary
+        feedback: |
+          The speed depends only on the material. What the path changes is how much distance is travelled in each.
+    explanation: |
+      Here the curve was fixed by a single number, the crossing point $X$, so ordinary calculus is enough: solve $dT/dX=0$. When $n$ changes smoothly, the whole curve is unknown and there is no single number to differentiate with respect to.
+
+  - type: mcq
+    id: stationary
+    prompt: |
+      Recall from calculus: a point where $df/dx=0$ is called a **stationary point**, because a tiny step away from it leaves $f$ unchanged to first order. What is $x=0$ for $f(x)=x^3$?
+    options:
+      - text: Stationary, but neither a minimum nor a maximum
+        correct: true
+      - text: A minimum, since the derivative vanishes there
+        feedback: |
+          $df/dx=0$ is needed for a minimum but does not guarantee one. Here $f(-0.1)<0=f(0)$, so there are lower values nearby.
+      - text: Not stationary, since $f$ keeps increasing
+        feedback: |
+          It does increase through the point, but its slope $3x^2$ is zero at $x=0$, and that is what stationary means.
+    explanation: |
+      The same holds for functionals. The method we are building finds **stationary** curves. Whether such a curve is a minimum, a maximum or neither must be checked separately.
+
+  - type: text
+    id: wiggle
+    title: 'The trick: wiggle the curve'
+    body: |
+      We cannot differentiate with respect to a curve directly. So turn the curve into a number problem. Let $y(x)$ be the candidate for the best curve, pick any smooth function $\eta(x)$ (Greek "eta"), and build the neighbours
+
+      $$Y(x)=y(x)+\alpha\,\eta(x)$$
+
+      The number $\alpha$ sets how far we move, and $\eta$ sets the shape of the wiggle. Now $S$ of the curve $Y$ depends on the single number $\alpha$: call it $S(\alpha)$, an ordinary function.
+
+      If $y$ is the shortest curve, then $S(\alpha)$ is smallest at $\alpha=0$, so it is stationary there:
+
+      $$\left.\frac{dS}{d\alpha}\right|_{\alpha=0}=0$$
+
+      This has to hold for **every** allowed $\eta$, not just one.
+
+  - type: mcq
+    id: eta-ends
+    multiple: true
+    prompt: |
+      The curves must run from $x=0$ to $x=4$ with fixed end heights. Which wiggles $\eta(x)$ are allowed in $Y=y+\alpha\eta$?
+    options:
+      - text: '$\eta=\sin(\pi x/4)$'
+        correct: true
+      - text: '$\eta=x\,(4-x)$'
+        correct: true
+      - text: '$\eta=\cos(\pi x/4)$'
+        feedback: |
+          At the ends this is $1$ and $-1$, so $Y$ would start and finish at the wrong points.
+      - text: '$\eta=x$'
+        feedback: |
+          It vanishes at $x=0$ but not at $x=4$: the far end of $Y$ would move.
+    explanation: |
+      $Y$ must have the same ends as $y$, so the wiggle must vanish there:
+      $$\eta(x_1)=\eta(x_2)=0$$
+
+  - type: widget
+    id: wiggle-lab
+    title: Wiggle two curves
+    widget: variation-lab
+    config:
+      functional: length
+      ends: [[0, 0], [4, 3]]
+      xRange: [-0.4, 4.4]
+      yRange: [-0.8, 4]
+      start: line
+      points: 0
+      eta: sine
+      alpha: 0.6
+      panels: [S]
+      readouts: [S, slope]
+      presets:
+        - { label: Around the line, start: line }
+        - { label: Around a parabola, start: parabola, sag: 1.2 }
+    body: |
+      Here $\eta=\sin(\pi x/4)$. The slider moves $\alpha$, the lower plot is $S(\alpha)$, and the readout called slope is $dS/d\alpha$ at $\alpha=0$. Compare the two starting curves. For the line, also read the length at $\alpha=0.4$ and $\alpha=0.2$.
+
+  - type: mcq
+    id: seen
+    prompt: |
+      In the plot of $S(\alpha)$, the length of $y+\alpha\sin(\pi x/4)$, what separates the straight line $y$ from the bent parabola $y$?
+    options:
+      - text: Around the line the slope at $\alpha=0$ is zero; around the parabola it is not
+        correct: true
+      - text: Around the line $S(\alpha)$ does not change at all
+        feedback: |
+          It changes, but only at second order: the excess over $5$ goes like $\alpha^2$, so the graph is flat at the bottom and then rises.
+      - text: Around the parabola $S(\alpha)$ has no minimum
+        feedback: |
+          It has one, at a negative $\alpha$ that flattens the bend. The point is that it is not at $\alpha=0$, so the parabola itself is not the best curve.
+    explanation: |
+      A nonzero slope means that one sign of $\alpha$ shortens the curve, so it cannot be the shortest. Around the line, $\alpha=0.4$ gives about $5.051$ and $\alpha=0.2$ about $5.013$: excess $0.051$ and $0.013$, a ratio of four.
+
+  - type: text
+    id: line-proof
+    title: Every wiggle, not just one
+    body: |
+      A widget tests one shape of $\eta$. Now take **any** $\eta$ with $\eta(0)=\eta(4)=0$. Call the slope of the line $m=3/4$. The length of $y+\alpha\eta$ is
+
+      $$S(\alpha)=\int_0^4\sqrt{1+(m+\alpha\eta')^2}\,dx$$
+
+      Differentiate inside the integral with the chain rule:
+
+      $$\frac{dS}{d\alpha}=\int_0^4\frac{(m+\alpha\eta')\,\eta'}{\sqrt{1+(m+\alpha\eta')^2}}\,dx$$
+
+      Then set $\alpha=0$. The fraction in front of $\eta'$ is now a constant and leaves the integral:
+
+      $$\left.\frac{dS}{d\alpha}\right|_{0}=\frac{m}{\sqrt{1+m^2}}\int_0^4\eta'\,dx$$
+
+  - type: mcq
+    id: integral-zero
+    prompt: |
+      For any wiggle with $\eta(0)=\eta(4)=0$, what is $\int_0^4\eta'(x)\,dx$?
+    options:
+      - text: '$0$'
+        correct: true
+      - text: The area under $\eta$
+        feedback: |
+          The area is $\int\eta\,dx$. Here the integrand is the derivative $\eta'$.
+      - text: It depends on the shape of $\eta$
+        feedback: |
+          The integral of a derivative is the change between the ends, $\eta(4)-\eta(0)$, whatever happens in between.
+    explanation: |
+      $$\int_0^4\eta'\,dx=\eta(4)-\eta(0)=0$$
+      So $dS/d\alpha$ vanishes at $\alpha=0$ for every allowed wiggle: the straight line is stationary. The step used two facts, a constant slope and pinned ends.
+
+  - type: text
+    id: minimum
+    title: Stationary, and in fact shortest
+    body: |
+      Stationary is not yet shortest. For the line we can finish the job. Differentiating $S(\alpha)=\int_0^4\sqrt{1+(m+\alpha\eta')^2}\,dx$ twice gives
+
+      $$\frac{d^2S}{d\alpha^2}=\int_0^4\frac{\eta'^2\,dx}{\big[1+(m+\alpha\eta')^2\big]^{3/2}}$$
+
+      The integrand is never negative, so $S(\alpha)$ curves upward for all $\alpha$. It has zero slope at $\alpha=0$, hence its lowest value there, and it is strictly larger elsewhere unless $\eta'=0$ everywhere (then $\eta=0$).
+
+      Now take any other smooth curve $Y(x)$ with the same ends. Choose $\eta=Y-y$ and $\alpha=1$: its length exceeds $5$. **The line beats every such curve.**
+
+      The limit of this proof: it covers curves that are graphs $y(x)$. A path that doubles back is not one.
+
+  - type: numeric
+    id: toy
+    prompt: |
+      Try the method on another functional, $S=\int_0^1 y'^2\,dx$, with $y(0)=0$ and $y(1)=1$. Wiggle the line $y=x$ to $Y=x+\alpha\,x(1-x)$. What is $S(\alpha)$ at $\alpha=0.6$?
+    answer: 1.12
+    tolerance: 0.001
+    wrong:
+      - { value: 1.36, feedback: 'That is $1+\alpha^2$. The integral $\int_0^1(1-2x)^2dx$ equals $1/3$, not $1$.' }
+      - { value: 1, feedback: 'That is $S(0)$. The line is stationary, so the change is zero to first order, but there is a term in $\alpha^2$.' }
+    hint: 'First find the slope, $Y''=1+\alpha(1-2x)$, then square and integrate.'
+    explanation: |
+      The slope is $Y'=1+\alpha(1-2x)$. Squaring,
+      $$Y'^2=1+2\alpha(1-2x)+\alpha^2(1-2x)^2$$
+      The middle term integrates to zero and the last to $\alpha^2/3$:
+      $$S(\alpha)=1+\frac{\alpha^2}{3}$$
+      At $\alpha=0.6$ this is $1.12$. No term in $\alpha$: the line is stationary here too, and it is the minimum.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** here we knew the answer and only checked it. To **find** an unknown curve, the condition $dS/d\alpha=0$ for every wiggle has to become an equation for $y(x)$ itself. That equation is the Euler-Lagrange equation.

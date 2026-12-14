@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch07-shortest-path` (22 cards): functionals, arc length, Fermat, the wiggle, straight line stationary and minimal. Portrait of Fermat reused from Level 1. Conventions fixed here: functional written $S$ (Goldstein's $J$, $\dot y$ named once), slope $y'$; curve length is $S$, not Taylor's $L$ (kept for the Lagrangian); wiggle $Y=y+\alpha\eta$ with $\eta(x_1)=\eta(x_2)=0$; running example $(0,0)$ to $(4,3)$, $\eta=\sin(\pi x/4)$.
+
 ## 2026-12-14: widget `variation-lab` (for Level 7)
 Shared widget: curve between fixed ends, functionals length / travel time / revolution area / action / index n(y), perturbation, S(alpha), Euler-Lagrange residual, first integral, lemma panel. Validate and widget-smoke run; values checked by script.
 Conventions fixed here: residual shown as df/dy - d/dx df/dy' (so dS/dalpha = integral of residual times eta); first integral shown as f - y' df/dy'; travel time uses y measured downward.
