@@ -76,7 +76,7 @@ cards:
           That is the probability of a **miss**, $1-0.59$. The question asks for the catch.
     explanation: |
       The predicted outcome averages the likelihood over the belief about the state:
-      $$Q(\text{catch}\mid A)=0.8\times0.7+0.1\times0.3=0.59.$$
+      $$\begin{aligned}Q(\text{catch}\mid A)&=0.8\times0.7+0.1\times0.3\\&=0.59.\end{aligned}$$
 
   - type: numeric
     id: q1b
@@ -85,7 +85,9 @@ cards:
     title: (b) Ambiguity of policy B
     prompt: |
       Same Tern. The likelihood columns are $(0.8,\,0.2)$ for fish and $(0.1,\,0.9)$ for empty (rows: catch, miss). Under policy **B** Tern believes $Q(\text{fish}\mid B)=0.4$. The **ambiguity** of a policy is the expected entropy of the likelihood,
-      $$\sum_s Q(s\mid\pi)\,H\big[P(o\mid s)\big],\qquad H[p]=-\sum_i p_i\ln p_i.$$
+      $$\sum_s Q(s\mid\pi)\,H\big[P(o\mid s)\big],$$
+      where the entropy of a distribution $p$ is
+      $$H[p]=-\sum_i p_i\ln p_i.$$
       Using $H[(0.8,0.2)]=0.500$ and $H[(0.1,0.9)]=0.325$, what is the ambiguity of B, in nats? (Three decimals.)
     answer: 0.395
     tolerance: 0.002
@@ -108,25 +110,26 @@ cards:
     id: q1c
     points: 0.4
     tag: Question 1 · Planning a fishing trip
-    title: (c) Risk of policy A
+    title: (c) Risk of a policy
     prompt: |
-      Tern prefers outcomes: $\mathbf C=(0.75,\,0.25)$ is a prior over (catch, miss). Under policy **A** the predicted outcomes are $Q(o\mid A)=(0.59,\,0.41)$. The **risk** of a policy is
-      $$\text{risk}=D_{\mathrm{KL}}\big[Q(o\mid\pi)\,\|\,\mathbf C\big]=\sum_o Q(o\mid\pi)\ln\frac{Q(o\mid\pi)}{\mathbf C(o)}.$$
-      What is the risk of A, in nats? (Three decimals.)
-    answer: 0.061
+      Tern prefers outcomes: $\mathbf C=(0.75,\,0.25)$ is a prior over (catch, miss). Under another policy, **D**, the predicted outcomes are $Q(o\mid D)=(0.45,\,0.55)$. The **risk** of a policy is
+      $$\text{risk}=D_{\mathrm{KL}}\big[Q(o\mid\pi)\,\|\,\mathbf C\big]$$
+      $$D_{\mathrm{KL}}[Q\,\|\,\mathbf C]=\sum_o Q(o)\ln\frac{Q(o)}{\mathbf C(o)}.$$
+      What is the risk of D, in nats? (Three decimals.)
+    answer: 0.204
     tolerance: 0.001
-    answerText: '0.061'
+    answerText: '0.204'
     wrong:
-      - value: 0.056
+      - value: 0.186
         tolerance: 0.0004
         feedback: |
-          That is the divergence with its arguments swapped, $D_{\mathrm{KL}}[\mathbf C\,\|\,Q(o\mid A)]$. In the risk the *predicted* outcomes come first, the preferences second.
-      - value: 0.16
+          That is the divergence with its arguments swapped, $D_{\mathrm{KL}}[\mathbf C\,\|\,Q(o\mid D)]$. In the risk the *predicted* outcomes come first, the preferences second.
+      - value: 0.3
         feedback: |
-          That is the difference of the catch probabilities, $0.75-0.59$. The risk is a KL divergence, a sum of $Q\ln(Q/\mathbf C)$ terms.
+          That is the difference of the catch probabilities, $0.75-0.45$. The risk is a KL divergence, a sum of $Q\ln(Q/\mathbf C)$ terms.
     explanation: |
-      $$\begin{aligned}\text{risk}&=0.59\ln\tfrac{0.59}{0.75}+0.41\ln\tfrac{0.41}{0.25}\\&=0.59(-0.240)+0.41(0.495)\\&\approx0.061.\end{aligned}$$
-      The prediction is close to the preference, so the risk is small.
+      $$\begin{aligned}\text{risk}&=0.45\ln\tfrac{0.45}{0.75}+0.55\ln\tfrac{0.55}{0.25}\\&=0.45(-0.511)+0.55(0.788)\\&\approx0.204.\end{aligned}$$
+      It is zero only when the predicted outcomes equal the preferred ones.
 
   - type: numeric
     id: q1d
@@ -134,23 +137,24 @@ cards:
     tag: Question 1 · Planning a fishing trip
     title: (d) From G to probabilities
     prompt: |
-      Tern has computed $G(A)=0.509$, $G(B)=0.700$, $G(C)=1.086$ for its three policies. With precision $\gamma=4$, the prior probability of a policy is $P(\pi)=\sigma(-\gamma G(\pi))$, the softmax over the three policies. What is $P(A)$? (Three decimals.)
-    answer: 0.639
+      On another day Tern has three policies, K, L and M, with $G(K)=0.45$, $G(L)=0.65$, $G(M)=1.05$. With precision $\gamma=4$, the prior probability of a policy is $P(\pi)=\sigma(-\gamma G(\pi))$, the softmax over the three policies. What is $P(K)$? (Three decimals.)
+    answer: 0.649
     tolerance: 0.003
-    answerText: '0.639'
+    answerText: '0.649'
     wrong:
-      - value: 0.419
+      - value: 0.422
         feedback: |
-          That is $P(A)$ for $\gamma=1$. A precision of 4 multiplies all the differences of $G$ by 4 and makes the choice more decisive.
+          That is $P(K)$ for $\gamma=1$. A precision of 4 multiplies all the differences of $G$ by 4 and makes the choice more decisive.
       - value: 0.333
         feedback: |
           That is the limit $\gamma=0$, where $G$ is ignored and the three policies are equally likely.
-      - value: 0.063
+      - value: 0.059
         feedback: |
-          That is $P(C)$, the policy with the **highest** $G$. The lowest $G$ is the likeliest.
+          That is $P(M)$, the policy with the **highest** $G$. The lowest $G$ is the likeliest.
     explanation: |
-      $$P(A)=\frac{e^{-4(0.509)}}{e^{-4(0.509)}+e^{-4(0.700)}+e^{-4(1.086)}}\approx0.639,$$
-      with $P(B)\approx0.298$ and $P(C)\approx0.063$.
+      The exponents $-4G$ are $-1.8$, $-2.6$ and $-4.2$, so
+      $$P(K)=\frac{e^{-1.8}}{e^{-1.8}+e^{-2.6}+e^{-4.2}}\approx0.649,$$
+      with $P(L)\approx0.292$ and $P(M)\approx0.059$.
 
   - type: order
     id: q1e
@@ -178,7 +182,7 @@ cards:
       **Mole** chooses among three burrows with the policy rule
       $$P(\pi)=\sigma\big(\ln E-F-\gamma G\big),$$
       where $E$ is the habit prior, $F$ the variational free energy of each policy given the past, and $G$ the expected free energy. The three burrows have
-      $$E=(0.5,\,0.3,\,0.2),\qquad F=(0.2,\,0.9,\,0.4),\qquad G=(1.1,\,0.3,\,0.6),$$
+      $$\begin{aligned}E&=(0.5,\,0.3,\,0.2)\\F&=(0.2,\,0.9,\,0.4)\\G&=(1.1,\,0.3,\,0.6)\end{aligned}$$
       and the precision is $\gamma=3$. What is the probability of **burrow 2**? (Three decimals.)
     answer: 0.571
     tolerance: 0.003
@@ -186,7 +190,7 @@ cards:
     wrong:
       - value: 0.540
         feedback: |
-          That drops the habit term $\ln E$. Mole's habit favours burrow 1 and so lowers burrow 2.
+          That drops the habit term $\ln E$. The habit counts too: burrow 3 has the weakest habit ($0.2$), so including it moves probability away from burrow 3, partly to burrow 2.
       - value: 0.703
         feedback: |
           That drops the perseverative term $F$. Burrow 2 has the largest $F$ (it explains the past worst), which lowers it.
@@ -194,7 +198,9 @@ cards:
         feedback: |
           That is the probability for $\gamma=1$. With $\gamma=3$ the deliberative term counts three times as much, and burrow 2 has the lowest $G$.
     explanation: |
-      The exponents $\ln E-F-3G$ are: burrow 1 gives $\ln0.5-0.2-3.3=-4.193$, burrow 2 gives $\ln0.3-0.9-0.9=-3.004$, burrow 3 gives $\ln0.2-0.4-1.8=-3.809$. The softmax then gives
+      The exponents $\ln E-F-3G$ are
+      $$\begin{aligned}\ln0.5-0.2-3.3&=-4.193,\\\ln0.3-0.9-0.9&=-3.004,\\\ln0.2-0.4-1.8&=-3.809.\end{aligned}$$
+      The softmax then gives
       $$P=(0.174,\ 0.571,\ 0.255).$$
 
   - type: mcq
@@ -293,7 +299,7 @@ cards:
           That is the plain average of $y$ and $\eta$. The weights are the precisions, $5$ and $3$.
     explanation: |
       Setting $\dot\mu=\Pi_y\epsilon_y-\Pi_v\epsilon_v=0$ gives
-      $$\mu^*=\frac{\Pi_y\,y+\Pi_v\,\eta}{\Pi_y+\Pi_v}=\frac{5(2)+3(-4)}{8}=-0.25.$$
+      $$\begin{aligned}\mu^*&=\frac{\Pi_y\,y+\Pi_v\,\eta}{\Pi_y+\Pi_v}\\&=\frac{5(2)+3(-4)}{8}=-0.25.\end{aligned}$$
 
   - type: numeric
     id: q3b
@@ -301,22 +307,24 @@ cards:
     tag: Question 3 · An eye that moves
     title: (b) The reflex
     prompt: |
-      Eye (same model: $y=2$, $\eta=-4$, $\Pi_y=5$, $\Pi_v=3$, $g(\mu)=\mu$) now also acts. The action $u$ moves the sensed angle with $\partial y/\partial u=1$, and obeys $\dot u=-\frac{\partial y}{\partial u}\,\Pi_y\,\epsilon_y$. The belief has settled at $\mu^*=-0.25$. At what rate $\dot u$ does Eye start to move?
-    answer: -11.25
+      Eye (same kind of model, another moment) now also acts. The sensed angle is $y=3$, the belief is $\mu=0.6$, with $g(\mu)=\mu$, and the precisions are $\Pi_y=4$ (sensory) and $\Pi_v=3$ (prior). The action $u$ moves the sensed angle with $\partial y/\partial u=1$, and obeys $\dot u=-\frac{\partial y}{\partial u}\,\Pi_y\,\epsilon_y$, where $\epsilon_y=y-g(\mu)$. At what rate $\dot u$ does Eye start to move?
+    answer: -9.6
     tolerance: 0.01
-    answerText: '-11.25'
+    answerText: '-9.6'
     wrong:
-      - value: 11.25
+      - value: 9.6
         feedback: |
-          Sign error. The sensed angle ($2$) is *above* the belief ($-0.25$), so $\epsilon_y=y-\mu>0$ and $-\Pi_y\epsilon_y<0$: the eye turns down, towards the prediction.
-      - value: -2.25
+          Sign error. The sensed angle ($3$) is *above* the belief ($0.6$), so $\epsilon_y>0$ and $-\Pi_y\epsilon_y<0$: the eye turns down, towards the prediction.
+      - value: -2.4
         feedback: |
-          That is the error $\epsilon_y$ alone. The reflex multiplies it by the sensory precision $\Pi_y=5$.
-      - value: -3.75
+          That is $-\epsilon_y$ alone. The reflex multiplies the error by the sensory precision $\Pi_y=4$.
+      - value: -7.2
         feedback: |
-          That is $\eta-\mu^*$, the prior error without its precision. The rate is $\Pi_v(\eta-\mu^*)=3\times(-3.75)$, equivalently $-\Pi_y\epsilon_y$.
+          That weights the error with the prior precision $\Pi_v=3$. The reflex acts on the *sensory* error, weighted by $\Pi_y=4$.
     explanation: |
-      $\epsilon_y=2-(-0.25)=2.25$, so $\dot u=-5\times2.25=-11.25$. At rest this equals $\Pi_v(\eta-\mu^*)=3\times(-3.75)=-11.25$: the **prior** is what drives the movement.
+      $\epsilon_y=3-0.6=2.4$, so
+      $$\dot u=-1\times4\times2.4=-9.6.$$
+      The reflex does not change the belief to fit the data. It changes the data to fit the belief.
 
   - type: build
     id: q3c
@@ -345,22 +353,24 @@ cards:
     tag: Question 3 · An eye that moves
     title: (d) A weak prior
     prompt: |
-      Eye keeps $y=2$, $\eta=-4$, $\Pi_y=5$ and the reflex $\dot u=-\Pi_y\epsilon_y$ (with $g(\mu)=\mu$, $\partial y/\partial u=1$), but its prior is now very weak: $\Pi_v=0.05$. After the belief settles, what does Eye do?
+      Eye has $y=2$, $\eta=-4$, $\Pi_y=5$, $g(\mu)=\mu$ and the reflex $\dot u=-\Pi_y\epsilon_y$ (with $\partial y/\partial u=1$), but its prior is now very weak: $\Pi_v=0.05$. The belief first settles while the eye is still at $y=2$. At about what rate does the reflex then **start** to move the eye?
     multiple: false
     options:
-      - text: 'It hardly moves: $\mu^*\approx1.94$ stays close to the data, $\epsilon_y\approx0.06$ and $\dot u\approx-0.3$.'
+      - text: '$\dot u\approx-0.3$: the belief stays close to the data, so there is little error for the reflex to cancel.'
         correct: true
-      - text: 'It moves as fast as before, because the prior mean $\eta=-4$ has not changed.'
+      - text: '$\dot u\approx-15$: the belief settles midway between data and prior, so the reflex has half the gap to cancel.'
         feedback: |
-          The mean is the same but its *precision* is not. A prior with a weak precision hardly pulls the belief away from the data, so the sensory error stays small.
-      - text: 'It moves faster, because a weak prior leaves the belief free to follow the command.'
+          Midway would be the plain average. The data ($\Pi_y=5$) weigh a hundred times more than the prior ($\Pi_v=0.05$), so the belief stays near $y$.
+      - text: '$\dot u\approx-30$: a weak prior leaves the belief free to jump to $\eta=-4$, so the reflex has the whole gap to cancel.'
         feedback: |
-          A weak prior cannot command anything. The belief follows the data, the data match the belief, and the reflex has no error to cancel.
-      - text: 'It moves until $y=\eta$, since action always fulfils the prior.'
+          This reads precision backwards. A weak prior pulls the belief very little; the precise data hold it near $y=2$.
+      - text: '$\dot u=0$: a weak prior cannot move the belief at all, so there is no error.'
         feedback: |
-          Action fulfils the prior only as far as the prior is held with enough precision to compete with the senses. With $\Pi_v=0.05$ it does not.
+          Weak is not zero. With $\Pi_v=0.05$ the belief is pulled a little below $y$, which leaves a small error.
     explanation: |
-      $\mu^*=(5\times2+0.05\times(-4))/5.05=1.941$, $\epsilon_y=0.059$ and $\dot u=-5\times0.059\approx-0.30$, equivalently $\Pi_v(\eta-\mu^*)=0.05\times(-5.94)$. For action, the prior must be held strongly enough to resist the evidence.
+      $$\mu^*=\frac{5(2)+0.05(-4)}{5.05}=1.941$$
+      $$\dot u=-5\,(2-1.941)\approx-0.30.$$
+      A weak prior starts only a faint movement. This is the starting rate: while the prior stays on, the belief keeps being revised as $y$ changes, and in this toy model the eye creeps on, very slowly.
 
   - type: numeric
     id: q3e
@@ -381,7 +391,7 @@ cards:
           That is $1/\omega$. The period is $2\pi/\omega$.
       - value: 31.416
         feedback: |
-          That inverts the ratio, $\omega=\sqrt{m/\kappa}\cdot\dots$: the frequency is $\omega=\sqrt{\kappa/m}=5$ (a stiffer spring oscillates faster) and the period is $2\pi/\omega$.
+          That inverts the ratio, using $\omega=\sqrt{m/\kappa}=0.2$. The frequency is $\omega=\sqrt{\kappa/m}=5$ (a stiffer spring oscillates faster) and the period is $2\pi/\omega$.
     explanation: |
       $\omega=\sqrt{50/2}=5$, so $T=2\pi/5\approx1.257$.
 
@@ -404,7 +414,7 @@ cards:
           Without synchronization the trajectory fills a region of the $(x,y)$ plane. A one-dimensional curve is a strong constraint.
       - text: 'The birds have learnt nothing about each other, and the curve is the effect of noise.'
         feedback: |
-          Noise would blur the trajectory, not restrict it to a curve. The curve appears when the pair has learnt the other's parameters well enough.
+          Noise would blur a relation, not create one. A thin curve means that one bird's belief nearly fixes the other's, so the two are coupled.
     explanation: |
       Identical synchronization lies on $y=x$, generalized synchronization on a graph $y=T(x)$ of a fixed map. It is the continuous-time picture of a primitive theory of mind: the state of one agent encodes the state of the other.
 
@@ -462,9 +472,7 @@ cards:
     tag: Question 4 · Fitting a subject
     title: (c) Shrinkage in a group
     prompt: |
-      In a group study (parametric empirical Bayes) subject $i$ has a first-level estimate $m_i=2.4$ with precision $\Pi_i=4$. The group (second-level) model predicts $\ell_i=1.2$ for this subject, with second-level precision $\Pi^{(2)}=2$. The shrunk estimate is
-      $$\frac{\Pi_i\,m_i+\Pi^{(2)}\,\ell_i}{\Pi_i+\Pi^{(2)}}.$$
-      What is it?
+      In a group study (parametric empirical Bayes) subject $i$ has a first-level estimate $m_i=2.4$ with precision $\Pi_i=4$. The group (second-level) model predicts $\ell_i=1.2$ for this subject, with second-level precision $\Pi^{(2)}=2$. Both are Gaussian information about the same parameter. What is the shrunk estimate that combines them?
     answer: 2
     tolerance: 0.005
     answerText: '2'
@@ -479,7 +487,8 @@ cards:
         feedback: |
           That is the group prediction alone. The subject's own data have precision $4$ and still count.
     explanation: |
-      $$\frac{4(2.4)+2(1.2)}{6}=\frac{12}{6}=2.$$
+      Each source is weighted by its precision:
+      $$\frac{4(2.4)+2(1.2)}{4+2}=\frac{12}{6}=2.$$
       The noisy estimate is pulled towards the group line, by an amount set by the relative precisions.
 
   - type: mcq
@@ -491,7 +500,7 @@ cards:
       Comparing two models of a subject, the scientist finds $\ln\text{BF}=\ln\dfrac{P(u\mid m_1)}{P(u\mid m_2)}=2.2$ in favour of model 1, with equal prior probabilities for the two models. Which conclusion is justified?
     multiple: false
     options:
-      - text: 'The data are about $9$ times more probable under model 1 ($e^{2.2}\approx9.0$), so model 1 has posterior probability about $0.90$: evidence in its favour, not proof.'
+      - text: 'The data are about $9$ times more probable under model 1 ($e^{2.2}\approx9.0$), so model 1 has posterior probability about $0.90$.'
         correct: true
       - text: 'Model 1 is proven true, since the Bayes factor is above 1.'
         feedback: |
@@ -511,7 +520,9 @@ cards:
     tag: Question 4 · Fitting a subject
     title: (e) A percept from a strong prior
     prompt: |
-      A listener's one-level model has $g(\mu)=\mu$, sensory evidence $y=1$ with precision $\Pi_y=2$, and a prior mean $\eta=-2$ with precision $\Pi_v=18$. The percept is the resting belief $\mu^*=(\Pi_y y+\Pi_v\eta)/(\Pi_y+\Pi_v)$. What is $\mu^*$?
+      A listener's one-level model has $g(\mu)=\mu$, sensory evidence $y=1$ with precision $\Pi_y=2$, and a prior mean $\eta=-2$ with precision $\Pi_v=18$. The percept $\mu^*$ is the belief that minimises
+      $$F=\tfrac12\Pi_y(y-\mu)^2+\tfrac12\Pi_v(\mu-\eta)^2.$$
+      What is $\mu^*$?
     answer: -1.7
     tolerance: 0.005
     answerText: '-1.7'
@@ -535,22 +546,22 @@ cards:
     tag: Question 4 · Fitting a subject
     title: (f) Aberrant priors
     prompt: |
-      A patient perceives $\mu^*=-1.7$ when the sensory evidence is $y=1$ (precision $\Pi_y=2$) because the prior $\eta=-2$ is held with precision $\Pi_v=18$. Which interpretation is consistent with the framework of false inference?
+      A patient's percept stays close to a prior expectation $\eta=-1$ (precision $\Pi_v=12$) although the sensory evidence is $y=3$ (precision $\Pi_y=1$). Which interpretation is consistent with the framework of false inference?
     multiple: false
     options:
-      - text: 'The inference is normal (a precision-weighted compromise); the abnormality is in the prior, held with too much precision relative to the evidence.'
+      - text: 'The inference rule is normal; the abnormality is in the prior, held with too much precision relative to the evidence.'
         correct: true
       - text: 'The inference itself is broken: the patient no longer combines evidence with prior knowledge.'
         feedback: |
-          The percept is exactly the optimal compromise for these precisions. What is aberrant is the balance of precisions, not the rule.
-      - text: 'The sensory evidence has been lost: with $\Pi_y=2$ the patient receives no data.'
+          Such a percept is the optimal one for these precisions. What is aberrant is the balance of precisions, not the rule.
+      - text: 'The sensory evidence has been lost: with $\Pi_y=1$ the patient receives no data.'
         feedback: |
-          The evidence still enters with precision $2$ and moves the percept. It is simply outweighed by the prior.
+          The evidence still enters with precision $1$ and moves the percept a little. It is simply outweighed by the prior.
       - text: 'Lowering the prior precision $\Pi_v$ would move the percept even further from the evidence.'
         feedback: |
-          Lowering $\Pi_v$ brings $\mu^*$ closer to the evidence $y=1$, not further.
+          Lowering $\Pi_v$ brings the percept closer to the evidence $y=3$, not further.
     explanation: |
-      In the false-inference account of pathology, perception can go wrong with perfectly normal inference if the priors or their precisions are aberrant. Only the model parameters, estimated from behaviour, differ.
+      In the false-inference account of pathology, perception can go wrong with normal inference if the priors or their precisions are aberrant. What differs is a parameter of the model, which can be estimated from behaviour.
 
   # ------------------------------------------------------------- Question 5
   - type: numeric
@@ -650,19 +661,22 @@ cards:
     tag: Question 5 · Learning and valence
     title: (e) Salience
     prompt: |
-      An animal believes $Q(s)=(0.5,\,0.5)$ over two hidden states and can look at one of two cues. Cue U has likelihood columns $(0.85,\,0.15)$ and $(0.15,\,0.85)$; cue V has $(0.7,\,0.3)$ and $(0.3,\,0.7)$. In both cases the predicted outcomes are $(0.5,0.5)$. Which cue is more salient, and why?
+      An animal believes $Q(s)=(0.5,\,0.5)$ over two hidden states and can look at one of two cues. Cue U has likelihood columns $(0.85,\,0.15)$ and $(0.15,\,0.85)$; cue V has $(0.7,\,0.3)$ and $(0.3,\,0.7)$. In both cases the predicted outcomes are $(0.5,0.5)$. Which cue is more salient, and by how much (information gain in nats)?
     multiple: false
     options:
-      - text: 'Cue U: its information gain $H[Q(o)]-\sum_s Q(s)H[P(o\mid s)]$ is about $0.270$ against $0.082$ for V, because its outcomes are less ambiguous.'
+      - text: 'Cue U: its gain is about $0.270$, against $0.082$ for V.'
         correct: true
-      - text: 'They are equally salient, since the predicted outcomes are $(0.5,0.5)$ in both cases.'
+      - text: 'They are equally salient: the gain is about $0.693$ for both.'
         feedback: |
-          The predicted outcomes are the same, but the information gain subtracts the ambiguity, which is lower for U. Equal outcome entropy does not mean equal information.
-      - text: 'Cue V: its outcomes are more uncertain, so looking at it resolves more.'
+          $0.693$ is the entropy of the predicted outcomes. The information gain subtracts from it the ambiguity, which differs between the cues.
+      - text: 'Cue V: its gain is about $0.611$, against $0.423$ for U.'
         feedback: |
-          Uncertain *given the state* means ambiguous: V's outcomes carry less information about the state. U is the better look.
-      - text: 'Neither: salience requires a preference over outcomes, and none is given.'
+          These are the ambiguities, the uncertainty of the outcome *given the state*. They are what is subtracted from the outcome entropy, so a larger one means a less informative cue.
+      - text: 'Neither: the gain is zero for both, since no preference over outcomes is given.'
         feedback: |
           Salience is the epistemic part of $G$ and needs no preference. A preference would add the pragmatic part.
     explanation: |
-      Information gain: for U, $\ln2-H[(0.85,0.15)]=0.693-0.423=0.270$; for V, $\ln2-H[(0.7,0.3)]=0.693-0.611=0.082$. Salience is the information a look is expected to provide.
+      The information gain is $H[Q(o)]-\sum_s Q(s)H[P(o\mid s)]$:
+      $$\begin{aligned}\text{U}:&\ 0.693-0.423=0.270\\\text{V}:&\ 0.693-0.611=0.082\end{aligned}$$
+      Salience is the information a look is expected to provide.
+

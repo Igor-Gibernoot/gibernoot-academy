@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14 Final Exam audit
+Fixed: q2a habit direction (it raises burrow 2), q3d option true in the long run (now asks the starting rate), q3e and q3f feedback, answer leaks (q1c, q1d, q3b, q4c, q4e, q4f new data or rule removed; q4d, q5e options made parallel), phone overflows. Exam-check 10/10 at both widths, no leak lines. Conventions fixed here: none.
+
 ## 2026-12-14 Partial Exam audit
 Fixed: q5a reason (nonlinear predictions), wrong-value feedback (q1c, q3c, q4d, q5c), equal weights (2 points each), answer leaks in Q1-Q5 (q4c replaced by a factorised-joint build), phone overflows. Exam-check 10/10 at both widths; remaining leak lines are coincidences. Conventions fixed here: none.
 
