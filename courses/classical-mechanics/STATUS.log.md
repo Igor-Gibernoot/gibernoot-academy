@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch07-euler-lagrange` (guided proof, 22 cards): S'(0) on two light paths, by parts, fundamental lemma with a movable bump, delta notation, line found from the equation; Euler and Lagrange portraits. Conventions fixed here: Euler-Lagrange left side called g; delta y = (dy/d alpha)_0 d alpha; light example n = 1 + 0.3y from (0,1) to (4,1).
+
 - 2026-12-14: built `ch07-shortest-path` (22 cards): functionals, arc length, Fermat, the wiggle, straight line stationary and minimal. Portrait of Fermat reused from Level 1. Conventions fixed here: functional written $S$ (Goldstein's $J$, $\dot y$ named once), slope $y'$; curve length is $S$, not Taylor's $L$ (kept for the Lagrangian); wiggle $Y=y+\alpha\eta$ with $\eta(x_1)=\eta(x_2)=0$; running example $(0,0)$ to $(4,3)$, $\eta=\sin(\pi x/4)$.
 
 ## 2026-12-14: widget `variation-lab` (for Level 7)

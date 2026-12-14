@@ -1,0 +1,383 @@
+id: ch07-euler-lagrange
+title: 'Guided Proof: The Euler-Lagrange Equation'
+kind: guided
+proof: true
+own: |
+  Setting: a curve is the graph $y=y(x)$ on $x_1\le x\le x_2$ with both end heights fixed, and $y'=dy/dx$ is its slope. A functional gives each curve one number,
+  $$S=\int_{x_1}^{x_2}f\big[y,y',x\big]\,dx,$$
+  where the integrand $f$ is a known smooth function of height, slope and position. In $\partial f/\partial y$ and $\partial f/\partial y'$ these three are treated as independent variables. The curve is **stationary** when $S$ does not change to first order under any wiggle that keeps the ends.
+  - **First-order change.** Let $\eta(x)$ be a smooth wiggle with $\eta(x_1)=\eta(x_2)=0$, $\alpha$ a number, and $S(\alpha)$ the value of $S$ on $y+\alpha\eta$. Then
+    $$\left.\frac{dS}{d\alpha}\right|_0=\int_{x_1}^{x_2}\Big(\eta\,\frac{\partial f}{\partial y}+\eta'\frac{\partial f}{\partial y'}\Big)dx$$
+  - **Integration by parts** moves the derivative off $\eta$. The endpoint term $\big[\eta\,\partial f/\partial y'\big]_{x_1}^{x_2}$ vanishes because {{ $\eta$ is zero at both ends }}, leaving $\int\eta\,g\,dx$ with
+    {{ $$g=\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}$$ }}
+    Here $d/dx$ is the total derivative, following $y(x)$ and $y'(x)$ along the curve.
+  - **Fundamental lemma.** If $g$ is continuous on $[x_1,x_2]$ and $\int_{x_1}^{x_2}\eta\,g\,dx=0$ for every smooth $\eta$ vanishing at the ends, then {{ $g(x)=0$ at every $x$ in the interval }}.
+  - **Euler-Lagrange equation.** A smooth curve is stationary exactly when, along it,
+    {{ $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$ }}
+    Stationary may mean minimum, maximum or neither.
+  - **The $\delta$ shorthand.** For a family of curves $y(x,\alpha)$ with fixed ends, $\delta y=(\partial y/\partial\alpha)_0\,d\alpha$ is the small change of height at fixed $x$, and $\delta S$ is the matching change of $S$:
+    $$\delta S=\int_{x_1}^{x_2}g\,\delta y\,dx$$
+    with $g$ the left side of the Euler-Lagrange equation.
+  - **Shortest path.** For the length, $f=\sqrt{1+y'^2}$, the equation says
+    {{ $$\frac{d}{dx}\frac{y'}{\sqrt{1+y'^2}}=0$$ }}
+    so the slope is constant and the curve is a straight line.
+
+cards:
+  - type: text
+    id: hook
+    title: Find the curve, do not just check it
+    body: |
+      **Recall:** a functional takes a whole curve $y(x)$ and returns a number, $S=\int_{x_1}^{x_2}f[y,y',x]\,dx$, with slope $y'=dy/dx$. To test a curve, we wiggle it into $y+\alpha\eta$, where $\eta(x)$ vanishes at both ends. This turns $S$ into an ordinary function $S(\alpha)$, and the curve is **stationary** if $dS/d\alpha=0$ at $\alpha=0$ for every such $\eta$.
+
+      For the shortest path we already knew the answer and only checked it. Here is a case where the answer is less obvious. Light crosses from $(0,1)$ to $(4,1)$ in a material whose refractive index grows with height, $n=1+0.3\,y$, so light is slower higher up. By Fermat's principle it takes a stationary value of
+
+      $$S=\int_0^4 n(y)\sqrt{1+y'^2}\,dx$$
+
+      (the travel time multiplied by the speed of light in vacuum). Is the straight path $y=1$ the answer?
+
+  - type: widget
+    id: two-curves
+    title: Test two paths
+    widget: variation-lab
+    config:
+      functional: index
+      kn: 0.3
+      ends: [[0, 1], [4, 1]]
+      start: line
+      points: 0
+      eta: sine
+      alpha: 0
+      panels: [S]
+      readouts: [S, slope]
+      labels: { S: 'Optical length $S$' }
+      show: { trueCurve: false, reveal: false }
+      presets:
+        - { label: Straight path, start: line }
+        - { label: Dipped path, start: 'true' }
+    body: |
+      The slider adds the wiggle $\alpha\sin(\pi x/4)$ to the chosen path. The lower plot is $S(\alpha)$, and the slope readout is $dS/d\alpha$ at $\alpha=0$. Compare the two paths.
+
+  - type: mcq
+    id: seen
+    prompt: |
+      Light crosses from $(0,1)$ to $(4,1)$ with $S=\int_0^4(1+0.3y)\sqrt{1+y'^2}\,dx$. On the straight path $y=1$, the wiggle $\alpha\sin(\pi x/4)$ gives $dS/d\alpha\approx0.76$ at $\alpha=0$. What follows?
+    options:
+      - text: Some nearby path has a smaller $S$, so the straight path is not stationary
+        correct: true
+      - text: The straight path is still the best, because it is the shortest
+        feedback: |
+          It is shortest in length, but $S$ also weighs each piece by $n$. Dipping into the region of smaller $n$ pays for the extra length.
+      - text: Nothing yet, because only one wiggle was tried
+        feedback: |
+          To show that a path **is** stationary you need every wiggle. To show that it is **not**, one wiggle with a nonzero slope is enough.
+    explanation: |
+      A small negative $\alpha$ lowers $S$ by about $0.76\,|\alpha|$. The dipped path has zero slope for this wiggle. We now want an equation that picks out such a path without trying wiggles one by one.
+
+  - type: numeric
+    id: partials
+    prompt: |
+      We will differentiate $f[y,y',x]$ with respect to one argument at a time, holding the other two fixed: $y$ and $y'$ count as independent variables here. For $f=(1+0.3y)\sqrt{1+y'^2}$, find $\partial f/\partial y$ at a point where $y=1$ and $y'=0.75$.
+    answer: 0.375
+    tolerance: 0.001
+    wrong:
+      - { value: 0.3, feedback: 'That forgets the square root. It is a constant factor when $y$ alone changes, so it stays in the derivative.' }
+      - { value: 0.78, feedback: 'That is $\partial f/\partial y''$, the derivative with respect to the slope. Here only the height $y$ changes.' }
+    hint: Only the factor $1+0.3y$ depends on $y$.
+    explanation: |
+      $$\frac{\partial f}{\partial y}=0.3\sqrt{1+y'^2}$$
+      At $y'=0.75$ the root is $1.25$, so the value is $0.375$.
+
+  - type: build
+    id: chain
+    prompt: |
+      Now take any integrand $f[y,y',x]$ and any wiggle. On the curve $y+\alpha\eta$ the value is
+      $$S(\alpha)=\int f[y+\alpha\eta,\;y'+\alpha\eta',\;x]\,dx$$
+      Assemble the derivative of the integrand with respect to $\alpha$, at $\alpha=0$.
+    prefix: '\partial_\alpha f='
+    tiles: ['\eta\,\dfrac{\partial f}{\partial y}', '+', '\eta''\,\dfrac{\partial f}{\partial y''}', '\eta\,\dfrac{\partial f}{\partial y''}', '\dfrac{\partial f}{\partial x}']
+    answers:
+      - ['\eta\,\dfrac{\partial f}{\partial y}', '+', '\eta''\,\dfrac{\partial f}{\partial y''}']
+      - ['\eta''\,\dfrac{\partial f}{\partial y''}', '+', '\eta\,\dfrac{\partial f}{\partial y}']
+    wrong:
+      - { answer: ['\eta\,\dfrac{\partial f}{\partial y}', '+', '\eta\,\dfrac{\partial f}{\partial y''}'], feedback: 'The second slot holds $y''+\alpha\eta''$. Its rate of change with $\alpha$ is $\eta''$, not $\eta$.' }
+    hint: '$\alpha$ enters two of the three arguments. Use the chain rule on each.'
+    explanation: |
+      The position $x$ does not depend on $\alpha$, so it gives no term. Integrating,
+      $$\left.\frac{dS}{d\alpha}\right|_0=\int_{x_1}^{x_2}\Big(\eta\,\frac{\partial f}{\partial y}+\eta'\frac{\partial f}{\partial y'}\Big)dx$$
+
+  - type: build
+    id: by-parts
+    prompt: |
+      To require $dS/d\alpha=0$ for every $\eta$, we would like both terms to carry the same factor $\eta$. The product rule $(\eta u)'=\eta'u+\eta u'$, integrated from $x_1$ to $x_2$, moves the derivative off $\eta$. Apply it with $u=\partial f/\partial y'$.
+    prefix: '\int \eta'' u\,dx='
+    tiles: ['\big[\eta u\big]_{x_1}^{x_2}', '-', '\int \eta u''\,dx', '+', '\int \eta u\,dx', '\int \eta'' u''\,dx']
+    answers:
+      - ['\big[\eta u\big]_{x_1}^{x_2}', '-', '\int \eta u''\,dx']
+    wrong:
+      - { answer: ['\big[\eta u\big]_{x_1}^{x_2}', '+', '\int \eta u''\,dx'], feedback: 'The integrated product rule reads $[\eta u]=\int\eta''u\,dx+\int\eta u''\,dx$. Solving for the first integral puts a minus sign on the second.' }
+    hint: Integrate both sides of the product rule, then solve for $\int\eta' u\,dx$.
+    explanation: |
+      This is integration by parts. With $u=\partial f/\partial y'$ it reads
+      $$\int_{x_1}^{x_2}\eta'\,\frac{\partial f}{\partial y'}\,dx=\Big[\eta\,\frac{\partial f}{\partial y'}\Big]_{x_1}^{x_2}-\int_{x_1}^{x_2}\eta\,\frac{d}{dx}\frac{\partial f}{\partial y'}\,dx$$
+
+  - type: mcq
+    id: endpoint
+    prompt: |
+      Integrating by parts left the endpoint term
+      $$\Big[\eta\,\frac{\partial f}{\partial y'}\Big]_{x_1}^{x_2}$$
+      for curves $y+\alpha\eta$ with both end heights fixed. Why does it vanish?
+    options:
+      - text: '$\eta(x_1)=\eta(x_2)=0$, since the ends cannot move'
+        correct: true
+      - text: '$\partial f/\partial y''$ is zero at the ends'
+        feedback: |
+          There is no reason for that. On a straight line of slope $3/4$ with $f=\sqrt{1+y'^2}$, it equals $3/5$ at both ends.
+      - text: The values at the two ends are equal and cancel
+        feedback: |
+          That would need special curves. The term vanishes for every $f$ because each end value is zero on its own.
+    explanation: |
+      The pinned ends do the work. If an end were free to move, this term would survive and give an extra condition there.
+
+  - type: build
+    id: collected
+    prompt: |
+      Put the pieces together. Start from
+      $$\left.\frac{dS}{d\alpha}\right|_0=\int\Big(\eta\,\frac{\partial f}{\partial y}+\eta'\frac{\partial f}{\partial y'}\Big)dx$$
+      and use $\int\eta'u\,dx=-\int\eta\,u'\,dx$ with $u=\partial f/\partial y'$. Assemble the factor $g$ in $dS/d\alpha|_0=\int\eta\,g\,dx$.
+    prefix: 'g='
+    tiles: ['\dfrac{\partial f}{\partial y}', '-', '\dfrac{d}{dx}\dfrac{\partial f}{\partial y''}', '+', '\dfrac{\partial f}{\partial y''}']
+    answers:
+      - ['\dfrac{\partial f}{\partial y}', '-', '\dfrac{d}{dx}\dfrac{\partial f}{\partial y''}']
+    wrong:
+      - { answer: ['\dfrac{\partial f}{\partial y}', '+', '\dfrac{d}{dx}\dfrac{\partial f}{\partial y''}'], feedback: 'Moving the derivative from $\eta$ onto $\partial f/\partial y''$ costs a minus sign.' }
+    hint: Replace the second term, then factor out $\eta$.
+    explanation: |
+      $$\left.\frac{dS}{d\alpha}\right|_0=\int_{x_1}^{x_2}\eta\,\Big(\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}\Big)dx$$
+      Everything about the curve now sits in one function $g(x)$, and everything about the wiggle in $\eta(x)$.
+
+  - type: mcq
+    id: total-derivative
+    prompt: |
+      In $\dfrac{d}{dx}\dfrac{\partial f}{\partial y'}$ the derivative is **total**: first compute $\partial f/\partial y'$, then put in the curve $y(x)$ and $y'(x)$, then differentiate in $x$. For $f=y\,y'^2$, what is the result?
+    options:
+      - text: '$2y''^2+2y\,y''''$'
+        correct: true
+      - text: '$0$'
+        feedback: |
+          That would be a partial derivative at fixed $y$ and $y'$. Along the curve both change with $x$, even when $x$ does not appear in $f$.
+      - text: '$2y\,y''''$'
+        feedback: |
+          This lets $y'$ vary but holds $y$ fixed. The factor $y$ also depends on $x$.
+    explanation: |
+      First $\partial f/\partial y'=2y\,y'$. Both factors depend on $x$, so the product rule gives $2y'y'+2y\,y''$. A second derivative $y''$ appears, so the equation we are heading for is in general a second-order differential equation.
+
+  - type: numeric
+    id: g-line
+    prompt: |
+      Compute $g=\dfrac{\partial f}{\partial y}-\dfrac{d}{dx}\dfrac{\partial f}{\partial y'}$ for the light problem, $f=(1+0.3y)\sqrt{1+y'^2}$, on the straight path $y=1$. What is $g$ there?
+    answer: 0.3
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'The second term vanishes on this path, but the first does not: $f$ changes when the height changes.' }
+      - { value: 1.3, feedback: 'That is the value of $f$ itself. You need its derivative with respect to $y$.' }
+    hint: 'On a level path $y''=0$. Find $\partial f/\partial y''$ there.'
+    explanation: |
+      First, $\partial f/\partial y=0.3\sqrt{1+y'^2}=0.3$. Second,
+      $$\frac{\partial f}{\partial y'}=\frac{(1+0.3y)\,y'}{\sqrt{1+y'^2}}$$
+      which is zero all along the level path, so its derivative is zero too. Hence $g=0.3$. For the wiggle $\eta=\sin(\pi x/4)$, $\int_0^4 0.3\,\eta\,dx=2.4/\pi\approx0.76$, the slope seen on the straight path.
+
+  - type: numeric
+    id: blind-wiggle
+    prompt: |
+      Keep the straight path, where $dS/d\alpha|_0=\int_0^4\eta\,g\,dx$ with $g=0.3$. Now choose the S-shaped wiggle $\eta=\sin(\pi x/2)$, which also vanishes at $x=0$ and $x=4$. What is $dS/d\alpha$ at $\alpha=0$?
+    answer: 0
+    tolerance: 0.001
+    wrong:
+      - { value: 0.76, feedback: 'That belongs to $\sin(\pi x/4)$, one arch. This wiggle has an arch up and an arch down.' }
+    hint: Sketch one full period of the sine over the interval.
+    explanation: |
+      The positive and negative arches cancel, so the integral is $0$ although $g$ is not. One vanishing integral says nothing about $g$. The force of the condition is that it holds for **every** $\eta$, and we get to choose.
+
+  - type: widget
+    id: lemma-lab
+    title: A wiggle that looks in one place
+    widget: variation-lab
+    config:
+      functional: length
+      eta: { type: bump, center: 1, width: 0.6 }
+      gFunc: [0, 0.1, 0.9, 0.2, -0.8, -0.3, 0]
+      panels: [lemma]
+      sliders: [center, width]
+      readouts: [integral]
+      show: { figure: false }
+    body: |
+      Here $g(x)$ is some fixed function that is not zero everywhere, and $\eta$ is a smooth **bump**: positive in a window, zero outside. Move the bump and narrow it, watching the sign of $\int g\,\eta\,dx$.
+
+  - type: mcq
+    id: bump-sees
+    prompt: |
+      A smooth bump $\eta$ is positive inside a narrow window around a point $c$ and zero outside. A continuous $g$ has $g(c)>0$. What can you say about $\int g\,\eta\,dx$ when the window is narrow enough?
+    options:
+      - text: It is positive
+        correct: true
+      - text: It can be zero if $g$ changes sign elsewhere
+        feedback: |
+          Outside the window $\eta=0$, so whatever $g$ does there contributes nothing.
+      - text: It equals $g(c)$
+        feedback: |
+          It is near $g(c)$ times the area under the bump, so it shrinks as the window narrows. Its sign is what matters.
+    explanation: |
+      A continuous $g$ that is positive at $c$ stays positive nearby. Inside a small enough window the product $g\,\eta$ is positive, and elsewhere it is zero.
+
+  - type: order
+    id: lemma-proof
+    prompt: |
+      Put in order the proof of the **fundamental lemma**: if $g$ is continuous on $[x_1,x_2]$ and $\int\eta\,g\,dx=0$ for every smooth $\eta$ vanishing at the ends, then $g=0$ on the whole interval.
+    steps:
+      - 'Suppose $g(c)\ne0$ at some $c$ inside the interval, say $g(c)>0$.'
+      - 'By continuity, $g>0$ on a short window around $c$ inside the interval.'
+      - Choose a smooth bump $\eta$, positive in that window and zero outside.
+      - 'Then $\int\eta\,g\,dx>0$.'
+      - 'This contradicts the assumption, so $g=0$ inside, and by continuity at the ends too.'
+    hint: Assume the conclusion fails at one point, then build the wiggle that detects it.
+    explanation: |
+      The case $g(c)<0$ is the same with the sign of the integral reversed. The bump vanishes at $x_1$ and $x_2$ because its window lies strictly inside.
+
+  - type: mcq
+    id: continuity
+    prompt: |
+      The lemma says: if $\int\eta\,g\,dx=0$ for every smooth $\eta$ vanishing at the ends, then $g=0$, **provided** $g$ is continuous. Which function shows that the proviso is needed?
+    options:
+      - text: '$g=1$ at a single point and $0$ everywhere else'
+        correct: true
+      - text: '$g=x-2$ on $[0,4]$'
+        feedback: |
+          It is continuous and not zero, so some $\eta$ detects it, for example a bump around $x=3$.
+      - text: '$g=1$ on $[1,2]$ and $0$ everywhere else'
+        feedback: |
+          It jumps, but it is nonzero on a whole window, and a bump there gives a positive integral.
+    explanation: |
+      One point has no width, so it adds nothing to any integral, whatever $\eta$ is. In our problems $f$ is smooth and $y(x)$ has a continuous second derivative, so $g$ is continuous and the lemma applies.
+
+  - type: text
+    id: result
+    title: The Euler-Lagrange equation
+    image:
+      - src: img/euler.webp
+        alt: "Painted portrait of Leonhard Euler"
+        caption: "Leonhard Euler (1707-1783), Swiss mathematician."
+        credit: "Jakob Emanuel Handmann, Public domain, via Wikimedia Commons"
+        link: "https://commons.wikimedia.org/wiki/File:Leonhard_Euler_-_Jakob_Emanuel_Handmann_(Kunstmuseum_Basel).jpg"
+        place: bottom
+      - src: img/lagrange.webp
+        alt: "Engraved portrait of Joseph Lagrange"
+        caption: "Joseph Lagrange (1736-1813), Italian-French mathematician and physicist."
+        credit: "Miscellaneous Items in High Demand, PPOC, Library of Congress, Public domain, via Wikimedia Commons"
+        link: "https://commons.wikimedia.org/wiki/File:Joseph_Louis_Lagrange,_1736-1813,_head-and-shoulders_portrait_LCCN2005691518.jpg"
+        place: bottom
+        beside: true
+    body: |
+      Stationary means $\int\eta\,g\,dx=0$ for every allowed $\eta$, and by the lemma that forces $g=0$. A smooth curve with fixed ends makes $S=\int f[y,y',x]\,dx$ stationary exactly when
+
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+
+      at every $x$ between the ends. This is the **Euler-Lagrange equation**, named for Euler and Lagrange. The reverse direction is immediate: if $g=0$, then $\int\eta\,g\,dx=0$ for any wiggle.
+
+      The unknown of the problem was a whole curve. Now it is the solution of an ordinary differential equation, with the two end heights as its conditions.
+
+  - type: widget
+    id: residual-lab
+    title: Read the left side along a path
+    widget: variation-lab
+    config:
+      functional: index
+      kn: 0.3
+      ends: [[0, 1], [4, 1]]
+      start: line
+      points: 0
+      eta: sine
+      alpha: 0
+      panels: [S, el]
+      sliders: [alpha, mode]
+      ranges: { mode: [1, 4, 1] }
+      elRange: [-0.1, 0.5]
+      readouts: [S, slope]
+      labels: { S: 'Optical length $S$' }
+      show: { trueCurve: false, reveal: false }
+      presets:
+        - { label: Straight path, start: line }
+        - { label: Dipped path, start: 'true' }
+    body: |
+      The last plot is $g(x)$, the left side of the Euler-Lagrange equation, on the drawn curve (set $\alpha=0$ to see it on the chosen path). The number of half waves changes the shape of $\eta$. On which path does the slope vanish for every choice? On the straight one, find a choice that hides the failure.
+
+  - type: text
+    id: delta
+    title: The same proof in other clothes
+    body: |
+      Many books let the neighbours be any smooth family $y(x,\alpha)$ with fixed ends, where $\alpha=0$ is the curve being tested. Then $(\partial y/\partial\alpha)_0$, a function of $x$ that vanishes at both ends, plays the part of $\eta$. Our family $y+\alpha\eta$ is one example. Multiplying by a tiny $d\alpha$ gives the shorthand
+
+      $$\delta y=\Big(\frac{\partial y}{\partial\alpha}\Big)_0 d\alpha$$
+
+      and likewise $\delta S=(dS/d\alpha)_0\,d\alpha$. The result of the integration by parts then reads
+
+      $$\delta S=\int_{x_1}^{x_2}\Big(\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}\Big)\delta y\,dx$$
+
+      Stationary means $\delta S=0$ for every $\delta y$. Goldstein writes $J$ for $S$ and $\dot y$ for $y'$.
+
+  - type: mcq
+    id: delta-meaning
+    prompt: |
+      A family of curves $y(x,\alpha)$ has fixed ends, and $\delta y=(\partial y/\partial\alpha)_0\,d\alpha$. How does $\delta y$ differ from the $dy$ in $dy=y'\,dx$?
+    options:
+      - text: '$\delta y$ compares two curves at the same $x$; $dy$ follows one curve from $x$ to $x+dx$'
+        correct: true
+      - text: There is no difference, they are two spellings of one small change
+        feedback: |
+          On a level curve $dy=0$ everywhere, but a neighbouring curve can still sit higher, so $\delta y\ne0$.
+      - text: '$\delta y$ is the change of height at the two ends'
+        feedback: |
+          At the ends $\delta y=0$, because every curve of the family passes through the same two points.
+    explanation: |
+      $\delta$ changes **which curve** you are on, $d$ changes **where** you are on it.
+
+  - type: mcq
+    id: apply-line
+    prompt: |
+      Now find the shortest path instead of checking it. For $f=\sqrt{1+y'^2}$ there is no $y$ in $f$, and $\partial f/\partial y'=y'/\sqrt{1+y'^2}$. What does
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+      say?
+    options:
+      - text: '$y''/\sqrt{1+y''^2}$ is constant, so the slope is constant'
+        correct: true
+      - text: '$y''/\sqrt{1+y''^2}$ is zero, so the curve is level'
+        feedback: |
+          A vanishing derivative means the quantity is constant. The constant need not be zero.
+      - text: Nothing, because $\partial f/\partial y=0$
+        feedback: |
+          The first term drops out, but the second remains and must vanish on its own.
+    explanation: |
+      With $\partial f/\partial y=0$, the equation is $\dfrac{d}{dx}\dfrac{y'}{\sqrt{1+y'^2}}=0$. So
+      $$\frac{y'}{\sqrt{1+y'^2}}=C$$
+      for a constant $C$, which gives the same slope at every $x$: a straight line. The end points fix it. We did not have to guess it first.
+
+  - type: mcq
+    id: what-guarantees
+    multiple: true
+    prompt: |
+      A smooth curve solves the Euler-Lagrange equation and has the required end heights. Which statements are guaranteed?
+    options:
+      - text: $S$ does not change to first order under any wiggle that keeps the ends
+        correct: true
+      - text: $S$ takes its smallest value on this curve
+        feedback: |
+          Only the first derivative was used. A maximum or a saddle also has zero first derivative, so this needs a separate check.
+      - text: No other curve with the same ends solves the equation
+        feedback: |
+          Conditions at two ends do not force a unique solution. For $y''=-y$ with $y(0)=y(\pi)=0$, every $y=b\sin x$ works.
+    explanation: |
+      The equation is the test for **stationary** curves. Whether one is a minimum, and whether it is the only one, are further questions.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** which slide gets a bead down fastest between two points? Intuition says the straight ramp. The equation you just derived can decide.

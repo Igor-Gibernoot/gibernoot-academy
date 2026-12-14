@@ -78,6 +78,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Widget `variation-lab`: residual shown as $\partial f/\partial y-\frac{d}{dx}\partial f/\partial y'$ (so $dS/d\alpha=\int$ residual $\cdot\,\eta\,dx$); first integral as $f-y'\,\partial f/\partial y'$; travel time uses $y$ measured downward.
 - Functional written $S=\int f[y,y',x]\,dx$ (Goldstein's $J$, $\dot y$ named once); curve length is also $S$, not Taylor's $L$ (kept for the Lagrangian); overdot stays a time derivative.
 - Wiggle $Y=y+\alpha\eta$, $\eta(x_1)=\eta(x_2)=0$; running example: $(0,0)$ to $(4,3)$, $\eta=\sin(\pi x/4)$, excess $\approx 0.316\,\alpha^2$.
+- Euler-Lagrange $\partial f/\partial y-\frac{d}{dx}\partial f/\partial y'=0$, left side called $g$; $\delta y=(\partial y/\partial\alpha)_0\,d\alpha$. Light example: $n=1+0.3y$, $(0,1)$ to $(4,1)$: straight $S=5.2$, $g=0.3$, $dS/d\alpha=0.764$; stationary $S=4.998$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.
