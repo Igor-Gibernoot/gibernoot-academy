@@ -1,5 +1,8 @@
 # Status log
 
+- **Audit `exam-partial`** (2026-12-14): transition map renamed to the book's $\text{ᛖ}_{\mathcal{U}\mathcal{V}} = \mathscr{Y}\circ\mathscr{X}^{-1}$; removed cross-card leaks and the answer-marking figures (Figs 3-6); `q2-transform` and `q3-geo` use fresh data; two review formulas fit phones.
+  Conventions fixed here: exam follow-ups restate Φ and the charts, never an earlier result; the `torus` widget has no hide options, so only its domain and transition views are used.
+
 - **Audit `exam-partial2`** (2026-12-14): removed cross-card answer leaks (follow-ups restate only given data; `q1b-eq` and `q2d-eq` now ask about one instant with new numbers; answer-showing geodesics and region figures dropped), fixed two options of `q3c-yd`, several wrong-value feedbacks and phone overflow.
   Conventions fixed here: exam follow-ups never print earlier results (formulas included); proportionality function written ᚱ.
 
