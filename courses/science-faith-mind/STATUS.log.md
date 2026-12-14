@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: Level 24 nihilism logic fix
+"Keep P2 and reject the step to C" removed from nihilism, intuition, map and challenge: the argument is valid, so denying C means denying P1 or P2. Conventions fixed here: objectivists reject P1; Sartre can grant C and deny a further step, "nothing can matter"; believers reject P2. Also fixed: under meaning = attraction and worth, "nothing could matter" needs only that the two are never met together (ch24-nihilism; same kind of overclaim in ch25-meaning).
+
 ## 2026-12-14: audit of exam-final
 Fixed a logic error (q4c marked "accept both premises, reject C" for a valid argument), a false claim on Sextus (calm was the skeptic's aim), two wrong feedbacks in q3d, copied lesson cases and numbers (q1a to q1c, q2a to q2c, q3b, q3c, q4a to q4c, q5a to q5d) and two phone overflows. Conventions fixed here: none.
 
