@@ -1,0 +1,385 @@
+id: ch09-noether
+title: "Noether's Theorem"
+kind: concept
+own: |
+  Setting: $q=(q_1,\dots,q_n)$ are independent generalized coordinates, $\dot q_i$ their rates of change, $t$ the time, $L(q,\dot q,t)$ the Lagrangian and $p_i=\partial L/\partial\dot q_i$ the momentum conjugate to $q_i$. A small number $\epsilon$ labels a transformation that does nothing when $\epsilon=0$, keeping only first order in $\epsilon$.
+  - **The transformation** moves the time by $\epsilon X$ and each coordinate by $\epsilon\Psi_i$, where $X$ and $\Psi_i$ are functions of $q$ and $t$:
+    $$t'=t+\epsilon X$$
+    $$q_i'(t')=q_i(t)+\epsilon\Psi_i$$
+  - **Noether's theorem.** If the action $\int L\,dt$ is unchanged by it (a **continuous symmetry**), then along the real motion this quantity is constant:
+    {{ $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$$ }}
+  - **Time untouched** ($X=0$). The condition is that $L$ is unchanged, and the constant (up to its sign) is
+    {{ $$\sum_ip_i\Psi_i=\text{constant}$$ }}
+  - **Translation and rotation** of a particle at $(x,y,z)$ with momenta $p_x,p_y,p_z$. A shift along $x$ ($\Psi_x=1$) conserves {{ $p_x$ }}. A turn about the $z$ axis ($\Psi_x=-y$, $\Psi_y=x$) conserves
+    {{ $$L_z=xp_y-yp_x$$ }}
+  - **Screw.** Turn by $\epsilon$ about $z$ and rise by $\beta\epsilon$, with $\beta$ a constant length. The conserved quantity is
+    $$L_z+\beta p_z$$
+  - **Time shift** ($X=1$, all $\Psi_i=0$): $C$ is the energy function, conserved when $L$ has no explicit $t$:
+    {{ $$h=\sum_ip_i\dot q_i-L$$ }}
+  - **Up to a total derivative.** If the action changes only by $\epsilon$ times the change of some $G(q,t)$ between the ends, the constant is $C+G$. A particle of mass $m$ at height $y$ in uniform gravity $g$, shifted along $y$, gives
+    $$p_y+mgt=\text{constant}$$
+
+cards:
+  - type: text
+    id: hook
+    title: Three results, one reason?
+    body: |
+      You own three conservation laws, each found by its own argument. A coordinate that is missing from the Lagrangian $L$ keeps its momentum fixed. A turn angle that is missing keeps angular momentum fixed. A time $t$ that is missing keeps the energy function $h$ fixed.
+
+      Is there **one reason** behind the three? And could it find conserved quantities where no coordinate is missing at all?
+
+      Start with a puzzle. A particle slides in a plane, in a round well that pulls it toward the centre. Which numbers about it stay fixed while it moves?
+
+  - type: widget
+    id: well-guess
+    title: Guess first
+    widget: symmetry-lab
+    config:
+      system: central
+      transform: rotate
+      guess: true
+      quantities: [px, py, Lz, h]
+      readouts: [verdict, dL, quantity]
+    body: |
+      The solid curve is the path in a well $V(r)$ that depends only on the distance $r$ from the centre. The dashed curve is the same path turned by the angle $\epsilon$.
+
+      Press **Play** and guess which of these stay fixed: the momenta $p_x$ and $p_y$, the angular momentum $L_z$, the energy function $h$. Then press **Reveal** and use the buttons under the readouts to check each one.
+
+  - type: mcq
+    id: well-result
+    review: false
+    prompt: |
+      In the round well, which quantities had a flat graph? Select all.
+    multiple: true
+    options:
+      - text: '$p_x$'
+        feedback: The well pulls toward the centre, so it has a force along $x$ almost everywhere and $p_x$ changes.
+      - text: '$p_y$'
+        feedback: The pull toward the centre has a part along $y$, so $p_y$ changes.
+      - text: '$L_z$'
+        correct: true
+      - text: '$h$'
+        correct: true
+    explanation: |
+      $L_z$ goes with the fact that a turned path is as good as the original. $h$ goes with the fact that the well does not change in time. The aim now is to make "goes with" into a theorem.
+
+  - type: text
+    id: noether
+    title: One theorem
+    image:
+      src: img/noether.webp
+      alt: A black and white portrait photograph of Emmy Noether
+      caption: Emmy Noether proved in 1918, at Göttingen, that each continuous symmetry of the action comes with a conserved quantity.
+      credit: Unknown photographer, Public domain, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Noether.jpg
+    body: |
+      The answer is **Noether's theorem**, due to the mathematician Emmy Noether. In words:
+
+      **To each continuous symmetry of the action there corresponds a constant of the motion.**
+
+      The action is $S=\int L\,dt$, taken between two instants. A **symmetry** is a change of the path, and possibly of the time, that leaves $S$ unchanged. A **constant of the motion** is a quantity that keeps its value along the real motion.
+
+      **Continuous** means that the change comes in every size. A number $\epsilon$ sets the size, $\epsilon=0$ does nothing, and $\epsilon$ can be as small as you like.
+
+  - type: mcq
+    id: which-continuous
+    title: Which changes are continuous?
+    multiple: true
+    prompt: |
+      Which of these families of changes are continuous, so that they can be made as small as we like? Select all.
+    options:
+      - text: Shifting a particle along a line by a distance $\epsilon$
+        correct: true
+      - text: Turning it about an axis by an angle $\epsilon$
+        correct: true
+      - text: 'Mirroring it, $x\to-x$'
+        feedback: A mirror image is either taken or not. There is no half-mirrored or slightly mirrored step, so Noether's theorem says nothing about it.
+      - text: Starting the experiment a time $\epsilon$ later
+        correct: true
+    explanation: |
+      A shift, a turn and a delay all shrink to "do nothing". A mirror does not, even when it leaves the action unchanged.
+
+  - type: text
+    id: notation
+    title: Writing a small change
+    body: |
+      The system has generalized coordinates $q=(q_1,\dots,q_n)$. A small change moves the time and each coordinate:
+      $$t'=t+\epsilon X$$
+      $$q_i'(t')=q_i(t)+\epsilon\Psi_i$$
+      Here $t'$ is the new time and $q_i'$ the new $i$-th coordinate. $X$ and $\Psi_i$ (capital psi) are functions of $q$ and $t$ that say **in which direction** the change goes, while $\epsilon$ says **how far**. We drop terms in $\epsilon^2$ and higher.
+
+      For now leave time alone ($X=0$), so $q_i'(t)=q_i(t)+\epsilon\Psi_i$.
+
+  - type: mcq
+    id: rotate-psi
+    title: The direction of a turn
+    prompt: |
+      A turn about the $z$ axis by an angle $\epsilon$ sends a point $(x,y)$ to
+      $$x'=x\cos\epsilon-y\sin\epsilon$$
+      $$y'=x\sin\epsilon+y\cos\epsilon$$
+      For small $\epsilon$, write $x'=x+\epsilon\Psi_x$ and $y'=y+\epsilon\Psi_y$. What are $(\Psi_x,\Psi_y)$?
+    options:
+      - text: '$(-y,\;x)$'
+        correct: true
+      - text: '$(x,\;y)$'
+        feedback: This moves the point straight away from the centre, which is a stretch. A turn moves it sideways, at right angles to its position.
+      - text: '$(y,\;-x)$'
+        feedback: This turns the point clockwise. At $(1,0)$ a positive angle should push it toward positive $y$.
+      - text: '$(-1,\;1)$'
+        feedback: That is a shift by the same amount for every point. In a turn, points far from the axis move farther.
+    explanation: |
+      For small $\epsilon$, $\cos\epsilon\approx1$ and $\sin\epsilon\approx\epsilon$, so $x'\approx x-\epsilon y$ and $y'\approx y+\epsilon x$.
+
+  - type: widget
+    id: test-widget
+    title: Transform, test, watch
+    widget: symmetry-lab
+    config:
+      system: uniform
+      transforms: [translate, time, rotate]
+      sliders: [eps, dir, time]
+      readouts: [lagrangian, transform, verdict, dL, quantity]
+      presets:
+        - {label: Gravity, system: uniform}
+        - {label: Central, system: central}
+        - {label: Two springs, system: aniso}
+    body: |
+      Pick a system, then a change. The widget computes $\delta L$, the value of $L$ after the change minus the value before, along the motion. A symmetry with time untouched needs $\delta L=0$.
+
+      **Gravity** pulls toward negative $y$, **Central** is the round well, and **Two springs** pulls along $x$ and $y$ with different strengths. For a translation, the direction slider at $0^\circ$ is $x$ and at $90^\circ$ is $y$.
+
+  - type: mcq
+    id: gravity-symmetries
+    title: What gravity allows
+    multiple: true
+    prompt: |
+      A particle moves in a vertical plane with
+      $$L=\tfrac12m(\dot x^2+\dot y^2)-mgy$$
+      Which changes leave the value of $L$ **exactly as it was** ($\delta L=0$)? Select all.
+    options:
+      - text: A shift along $x$
+        correct: true
+      - text: A shift along $y$
+        feedback: $y\to y+\epsilon$ changes $-mgy$ by $-mg\epsilon$. That constant matters less than it seems, but $\delta L$ is not zero.
+      - text: A shift in time
+        correct: true
+      - text: A turn in the plane
+        feedback: A turn mixes $x$ and $y$, and gravity singles out the $y$ direction.
+    explanation: |
+      $L$ contains neither $x$ nor $t$.
+
+  - type: build
+    id: first-order
+    title: How much does L change?
+    prompt: |
+      Time is untouched and $q_i\to q_i+\epsilon\Psi_i$, so $\dot q_i\to\dot q_i+\epsilon\dot\Psi_i$. For one coordinate, build the change of $L(q,\dot q)$ to first order in $\epsilon$.
+    prefix: '\dfrac{\delta L}{\epsilon}='
+    tiles: ['\dfrac{\partial L}{\partial q}\Psi', '+\,\dfrac{\partial L}{\partial\dot q}\dot\Psi', '+\,\dfrac{\partial L}{\partial\dot q}\Psi', '\dfrac{\partial L}{\partial t}']
+    answers:
+      - ['\dfrac{\partial L}{\partial q}\Psi', '+\,\dfrac{\partial L}{\partial\dot q}\dot\Psi']
+    wrong:
+      - { answer: ['\dfrac{\partial L}{\partial q}\Psi'], feedback: 'The velocity changes too, because $\Psi$ can change along the path.' }
+      - { answer: ['\dfrac{\partial L}{\partial q}\Psi', '+\,\dfrac{\partial L}{\partial\dot q}\Psi'], feedback: 'The velocity shifts by $\epsilon\dot\Psi$, the rate of change of the coordinate shift.' }
+    hint: The chain rule, once for the coordinate and once for the velocity.
+    explanation: |
+      With several coordinates, add one such pair for each $i$.
+
+  - type: mcq
+    id: use-lagrange
+    title: Use the equations of motion
+    prompt: |
+      The change of $L$ is
+      $$\frac{\delta L}{\epsilon}=\sum_i\left(\frac{\partial L}{\partial q_i}\Psi_i+p_i\dot\Psi_i\right)$$
+      where $p_i=\partial L/\partial\dot q_i$. On the real motion, Lagrange's equation says $\partial L/\partial q_i=\dot p_i$. What does the sum become?
+    options:
+      - text: '$\dfrac{d}{dt}\sum_ip_i\Psi_i$'
+        correct: true
+      - text: '$\sum_i\dot p_i\dot\Psi_i$'
+        feedback: After the substitution the terms are $\dot p_i\Psi_i+p_i\dot\Psi_i$. Each has one dot, not two on one term and none on the other.
+      - text: '$2\sum_ip_i\dot\Psi_i$'
+        feedback: This treats $\dot p_i\Psi_i$ as equal to $p_i\dot\Psi_i$. They are the two different halves of the product rule.
+    explanation: |
+      The terms are $\dot p_i\Psi_i+p_i\dot\Psi_i$, which is the product rule read backwards.
+
+  - type: text
+    id: result
+    title: The theorem, with time left alone
+    body: |
+      On the real motion, then,
+      $$\delta L=\epsilon\,\frac{d}{dt}\sum_ip_i\Psi_i$$
+      If the change is a symmetry, $\delta L=0$, and therefore
+      $$\sum_ip_i\Psi_i=\text{constant}$$
+      No coordinate has to be missing from $L$. You need only a direction $\Psi$ in which $L$ does not change. Lagrange's equation was used on the way, so the quantity is constant on real motions, not on any path you draw.
+
+  - type: numeric
+    id: rotate-number
+    title: The constant of the round well
+    prompt: |
+      A particle of mass $m=2$ kg in a round well is at $x=3$, $y=1$ (metres), with velocity $\dot x=-1$, $\dot y=2$ (m/s). The turn has $\Psi_x=-y$ and $\Psi_y=x$, and the momenta are $p_x=m\dot x$, $p_y=m\dot y$.
+
+      Find the conserved $\sum_ip_i\Psi_i$, in kg m²/s.
+    answer: 14
+    wrong:
+      - { value: 10, feedback: 'Check the signs: $p_x\Psi_x=(-2)(-1)=+2$.' }
+      - { value: 7, feedback: 'This leaves out the mass in the momenta.' }
+      - { value: -2, feedback: 'This is $p_xx+p_yy$, which uses the stretch $(x,y)$ and not the turn $(-y,x)$.' }
+    hint: Compute $p_x\Psi_x$ and $p_y\Psi_y$ separately.
+    explanation: |
+      $p_x\Psi_x=(-2)(-1)=2$ and $p_y\Psi_y=(4)(3)=12$, so the sum is 14. In general it is $xp_y-yp_x=L_z$, the angular momentum. A turn gives angular momentum.
+
+  - type: order
+    id: taylor-road
+    title: Momentum of many particles
+    prompt: |
+      A second road, for particles that interact only through their separations, at positions $x_\alpha$ along the $x$ axis ($\alpha$ numbers the particles). Put the argument in order.
+    steps:
+      - 'Shift every particle by the same $\epsilon$. The separations do not change, so $L$ does not either.'
+      - 'To first order, the unchanged $L$ means $\sum_\alpha\partial L/\partial x_\alpha=0$.'
+      - 'Lagrange''s equations turn each $\partial L/\partial x_\alpha$ into $\dot p_{\alpha x}$.'
+      - 'So $\sum_\alpha\dot p_{\alpha x}=0$, and the total momentum $\sum_\alpha p_{\alpha x}$ is constant.'
+    explanation: |
+      $\partial L/\partial x_\alpha$ is the force on particle $\alpha$ along $x$, so the middle step says the forces add to zero. Here each $\Psi_\alpha=1$, and the constant $\sum p_i\Psi_i$ is the total momentum.
+
+  - type: mcq
+    id: one-or-both
+    title: Which shift is the symmetry?
+    prompt: |
+      Two particles on a line are joined by a spring:
+      $$V=\tfrac12k(x_2-x_1-\ell)^2$$
+      Here $\ell$ is the rest length. What follows from shifting **only particle 1**?
+    options:
+      - text: Nothing, because it changes the spring's length and so changes $L$
+        correct: true
+      - text: The momentum of particle 1 is constant
+        feedback: The spring pushes and pulls on particle 1, so its momentum changes. A shift of one particle alone is not a symmetry.
+      - text: The total momentum is zero
+        feedback: A symmetry gives a quantity that is constant. It does not fix the value, which comes from how the motion started.
+    explanation: |
+      Only the shift of both particles together keeps $x_2-x_1$, and it conserves $p_1+p_2$.
+
+  - type: widget
+    id: helix-widget
+    title: A symmetry with no missing coordinate
+    widget: symmetry-lab
+    config:
+      system: helix
+      transforms: [screw, rotate, translate, time]
+      sliders: [eps, pitch]
+      show: {replay: true}
+      readouts: [transform, verdict, dL, quantity]
+    body: |
+      This potential has a valley that winds around the $z$ axis like a spiral staircase (gold line). A **screw** turns by an angle $\epsilon$ and also climbs by $\beta\epsilon$; $\beta$ is the pitch.
+
+      Try the four changes. Then keep **Screw** and move the pitch away from $0.8$. The dots show the real motion started from the shifted state: do they follow the dashed copy?
+
+  - type: build
+    id: screw-build
+    title: What the screw conserves
+    prompt: |
+      The screw has $\Psi_x=-y$, $\Psi_y=x$ and $\Psi_z=\beta$. Build the conserved $\sum_ip_i\Psi_i$, where $L_z=xp_y-yp_x$.
+    tiles: ['L_z', '+\,\beta p_z', '+\,p_z', '+\,\beta L_z', 'p_z']
+    answers:
+      - ['L_z', '+\,\beta p_z']
+    wrong:
+      - { answer: ['L_z', '+\,p_z'], feedback: 'The climb is $\beta$ per radian, so $p_z$ carries the factor $\beta$. The units also need it.' }
+      - { answer: ['L_z'], feedback: 'The turn alone changes the potential here. The climb contributes too.' }
+    hint: Add $p_x\Psi_x+p_y\Psi_y+p_z\Psi_z$.
+    explanation: |
+      Neither $L_z$ nor $p_z$ is constant by itself. Only this combination is.
+
+  - type: text
+    id: with-time
+    title: Now let time move
+    body: |
+      When the time shifts too ($X\ne0$), the action picks up changes from $dt$ and from the velocities. The full theorem says that if the action is invariant under
+      $$t'=t+\epsilon X$$
+      $$q_i'(t')=q_i(t)+\epsilon\Psi_i$$
+      then this is a constant of the motion:
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$$
+      With $X=0$ it is $C=-\sum_ip_i\Psi_i$, your result with a minus sign, which does not affect whether it is constant. The proof with $X$ is the next lesson. Here we use it.
+
+  - type: mcq
+    id: time-shift
+    title: Shift the clock
+    prompt: |
+      Take a pure time shift: $X=1$ and every $\Psi_i=0$. What is
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX\;?$$
+    options:
+      - text: '$\sum_ip_i\dot q_i-L$, the energy function $h$'
+        correct: true
+      - text: '$L$, the Lagrangian'
+        feedback: This keeps only the last term, and with the wrong sign. The sum $\sum_ip_i\dot q_i$ remains when $X=1$.
+      - text: '$\sum_ip_i$, the total momentum'
+        feedback: Momentum comes from a shift in position ($\Psi_i$), and here every $\Psi_i$ is zero.
+    explanation: |
+      So time shifts give the energy function. The condition for the symmetry is that $L$ has no explicit $t$.
+
+  - type: widget
+    id: drive-widget
+    title: Break the time symmetry
+    widget: symmetry-lab
+    config:
+      system: aniso
+      transform: time
+      sliders: [eps, drive, time]
+      quantities: [h, px, Lz]
+      readouts: [verdict, dL, quantity]
+    body: |
+      The particle is held by springs of different strengths along $x$ and $y$. **Potential modulation** makes the springs grow stiffer and softer as time goes on.
+
+      Watch $h$ with the modulation at zero, then raise it.
+
+  - type: mcq
+    id: drive-why
+    title: Why energy stops being conserved
+    prompt: |
+      The springs of a system are made to stiffen and soften on a fixed timetable. Why is the energy function $h$ no longer constant?
+    options:
+      - text: $L$ now depends on $t$, so starting the same motion later is not the same experiment
+        correct: true
+      - text: The springs have different strengths along $x$ and $y$
+        feedback: That breaks the symmetry under turns. With steady springs, $h$ is still constant.
+      - text: Noether's theorem holds only for systems without forces
+        feedback: It holds with forces from a potential. What it needs is a symmetry, and here the time shift is not one.
+    explanation: |
+      No symmetry, no conserved quantity from it. Whoever moves the springs does work on the particle.
+
+  - type: numeric
+    id: gravity-gauge
+    title: Almost a symmetry
+    prompt: |
+      If the action changes only by $\epsilon$ times the change of a function $G(q,t)$ between the two instants, the theorem still holds with the constant $C+G$.
+
+      In gravity, with $V=mgy$, the shift $y\to y+\epsilon$ gives $C=-p_y$ and $G=-mgt$. So $p_y+mgt$ is constant. A particle with $m=1$ kg has $p_y=4$ kg m/s at $t=0$, and $g=2$ m/s². What is $p_y$ at $t=1.5$ s?
+    answer: 1
+    wrong:
+      - { value: 4, feedback: 'It is $p_y+mgt$ that stays at 4, not $p_y$.' }
+      - { value: 7, feedback: 'Gravity pulls toward negative $y$, so $p_y$ goes down as $mgt$ goes up.' }
+    hint: Evaluate $p_y+mgt$ at $t=0$ first.
+    explanation: |
+      $p_y+mgt=4$, so $p_y=4-(1)(2)(1.5)=1$. A change that alters $L$ by a total time derivative is still a symmetry, and it still pays.
+
+  - type: mcq
+    id: cylinder
+    title: Read off the conserved quantities
+    multiple: true
+    prompt: |
+      A particle moves in space with $V=V(r)$, where $r=\sqrt{x^2+y^2}$ is the distance from the $z$ axis, and $V$ does not depend on $t$. Which are constant? Select all.
+    options:
+      - text: '$p_z$'
+        correct: true
+      - text: '$L_z$'
+        correct: true
+      - text: '$h$'
+        correct: true
+      - text: '$p_x$'
+        feedback: A shift along $x$ changes the distance from the axis, so it changes $V$.
+      - text: '$L_x$, angular momentum about the $x$ axis'
+        feedback: A turn about $x$ mixes $y$ with $z$ and changes the distance from the $z$ axis.
+    explanation: |
+      Shift along $z$, turn about $z$ and shift in time are the three symmetries. Each one gives its own constant.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a guided proof builds $C$ with the time shift included, starting from the invariance of the action.
