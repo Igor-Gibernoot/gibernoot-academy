@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14: audit of exam-final
+Fixed a logic error (q4c marked "accept both premises, reject C" for a valid argument), a false claim on Sextus (calm was the skeptic's aim), two wrong feedbacks in q3d, copied lesson cases and numbers (q1a to q1c, q2a to q2c, q3b, q3c, q4a to q4c, q5a to q5d) and two phone overflows. Conventions fixed here: none.
+
 ## 2026-12-14: audit of exam-partial3
 Fixed a printed answer (q4a), lesson cases reused (q2c, q3a, q3d, q4b to q4e), a two-answer school question (q3b), a non-unique order (q5a), a self-undermining option (q5d), and small wording and wrong-value errors. validate, shots, exam-check 10/10 at both widths, no leak lines.
 Conventions fixed here: exam-partial3 cases not to reuse: Peter's denial, kiln and shimmering air, Oren's loan, river crossing, Juma and Zawadi.
