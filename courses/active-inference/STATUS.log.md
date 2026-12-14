@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-14 Partial Exam audit
+Fixed: q5a reason (nonlinear predictions), wrong-value feedback (q1c, q3c, q4d, q5c), equal weights (2 points each), answer leaks in Q1-Q5 (q4c replaced by a factorised-joint build), phone overflows. Exam-check 10/10 at both widths; remaining leak lines are coincidences. Conventions fixed here: none.
+
 ## Images, audit
 Ledger and lesson images match 1:1 (19 files, no orphans); validate clean (0 errors, 0 warnings). Life dates and works in captions (Lagrange 1736-1813 and 1788 treatise, Hamilton 1805-1865 and 1834-35, Kalman 1930-2016 and 1960/61, Cajal 1852-1934, Dennett 1942-2024, Helmholtz 1821-1894, James 1842-1910 and 1890, Simon 1916-2001 and Nobel 1978) are standard facts, confirmed from knowledge, not by web search. Fixed: thalamus caption (dropped the doubtful "PUL part of LNG"); T-maze captions in ch07/ch09 now say the picture shows a mouse, rats are used too. Kept: Simon photo (ledger: public domain, no personality-rights note recorded), frog photo (card text already states the idea, the caption adds none), lynx/hare. Viewed phone shots of ch08 lv-story and ch05 primer: layout fine. Not viewed: ch09, ch10 image cards, other ch05 images. Dennett portrait identity rests on the Commons file title "Dan Dennett at TED".
 Conventions fixed here: none.

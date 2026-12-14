@@ -14,7 +14,7 @@ rules: |
 
   - **One hour**, **10 points**, 5 questions. The bar at the top counts the time down; when it ends, the exam is submitted for you.
   - **No feedback while you work.** Pick or type an answer and press *Next*. You can go back and change any answer until you submit.
-  - Questions are not equally weighted: the points are shown on each card.
+  - Each question is worth 2 points. Its parts are not equally weighted: the points are shown on each card.
   - At the end, a submit slide shows which questions are still empty. Unanswered questions count as wrong.
   - After submitting you get your score, and a **review** with your answer, the correct one and the explanation for each question.
   - Work on **paper first** and do not open your notes. Logarithms are natural (nats). Numeric answers may be typed as decimals or fractions; three decimals are enough.
@@ -33,7 +33,7 @@ debrief: |
     - **Blankets and flow** (Q3): the blanket $b=(u,y)$ separates internal from external states, and at steady state the flow is
       $$f = -(\Gamma - \mathsf{Q})\,\nabla_x\mathfrak{I},$$
       where the circulation $\mathsf{Q}$ moves along level sets of surprise.
-    - **Generative models** (Q4): precision-weighted compromise, the Laplace variance from the curvature of $\ln p$, a forward prediction $\mathbf{o}=\mathbf{A}\mathbf{s}$, and counting policies.
+    - **Generative models** (Q4): precision-weighted compromise, the Laplace variance from the curvature of $\ln p$, the factorised joint of a discrete model, a forward prediction $\mathbf{o}=\mathbf{A}\mathbf{s}$, and counting policies.
     - **Circuits** (Q5): where errors and predictions live in a cortical column, dopamine as the precision $\gamma$ of policies, and
       $$\boldsymbol{\pi} = \sigma\big(\ln\mathbf{E} - \mathbf{F} - \gamma\mathbf{G}\big).$$
 
@@ -111,7 +111,7 @@ cards:
     tag: Question 1 · Bayes and free energy
     title: (c) The free energy of a guess
     prompt: |
-      Sprout has not computed the posterior and holds the guess $Q(\text{dry}) = Q(\text{moist}) = 0.5$. With joints $P(\text{low},\text{dry}) = 0.42$ and $P(\text{low},\text{moist}) = 0.08$ and the reading low, compute the variational free energy
+      Sprout has not computed the posterior and holds the guess $Q(\text{dry}) = Q(\text{moist}) = 0.5$. With prior $P(x)=(0.6,\,0.4)$ over (dry, moist), likelihood $P(\text{low}\mid x)=(0.7,\,0.2)$ and the reading low, compute the variational free energy
       $$F[Q,y] = \sum_x Q(x)\big[\ln Q(x) - \ln P(y,x)\big].$$
       (Three decimals.)
     answer: 1.003
@@ -124,12 +124,15 @@ cards:
       - value: 0.858
         feedback: |
           That is $F$ for $Q$ equal to the prior $(0.6,0.4)$. Here $Q=(0.5,0.5)$.
-      - value: 1.386
+      - value: 2.007
         feedback: |
-          Check the sign convention: $F=\sum_x Q(x)[\ln Q(x)-\ln P(y,x)]$ averages over $Q$, with weights $0.5$ on each term, not a sum of the two terms.
+          That adds the two brackets $\ln Q(x)-\ln P(y,x)$ unweighted. $F$ averages them over $Q$, with weight $0.5$ on each.
+      - value: 1.697
+        feedback: |
+          That is only the average of $-\ln P(y,x)$ under $Q$. The term $\ln Q(x)$ inside the bracket is missing.
     explanation: |
       Each term is weighted by $Q=0.5$:
-      $$F = 0.5\,[\ln 0.5 - \ln 0.42] + 0.5\,[\ln 0.5 - \ln 0.08].$$
+      $$\begin{aligned}F &= 0.5\,[\ln 0.5 - \ln 0.42]\\ &\quad+ 0.5\,[\ln 0.5 - \ln 0.08].\end{aligned}$$
       The first bracket is $0.174$ and the second $1.833$, so $F = 0.5\times0.174 + 0.5\times1.833 \approx 1.003$, which is above the surprise $0.693$, as the bound requires.
 
   - type: mcq
@@ -138,22 +141,22 @@ cards:
     tag: Question 1 · Bayes and free energy
     title: (d) Where the bound is tight
     prompt: |
-      In Sprout's model with the reading low, joints $P(\text{low},\text{dry}) = 0.42$, $P(\text{low},\text{moist}) = 0.08$, which guess $Q=(Q(\text{dry}),Q(\text{moist}))$ makes $F[Q,y]$ equal to the surprise $\mathfrak{I}(\text{low}) = 0.693$?
+      On another day the sensor reads **high**. With prior $P(x)=(0.6,\,0.4)$ over (dry, moist) and $P(\text{high}\mid x)=(0.3,\,0.8)$, which guess $Q=(Q(\text{dry}),Q(\text{moist}))$ makes $F[Q,y]$ equal to the surprise $-\ln P(y)$ of this reading?
     multiple: false
     options:
-      - text: '$(0.84,\ 0.16)$'
+      - text: '$(0.36,\ 0.64)$'
         correct: true
       - text: '$(0.6,\ 0.4)$'
         feedback: |
-          That is the prior. $F$ at the prior is $0.858$, above $0.693$: the gap is the divergence between the prior and the posterior.
-      - text: '$(0.7,\ 0.2)$ normalised to $(0.78,\ 0.22)$'
+          That is the prior. $F$ at the prior is $0.812$, above the surprise $0.693$: the gap is the divergence between the prior and the posterior.
+      - text: '$(0.27,\ 0.73)$'
         feedback: |
-          That is the likelihood column normalised, which ignores the prior. It is not the posterior, so $F>0.693$.
-      - text: '$(1,\ 0)$'
+          That is the likelihood $(0.3, 0.8)$ normalised, which ignores the prior. It is not the posterior, so $F$ stays above the surprise.
+      - text: '$(0,\ 1)$'
         feedback: |
-          Putting all belief on the likeliest state is not the same as the posterior. Its $F$ is $-\ln 0.42 = 0.868$, still above the surprise.
+          Putting all belief on the likeliest state is not the same as the posterior. Its $F$ is $-\ln 0.32 = 1.139$, still above the surprise.
     explanation: |
-      The gap is $F - \mathfrak{I}(y) = D_{\mathrm{KL}}[Q(x)\,\|\,P(x\mid y)]$, which is zero only when $Q$ equals the posterior $P(x\mid y) = (0.84, 0.16)$.
+      The gap is $F + \ln P(y) = D_{\mathrm{KL}}[Q(x)\,\|\,P(x\mid y)]$, which is zero only when $Q$ equals the posterior. Here the joints are $0.6\times0.3=0.18$ and $0.4\times0.8=0.32$, so $P(\text{high})=0.5$ and the posterior is $(0.36,\,0.64)$.
 
   - type: mcq
     id: q1e
@@ -207,7 +210,7 @@ cards:
           That is the probability of **red**. The question asks for green.
     explanation: |
       The prediction averages the likelihood over the belief about the state:
-      $$Q(\text{green}\mid\text{water}) = 0.9\times0.8 + 0.5\times0.2 = 0.82,$$
+      $$\begin{aligned}Q(\text{green}\mid\text{water}) &= 0.9\times0.8 + 0.5\times0.2\\ &= 0.82,\end{aligned}$$
       so $Q(\text{red}\mid\text{water}) = 0.18$.
 
   - type: numeric
@@ -217,7 +220,9 @@ cards:
     title: (b) Ambiguity
     prompt: |
       With the same lamp, the **ambiguity** of a policy is the expected entropy of the lamp's likelihood,
-      $$\sum_x Q(x\mid\pi)\,H\big[P(y\mid x)\big],\qquad H[p]=-\sum_i p_i\ln p_i.$$
+      $$\sum_x Q(x\mid\pi)\,H\big[P(y\mid x)\big],$$
+      where the entropy of a distribution $p$ is
+      $$H[p]=-\sum_i p_i\ln p_i.$$
       Under **water** ($Q(\text{moist})=0.8$, $Q(\text{dry})=0.2$), the moist column of $\mathbf{A}$ is $(0.9, 0.1)$ and the dry column is $(0.5, 0.5)$. What is the ambiguity of **water**, in nats? (Three decimals.)
     answer: 0.399
     tolerance: 0.002
@@ -243,7 +248,7 @@ cards:
     tag: Question 2 · Expected free energy
     title: (c) Risk of staying
     prompt: |
-      Sprout's preferences are a prior over outcomes, $\mathbf{C} = (0.8, 0.2)$ for (green, red). Under **stay**, the predicted lamp is $Q(y\mid\text{stay}) = (0.7, 0.3)$. The **risk** of a policy is the divergence of the predicted outcomes from the preferred ones,
+      Sprout's preferences are given by the vector $\mathbf{C} = (0.8, 0.2)$ for (green, red). Under **stay**, the predicted lamp is $Q(y\mid\text{stay}) = (0.7, 0.3)$. The **risk** of a policy is the divergence of the predicted outcomes from the preferred ones,
       $$\text{risk} = D_{\mathrm{KL}}\big[Q(y\mid\pi)\,\|\,\mathbf{C}\big].$$
       What is the risk of **stay**, in nats? (Three decimals.)
     answer: 0.028
@@ -267,22 +272,22 @@ cards:
     tag: Question 2 · Expected free energy
     title: (d) Which policy is likelier
     prompt: |
-      With $G = \text{ambiguity} + \text{risk}$, the numbers for the two policies are: **stay**, ambiguity $0.509$ and risk $0.028$; **water**, ambiguity $0.399$ and risk $0.001$. Sprout assigns policies the prior probability $P(\pi)=\sigma(-G(\pi))$. Which statement is correct?
+      Sprout now compares two other policies, with $G = \text{ambiguity} + \text{risk}$. **Patrol** has ambiguity $0.30$ and risk $0.45$; **charge** has ambiguity $0.55$ and risk $0.05$. Policies have prior probability $P(\pi)=\sigma(-G(\pi))$. Which statement is correct?
     multiple: false
     options:
-      - text: '**Water** is likelier: its $G\approx0.400$ is lower than $G\approx0.537$ of stay.'
+      - text: '**Charge** is likelier, because its total $G$ is lower.'
         correct: true
-      - text: '**Stay** is likelier: its risk is larger, so it is more "informative".'
+      - text: '**Patrol** is likelier, because its ambiguity is lower.'
         feedback: |
-          A larger risk is a *cost*. $G$ adds the risk to the ambiguity, and the policy with the **lower** total is likelier.
-      - text: '**Water** is likelier because $G$ is the expected reward, and a higher reward is better.'
+          Ambiguity is only one of the two costs. $G$ adds the risk to it, and patrol's risk is much larger.
+      - text: '**Patrol** is likelier, because its total $G$ is higher.'
         feedback: |
-          $G$ is not a reward: it is a quantity to be *minimised* (an expected free energy), and $P(\pi)=\sigma(-G)$ makes low $G$ likely. Water wins here, but because its $G$ is *lower*.
-      - text: 'Both are equally likely, since the risks are both close to zero.'
+          $G$ is not a reward: it is a quantity to be *minimised*, and $P(\pi)=\sigma(-G)$ makes a low $G$ likely.
+      - text: 'They are equally likely, because each policy is better in one of the two terms.'
         feedback: |
-          The ambiguities differ ($0.509$ against $0.399$), and $G$ is their sum with the risk. A gap of $0.137$ in $G$ is a real difference in probability.
+          Only the sum matters, and the two sums differ: the gain in risk is larger than the loss in ambiguity.
     explanation: |
-      $G_{\text{stay}} = 0.509+0.028 = 0.537$ and $G_{\text{water}} = 0.399+0.001 = 0.400$. A softmax of $-G$ favours the lower one: $P(\text{water}) = 1/(1+e^{-0.137}) \approx 0.534$.
+      $G_{\text{patrol}} = 0.30+0.45 = 0.75$ and $G_{\text{charge}} = 0.55+0.05 = 0.60$. A softmax of $-G$ favours the lower one: $P(\text{charge}) = 1/(1+e^{-0.15}) \approx 0.537$.
 
   - type: numeric
     id: q2e
@@ -290,24 +295,24 @@ cards:
     tag: Question 2 · Expected free energy
     title: (e) Sharper policy choice
     prompt: |
-      Take $G_{\text{stay}} = 0.537$ and $G_{\text{water}} = 0.400$ and a precision $\gamma = 3$ over policies, so that $P(\pi) = \sigma(-\gamma G)$, the softmax over policies of $-\gamma G(\pi)$. What is the probability $P(\text{water})$? (Three decimals.)
-    answer: 0.602
+      Another choice is between **prune**, with $G = 0.9$, and **weed**, with $G = 0.6$. There is a precision $\gamma = 3$ over policies, so that $P(\pi) = \sigma(-\gamma G)$, the softmax over policies of $-\gamma G(\pi)$. What is the probability $P(\text{weed})$? (Three decimals.)
+    answer: 0.711
     tolerance: 0.003
-    answerText: '0.602'
+    answerText: '0.711'
     wrong:
-      - value: 0.534
+      - value: 0.574
         feedback: |
           That is the probability for $\gamma=1$. A larger $\gamma$ multiplies the difference of $G$ and makes the choice more decisive.
       - value: 0.5
         feedback: |
-          That is the limit $\gamma = 0$, where $G$ is ignored. Here $\gamma = 3$ makes the lower $G$ count three times as much.
-      - value: 0.398
+          That is the limit $\gamma = 0$, where $G$ is ignored. Here $\gamma = 3$ multiplies the difference of $G$ by three.
+      - value: 0.289
         feedback: |
-          That is the probability of **stay**. The question asks for water, the policy with the lower $G$.
+          That is the probability of **prune**. The question asks for weed, the policy with the lower $G$.
     explanation: |
       With two policies,
-      $$\begin{aligned}P(\text{water}) &= \frac{1}{1+e^{-\gamma\,\Delta G}}\\ &= \frac{1}{1+e^{-3\times0.137}}\\ &\approx 0.602,\end{aligned}$$
-      where $\Delta G = G_{\text{stay}}-G_{\text{water}}$.
+      $$\begin{aligned}P(\text{weed}) &= \frac{1}{1+e^{-\gamma\,\Delta G}}\\ &= \frac{1}{1+e^{-3\times0.3}}\\ &\approx 0.711,\end{aligned}$$
+      where $\Delta G = G_{\text{prune}}-G_{\text{weed}}$.
 
   - type: mcq
     id: q2f
@@ -367,11 +372,11 @@ cards:
     steps:
       - 'A creature that persists keeps returning to a small set of states, so its steady-state density is concentrated on them.'
       - 'The average surprise of its sensory states under that density, their entropy, is therefore low.'
-      - 'The surprise of a reading cannot be computed directly, because it needs a sum over all hidden states.'
-      - 'The free energy $F$ is an upper bound on the surprise that can be computed from the model and a guess $Q$.'
+      - 'The surprise of a single reading is usually intractable to compute directly.'
+      - 'So the creature works instead with the free energy $F$, a stand-in for the surprise that it can handle.'
       - 'Perception adjusts $Q$ and action changes $y$, and both lower $F$.'
     explanation: |
-      Persistence means occupying a small set of states (a concentrated density), hence low entropy of the sensory states. Surprise is intractable, so the creature bounds it by $F$, which perception (changing $Q$) and action (changing $y$) can both reduce.
+      Persistence means occupying a small set of states (a concentrated density), hence low entropy of the sensory states. Surprise is intractable, since it needs a sum over all hidden states, so the creature bounds it from above by $F$, which perception (changing $Q$) and action (changing $y$) can both reduce.
 
   - type: numeric
     id: q3c
@@ -392,7 +397,7 @@ cards:
           That is $-x/\sigma^2$, which forgets the factor $\Gamma = 1.5$ in front of the gradient of surprise.
       - value: -3
         feedback: |
-          Check the gradient of the surprise. For $p=\mathcal{N}(0,\sigma^2)$ the surprise is $\mathfrak{I}=x^2/(2\sigma^2)+\text{const}$, so $\partial_x\mathfrak{I}=x/\sigma^2$, not $x\sigma^2$.
+          That is $-\Gamma x$, which leaves out the variance. The surprise is $\mathfrak{I}=x^2/(2\sigma^2)+\text{const}$, so $\partial_x\mathfrak{I}=x/\sigma^2$.
     explanation: |
       The surprise of the steady state is $\mathfrak{I}(x) = x^2/(2\sigma^2) + \text{const}$, so $\partial_x\mathfrak{I} = x/\sigma^2$. The steady-state flow is
       $$f = -\Gamma\,\partial_x\mathfrak{I} = -1.5\cdot\frac{x}{3},$$
@@ -421,33 +426,33 @@ cards:
         feedback: |
           The circulation enters as $\Gamma - \mathsf{Q}$, not $\Gamma+\mathsf{Q}$. With the wrong sign you get $f=(-8,-4)$.
     explanation: |
-      $$f = -(\Gamma-\mathsf{Q})\nabla_x\mathfrak{I},\qquad \Gamma-\mathsf{Q} = \begin{pmatrix}2&-2\\ 2&2\end{pmatrix}.$$
+      $$\begin{gathered}f = -(\Gamma-\mathsf{Q})\nabla_x\mathfrak{I},\\ \Gamma-\mathsf{Q} = \begin{pmatrix}2&-2\\ 2&2\end{pmatrix}.\end{gathered}$$
       Applied to $(1,3)$ this gives $(2-6,\ 2+6) = (-4, 8)$, so $f = (4, -8)$ and $f_1 = 4$.
 
   - type: numeric
     id: q3e
     points: 0.3
     tag: Question 3 · Blankets and flow
-    title: (e) How fast the surprise falls
+    title: (e) The rate of change of the surprise
     prompt: |
-      With $\nabla_x\mathfrak{I} = (1,3)$ and the flow $f = (4,-8)$ of the previous setup ($\Gamma = 2\,\mathbb{1}$, circulation $\mathsf{Q}=\begin{pmatrix}0&2\\-2&0\end{pmatrix}$), the state moves with velocity $f$. At what rate does its surprise change at that point,
+      At another point of a steady state, the gradient of surprise is $\nabla_x\mathfrak{I} = (3,1)$ and the flow is $f = (-1,-7)$. The state moves with velocity $f$. At what rate does its surprise change there,
       $$\frac{d\mathfrak{I}}{dt} = \nabla_x\mathfrak{I}\cdot f\ ?$$
-    answer: -20
+    answer: -10
     tolerance: 0.05
-    answerText: '-20'
+    answerText: '-10'
     wrong:
-      - value: 20
+      - value: 10
         feedback: |
-          The sign is wrong: the flow descends the surprise, so the surprise decreases and the rate is negative.
+          The sign is wrong: $3\cdot(-1) + 1\cdot(-7)$ is negative, so the surprise is decreasing.
       - value: 0
         feedback: |
-          Zero would hold for the circulation part alone, which moves along level sets of surprise. The dissipative part $\Gamma$ still lowers the surprise.
-      - value: -4
+          Zero would hold for the circulation part alone, which moves along level sets of surprise. This flow also has a dissipative part, which lowers the surprise.
+      - value: -3
         feedback: |
-          That is only the first component of $f$ times the first component of the gradient, $1\times4$ with a sign. The rate is the full dot product $1\cdot4 + 3\cdot(-8)$.
+          That keeps only the first components. The rate is the full dot product $3\cdot(-1) + 1\cdot(-7)$.
     explanation: |
-      $$\nabla_x\mathfrak{I}\cdot f = 1\cdot4 + 3\cdot(-8) = -20.$$
-      The same number comes from $-\nabla_x\mathfrak{I}^{\top}\Gamma\,\nabla_x\mathfrak{I} = -2\,(1+9)$: the circulation $\mathsf{Q}$ drops out, because $\nabla_x\mathfrak{I}^{\top}\mathsf{Q}\,\nabla_x\mathfrak{I}=0$ for an antisymmetric $\mathsf{Q}$.
+      $$\nabla_x\mathfrak{I}\cdot f = 3\cdot(-1) + 1\cdot(-7) = -10.$$
+      Only the dissipative part of the flow contributes, because $\nabla_x\mathfrak{I}^{\top}\mathsf{Q}\,\nabla_x\mathfrak{I}=0$ for an antisymmetric $\mathsf{Q}$.
 
   - type: mcq
     id: q3f
@@ -455,7 +460,7 @@ cards:
     tag: Question 3 · Blankets and flow
     title: (f) What circulation does
     prompt: |
-      In the steady-state flow $f = -(\Gamma-\mathsf{Q})\nabla_x\mathfrak{I}$, $\mathsf{Q}$ is antisymmetric. What does the circulation term do?
+      One part of the steady-state flow is built from the antisymmetric circulation matrix $\mathsf{Q}$ and the gradient of surprise $\nabla_x\mathfrak{I}$. What does this circulation term do?
     multiple: false
     options:
       - text: 'It moves the state along surfaces of constant surprise: it changes the path, not the rate at which the surprise falls.'
@@ -522,28 +527,30 @@ cards:
     id: q4c
     points: 0.3
     tag: Question 4 · Generative models
-    title: (c) The compromise as a formula
+    title: (c) The joint of a discrete model
     prompt: |
-      Build the minimum $\mu^*$ of a one-level model with data $y$, prior mean $\eta$, data precision $\Pi_y$ and prior precision $\Pi_v$: a weighted average of $y$ and $\eta$ with weights proportional to the precisions.
-    prefix: '\mu^* ='
+      A discrete model has policies $\pi$, a sequence of hidden states $\tilde s=(s_1,\dots,s_T)$ and a sequence of outcomes $\tilde o=(o_1,\dots,o_T)$. Complete the factorisation of its generative model.
+    prefix: 'P(\tilde o,\tilde s,\pi)=P(\pi)\,'
     tiles:
-      - '\frac{\Pi_y\,y}{\Pi_y+\Pi_v}'
-      - '+'
-      - '\frac{\Pi_v\,\eta}{\Pi_y+\Pi_v}'
-      - '\frac{\Pi_v\,y}{\Pi_y+\Pi_v}'
-      - '\frac{\Pi_y\,\eta}{\Pi_y+\Pi_v}'
+      - '\prod_{\tau} P(s_\tau\mid o_\tau)'
+      - '\prod_{\tau} P(o_\tau\mid s_\tau)'
+      - 'P(s_1)'
+      - '\prod_{\tau} P(o_\tau\mid \pi)'
+      - '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)'
     answers:
-      - ['\frac{\Pi_y\,y}{\Pi_y+\Pi_v}', '+', '\frac{\Pi_v\,\eta}{\Pi_y+\Pi_v}']
-      - ['\frac{\Pi_v\,\eta}{\Pi_y+\Pi_v}', '+', '\frac{\Pi_y\,y}{\Pi_y+\Pi_v}']
+      - ['P(s_1)', '\prod_{\tau} P(o_\tau\mid s_\tau)', '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)']
+      - ['P(s_1)', '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)', '\prod_{\tau} P(o_\tau\mid s_\tau)']
+      - ['\prod_{\tau} P(o_\tau\mid s_\tau)', 'P(s_1)', '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)']
+      - ['\prod_{\tau} P(o_\tau\mid s_\tau)', '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)', 'P(s_1)']
+      - ['\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)', 'P(s_1)', '\prod_{\tau} P(o_\tau\mid s_\tau)']
+      - ['\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)', '\prod_{\tau} P(o_\tau\mid s_\tau)', 'P(s_1)']
     wrong:
-      - answer: ['\frac{\Pi_v\,y}{\Pi_y+\Pi_v}', '+', '\frac{\Pi_y\,\eta}{\Pi_y+\Pi_v}']
+      - answer: ['P(s_1)', '\prod_{\tau} P(s_\tau\mid o_\tau)', '\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi)']
         feedback: |
-          The weights are swapped: that gives the *less* precise source more pull. The data $y$ must be weighted by *its own* precision $\Pi_y$.
-      - answer: ['\frac{\Pi_y\,\eta}{\Pi_y+\Pi_v}', '+', '\frac{\Pi_v\,y}{\Pi_y+\Pi_v}']
-        feedback: |
-          The weights are swapped: that gives the *less* precise source more pull. The data $y$ must be weighted by *its own* precision $\Pi_y$.
+          $P(s_\tau\mid o_\tau)$ runs from outcome to state: that is what inference computes. The generative model has the likelihood $P(o_\tau\mid s_\tau)$, from state to outcome.
     explanation: |
-      Setting $\Pi_y(y-\mu)=\Pi_v(\mu-\eta)$ and solving gives $\mu^*=\dfrac{\Pi_y y+\Pi_v\eta}{\Pi_y+\Pi_v}$: each source is weighted by its own precision, and the weights sum to one.
+      $$\begin{aligned}P(\tilde o,\tilde s,\pi) &= P(\pi)\,P(s_1)\\ &\quad\times\prod_{\tau} P(o_\tau\mid s_\tau)\\ &\quad\times\prod_{\tau} P(s_{\tau+1}\mid s_\tau,\pi).\end{aligned}$$
+      A prior over policies, a first state, one likelihood per step and one transition per move. The transitions depend on the policy; the likelihood does not.
 
   - type: numeric
     id: q4d
@@ -552,7 +559,7 @@ cards:
     title: (d) The Laplace variance
     prompt: |
       A hidden quantity $x>0$ has the log-joint, up to a constant that does not depend on $x$,
-      $$\ln p(y,x) = 6\ln x - 2x \qquad (y=6).$$
+      $$\ln p(y,x) = 6\ln x - 2x.$$
       The Laplace approximation replaces the posterior by a Gaussian $\mathcal{N}(\mu,\Sigma)$ centred on the mode $\mu$ of $\ln p$, whose **precision** $\Sigma^{-1}$ is minus the second derivative of $\ln p$ at the mode. What is the variance $\Sigma$?
     answer: 1.5
     tolerance: 0.01
@@ -564,9 +571,9 @@ cards:
       - value: 3
         feedback: |
           That is the mode $\mu=3$, where the first derivative vanishes. The variance comes from the second derivative.
-      - value: 0.5
+      - value: 0.167
         feedback: |
-          That uses the second derivative at $x=1$ (or the wrong mode). Find the mode first: $6/x-2=0$.
+          That takes the second derivative at $x=1$. The curvature must be taken at the mode, where $6/x-2=0$.
     explanation: |
       The mode solves $\partial_x\ln p = 6/x - 2 = 0$, so $\mu = 3$. The second derivative is $-6/x^2 = -6/9 = -2/3$ at the mode, so the precision is $2/3$ and the variance is $\Sigma = 3/2 = 1.5$.
 
@@ -576,10 +583,10 @@ cards:
     tag: Question 4 · Generative models
     title: (e) A forward prediction
     prompt: |
-      Discrete models write the hidden state $\mathbf{s}$ and the outcome $\mathbf{o}$ (the same objects as $x$ and $y$ above). Sprout's soil has two states (moist, dry), starts with the belief $\mathbf{s}_1=\mathbf{D}=(0.6, 0.4)$, and a chosen action moves it by
-      $$\mathbf{B} = \begin{pmatrix}0.8 & 0.1\\ 0.2 & 0.9\end{pmatrix},\qquad \mathbf{s}_2=\mathbf{B}\,\mathbf{s}_1,$$
-      while the lamp has likelihood
-      $$\mathbf{A} = \begin{pmatrix}0.9 & 0.2\\ 0.1 & 0.8\end{pmatrix},\qquad \mathbf{o}_2=\mathbf{A}\,\mathbf{s}_2,$$
+      Discrete models write the hidden state $\mathbf{s}$ and the outcome $\mathbf{o}$ (the same objects as $x$ and $y$ above). Sprout's soil has two states (moist, dry), starts with the belief $\mathbf{s}_1=\mathbf{D}=(0.6, 0.4)$, and a chosen action has the transition matrix
+      $$\mathbf{B} = \begin{pmatrix}0.8 & 0.1\\ 0.2 & 0.9\end{pmatrix}$$
+      (column: present state, row: next state, both in the order moist, dry). The lamp has likelihood
+      $$\mathbf{A} = \begin{pmatrix}0.9 & 0.2\\ 0.1 & 0.8\end{pmatrix},$$
       with rows (green, red) and columns (moist, dry). What is the predicted probability of a **green** lamp at the second step?
     answer: 0.564
     tolerance: 0.002
@@ -641,7 +648,7 @@ cards:
           Ascending input lands in layer IV, on the spiny stellate cells. Deep layers are where the descending predictions *start*.
       - text: 'Descending predictions are carried at higher frequencies (gamma) than ascending errors (alpha and beta).'
         feedback: |
-          The proposal is the reverse: errors, being the (squared) mismatch, are predicted to oscillate faster, in the gamma band, and predictions in the slower alpha and beta bands.
+          The proposal is the reverse: errors are computed through nonlinear predictions, which raise the frequency of a signal, so they are expected in the faster gamma band and predictions in the slower alpha and beta bands.
     explanation: |
       The mapping (a hypothesis, not established anatomy): error out of layer III, error in at layer IV, predictions out of the deep pyramidal cells, and a frequency split with gamma for errors and alpha/beta for predictions.
 
@@ -656,15 +663,15 @@ cards:
     options:
       - text: 'Dopamine'
         correct: true
-      - text: 'Acetylcholine (precision of the likelihood $\mathbf{A}$)'
+      - text: 'Acetylcholine'
         feedback: |
           Acetylcholine is proposed for the precision of the likelihood mapping, the reliability of the sensory evidence.
-      - text: 'Noradrenaline (precision of the transitions $\mathbf{B}$)'
+      - text: 'Noradrenaline'
         feedback: |
           Noradrenaline is proposed for the precision of the transition beliefs, how much the model's dynamics are trusted.
-      - text: 'Serotonin, as the policies themselves'
+      - text: 'Serotonin'
         feedback: |
-          Serotonin is linked to preferences, not to the precision of policies, and no neuromodulator *is* a policy.
+          Serotonin is linked, more tentatively, to the precision of preferences (or of interoceptive signals), not to that of policies.
     explanation: |
       Dopamine (from SNpc and VTA) is the proposed carrier of $\gamma$, the precision of policies. Acetylcholine goes with the likelihood precision, noradrenaline with the transition precision, and serotonin with preferences.
 
@@ -681,9 +688,15 @@ cards:
     tolerance: 0.003
     answerText: '0.917'
     wrong:
-      - value: 0.8
+      - value: 0.881
         feedback: |
-          That keeps only the gap in $\mathbf{G}$ (scores $-0.5$ and $-1.5$, difference $1$, $\sigma(1)=0.73$) and rounds, but the habit prior $\mathbf{E}$ and the evidence $\mathbf{F}$ also enter the scores, and they widen the gap.
+          That leaves out the habit prior: scores $-1.5$ and $-3.5$. The term $\ln\mathbf{E}$ also enters and widens the gap.
+      - value: 0.803
+        feedback: |
+          That leaves out one of $\mathbf{F}$ or $\mathbf{G}$. The scores contain both, each with a minus sign.
+      - value: 0.731
+        feedback: |
+          That is $\sigma(1)$, the gap in $\mathbf{G}$ alone. The habit prior $\mathbf{E}$ and the free energy $\mathbf{F}$ also enter the scores.
       - value: 0.6
         feedback: |
           That is the habit prior $\mathbf{E}_1$ alone. The policy is also scored by its past evidence $\mathbf{F}$ and its future expectation $\mathbf{G}$.
@@ -698,7 +711,7 @@ cards:
     id: q5d
     points: 0.3
     tag: Question 5 · Circuits
-    title: (d) Without dopamine
+    title: (d) With zero precision
     prompt: |
       Same two policies ($\mathbf{F}=(1,2)$, $\mathbf{G}=(0.5,1.5)$, $\mathbf{E}=(0.6,0.4)$) with the rule that assigns policy $i$ the softmax of $\ln\mathbf{E}_i-\mathbf{F}_i-\gamma\mathbf{G}_i$, but now with $\gamma=0$. What is the probability of the **first** policy? (Three decimals.)
     answer: 0.803
@@ -726,7 +739,7 @@ cards:
       In the proposed basal ganglia circuit, the policy probability is $\sigma(\ln\mathbf{E}-\mathbf{F}-\gamma\mathbf{G})$ and the output nucleus (the internal pallidum) carries it. Which pairing of pathway and term is proposed?
     multiple: false
     options:
-      - text: 'The direct pathway carries the term $-\gamma\mathbf{G}$ (a net inhibitory effect of the expected free energy), and the indirect pathway the habit term $+\ln\mathbf{E}$.'
+      - text: 'The direct pathway carries the term $-\gamma\mathbf{G}$, and the indirect pathway the habit term $+\ln\mathbf{E}$.'
         correct: true
       - text: 'The direct pathway carries the habit term $\ln\mathbf{E}$, and the indirect pathway carries $-\gamma\mathbf{G}$.'
         feedback: |
@@ -744,9 +757,9 @@ cards:
     id: q5f
     points: 0.3
     tag: Question 5 · Circuits
-    title: (f) A prediction about dopamine loss
+    title: (f) Losing the precision over policies
     prompt: |
-      If dopamine is the precision $\gamma$ of policies in $\sigma(\ln\mathbf{E}-\mathbf{F}-\gamma\mathbf{G})$, what does the theory predict for a creature with strongly reduced dopamine ($\gamma\to0$)?
+      In $\sigma(\ln\mathbf{E}-\mathbf{F}-\gamma\mathbf{G})$, what does the theory predict for a creature whose precision over policies is strongly reduced ($\gamma\to0$)?
     multiple: false
     options:
       - text: 'Its choices are set mostly by habit and past evidence; the expected free energy of the future has little influence, so behaviour is less goal-directed.'
