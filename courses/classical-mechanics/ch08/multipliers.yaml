@@ -1,0 +1,385 @@
+id: ch08-multipliers
+title: Constraint Forces and Lagrange Multipliers
+kind: concept
+own: |
+  Setting: $t$ is time and a dot is a rate of change in time. $L=T-V$ is the Lagrangian (kinetic minus potential energy). The positions are described by coordinates $q_1,\dots,q_n$ (index $j$) that are **not** independent: they obey $k$ holonomic constraints, equations $f_a(q,t)=0$ with $a=1,\dots,k$. A **Lagrange multiplier** $\lambda_a(t)$ is one unknown function of time for each constraint.
+  - **Modified Lagrange equations.** For every $j$,
+    {{ $$\begin{aligned}&\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}\\&\qquad=\sum_a\lambda_a\frac{\partial f_a}{\partial q_j}\end{aligned}$$ }}
+    Together with the $k$ equations $f_a=0$ they give $n+k$ equations for $n+k$ unknowns.
+  - **Second road.** The same equations follow by letting every $q_j$ and every $\lambda_a$ vary freely in the action
+    {{ $$S'=\int\Big(L+\sum_a\lambda_af_a\Big)dt$$ }}
+  - **Meaning.** The force of constraint along the coordinate $q_j$ (a force if $q_j$ is a length, a torque if it is an angle) is
+    {{ $$Q^{\text{cstr}}_j=\sum_a\lambda_a\frac{\partial f_a}{\partial q_j}$$ }}
+    The sign of $\lambda$ depends on which way round $f$ is written; $Q^{\text{cstr}}_j$ does not.
+  - **Pendulum.** Bob of mass $m$ on a rod of length $l$, $r$ its distance from the pivot, $\varphi$ its angle from the downward vertical, $g$ gravity. With $f=r-l$, the tension is
+    {{ $$\mathcal T=-\lambda=mg\cos\varphi+ml\dot\varphi^2$$ }}
+  - **Hump.** Cart of mass $m$ on a circular hump of radius $R$, $\varphi$ its angle from the upward vertical through the centre of the circle, $r$ its distance from that centre. With $f=r-R$, the push of the track is
+    $$N=\lambda=mg\cos\varphi-mR\dot\varphi^2$$
+    so the cart leaves the top when its speed $v=R\dot\varphi$ reaches {{ $v^2=gR$ }}.
+
+cards:
+  # ------------------------------------------------------------- hook
+  - type: text
+    id: hook
+    title: The force nobody wrote down
+    image:
+      src: img/airtime-hill.webp
+      alt: A roller coaster train crossing the rounded top of a hill on a wooden track, riders with raised arms
+      caption: On a hump the track can only push, so how hard it pushes decides whether riders stay in their seats.
+      credit: Tamgarat, CC0, via Wikimedia Commons
+      link: https://commons.wikimedia.org/wiki/File:Leviathan,_Sea_World_Australia.jpg
+    body: |
+      A cart rolls over a rounded hump. With one coordinate, the distance $s$ travelled along the track, Lagrange's equation gives the whole motion. The push of the track never appears.
+
+      That is convenient until you have to build the thing. An engineer wants to know **how hard the track pushes**, and whether the cart stays on it at all.
+
+  - type: mcq
+    id: guess
+    prompt: |
+      A cart of weight $mg$ is crossing the very top of a rounded hump, moving. Before any calculation, guess: how hard does the track push up on it?
+    options:
+      - text: Less than $mg$
+        correct: true
+      - text: Exactly $mg$
+        feedback: |
+          That holds for a cart at rest on top. A moving cart there is turning downwards, so the forces on it cannot cancel.
+      - text: More than $mg$
+        feedback: |
+          That is what happens at the bottom of a dip, where the path bends upwards. On a hump it bends downwards.
+    explanation: |
+      The path curves downwards, so there must be a net force downwards. The weight has to beat the push.
+
+  - type: widget
+    id: hump-ride
+    title: Ride over the hump
+    widget: track-ride
+    config:
+      profile: crest
+      startHeight: 16
+      ranges: {height: [12, 30, 0.5]}
+      readouts: [height, speed, g]
+      show: {heightSlider: true, normalArrow: true, weightArrow: true}
+      labels: {g: push / weight, gMeter: push / weight, gPlot: push / weight along the track}
+    body: |
+      The cart is released at rest, without friction, from $16\ \mathrm{m}$. The hump is $10\ \mathrm{m}$ high and its top has radius $25\ \mathrm{m}$. Take the cart to the top and compare the two arrows, the track's push and the weight. The reading in $g$ is the push as a multiple of the weight. Then raise the starting height and see what happens to it.
+
+  - type: mcq
+    id: why-missing
+    prompt: |
+      A cart on a track is described by one coordinate, the distance $s$ along the track. Why is the push of the frictionless track absent from Lagrange's equation for $s$?
+    options:
+      - text: It is perpendicular to the track, so it does no work in any displacement that stays on the track
+        correct: true
+      - text: It is zero, because the cart never leaves the track
+        feedback: |
+          Staying on the track is what the push achieves. On a level track it equals the weight, which is not zero.
+      - text: It cancels against the weight
+        feedback: |
+          They do not cancel on a slope or on a hump. Their difference is what bends the path.
+      - text: Lagrange's method is only approximate
+        feedback: |
+          The motion it gives is the true one. It answers the question you asked, which was about $s$.
+    explanation: |
+      A coordinate that only describes allowed positions never probes the direction across the track, so the force in that direction drops out. To get the force back we must let the cart, on paper, move across the track.
+
+  # ------------------------------------------------------------- first road
+  - type: text
+    id: one-too-many
+    title: Keep one coordinate too many
+    body: |
+      Take two coordinates $x$, $y$ for a system that has one degree of freedom, and keep the **constraint** as an equation,
+      $$f(x,y)=0.$$
+      A bob on a rod of length $l$ has $f=\sqrt{x^2+y^2}-l$. Let $L(x,y,\dot x,\dot y)=T-V$, where $V$ holds only the given forces, such as gravity, and not the pull of the rod.
+
+      Hamilton's principle says the action $S=\int L\,dt$ is stationary among paths that obey the constraint. A small change $\delta x(t)$, $\delta y(t)$ with fixed ends changes it by
+      $$\delta S=\int(E_x\,\delta x+E_y\,\delta y)\,dt,$$
+      with the shorthand
+      $$E_x=\frac{\partial L}{\partial x}-\frac{d}{dt}\frac{\partial L}{\partial\dot x}$$
+      and the same for $y$.
+
+  - type: mcq
+    id: add-zero
+    prompt: |
+      The paths obey $f(x,y)=0$, so allowed changes satisfy $\delta f=0$. The action changes by $\delta S=\int(E_x\delta x+E_y\delta y)\,dt$, which is zero for allowed $\delta x$, $\delta y$. Why can we **not** conclude $E_x=0$ and $E_y=0$, and what may we add?
+    options:
+      - text: '$\delta x$ and $\delta y$ are tied by $\delta f=0$; we may add $\int\lambda(t)\,\delta f\,dt$, which is zero for any function $\lambda(t)$'
+        correct: true
+      - text: '$\delta x$ and $\delta y$ are tied; we may add $\int\lambda\,f\,\delta t\,dt$'
+        feedback: |
+          Time is not varied: the changes $\delta x$, $\delta y$ compare positions at the same $t$. What vanishes is the change $\delta f$.
+      - text: '$E_x$ and $E_y$ depend on $t$, so no conclusion is possible'
+        feedback: |
+          Dependence on $t$ is no obstacle. With independent $\delta x$, $\delta y$ each factor would have to vanish at every instant. The obstacle is that they are tied.
+    explanation: |
+      Since $\delta f=\frac{\partial f}{\partial x}\delta x+\frac{\partial f}{\partial y}\delta y=0$, we have
+      $$\int\Big[\Big(E_x+\lambda\frac{\partial f}{\partial x}\Big)\delta x+\Big(E_y+\lambda\frac{\partial f}{\partial y}\Big)\delta y\Big]dt=0$$
+      for every allowed change. The function $\lambda(t)$ is the **Lagrange multiplier**, and it is still ours to choose.
+
+  - type: mcq
+    id: choose-lambda
+    prompt: |
+      For every allowed change, with any function $\lambda(t)$,
+      $$\int(A\,\delta x+B\,\delta y)\,dt=0,$$
+      where $A=E_x+\lambda\,\partial f/\partial x$ and $B=E_y+\lambda\,\partial f/\partial y$. Allowed means $\delta f=0$, and $\partial f/\partial x\ne0$. We choose $\lambda(t)$ so that $A=0$. Why is $B=0$ as well?
+    options:
+      - text: '$\delta y$ can be chosen freely, since $\delta f=0$ can always be met by solving for $\delta x$'
+        correct: true
+      - text: 'Because $x$ and $y$ play symmetric roles, so $A=0$ implies $B=0$'
+        feedback: |
+          $\lambda$ was spent on $A$ only, and there is one $\lambda$. The vanishing of $B$ needs its own reason.
+      - text: '$\delta x=0$ may be chosen, leaving $\int B\,\delta y\,dt=0$'
+        feedback: |
+          With $\delta x=0$, the condition $\delta f=0$ forces $\partial f/\partial y\,\delta y=0$. You cannot set both at will.
+    explanation: |
+      With $A=0$ what remains is $\int B\,\delta y\,dt=0$. The constraint fixes $\delta x$ once $\delta y$ is chosen, so $\delta y$ is arbitrary and $B=0$.
+
+  - type: build
+    id: build-equation
+    prompt: |
+      Assemble the right-hand side of the modified equation for a coordinate $q_j$, with one constraint $f(q)=0$ and multiplier $\lambda$.
+    prefix: '\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q_j}-\dfrac{\partial L}{\partial q_j}='
+    tiles: ['\lambda', '\dfrac{\partial f}{\partial q_j}', '\dfrac{\partial f}{\partial\dot q_j}', 'f']
+    answers:
+      - ['\lambda', '\dfrac{\partial f}{\partial q_j}']
+      - ['\dfrac{\partial f}{\partial q_j}', '\lambda']
+    wrong:
+      - { answer: ['\lambda', 'f'], feedback: '$f$ is zero on the path, so that term would vanish. What enters is how $f$ changes with $q_j$.' }
+    hint: The choice $A=0$ reads $E_j+\lambda\,\partial f/\partial q_j=0$, with $E_j=\partial L/\partial q_j-\frac{d}{dt}\partial L/\partial\dot q_j$.
+    explanation: |
+      $$\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=\lambda\frac{\partial f}{\partial q_j}$$
+      With several constraints $f_a=0$, each gets its own $\lambda_a$ and the right-hand side is the sum over $a$.
+
+  - type: numeric
+    id: count
+    prompt: |
+      Two particles move in a plane, described by $x_1,y_1,x_2,y_2$, with two rod constraints (a double pendulum). The unknowns are the coordinates and one multiplier per constraint. **How many equations** do you have, counting Lagrange equations and constraints?
+    answer: 6
+    tolerance: 0.01
+    wrong:
+      - { value: 4, feedback: 'Those are the four Lagrange equations. The two constraint equations are needed too.' }
+      - { value: 2, feedback: 'Two is the number of degrees of freedom. Here we keep all four coordinates.' }
+    hint: One Lagrange equation per coordinate, plus the constraints.
+    explanation: |
+      Four Lagrange equations and two constraints make six equations for the six unknowns $x_1,y_1,x_2,y_2,\lambda_1,\lambda_2$.
+
+  # ------------------------------------------------------------- second road
+  - type: text
+    id: second-road
+    title: A second road
+    body: |
+      There is a shorter way to the same equations. On every allowed path $f=0$, so adding $\lambda f$ to the Lagrangian does not change the action of any allowed path. Now ask that
+      $$S'=\int\big(L+\lambda f\big)\,dt$$
+      be stationary with $x$, $y$ **and** $\lambda$ all treated as independent functions.
+
+      It is the rule for a largest area with a fixed length of fence: add the multiplier times the constraint, then forget that the variables were tied.
+
+  - type: mcq
+    id: lambda-equation
+    prompt: |
+      In $S'=\int(L+\lambda f)\,dt$, with $L(x,y,\dot x,\dot y)$ and $f(x,y)$, treat $\lambda(t)$ as one more coordinate. What is **its** Euler-Lagrange equation?
+    options:
+      - text: '$f(x,y)=0$'
+        correct: true
+      - text: '$\dot\lambda=0$, so $\lambda$ is a constant'
+        feedback: |
+          $\dot\lambda$ does not appear in $L+\lambda f$, so nothing is said about it. A constant multiplier belongs to a constraint on an integral, such as a fixed total length.
+      - text: '$\lambda=0$'
+        feedback: |
+          Differentiate $L+\lambda f$ with respect to $\lambda$: what is left is $f$, not $\lambda$.
+    explanation: |
+      $$\frac{\partial(L+\lambda f)}{\partial\lambda}=f=0$$
+      The constraint comes out as an equation of motion. The equation for $x$ is $E_x+\lambda\,\partial f/\partial x=0$, as before.
+
+  # ------------------------------------------------------------- meaning
+  - type: mcq
+    id: meaning
+    title: What is λ, physically?
+    prompt: |
+      A particle has $L=\tfrac12m(\dot x^2+\dot y^2)-V(x,y)$ and a constraint $f(x,y)=0$, so that
+      $$m\ddot x=-\frac{\partial V}{\partial x}+\lambda\frac{\partial f}{\partial x}.$$
+      Newton's law says $m\ddot x$ is the $x$ component of the total force. What is $\lambda\,\partial f/\partial x$?
+    options:
+      - text: The $x$ component of the force of constraint
+        correct: true
+      - text: The $x$ component of the total force
+        feedback: |
+          The total force is the whole right-hand side. $-\partial V/\partial x$ is one part of it.
+      - text: A bookkeeping term with no physical meaning
+        feedback: |
+          It starts as a mathematical device, but Newton's law identifies it: it is the part of the force not contained in $V$.
+    explanation: |
+      Total force is given force plus constraint force, and $-\partial V/\partial x$ is the given one. So
+      $$F^{\text{cstr}}_x=\lambda\frac{\partial f}{\partial x}.$$
+      Put another way: remove the rod and apply by hand the forces $\lambda\nabla f$, and the particle moves just as before. For a general coordinate $q_j$ we write $Q^{\text{cstr}}_j=\lambda\,\partial f/\partial q_j$.
+
+  # ------------------------------------------------------------- pendulum
+  - type: widget
+    id: pendulum-widget
+    title: Watch the tension
+    widget: linkage-lab
+    config:
+      system: pendulum
+      dynamics: true
+      qdsliders: [phi]
+      ranges: {phidot: [-6, 6]}
+      sliders: [m, l]
+      toggles: [applied, constraint, lambda, energy, motion]
+      show: {applied: true, constraint: true, lambda: true}
+      presets:
+        - {label: 'Released at 35°', q: {phi: 35}}
+        - {label: 'Released at 90°', q: {phi: 90}}
+    body: |
+      A pendulum, with its weight, the pull of its rod (labelled $T$) and a plot of that tension against time. Press play. Where in the swing is the tension largest, and how does it compare with the weight? Try both release angles.
+
+  - type: mcq
+    id: radial
+    prompt: |
+      A bob of mass $m$ on a rod of length $l$. Let $r$ be its distance from the pivot and $\varphi$ its angle from the downward vertical, so
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)+mgr\cos\varphi.$$
+      The constraint is $f=r-l=0$. Which is the equation for $r$, with the constraint then imposed?
+    options:
+      - text: '$\lambda=-mg\cos\varphi-ml\dot\varphi^2$'
+        correct: true
+      - text: '$\lambda=-mg\cos\varphi$'
+        feedback: |
+          That is the value for a bob at rest. A swinging bob also needs force to turn: $\partial L/\partial r$ contains $mr\dot\varphi^2$.
+      - text: '$\lambda=ml\ddot\varphi+mg\sin\varphi$'
+        feedback: |
+          That combination belongs to the $\varphi$ equation, and it is zero. $f$ does not depend on $\varphi$, so $\lambda$ does not enter there.
+      - text: '$\lambda=0$, because $r$ is constant'
+        feedback: |
+          $\ddot r=0$, but the other terms of the $r$ equation remain. A constant radius is exactly what needs a force here.
+    explanation: |
+      The equation for $r$ is
+      $$m\ddot r=mr\dot\varphi^2+mg\cos\varphi+\lambda.$$
+      Set $r=l$, $\ddot r=0$. Since $\partial f/\partial r=1$, the force along $r$ (outwards) is $\lambda$. The tension pulls inwards, so
+      $$\mathcal T=-\lambda=mg\cos\varphi+ml\dot\varphi^2.$$
+
+  - type: numeric
+    id: tension-bottom
+    prompt: |
+      A pendulum with $m=1\ \mathrm{kg}$ is released at rest at $60^\circ$ from the downward vertical; $g=9.8\ \mathrm{m/s^2}$. Its tension is $\mathcal T=mg\cos\varphi+ml\dot\varphi^2$, and energy gives $l\dot\varphi^2=2g(\cos\varphi-\cos60^\circ)$. What is $\mathcal T$ at the bottom, in newtons?
+    answer: 19.6
+    tolerance: 0.05
+    wrong:
+      - { value: 9.8, feedback: 'That is the weight. At the bottom the bob is moving fastest and its path bends, which needs extra tension.' }
+      - { value: 4.9, feedback: 'That is the tension at the release point, where the bob is at rest.' }
+    hint: At the bottom $\varphi=0$. Find $l\dot\varphi^2$ first.
+    explanation: |
+      At $\varphi=0$, $l\dot\varphi^2=2g(1-0.5)=g$. Then
+      $$\mathcal T=mg+mg=19.6\ \mathrm N,$$
+      twice the weight. The length $l$ has cancelled.
+
+  # ------------------------------------------------------------- Atwood
+  - type: widget
+    id: atwood-widget
+    title: The string of an Atwood machine
+    widget: linkage-lab
+    config:
+      system: atwood
+      dynamics: true
+      sliders: [m1, m2]
+      toggles: [applied, constraint, equations, lambda, energy, motion]
+      show: {applied: true, constraint: true, lambda: true}
+      presets:
+        - {label: Unequal masses, m1: 1.5, m2: 1}
+        - {label: Equal masses, m1: 1, m2: 1}
+    body: |
+      Two masses hang over a light pulley. Compare the tension in the string with each weight, first with unequal masses, then with equal ones.
+
+  - type: numeric
+    id: atwood-lambda
+    prompt: |
+      Atwood machine with $m_1=3\ \mathrm{kg}$, $m_2=1\ \mathrm{kg}$, $g=9.8\ \mathrm{m/s^2}$. Let $x$ and $y$ be the depths of the masses below the pulley (both measured **downward**), with $f=x+y-\text{const}=0$. The equations are
+      $$m_1\ddot x=m_1g+\lambda,$$
+      $$m_2\ddot y=m_2g+\lambda.$$
+      What is $\lambda$, in newtons, with its sign?
+    answer: -14.7
+    tolerance: 0.05
+    wrong:
+      - { value: 14.7, feedback: 'The size is right. Both coordinates point down and the string pulls up, so $\lambda$ is negative.' }
+      - { value: -19.6, feedback: 'That is half the total weight. It would hold only if the masses did not accelerate.' }
+    hint: The constraint gives $\ddot y=-\ddot x$. Subtract the two equations to find $\ddot x$.
+    explanation: |
+      Subtracting, $(m_1+m_2)\ddot x=(m_1-m_2)g$, so $\ddot x=4.9\ \mathrm{m/s^2}$. Then
+      $$\lambda=m_1(\ddot x-g)=-14.7\ \mathrm N.$$
+      The tension is $-\lambda=14.7\ \mathrm N$, between the two weights, $29.4$ and $9.8\ \mathrm N$.
+
+  # ------------------------------------------------------------- rolling hoop, sign
+  - type: text
+    id: hoop
+    title: A rolling hoop, and the sign of λ
+    body: |
+      A thin hoop of mass $M$ and radius $r$ rolls without slipping down an incline of angle $\alpha$. Let $x$ be the distance rolled down and $\theta$ the angle turned. Up to a constant,
+      $$L=\tfrac12M\dot x^2+\tfrac12Mr^2\dot\theta^2+Mgx\sin\alpha.$$
+      Goldstein writes the rolling condition as $f=r\theta-x=0$. The modified equations are then
+      $$M\ddot x=Mg\sin\alpha-\lambda,$$
+      $$Mr^2\ddot\theta=\lambda r.$$
+      The constraint gives $\ddot x=r\ddot\theta$, so the second equation reads $M\ddot x=\lambda$. Put into the first,
+      $$\lambda=\tfrac12Mg\sin\alpha.$$
+      This $\lambda$ is the size of the friction force. Its torque on the hoop is $\lambda\,\partial f/\partial\theta=\lambda r$: along an angle, the force of constraint $Q^{\text{cstr}}_j$ is a torque.
+
+  - type: numeric
+    id: hoop-sign
+    prompt: |
+      A hoop of mass $M=2\ \mathrm{kg}$ rolls down an incline with $\alpha=30^\circ$, $g=9.8\ \mathrm{m/s^2}$. With the rolling condition written $f=r\theta-x=0$, the multiplier is $\lambda=\tfrac12Mg\sin\alpha$. You write the **same** condition as $f=x-r\theta=0$ instead. What is your $\lambda$, in newtons?
+    answer: -4.9
+    tolerance: 0.05
+    wrong:
+      - { value: 4.9, feedback: 'The force is the same, but it is $\lambda\,\partial f/\partial x$, and $\partial f/\partial x$ is now $+1$ instead of $-1$.' }
+      - { value: -9.8, feedback: '$Mg\sin\alpha=9.8\ \mathrm N$, and $\lambda$ is half of it in size.' }
+    hint: The force along $x$ is $\lambda\,\partial f/\partial x$ and cannot depend on how you write $f$.
+    explanation: |
+      The friction force along $x$ is $-4.9\ \mathrm N$ (up the incline) either way. Now $\partial f/\partial x=1$, so $\lambda=-4.9\ \mathrm N$. Goldstein's hoop has positive $\lambda$ because of the way round $f$ is written. Check the sign of $\partial f/\partial q_j$ before reading a force from $\lambda$.
+
+  # ------------------------------------------------------------- back to the hump
+  - type: mcq
+    id: hump-lambda
+    title: Back to the hump
+    prompt: |
+      A cart of mass $m$ on the circular top of a hump of radius $R$. Let $r$ be its distance from the centre of that circle and $\varphi$ its angle from the upward vertical:
+      $$L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-mgr\cos\varphi.$$
+      With $f=r-R=0$, what is the push $N=\lambda$ of the track?
+    options:
+      - text: '$mg\cos\varphi-mR\dot\varphi^2$'
+        correct: true
+      - text: '$mg\cos\varphi+mR\dot\varphi^2$'
+        feedback: |
+          That is the pattern of a bob swinging **below** its pivot. Here the centre of the circle is below the cart, so turning reduces the push.
+      - text: '$mg\cos\varphi$'
+        feedback: |
+          That is the push on a cart at rest there. The $r$ equation also contains $mr\dot\varphi^2$.
+    explanation: |
+      The $r$ equation is $m\ddot r=mr\dot\varphi^2-mg\cos\varphi+\lambda$. With $r=R$,
+      $$N=mg\cos\varphi-mR\dot\varphi^2.$$
+      At the top, with speed $v=R\dot\varphi$, it is $mg-mv^2/R$: less than the weight.
+
+  - type: numeric
+    id: hump-push
+    prompt: |
+      A $300\ \mathrm{kg}$ cart crosses the top of a hump of radius $20\ \mathrm m$ at $10\ \mathrm{m/s}$, with $g=9.8\ \mathrm{m/s^2}$. There the track pushes with $N=mg-mv^2/R$. What is $N$, in newtons?
+    answer: 1440
+    tolerance: 1
+    wrong:
+      - { value: 2940, feedback: 'That is the weight. Subtract $mv^2/R$.' }
+      - { value: 4440, feedback: 'The signs are reversed: on top of a hump the push is smaller than the weight.' }
+    hint: Compute $mg$ and $mv^2/R$ separately.
+    explanation: |
+      $mg=2940\ \mathrm N$ and $mv^2/R=300\times100/20=1500\ \mathrm N$, so $N=1440\ \mathrm N$.
+
+  - type: numeric
+    id: hump-leave
+    prompt: |
+      A track can push but not pull. The push at the top of a hump of radius $20\ \mathrm m$ is $N=mg-mv^2/R$, with $g=9.8\ \mathrm{m/s^2}$. Above which speed, in m/s, does the cart leave the track there?
+    answer: 14
+    tolerance: 0.05
+    wrong:
+      - { value: 196, feedback: 'That is $v^2$. Take the square root.' }
+    hint: The limit is $N=0$.
+    explanation: |
+      $N=0$ gives $v^2=gR=196$, so $v=14\ \mathrm{m/s}$, whatever the mass. The equation $f=r-R=0$ assumed contact. A negative $\lambda$ says the assumption has failed.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a force that depends on velocity, the magnetic force on a charge, and how it still fits in a Lagrangian.
