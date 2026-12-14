@@ -1,0 +1,363 @@
+id: ch07-first-integrals
+title: First Integrals and Many Variables
+kind: concept
+own: |
+  Setting: a curve is the graph $y=y(x)$ with fixed end heights and slope $y'=dy/dx$. The integrand $f$ is a smooth function of height, slope and position, and $S=\int f[y,y',x]\,dx$. $S$ is **stationary** (no first-order change under wiggles that keep the ends) exactly when the Euler-Lagrange equation holds:
+  $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+  A **first integral** is an equation with derivatives one order lower that contains a free constant $C$.
+  - **Integrand ignores the height**, $f=f(y',x)$. Then
+    {{ $$\frac{\partial f}{\partial y'}=C$$ }}
+  - **Integrand ignores the position**, $f=f(y,y')$. Then
+    {{ $$f-y'\,\frac{\partial f}{\partial y'}=C$$ }}
+    because along any curve the derivative of the left side is $y'$ times {{ the left side of the Euler-Lagrange equation }}.
+  - **Converse.** A constant $f-y'\,\partial f/\partial y'$ gives the Euler-Lagrange equation only where {{ the slope $y'$ is not zero }}.
+  - **Light in layers.** With refractive index $n(y)$ (speed $c/n$, $c$ in vacuum), $f=n(y)\sqrt{1+y'^2}$ and $\theta$ the angle of the ray to the horizontal, the second first integral is Snell's law for layers:
+    $$n\cos\theta=C$$
+  - **Several unknown functions** $y_1(x),\dots,y_n(x)$, each with fixed ends and $y_j'=dy_j/dx$, with $f$ depending on all of them: one equation for each $j$,
+    {{ $$\frac{\partial f}{\partial y_j}-\frac{d}{dx}\frac{\partial f}{\partial y_j'}=0$$ }}
+    If $f$ does not contain $y_j$, then $\partial f/\partial y_j'$ is constant. If $f$ does not contain $x$, this is constant:
+    {{ $$h=\sum_j y_j'\,\frac{\partial f}{\partial y_j'}-f$$ }}
+  - **Shortest path, any shape.** With $x(u),y(u)$ and primes now meaning $d/du$, $f=\sqrt{x'^2+y'^2}$ contains neither $x$ nor $y$. So the unit direction $(x',y')/f$ is constant and the path is a straight line.
+
+cards:
+  - type: text
+    id: hook
+    title: One integration for free
+    body: |
+      **Recall:** a curve $y(x)$ with fixed ends makes $S=\int f[y,y',x]\,dx$ stationary (no first-order change under any wiggle) when
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+      with $y'=dy/dx$. This is usually a second-order differential equation, so we must integrate twice.
+
+      Light crosses a material where the refractive index grows with height, $n=1+0.3\,y$ (its speed is $c/n$, with $c$ the speed in vacuum). Between $(0,1)$ and $(4,1)$ its path dips. **How low does it go?** By the end of this lesson you can answer without solving any second-order equation.
+
+  - type: mcq
+    id: guess
+    review: false
+    prompt: |
+      Guess first. Light moves in a material whose index $n(y)$ changes only with height. Let $\theta$ be the angle between the ray and the horizontal. Which quantity might stay the same all along a ray that bends?
+    options:
+      - text: '$n\cos\theta$'
+        correct: true
+      - text: '$n$'
+        feedback: |
+          $n=1+0.3y$ changes as soon as the ray changes height.
+      - text: 'The angle $\theta$'
+        feedback: |
+          Then the ray could not bend, and we know it dips.
+      - text: '$n\sin\theta$'
+        feedback: |
+          At the lowest point the ray is level, $\sin\theta=0$. Then $n\sin\theta$ would be zero along the whole ray, which would be a flat line.
+    explanation: |
+      Hold the guess. We will get this from the integrand alone.
+
+  - type: mcq
+    id: no-y
+    prompt: |
+      Start with the easy case. The integrand does not contain the height, $f=f(y',x)$. What does the Euler-Lagrange equation $\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y'=0$ tell you?
+    options:
+      - text: '$\partial f/\partial y''$ is constant along the curve'
+        correct: true
+      - text: '$y''$ is constant, so the curve is a straight line'
+        feedback: |
+          Only if $f$ also ignores $x$, as for the length $\sqrt{1+y'^2}$. With $f=y'^2/x$, the constant quantity is $2y'/x$, so the slope grows with $x$.
+      - text: '$f$ is constant along the curve'
+        feedback: |
+          $\partial f/\partial y=0$ says that $f$ does not change when the height alone changes. Along the curve, the slope and $x$ still vary.
+    explanation: |
+      The first term is zero, so $\frac{d}{dx}\,\partial f/\partial y'=0$, and
+      $$\frac{\partial f}{\partial y'}=C$$
+
+  - type: text
+    id: first-integral
+    title: What a first integral is
+    body: |
+      The Euler-Lagrange equation contains $y''$. The equation $\partial f/\partial y'=C$ contains only $y'$, $x$ and an unknown constant $C$. One of the two integrations has been done. Such an equation is called a **first integral**.
+
+      For the brachistochrone (the fastest slide) the integrand, written for the path $x(y)$, did not contain the unknown $x$. That is why a constant appeared at once. The two constants, $C$ and the one from the second integration, are fixed by the two end points.
+
+  - type: numeric
+    id: use-no-y
+    prompt: |
+      Find the curve from $(1,0)$ to $(3,8)$ that makes $\int y'^2/x\;dx$ stationary. The integrand has no $y$, so $\partial f/\partial y'$ is a constant. What is the height $y(2)$?
+    answer: 3
+    wrong:
+      - { value: 4, feedback: '$4$ is the value of the constant $\partial f/\partial y''$, or the straight line between the end points. The slope is not constant here.' }
+    hint: '$2y''/x=C$, so integrate $y''=Cx/2$ and use both end points.'
+    explanation: |
+      $y'=Cx/2$ integrates to $y=Cx^2/4+D$. The ends give $C/4+D=0$ and $9C/4+D=8$, so $C=4$ and $D=-1$. The curve is $y=x^2-1$, and $y(2)=3$.
+
+  - type: mcq
+    id: no-x
+    prompt: |
+      Now light: $f=(1+0.3y)\sqrt{1+y'^2}$. It contains the height and the slope, but not the position $x$. Can we conclude that $\partial f/\partial y'$ is constant?
+    options:
+      - text: No, because $\partial f/\partial y$ is not zero
+        correct: true
+      - text: Yes, because $x$ is missing from $f$
+        feedback: |
+          The shortcut $\partial f/\partial y'=C$ needs the **height** to be missing. Here $\frac{d}{dx}\,\partial f/\partial y'=\partial f/\partial y=0.3\sqrt{1+y'^2}$, which is not zero.
+      - text: Yes, because $f$ has no term with $x$ times $y$
+        feedback: |
+          What matters in $\frac{d}{dx}\,\partial f/\partial y'=\partial f/\partial y$ is whether the right side vanishes.
+    explanation: |
+      A missing $x$ does give a constant, but it is a different combination. We find it by asking how $f$ itself changes along a solution.
+
+  - type: build
+    id: total
+    prompt: |
+      Let $f=f(y,y')$, with no $x$ of its own. Along a curve, $y$ and $y'$ both change with $x$. Assemble the total derivative.
+    prefix: '\dfrac{df}{dx}='
+    tiles: ['\dfrac{\partial f}{\partial y}\,y''', '+', '\dfrac{\partial f}{\partial y''}\,y''''', '\dfrac{\partial f}{\partial y''}\,y''', '\dfrac{\partial f}{\partial x}']
+    answers:
+      - ['\dfrac{\partial f}{\partial y}\,y''', '+', '\dfrac{\partial f}{\partial y''}\,y''''']
+      - ['\dfrac{\partial f}{\partial y''}\,y''''', '+', '\dfrac{\partial f}{\partial y}\,y''']
+    hint: Chain rule through each argument. The rate of change of $y'$ is $y''$.
+    explanation: |
+      $$\frac{df}{dx}=\frac{\partial f}{\partial y}\,y'+\frac{\partial f}{\partial y'}\,y''$$
+      There is no third term, since $f$ has no $x$ of its own.
+
+  - type: mcq
+    id: product
+    prompt: |
+      For $f=f(y,y')$ we have
+      $$\frac{df}{dx}=\frac{\partial f}{\partial y}\,y'+\frac{\partial f}{\partial y'}\,y''$$
+      Use the Euler-Lagrange equation, $\partial f/\partial y=\frac{d}{dx}\,\partial f/\partial y'$, in the first term. The right side then equals which single derivative?
+    options:
+      - text: '$\dfrac{d}{dx}\Big(y''\,\dfrac{\partial f}{\partial y''}\Big)$'
+        correct: true
+      - text: '$\dfrac{d}{dx}\Big(y\,\dfrac{\partial f}{\partial y''}\Big)$'
+        feedback: |
+          Its derivative is $y'\,\partial f/\partial y'+y\,\frac{d}{dx}\partial f/\partial y'$, which has a bare $y$ and no $y''$.
+      - text: '$\dfrac{d}{dx}\dfrac{\partial f}{\partial y''}$'
+        feedback: |
+          The two terms carry the factors $y'$ and $y''$, which this expression lacks.
+    explanation: |
+      The product rule gives
+      $$\frac{d}{dx}\Big(y'\,\frac{\partial f}{\partial y'}\Big)=y'\,\frac{d}{dx}\frac{\partial f}{\partial y'}+y''\,\frac{\partial f}{\partial y'}$$
+
+  - type: text
+    id: second-integral
+    title: The second first integral
+    body: |
+      We found that $\frac{df}{dx}$ equals $\frac{d}{dx}\big(y'\,\partial f/\partial y'\big)$. Their difference has zero derivative, so for an integrand without $x$,
+
+      $$f-y'\,\frac{\partial f}{\partial y'}=C$$
+
+      The same calculation, done without using the Euler-Lagrange equation, shows that along **any** curve
+
+      $$\frac{d}{dx}\Big(f-y'\,\frac{\partial f}{\partial y'}\Big)=y'\,g$$
+
+      where $g=\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y'$ is the left side of the Euler-Lagrange equation.
+
+  - type: build
+    id: swap
+    prompt: |
+      A second road. Where the curve keeps rising or keeps falling, describe it as $x(y)$, with $x'=dx/dy=1/y'$. For $f(y,y')$,
+      $$S=\int F\,dy$$
+      with
+      $$F=f\Big(y,\frac1{x'}\Big)\,x'$$
+      $F$ does not contain the unknown $x$, so $\partial F/\partial x'$ is constant. Compute it, written in terms of $y'$.
+    prefix: '\dfrac{\partial F}{\partial x''}='
+    tiles: ['f', '-', 'y''\,\dfrac{\partial f}{\partial y''}', '+', 'x''\,\dfrac{\partial f}{\partial y''}', '\dfrac{\partial f}{\partial y''}']
+    answers:
+      - ['f', '-', 'y''\,\dfrac{\partial f}{\partial y''}']
+    wrong:
+      - { answer: ['f', '+', 'y''\,\dfrac{\partial f}{\partial y''}'], feedback: 'The second slot holds $1/x''$, whose derivative is $-1/x''^2$. It brings a minus sign.' }
+    hint: Product rule on $f\cdot x'$, then chain rule with $\frac{d}{dx'}\frac1{x'}=-\frac1{x'^2}$.
+    explanation: |
+      $$\frac{\partial F}{\partial x'}=f-\frac1{x'}\,\frac{\partial f}{\partial y'}$$
+      and $1/x'=y'$. The new first integral is the old kind, with the roles of $x$ and $y$ swapped.
+
+  - type: numeric
+    id: evaluate
+    prompt: |
+      For light, $f=(1+0.3y)\sqrt{1+y'^2}$. Compute $f-y'\,\partial f/\partial y'$ at a point of a path where $y=1$ and $y'=0.75$.
+    answer: 1.04
+    tolerance: 0.001
+    wrong:
+      - { value: 1.625, feedback: 'That is $f$ alone. Subtract $y''\,\partial f/\partial y''$.' }
+      - { value: 0.845, feedback: 'That subtracts $\partial f/\partial y''=0.78$ without its factor $y''$.' }
+    hint: '$\partial f/\partial y''=(1+0.3y)\,y''/\sqrt{1+y''^2}$, and $\sqrt{1+0.75^2}=1.25$.'
+    explanation: |
+      $f=1.3\times1.25=1.625$ and $\partial f/\partial y'=1.3\times0.6=0.78$. So
+      $$f-y'\,\frac{\partial f}{\partial y'}=1.625-0.585=1.04$$
+      which is $1.3/1.25=n/\sqrt{1+y'^2}$.
+
+  - type: text
+    id: snell
+    title: The guess, resolved
+    body: |
+      For any index $n(y)$ and $f=n\sqrt{1+y'^2}$,
+      $$f-y'\,\frac{\partial f}{\partial y'}=\frac{n}{\sqrt{1+y'^2}}$$
+      The slope is $y'=\tan\theta$, with $\theta$ the angle to the horizontal, so $1/\sqrt{1+y'^2}=\cos\theta$. Along a stationary path,
+
+      $$n\cos\theta=C$$
+
+      This is Snell's law for a material made of thin horizontal layers. Over a hot road, the air next to the asphalt has a smaller index than the air above, so light from the sky can dip and turn back up to your eye.
+    image:
+      src: img/highway-mirage.webp
+      alt: "A straight highway with cars, where the far road looks like water and reflects the sky and the cars"
+      caption: "A road mirage: the shiny patch is light bent back upward by the hot air near the asphalt."
+      credit: "Michael from Calgary, AB, Canada, CC BY 2.0, via Wikimedia Commons"
+      link: "https://commons.wikimedia.org/wiki/File:A_Highway_Mirage_(5994891327).jpg"
+      place: bottom
+
+  - type: numeric
+    id: lowest
+    title: How low does the light go?
+    prompt: |
+      Light in $n=1+0.3y$ goes from $(0,1)$ to $(4,1)$. Along its dipped stationary path, $n\cos\theta=C$, with $\theta$ the angle to the horizontal. Fitting the end points gives $C=1.138$. What is the height $y$ of the lowest point?
+    answer: 0.46
+    tolerance: 0.005
+    answerText: '0.46'
+    wrong:
+      - { value: 1.138, feedback: 'That is the index $n$ at the lowest point. Solve $1+0.3y=1.138$ for the height.' }
+    hint: At the lowest point the ray is level. What is $\cos\theta$ there?
+    explanation: |
+      At the bottom $\theta=0$, so $n=C$:
+      $$1+0.3\,y=1.138$$
+      gives $y=0.46$. The ray also leaves the start, where $n=1.3$, at $\cos\theta=1.138/1.3$, about $29^\circ$ below the horizontal.
+
+  - type: widget
+    id: watch
+    title: Watch the constant
+    widget: variation-lab
+    config:
+      functional: index
+      kn: 0.3
+      ends: [[0, 1], [4, 2]]
+      start: line
+      points: 0
+      panels: [first]
+      firstRange: [1.0, 1.7]
+      readouts: [S, H]
+      labels: { S: 'Optical length $S$' }
+      show: { trueCurve: false, reveal: false }
+      presets:
+        - { label: Straight path, start: line }
+        - { label: Stationary path, start: 'true' }
+    body: |
+      Now the ends are at different heights, $(0,1)$ and $(4,2)$, with $n=1+0.3y$. The lower plot is $f-y'\,\partial f/\partial y'$ along the drawn path. Compare the straight path with the stationary one.
+
+  - type: mcq
+    id: level-trap
+    prompt: |
+      On the level path $y=1$, light with $f=(1+0.3y)\sqrt{1+y'^2}$ has $f-y'\,\partial f/\partial y'=1.3$ at every $x$. Does that make the path stationary?
+    options:
+      - text: No. With $y'=0$ the quantity is constant whether or not the Euler-Lagrange equation holds
+        correct: true
+      - text: Yes, a constant first integral means the Euler-Lagrange equation holds
+        feedback: |
+          The derivative of $f-y'\,\partial f/\partial y'$ is $y'g$, with $g$ the left side of the Euler-Lagrange equation. A zero product does not force $g=0$ when $y'=0$. Here $g=0.3$.
+      - text: No, because $f-y'\,\partial f/\partial y'$ must equal zero
+        feedback: |
+          The constant may take any value. The end points decide it.
+    explanation: |
+      Since
+      $$\frac{d}{dx}\Big(f-y'\,\frac{\partial f}{\partial y'}\Big)=y'\,g$$
+      a constant value gives $g=0$ only where $y'\ne0$. A level line can slip through, so check such solutions in the Euler-Lagrange equation.
+
+  - type: mcq
+    id: classify
+    prompt: |
+      For which integrand is **neither** of the two shortcuts ($f$ ignores $y$, or $f$ ignores $x$) available?
+    options:
+      - text: '$y''^2+x\,y$'
+        correct: true
+      - text: '$x\sqrt{1+y''^2}$'
+        feedback: |
+          No $y$ here, so $\partial f/\partial y'$ is constant.
+      - text: '$y\sqrt{1+y''^2}$'
+        feedback: |
+          No $x$ here, so $f-y'\,\partial f/\partial y'$ is constant.
+      - text: '$\sqrt{1+y''^2}$'
+        feedback: |
+          Both are missing, so both shortcuts apply.
+    explanation: |
+      $y'^2+xy$ contains both $x$ and $y$. One must solve the second-order equation $x-2y''=0$.
+
+  - type: text
+    id: loop
+    title: Several unknown functions
+    body: |
+      Some paths cannot be written as $y(x)$, for instance one that makes a loop, so our proof that the line is shortest did not cover them. Describe any path with a parameter $u$ by two functions, $x(u)$ and $y(u)$, and let primes now mean $d/du$. The general problem is to make stationary
+
+      $$S=\int_{u_1}^{u_2}f\big[x,y,x',y',u\big]\,du$$
+
+      with both end points fixed. We may wiggle each function on its own: $x+\alpha\xi$ and $y+\beta\eta$, where $\xi(u)$ (the Greek letter xi) and $\eta(u)$ vanish at the ends and $\alpha,\beta$ are separate numbers.
+
+  - type: mcq
+    id: how-many
+    prompt: |
+      A path $x(u),y(u)$ with fixed ends is wiggled as $x+\alpha\xi$ and $y+\beta\eta$, with independent numbers $\alpha,\beta$ and functions $\xi,\eta$ vanishing at the ends. What must a stationary path of $\int f\,du$ satisfy?
+    options:
+      - text: One Euler-Lagrange equation for $x$ and another for $y$
+        correct: true
+      - text: A single equation, the sum of the two Euler-Lagrange expressions
+        feedback: |
+          $\partial S/\partial\alpha$ and $\partial S/\partial\beta$ must vanish separately, since we may wiggle $x$ and leave $y$ alone.
+      - text: One equation for $y$ only, since $x$ can serve as the parameter
+        feedback: |
+          That is the choice $u=x$, which loses the paths that double back.
+    explanation: |
+      Set $\beta=0$ and repeat the one-function proof for $x$, then set $\alpha=0$ for $y$:
+      $$\frac{\partial f}{\partial x}=\frac{d}{du}\frac{\partial f}{\partial x'}$$
+      $$\frac{\partial f}{\partial y}=\frac{d}{du}\frac{\partial f}{\partial y'}$$
+
+  - type: numeric
+    id: any-path
+    prompt: |
+      The length of a path $x(u),y(u)$ has $f=\sqrt{x'^2+y'^2}$, with $x'=dx/du$ and $y'=dy/du$. The integrand contains neither $x$ nor $y$. For the shortest path from $(0,0)$ to $(4,3)$, what is the constant $\partial f/\partial x'$?
+    answer: 0.8
+    tolerance: 0.001
+    wrong:
+      - { value: 4, feedback: 'That is the distance in $x$. $\partial f/\partial x''=x''/f$ is at most $1$ in size.' }
+      - { value: 0.6, feedback: 'That is $\partial f/\partial y''$, the other constant.' }
+    hint: '$\partial f/\partial x''=x''/\sqrt{x''^2+y''^2}$. Both constants are fixed, so the direction is fixed.'
+    explanation: |
+      Both Euler-Lagrange equations give constants:
+      $$\frac{x'}{\sqrt{x'^2+y'^2}}=C_1$$
+      $$\frac{y'}{\sqrt{x'^2+y'^2}}=C_2$$
+      So $(C_1,C_2)$ is the unit direction of the path. A fixed direction means a straight line, here $(0.8,\,0.6)$, for every choice of parameter. Now loops are covered too.
+
+  - type: text
+    id: many
+    title: The same for n functions
+    body: |
+      Nothing was special about two. Take $y_1(x),\dots,y_n(x)$, each with fixed ends. The change of $S$ can also be written with $\delta y_j$, the small change of $y_j$ at fixed $x$:
+      $$\delta S=\int\sum_j g_j\,\delta y_j\,dx$$
+      with
+      $$g_j=\frac{\partial f}{\partial y_j}-\frac{d}{dx}\frac{\partial f}{\partial y_j'}$$
+      The $\delta y_j$ are independent, so each $g_j=0$.
+
+      The two shortcuts survive. If $y_j$ is missing from $f$ (it is then called **cyclic** or ignorable), $\partial f/\partial y_j'$ is constant. If $x$ is missing, the constant is
+      $$h=\sum_j y_j'\,\frac{\partial f}{\partial y_j'}-f$$
+      For one function this is $-(f-y'\,\partial f/\partial y')$. In Lagrange's Equations, Level 8, $x$ becomes the time $t$, the $y_j$ become coordinates and $f$ becomes the Lagrangian $L$.
+
+  - type: mcq
+    id: projectile
+    multiple: true
+    prompt: |
+      A preview. A projectile has the Lagrangian $L=T-V$, with dots for time derivatives:
+      $$L=\tfrac12m(\dot x^2+\dot y^2)-mgy$$
+      Its motion makes $\int L\,dt$ stationary. Which quantities are constant?
+    options:
+      - text: '$m\dot x$'
+        correct: true
+      - text: '$\tfrac12m(\dot x^2+\dot y^2)+mgy$'
+        correct: true
+      - text: '$m\dot y$'
+        feedback: |
+          $y$ appears in $L$, so $\frac{d}{dt}\,m\dot y=\partial L/\partial y=-mg$.
+      - text: '$x$'
+        feedback: |
+          $x$ is missing from $L$, which makes its **velocity derivative** $\partial L/\partial\dot x$ constant, not $x$ itself.
+    explanation: |
+      $x$ is missing, so $\partial L/\partial\dot x=m\dot x$ is constant: the horizontal momentum. $t$ is missing, so
+      $$\dot x\,\frac{\partial L}{\partial\dot x}+\dot y\,\frac{\partial L}{\partial\dot y}-L$$
+      is constant. It equals the energy $T+V$.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** a quick round of traps about functionals, stationary curves and these shortcuts.

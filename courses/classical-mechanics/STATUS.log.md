@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-14: ch07-first-integrals (concept, 22 cards)
+
+Both first integrals (with the x(y) swap as second road), converse trap, light in layers (Snell, mirage image), several unknown functions, preview of L. Conventions fixed here: f without y gives df/dy' = C; without x gives f - y' df/dy' = C; h = sum y_j' df/dy_j' - f; "cyclic"; x(u), y(u) with primes d/du; light (0,1)-(4,1) C = 1.138, lowest y = 0.461.
+
 ## 2026-12-14: ch07-brachistochrone
 Guided problem, 21 cards; race, wheel and release stages of `slide-race`; portraits of Johann Bernoulli and Huygens.
 Conventions fixed here: Brachistochrone (ch07): A = (0, 0), y down, B = (pi, 2) m, g = 9.8: cycloid a = 1 m, 1.004 s; straight 1.190 s. Path written x(y), x' = dx/dy; x'^2/(y(1+x'^2)) = 1/2a; theta = t sqrt(g/a); bottom reached in pi sqrt(a/g) from any height (s = distance from bottom, h = s^2/8a).
