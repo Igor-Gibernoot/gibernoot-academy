@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: Level 8 light audit. Named the velocity-potential lesson by title in hamilton-principle; glossed the constraint-work condition in the intuition summary. Conventions fixed here: none.
+
 - 2026-12-14: built `ch08-challenge-2` (18 cards: pendulum with its pivot on a turning wheel; vertically shaken pendulum
   and its upright state). No widget. Conventions fixed here: driven pivot: wheel radius R, rate omega, counterclockwise,
   level on the right at t=0; shaken pivot y_s = h cos(Omega t), slow angle Phi plus wobble xi, upright stable if

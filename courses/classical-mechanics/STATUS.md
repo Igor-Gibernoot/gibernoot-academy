@@ -11,9 +11,8 @@
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
 - **Widget `linkage-lab` built (2026-12-14):** kinematics, forces, virtual work; `dynamics: true` adds motion, constraint-force, energy and momentum plots (Level 8 presets in its doc).
 - **Widget `energy-diagram` extended (2026-12-14):** `type: hoop` with `w` slider and equilibria-against-`w` plot (presets `hoop-*` in its doc, for `ch08-spinning-hoop`).
-- **Level 8 started (2026-12-14):** hamilton-principle, generalized, dalembert, spinning-hoop, multipliers, velocity-potential, traps, intuition, map.
-- **Level 8 challenge built (2026-12-14):** `ch08/challenge.yaml` (problems 1-3: free wedge, pendulum on a cart, double pendulum) and `ch08/challenge2.yaml` (4: pivot on a wheel; 5: shaken support).
-- **Next unit:** Level 8 light audit. Then Level 9 widget planning.
+- **Level 8 built and light-audited (2026-12-14):** hamilton-principle, generalized, dalembert, spinning-hoop, multipliers, velocity-potential, traps, intuition, map, challenge parts 1 and 2.
+- **Next unit:** Level 9 widget planning, then `ch09-cyclic`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
