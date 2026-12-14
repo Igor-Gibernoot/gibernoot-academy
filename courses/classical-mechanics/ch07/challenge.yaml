@@ -1,0 +1,461 @@
+id: ch07-challenge
+title: 'Level Challenge: Part 1'
+kind: challenge
+cards:
+  - type: text
+    id: intro
+    title: Three best curves
+    body: |
+      Three problems that **combine** what the level taught: a soap film between two rings, the shortest path on a sphere, and the fastest route when speed changes with height. Guess first, use a pencil, and check each number.
+
+      The toolkit. A functional
+      $$S=\int_{x_1}^{x_2}f(y,y',x)\,dx$$
+      gives a number for each curve $y(x)$ between fixed ends, with $y'=dy/dx$. It is stationary (no first-order change under any small wiggle) when
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0.$$
+      Two shortcuts give one integration for free, with $C$ a constant. If $f$ does not contain $y$,
+      $$\frac{\partial f}{\partial y'}=C.$$
+      If $f$ does not contain $x$,
+      $$f-y'\frac{\partial f}{\partial y'}=C.$$
+
+  # ---------------------------------------------------------------- Problem 1
+  - type: text
+    id: p1-setup
+    title: 'Problem 1: a film between two rings'
+    body: |
+      Two circular wire rings of radius $1$ face each other on a common axis, the $x$ axis, at $x=-0.6$ and $x=0.6$. So they are $1.2$ apart. A soap film joins them, and we model it as choosing the **smallest area**.
+
+      Turn a curve $y(x)>0$ around the $x$ axis. A short piece of length $ds=\sqrt{1+y'^2}\,dx$ sweeps a band of area $2\pi y\,ds$, so the film's area is
+      $$S=2\pi\int_{-0.6}^{0.6}y\sqrt{1+y'^2}\,dx,$$
+      with $y(\pm0.6)=1$.
+
+      A second option is to have no tube at all: one flat film across each ring.
+
+      **Guess now:** which has less area, the best tube or the two flat disks?
+
+  - type: widget
+    id: p1-drag
+    widget: variation-lab
+    config:
+      functional: area
+      ends: [[-0.6, 1], [0.6, 1]]
+      xRange: [-0.9, 0.9]
+      yRange: [0, 1.3]
+      start: [1, 1, 1]
+      hideTrue: true
+      show: {reveal: false}
+      readouts: [S, disks]
+      labels: {S: Area of the tube, disks: Two flat disks}
+    body: |
+      The curve starts as a cylinder. Drag its three points to lower the area. Watch how low the tube can go, and compare with the area of the two disks.
+
+  - type: build
+    id: p1-first
+    prompt: |
+      The area integrand, without the factor $2\pi$, is $f=y\sqrt{1+y'^2}$. It does not contain $x$. Assemble the constant $f-y'\,\partial f/\partial y'$.
+    prefix: '{}'
+    suffix: '=C'
+    tiles: ['y', '\dfrac{1}{\sqrt{1+y''^2}}', '\sqrt{1+y''^2}', 'y''^2', '\dfrac{yy''}{\sqrt{1+y''^2}}']
+    answers:
+      - ['y', '\dfrac{1}{\sqrt{1+y''^2}}']
+      - ['\dfrac{1}{\sqrt{1+y''^2}}', 'y']
+    wrong:
+      - { answer: ['y', '\sqrt{1+y''^2}'], feedback: 'That is $f$ itself. Subtract $y''\,\partial f/\partial y''$ from it.' }
+      - { answer: ['\dfrac{yy''}{\sqrt{1+y''^2}}'], feedback: 'That is $\partial f/\partial y''$. It is constant only when $f$ has no $y$, and here $f$ has a factor $y$.' }
+    hint: |
+      First $\partial f/\partial y'=yy'/\sqrt{1+y'^2}$. Then put both terms over the same root.
+    explanation: |
+      $$\begin{aligned} f-y'\frac{\partial f}{\partial y'} &=y\,\frac{(1+y'^2)-y'^2}{\sqrt{1+y'^2}} \\ &=\frac{y}{\sqrt{1+y'^2}}. \end{aligned}$$
+      A second-order equation has become a first-order one.
+
+  - type: mcq
+    id: p1-curve
+    prompt: |
+      A curve with ends at equal heights obeys $y/\sqrt{1+y'^2}=c$, where $c>0$ is a constant, and it is symmetric about $x=0$. Which curve is it?
+    options:
+      - text: '$y=c\cosh(x/c)$'
+        correct: true
+      - text: '$y=c+x^2/2c$'
+        feedback: |
+          A parabola agrees with the answer near $x=0$ only. Put it in: $y^2$ has an $x^4$ term that $c^2(1+y'^2)$ lacks.
+      - text: '$y=\sqrt{c^2+x^2}$'
+        feedback: |
+          Here $y'=x/y$, so $1+y'^2=(c^2+2x^2)/y^2$, and the ratio is not constant.
+      - text: '$y=c\cos(x/c)$'
+        feedback: |
+          Then $1+y'^2=1+\sin^2(x/c)$, which grows while $y$ falls. We need $y$ and $\sqrt{1+y'^2}$ to grow together.
+    explanation: |
+      Square the constant: $y'^2=y^2/c^2-1$. The hyperbolic cosine $\cosh u=\tfrac12(e^u+e^{-u})$ obeys $\cosh^2u-1=\sinh^2u$, with $\sinh u=\tfrac12(e^u-e^{-u})$ its derivative. So $y=c\cosh(x/c)$ works. This curve is called a **catenary**, and $c$ is its radius at the middle (the neck).
+
+  - type: numeric
+    id: p1-roots
+    prompt: |
+      The catenary $y=c\cosh(x/c)$ must reach the rings: $c\cosh(0.6/c)=1$. Three trial values of the left side are
+
+      | $c$ | $c\cosh(0.6/c)$ |
+      |---|---|
+      | 0.2 | 2.01 |
+      | 0.5 | 0.91 |
+      | 0.9 | 1.11 |
+
+      It varies smoothly, with a single lowest point. How many values of $c$ solve the condition?
+    answer: 2
+    tolerance: 0.1
+    wrong:
+      - { value: 1, feedback: 'Look at the values: they start above $1$, drop below it, then rise above it again. Each passage through $1$ is a solution.' }
+    hint: |
+      Count how often the value passes through $1$.
+    explanation: |
+      There is one solution between $0.2$ and $0.5$ and one between $0.5$ and $0.9$. Solved numerically they are $c=0.352$ (a thin neck) and $c=0.745$ (a wide neck). Both curves satisfy the Euler-Lagrange equation with the same ends.
+
+  - type: numeric
+    id: p1-area
+    prompt: |
+      For the catenary $y=c\cosh(x/c)$ between rings at $x=\pm d$, the area is
+      $$S=2\pi cd+\pi c^2\sinh\frac{2d}{c}.$$
+      Take the wide-neck solution $c=0.745$ with $d=0.6$, where $\sinh(2d/c)=2.40$. What is the area?
+    answer: 7.0
+    tolerance: 0.02
+    answerText: '7.00'
+    wrong:
+      - { value: 4.19, feedback: 'That is only the second term. Add $2\pi cd$.' }
+      - { value: 2.81, feedback: 'That is only the first term, $2\pi cd$.' }
+    hint: |
+      Compute $2\pi cd$ and $\pi c^2\sinh(2d/c)$ separately, then add.
+    explanation: |
+      $$\begin{aligned} 2\pi cd&=2.81, \\ \pi c^2\sinh\tfrac{2d}{c}&=4.19, \\ S&=7.00. \end{aligned}$$
+      The thin-neck catenary gives $7.21$, and the starting cylinder $2\pi(1)(1.2)=7.54$.
+
+  - type: widget
+    id: p1-both
+    widget: variation-lab
+    config:
+      functional: area
+      ends: [[-0.6, 1], [0.6, 1]]
+      xRange: [-0.9, 0.9]
+      yRange: [0, 1.3]
+      start: 'true'
+      show: {reveal: false}
+      readouts: [S, disks]
+      presets:
+        - {label: Wide neck, which: shallow, start: 'true'}
+        - {label: Thin neck, which: deep, start: 'true'}
+      labels: {S: Area of the tube, disks: Two flat disks}
+    body: |
+      The two catenaries, switched by the buttons. Compare each area with the two flat disks, then drag a point to see whether a small change raises or lowers it.
+
+  - type: mcq
+    id: p1-verdict
+    multiple: true
+    prompt: |
+      Rings of radius $1$, $1.2$ apart. The areas are: wide-neck catenary $7.00$, thin-neck catenary $7.21$, two flat disks $2\pi=6.28$. Which statements hold? (Select all that apply.)
+    options:
+      - text: The wide-neck catenary is smaller than every tube close to it, but it is not the smallest surface
+        correct: true
+      - text: The thin-neck catenary is stationary without being a minimum
+        correct: true
+      - text: The Euler-Lagrange equation must have produced the smallest surface, so the disk area is wrong
+        feedback: |
+          The equation compares a curve with smooth wiggles of itself. Two disks are not a small wiggle of any tube, so it says nothing about them.
+      - text: The two disks solve the equation as one more smooth curve $y(x)$
+        feedback: |
+          The disks correspond to a curve with sharp corners: down from one ring to the axis, along it, and up to the other. It is not a smooth $y(x)$ with $y>0$.
+    explanation: |
+      Stationary means flat to first order, a local statement. Here the wide neck is a local minimum, the thin neck goes down under some wiggles, and the lowest area of all is the two disks. That broken solution has its own name, the **Goldschmidt solution**. So a film pulled this far could stay in the wide-neck shape, since each small change costs area.
+
+  - type: numeric
+    id: p1-max
+    prompt: |
+      Now pull the rings apart. Put them at $x=\pm d$: a catenary needs $c\cosh(d/c)=1$. With $u=d/c$ this reads $d=u/\cosh u$. The largest $d$ this allows is where the derivative vanishes, which gives $u\tanh u=1$, solved by $u=1.20$ (here $\tanh u=\sinh u/\cosh u$, and $\cosh 1.20=1.81$). What is the largest ring separation $2d$ with a catenary?
+    answer: 1.326
+    tolerance: 0.006
+    answerText: '1.33'
+    wrong:
+      - { value: 0.663, feedback: 'That is $d$, the half-separation. The rings are $2d$ apart.' }
+    hint: |
+      Compute $d=1.20/1.81$, then double it.
+    explanation: |
+      $$2d=\frac{2(1.20)}{1.81}=1.33.$$
+      Beyond $1.33$ radii no catenary reaches both rings, and only the disks remain. The disks already beat the wide neck from a separation of about $1.06$ radii.
+
+  # ---------------------------------------------------------------- Problem 2
+  - type: text
+    id: p2-setup
+    title: 'Problem 2: shortest path on a sphere'
+    body: |
+      A sphere of radius $R$. A point on it has a polar angle $\theta$ (measured from the north pole, $0$ to $\pi$) and an azimuth $\varphi$ (the angle around the polar axis).
+
+      Two towns sit at the same $\theta=30^\circ$, on opposite sides: their $\varphi$ differ by $180^\circ$. A circle of constant $\theta$ is called a **parallel**. A half circle of constant $\varphi$, from pole to pole, is a **meridian**.
+
+      **Guess now:** to go from one town to the other, is it shorter to follow the parallel or to cross the north pole?
+
+  - type: numeric
+    id: p2-parallel
+    prompt: |
+      On a sphere of radius $R$, the parallel at polar angle $\theta=30^\circ$ is a circle of radius $R\sin\theta$. Two points on it differ by $180^\circ$ in azimuth. How long is the way along the parallel, in units of $R$?
+    answer: 1.571
+    tolerance: 0.01
+    answerText: '\pi/2 \approx 1.571'
+    wrong:
+      - { value: 3.1416, feedback: 'The circle has radius $R\sin30^\circ=R/2$, not $R$.' }
+      - { value: 2.721, feedback: 'That uses $R\cos\theta$. With $\theta$ measured from the pole, the circle''s radius is $R\sin\theta$.' }
+    hint: |
+      Half of a circle of radius $R\sin30^\circ$.
+    explanation: |
+      $$\pi R\sin30^\circ=\frac{\pi R}{2}=1.571\,R.$$
+
+  - type: numeric
+    id: p2-pole
+    prompt: |
+      Two towns on a sphere of radius $R$ sit at polar angle $\theta=30^\circ$ with azimuths $180^\circ$ apart. Go from one over the north pole to the other along meridians. How long is this, in units of $R$?
+    answer: 1.047
+    tolerance: 0.01
+    answerText: '\pi/3 \approx 1.047'
+    wrong:
+      - { value: 0.524, feedback: 'That is one leg only, from a town to the pole. There are two legs.' }
+      - { value: 2.094, feedback: 'Each leg spans the polar angle $30^\circ$, not the latitude $60^\circ$.' }
+    hint: |
+      A meridian arc spanning an angle $\alpha$ (in radians) has length $R\alpha$.
+    explanation: |
+      $$2R\cdot\frac{\pi}{6}=\frac{\pi R}{3}=1.047\,R.$$
+      The route that looks like a detour on a flat map is a third shorter. Now prove that no path does better.
+
+  - type: mcq
+    id: p2-integrand
+    prompt: |
+      Write a path on a sphere of radius $R$ as $\varphi(\theta)$. A small step $d\theta$ moves you $R\,d\theta$ along the meridian and $R\sin\theta\,d\varphi$ along the parallel, at right angles. Which is the length, with $\varphi'=d\varphi/d\theta$?
+    options:
+      - text: '$R\int\sqrt{1+\sin^2\theta\,\varphi''^2}\,d\theta$'
+        correct: true
+      - text: '$R\int\sqrt{1+\varphi''^2}\,d\theta$'
+        feedback: |
+          That is a flat grid of $(\theta,\varphi)$. A step $d\varphi$ covers less ground near the poles, by the factor $\sin\theta$.
+      - text: '$R\int(1+\sin\theta\,\varphi'')\,d\theta$'
+        feedback: |
+          Perpendicular steps combine by Pythagoras, not by adding their lengths.
+      - text: '$R\int\sqrt{1+\sin\theta\,\varphi''^2}\,d\theta$'
+        feedback: |
+          The whole side $\sin\theta\,d\varphi$ is squared, so the sine is squared too.
+    explanation: |
+      Pythagoras on the small right triangle:
+      $$ds=R\sqrt{d\theta^2+\sin^2\theta\,d\varphi^2}.$$
+      Here $\theta$ plays the role of $x$ and $\varphi$ the role of $y$.
+
+  - type: mcq
+    id: p2-firstint
+    prompt: |
+      The length on a sphere is $\int f\,d\theta$ with $f=R\sqrt{1+\sin^2\theta\,\varphi'^2}$, where $\varphi(\theta)$ is the path. What does the Euler-Lagrange equation give at once?
+    options:
+      - text: '$\partial f/\partial\varphi''$ is constant, because $f$ has no $\varphi$'
+        correct: true
+      - text: '$f-\varphi''\,\partial f/\partial\varphi''$ is constant'
+        feedback: |
+          That needs $f$ free of the independent variable, here $\theta$. But $f$ contains $\sin\theta$.
+      - text: '$\partial f/\partial\theta=0$'
+        feedback: |
+          $\theta$ is the independent variable, so there is no equation that sets $\partial f/\partial\theta$ to zero.
+      - text: '$\varphi''$ is constant'
+        feedback: |
+          That would be so if $\sin\theta$ did not appear. What is constant is the whole derivative $\partial f/\partial\varphi'$.
+    explanation: |
+      $$\frac{R\sin^2\theta\,\varphi'}{\sqrt{1+\sin^2\theta\,\varphi'^2}}=C.$$
+
+  - type: numeric
+    id: p2-constant
+    prompt: |
+      A shortest path on a sphere satisfies, all along it,
+      $$\frac{R\sin^2\theta\,\varphi'}{\sqrt{1+\sin^2\theta\,\varphi'^2}}=C.$$
+      Choose the axis so that the path **starts at the north pole**, $\theta=0$. What must $C$ be?
+    answer: 0
+    tolerance: 0.001
+    hint: |
+      The denominator is at least $\sin\theta\,|\varphi'|$. So how large can the left side be?
+    explanation: |
+      The denominator is at least $\sin\theta\,|\varphi'|$, so the left side is at most $R\sin\theta$ in size. That vanishes at the pole, and a constant that is zero at one point is zero everywhere:
+      $$C=0.$$
+
+  - type: mcq
+    id: p2-great
+    prompt: |
+      A shortest path on a sphere starts at the north pole and satisfies $\sin^2\theta\,\varphi'=0$ along the way, where $\theta$ is the polar angle and $\varphi'=d\varphi/d\theta$. What does this say about shortest paths between **any** two points?
+    options:
+      - text: Each is an arc of a great circle (a circle on the sphere whose centre is the sphere's centre)
+        correct: true
+      - text: Only paths through the north pole are great circles
+        feedback: |
+          The pole is our choice of axis. A sphere looks the same from each of its points, so we can put the pole at the start of any path.
+      - text: Each is an arc of a parallel
+        feedback: |
+          Away from the pole $\sin\theta\ne0$, so $\varphi'=0$. The azimuth is fixed and $\theta$ varies, which is a meridian.
+      - text: Each has constant $\varphi$ and constant $\theta$
+        feedback: |
+          Both constant would be a single point. Only $\varphi$ is fixed.
+    explanation: |
+      Away from the pole $\varphi'=0$: the path keeps one azimuth, so it is a meridian, half of a great circle. Since the axis can be put through any starting point, shortest paths on a sphere are great-circle arcs.
+
+  - type: numeric
+    id: p2-latitude
+    prompt: |
+      Check that the parallel is not stationary. Write paths on a unit sphere as $\theta(\varphi)$, with $\theta'=d\theta/d\varphi$. Then $f=\sqrt{\theta'^2+\sin^2\theta}$. On a parallel $\theta'=0$ everywhere. What is the Euler-Lagrange left side,
+      $$\frac{\partial f}{\partial\theta}-\frac{d}{d\varphi}\frac{\partial f}{\partial\theta'},$$
+      on the parallel $\theta=30^\circ$?
+    answer: 0.866
+    tolerance: 0.01
+    wrong:
+      - { value: 0, feedback: 'The second term does vanish, but $\partial f/\partial\theta$ does not.' }
+      - { value: 0.433, feedback: 'That is $\sin\theta\cos\theta$. Divide by $f$, which equals $\sin\theta$ on the parallel.' }
+    hint: |
+      $\partial f/\partial\theta=\sin\theta\cos\theta/f$ and $\partial f/\partial\theta'=\theta'/f$.
+    explanation: |
+      On the parallel $\partial f/\partial\theta'=0$, and $f=\sin\theta$, so the left side is
+      $$\cos\theta=0.866.$$
+      It is not zero, so a small wiggle changes the length at first order. It vanishes only at $\theta=90^\circ$, the equator, the one parallel that is a great circle.
+
+  - type: mcq
+    id: p2-long
+    prompt: |
+      Two points on a sphere, not opposite each other, lie on one great circle, which they cut into a short arc and a long arc. What is true of the **long** arc?
+    options:
+      - text: It satisfies the Euler-Lagrange equation but is not the shortest path
+        correct: true
+      - text: It does not satisfy the equation, since it is not the shortest
+        feedback: |
+          The equation is a local condition along the curve, and both arcs are pieces of the same great circle.
+      - text: It is as short as the short arc
+        feedback: |
+          The two arcs add to the full circle $2\pi R$, and only when the points are opposite are they equal.
+      - text: It is the longest path between the points
+        feedback: |
+          There is no longest path: adding zigzags makes a path as long as we like.
+    explanation: |
+      As with the soap film, solving the equation gives **candidates**. Comparing them, or a second test, decides which is smallest.
+
+  # ---------------------------------------------------------------- Problem 3
+  - type: text
+    id: p3-setup
+    title: 'Problem 3: faster higher up'
+    body: |
+      In a vertical plane, a signal travels with speed $v=ky$, where $y>0$ is the height and $k=1\ \mathrm{s^{-1}}$. So it is slow near the ground and fast higher up. It must go from $(-3,4)$ to $(3,4)$, lengths in metres.
+
+      Since time is length over speed,
+      $$T=\int_{-3}^{3}\frac{\sqrt{1+y'^2}}{ky}\,dx.$$
+
+      **Guess now:** is the fastest route the straight line, a path that rises, or a path that dips?
+
+  - type: numeric
+    id: p3-straight
+    prompt: |
+      A signal has speed $v=ky$ at height $y$, with $k=1\ \mathrm{s^{-1}}$. How long does it take along the straight horizontal line from $(-3,4)$ to $(3,4)$, lengths in metres? Answer in seconds.
+    answer: 1.5
+    tolerance: 0.01
+    hint: |
+      The speed is the same everywhere on this line.
+    explanation: |
+      The speed is $4\ \mathrm{m/s}$ over $6\ \mathrm{m}$, so $T=1.5\ \mathrm{s}$. Can a longer path be quicker?
+
+  - type: mcq
+    id: p3-first
+    prompt: |
+      The travel time has integrand $f=\sqrt{1+y'^2}/y$ (with $k=1$). Its first integral is $f-y'\,\partial f/\partial y'=C$, since $f$ has no $x$. What does it become?
+    options:
+      - text: '$y\sqrt{1+y''^2}=1/C$'
+        correct: true
+      - text: '$\sqrt{1+y''^2}/y=C$'
+        feedback: |
+          That is $f$ itself. The term $y'\,\partial f/\partial y'$ still has to be subtracted.
+      - text: '$y''/(y\sqrt{1+y''^2})=C$'
+        feedback: |
+          That is $\partial f/\partial y'$, constant only if $f$ had no $y$.
+      - text: '$y/\sqrt{1+y''^2}=1/C$'
+        feedback: |
+          That is the soap-film form, where $y$ multiplies the root. Here $y$ divides it.
+    explanation: |
+      $$\begin{aligned} f-y'\frac{\partial f}{\partial y'} &=\frac{(1+y'^2)-y'^2}{y\sqrt{1+y'^2}} \\ &=\frac{1}{y\sqrt{1+y'^2}}. \end{aligned}$$
+      So $y\sqrt{1+y'^2}=R$, where $R=1/C$.
+
+  - type: mcq
+    id: p3-circle
+    prompt: |
+      The fastest route obeys $y\sqrt{1+y'^2}=R$, with $R$ a constant and $y>0$. Which family of curves solves it?
+    options:
+      - text: '$(x-a)^2+y^2=R^2$: circles with centre on the ground'
+        correct: true
+      - text: '$y=R\cosh(x/R)$: catenaries'
+        feedback: |
+          Catenaries solve $y/\sqrt{1+y'^2}=R$, with the root dividing.
+      - text: 'Cycloids of wheel radius $R$'
+        feedback: |
+          Cycloids come from a speed $\sqrt{2gy}$. The speed here is proportional to $y$, not to its square root.
+      - text: '$y=R-x^2/2R$: parabolas'
+        feedback: |
+          Put it in and the product is not constant away from the top.
+    explanation: |
+      On the circle, differentiate: $2(x-a)+2yy'=0$, so $y'=-(x-a)/y$. Then
+      $$\begin{aligned} y^2(1+y'^2)&=y^2+(x-a)^2 \\ &=R^2. \end{aligned}$$
+
+  - type: numeric
+    id: p3-radius
+    prompt: |
+      The fastest route from $(-3,4)$ to $(3,4)$ is an arc of a circle $(x-a)^2+y^2=R^2$, centred on the ground. What is the greatest height it reaches, in metres?
+    answer: 5
+    tolerance: 0.02
+    wrong:
+      - { value: 4, feedback: 'That is the height of the two ends. The arc rises between them.' }
+    hint: |
+      By symmetry $a=0$. Put one end into the equation of the circle.
+    explanation: |
+      With $a=0$, $3^2+4^2=R^2$, so $R=5$. The route climbs to $5\ \mathrm{m}$, where the speed is higher, and pays for it with extra length.
+
+  - type: numeric
+    id: p3-time
+    prompt: |
+      A signal of speed $ky$ ($k=1\ \mathrm{s^{-1}}$) follows the circle of radius $5$ centred at the origin. With $x=5\cos\psi$, $y=5\sin\psi$, a step has $ds=5\,d\psi$, so
+      $$T=\int_{\psi_1}^{\psi_2}\frac{d\psi}{k\sin\psi}=\frac1k\left[\ln\tan\frac{\psi}{2}\right]_{\psi_1}^{\psi_2}.$$
+      The end $(3,4)$ has $\tan(\psi_1/2)=0.5$ and the end $(-3,4)$ has $\tan(\psi_2/2)=2$. How long is the trip, in seconds?
+    answer: 1.386
+    tolerance: 0.01
+    answerText: '\ln 4 \approx 1.386'
+    wrong:
+      - { value: 0.693, feedback: 'That is $\ln 2$, half the trip. Here $\ln 2-\ln 0.5=2\ln 2$.' }
+      - { value: 0, feedback: 'The lower end has $\ln0.5<0$, so subtracting it adds.' }
+    hint: |
+      $\ln2-\ln\tfrac12$.
+    explanation: |
+      $$T=\ln2-\ln\tfrac12=\ln4=1.386\ \mathrm{s}.$$
+      That beats the straight line's $1.5\ \mathrm{s}$, although the arc is longer.
+
+  - type: mcq
+    id: p3-scale
+    prompt: |
+      A signal has speed $v=ky$. Its fastest route from $(-3,4)$ to $(3,4)$ takes $1.386\ \mathrm{s}$. Now double every length: go from $(-6,8)$ to $(6,8)$. How long is the fastest trip?
+    options:
+      - text: The same, $1.386\ \mathrm{s}$
+        correct: true
+      - text: Twice as long
+        feedback: |
+          The path is twice as long, but it also runs twice as high, so the speed is doubled.
+      - text: '$\sqrt2$ times as long'
+        feedback: |
+          That is the scaling of a slide under gravity, where speed grows as $\sqrt y$.
+      - text: Half as long
+        feedback: |
+          The speed doubles, but so does the distance.
+    explanation: |
+      Under $x\to2x$ and $y\to2y$ the slope $y'$ is unchanged, while $dx$ and $y$ both double. So $T$ does not change. The doubled arc is again the fastest, with $R=10$.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      A way to attack a best-curve problem: write the integrand, check which variable is missing, use the matching first integral, then **compare the candidates**.
+
+      The film between rings (area of the curve turned around the $x$ axis, neck radius $c$):
+      $$\frac{y}{\sqrt{1+y'^2}}=c,$$
+      $$y=c\cosh\frac{x}{c}.$$
+      The catenary can lose to two flat disks, and past a separation of $1.33$ ring radii it does not exist.
+
+      On a sphere, with path $\varphi(\theta)$ ($\theta$ polar angle, $\varphi$ azimuth), $\sin\theta$ times $R\,d\varphi$ is the sideways step, and the shortest paths are great-circle arcs.
+
+      With speed $v=ky$ at height $y$, the fastest routes are circles centred on the ground:
+      $$y\sqrt{1+y'^2}=R.$$
+
+      **Next:** best curves with a fixed length, such as the largest area a string can enclose and the shape of a hanging chain.

@@ -77,3 +77,4 @@ One line per lesson; grep, never read whole.
 - ch07-traps: formulas reused from the ch07 concept/guided lessons (no new source range); own examples checked by hand, saddle action values and brachistochrone scaling by script (least-action-path actionOf)
 - ch07-intuition: formulas reused from the ch07 lessons (no new source range); own numeric examples (y=x^3-x, 3 at x=2, 36.87 deg, slope sqrt3, 0.710 s, 12 rad/s) checked by hand and script
 - ch07-map: formulas and numbers reused from the ch07 lessons (own: bullets and CONVENTIONS.md; no new source range)
+- ch07-challenge: Goldstein 2.2 minimum surface of revolution (PDF 49-51, book pp. 40-42) and Taylor Eq. 6.41, Problems 6.16, 6.19 (PDF 242, 245) render-checked; own, by script: film areas 7.00/7.21/6.28, separations 1.055 and 1.33, shallow catenary local min and deep not (Hessian in 6 sine modes), v=ky time ln 4; sphere numbers by hand.

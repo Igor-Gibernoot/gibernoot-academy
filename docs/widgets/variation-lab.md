@@ -18,7 +18,7 @@ fundamental lemma. Code: `js/widgets/variation-lab.js` (the header lists every o
 reveal, snap, reset, presets, readouts, sliders, titles, ticks, zero, marker, tangent, gCurve, etaCurve, gEta`. All true
 except `mirror` and `snap`. `endLabels` draws `labels.start` and `labels.end`, empty by default.
 
-**Notes.** Dragging adds a spline on top of the starting formula, so `start: true` is the exact extremal (residual zero,
+**Notes.** Dragging adds a spline on top of the starting formula, so `start: 'true'` is the exact extremal (residual zero,
 first integral flat) until a point is moved. Residual sign: df/dy - d/dx df/dy', so dS/dalpha = integral of residual*eta.
 The residual and first-integral panels skip 1% at each end and clip large values. Set `elRange`/`firstRange` to hold the
 scale fixed while the reader drags.
@@ -37,7 +37,7 @@ readouts: [S, Strue]
 Shortest path, wiggle the line (S(alpha) flat at alpha = 0); a preset switches to a bent base curve:
 ```smoke
 functional: length
-start: true
+start: 'true'
 eta: sine
 points: 0
 alpha: 0.6
@@ -59,7 +59,7 @@ panels: [S, el]
 readouts: [S, slope]
 presets:
   - {label: Straight ramp, start: line}
-  - {label: Cycloid, start: true}
+  - {label: Cycloid, start: 'true'}
 ```
 
 Fundamental lemma: a fixed g and a bump the reader moves and narrows:
@@ -85,7 +85,7 @@ panels: [first]
 readouts: [H]
 presets:
   - {label: Straight line, start: line}
-  - {label: Catenary, start: true}
+  - {label: Catenary, start: 'true'}
 ```
 
 Intuition checks (guess line, catenary or cycloid, then reveal):
@@ -108,8 +108,8 @@ hideTrue: true
 show: {mirror: true, snap: true}
 readouts: [S, Strue, disks]
 presets:
-  - {label: Shallow catenary, which: shallow, start: true}
-  - {label: Deep catenary, which: deep, start: true}
+  - {label: Shallow catenary, which: shallow, start: 'true'}
+  - {label: Deep catenary, which: deep, start: 'true'}
 ```
 
 Action and index of refraction:
