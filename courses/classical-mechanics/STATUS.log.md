@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: `ch09-intuition` built (16 cards: symmetry/quantity pairs, builds for h, C, C+G, L_z, limit checks, data-only problems; no widget). Validate clean, shots no problems. Conventions fixed here: none.
+
 - 2026-12-14: `ch09-traps` built (17 cards, one `symmetry-lab` half-turn widget). Validate and shots clean. Conventions fixed here: none.
 
 - 2026-12-14: built `ch09-galilean-boost` (guided problem, 21 cards): two pucks and a spring on an air table, finite boost and F, widgets least-action-path (free, spring) and symmetry-lab (level, tilted, anchored), constant $t\mathbf P-M\mathbf R$, centre-of-mass theorem. Images: none (no new person or experiment). Validate and shots clean. Conventions fixed here: boost constant written $tP_x-MR_x$ (Lemos sign, widget `Cbar`), CM $\mathbf R$ with components $R_x,R_y$ ($X$ stays the time shift); "Galilean boost" = $x'=x-vt$, $t'=t$; "centre-of-mass theorem".
