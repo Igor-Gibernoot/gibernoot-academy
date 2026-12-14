@@ -1,0 +1,368 @@
+id: ch09-noether-proof
+title: "Guided Proof: Noether's Theorem"
+kind: guided
+proof: true
+own: |
+  Setting: $q=(q_1,\dots,q_n)$ are independent coordinates, $\dot q_i$ their rates of change, $t$ the time, $L(q,\dot q,t)$ the Lagrangian, $p_i=\partial L/\partial\dot q_i$ the momenta and $h=\sum_ip_i\dot q_i-L$ the energy function. The action is $S=\int_{t_1}^{t_2}L\,dt$. A small number $\epsilon$ (only first order is kept) labels the change
+  $$t'=t+\epsilon X$$
+  $$q_i'(t')=q_i(t)+\epsilon\Psi_i$$
+  where $X$ and $\Psi_i$ are functions of $q$ and $t$, and a dot on them is a time derivative along the path.
+  - **New velocity.** It is $dq_i'/dt'=\dot q_i+\epsilon\,\xi_i$, with
+    {{ $$\xi_i=\dot\Psi_i-\dot q_i\dot X$$ }}
+  - **Noether condition.** The action is unchanged on every time interval when
+    {{ $$\begin{aligned}&\sum_i\Big(\Psi_i\frac{\partial L}{\partial q_i}+p_i\,\xi_i\Big)\\&\quad+X\frac{\partial L}{\partial t}+L\dot X=0\end{aligned}$$ }}
+    No equation of motion is used to get it.
+  - **The conserved quantity.** On the real motion (Lagrange's equations hold) the left side of the condition equals $\frac{d}{dt}\big(\sum_ip_i\Psi_i-hX\big)$, so this stays constant:
+    {{ $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$$ }}
+  - **Second road.** Compare the new and old paths at the same instant:
+    {{ $$\bar\delta q_i=\epsilon(\Psi_i-\dot q_iX)$$ }}
+    Adding the change of the limits gives the change of the action on the real motion:
+    $$\Delta S=\Big[\sum_ip_i\bar\delta q_i+L\,\epsilon X\Big]_{t_1}^{t_2}$$
+    which is $-\epsilon\,[C]_{t_1}^{t_2}$.
+  - **Up to a total derivative.** If the action changes by $\Delta S=\epsilon\,[G]_{t_1}^{t_2}$, with $G(q,t)$ a function, the constant is
+    {{ $C+G$ }}
+  - **A stretch.** A free particle of mass $m$ at position $x$, with $L=\tfrac12m\dot x^2$, has the symmetry $X=t$, $\Psi=x/2$, and therefore the constant
+    $$C=\tfrac12m\dot x\,(\dot xt-x)$$
+
+cards:
+  - type: text
+    id: hook
+    title: A formula still to be earned
+    body: |
+      **Recall:** a small number $\epsilon$ labels a change of time and coordinates,
+      $$t'=t+\epsilon X$$
+      $$q_i'(t')=q_i(t)+\epsilon\Psi_i$$
+      where $X$ and $\Psi_i$ are functions of $q$ and $t$. If it leaves the action $S=\int_{t_1}^{t_2}L\,dt$ unchanged, Noether's theorem says that this is constant on the real motion, with $p_i=\partial L/\partial\dot q_i$:
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$$
+      We proved it only for $X=0$, when the clock is left alone. Where do the two terms with $X$ come from?
+
+      Keep a puzzle in mind. A particle moves in a round well. Turn its path by an angle $\epsilon$ **and** delay it by $\epsilon$ seconds, both at once. Does this combined change give a new conserved quantity?
+
+  - type: widget
+    id: two-paths
+    title: Two curves, two shifts
+    widget: symmetry-lab
+    config:
+      system: aniso
+      views: [paths]
+      plots: []
+      transform: translate
+      X: 0.6
+      eps: 0.8
+      sliders: [eps, X, time]
+      coords: [x, y]
+      readouts: [transform]
+    body: |
+      The graph shows one coordinate against time. The solid curve is the original motion and the dashed curve is the changed one. This picture is about the geometry of the change, whether or not it is a symmetry.
+
+      The arrow $\epsilon X$ moves a point sideways, to a new time. The arrow $\epsilon\Psi$ moves it up or down, to a new position. The arrow $\delta q$ compares the two curves at the **same** instant. Vary $X$, and watch where the end times $t_1'$ and $t_2'$ go.
+
+  - type: mcq
+    id: limits
+    title: Where the new action starts and ends
+    prompt: |
+      The change $t'=t+\epsilon X$ moves every point of a path in time. The old action is taken from $t_1$ to $t_2$. Over which interval is the action of the changed path taken?
+    options:
+      - text: 'From $t_1+\epsilon X$ at the first end to $t_2+\epsilon X$ at the last end'
+        correct: true
+      - text: 'From $t_1$ to $t_2$, the same as before'
+        feedback: The changed path begins and ends at the moved instants. Keeping the old limits would cut off one end of it and leave a gap at the other.
+      - text: 'From $t_1-\epsilon X$ to $t_2-\epsilon X$'
+        feedback: The new time of a point is $t+\epsilon X$, with a plus sign.
+    explanation: |
+      Here $X$ is evaluated at each end, so the two ends may move by different amounts. The interval can then get longer or shorter.
+
+  - type: numeric
+    id: clock-rate
+    title: How fast the new clock runs
+    prompt: |
+      The new time is $t'=t+\epsilon X$. Take $X=t^2$ and $\epsilon=0.01$. What is $dt'/dt$ at $t=3$ s? (Treat $\epsilon X$ as a time in seconds.)
+    answer: 1.06
+    tolerance: 0.001
+    wrong:
+      - { value: 1.09, feedback: 'This adds $\epsilon X$ to 1. The rate needs the derivative of $X$, not $X$ itself.' }
+      - { value: 0.06, feedback: 'Differentiate the whole of $t+\epsilon X$. The term $t$ gives 1.' }
+    hint: Differentiate $t+\epsilon t^2$ with respect to $t$.
+    explanation: |
+      In general
+      $$\frac{dt'}{dt}=1+\epsilon\dot X$$
+      where $\dot X=dX/dt$ is taken along the path.
+
+  - type: mcq
+    id: inverse-rate
+    title: The inverse rate
+    prompt: |
+      A velocity on the new path is measured per unit of **new** time. With $dt'/dt=1+\epsilon\dot X$, what is $dt/dt'$ to first order in the small number $\epsilon$?
+    options:
+      - text: '$1-\epsilon\dot X$'
+        correct: true
+      - text: '$1+\epsilon\dot X$'
+        feedback: That is $dt'/dt$ itself. Its inverse is smaller than 1 when the new clock runs through more time.
+      - text: '$\dfrac{1}{\epsilon\dot X}$'
+        feedback: This drops the 1. The inverse of a number close to 1 is close to 1.
+    explanation: |
+      $(1+\epsilon\dot X)(1-\epsilon\dot X)=1-\epsilon^2\dot X^2$, and terms in $\epsilon^2$ are dropped.
+
+  - type: build
+    id: new-velocity
+    title: The new velocity
+    prompt: |
+      For one coordinate, $q'(t')=q+\epsilon\Psi$ and $dt/dt'=1-\epsilon\dot X$. By the chain rule,
+      $$\frac{dq'}{dt'}=(1-\epsilon\dot X)(\dot q+\epsilon\dot\Psi)$$
+      To first order this is $\dot q+\epsilon\xi$. Build $\xi$ (the Greek letter xi).
+    prefix: '\xi='
+    tiles: ['\dot\Psi', '-\,\dot q\,\dot X', '+\,\dot q\,\dot X', '-\,\dot q\,X', '-\,\Psi\dot X']
+    answers:
+      - ['\dot\Psi', '-\,\dot q\,\dot X']
+    wrong:
+      - { answer: ['\dot\Psi'], feedback: 'The stretching of the clock also changes the velocity, even when $\Psi=0$.' }
+      - { answer: ['\dot\Psi', '+\,\dot q\,\dot X'], feedback: 'A clock that runs through more time gives a smaller velocity, so the sign is minus.' }
+    hint: Multiply out the two brackets and drop $\epsilon^2$.
+    explanation: |
+      With several coordinates, $\xi_i=\dot\Psi_i-\dot q_i\dot X$. The velocity changes for two reasons: the positions move, and the clock is re-timed.
+
+  - type: mcq
+    id: old-time
+    title: One common variable
+    prompt: |
+      The new action is $\int_{t_1'}^{t_2'}L\,dt'$. To subtract the old one, change the variable of integration back to $t$, so both run from $t_1$ to $t_2$. With $L'$ for the Lagrangian evaluated at the new position, velocity and time, what is the new integrand?
+    options:
+      - text: '$L''\,(1+\epsilon\dot X)$'
+        correct: true
+      - text: '$L''$'
+        feedback: Changing the variable of an integral replaces $dt'$ by $(dt'/dt)\,dt$. The factor does not drop out.
+      - text: '$L''\,(1-\epsilon\dot X)$'
+        feedback: Here $dt'=(dt'/dt)\,dt$, so the factor is $dt'/dt$ and not its inverse.
+    explanation: |
+      $$\Delta S=\int_{t_1}^{t_2}\big[L'(1+\epsilon\dot X)-L\big]dt$$
+      Here $\Delta S$ is the new action minus the old one.
+
+  - type: build
+    id: integrand
+    title: Expand to first order
+    prompt: |
+      The new Lagrangian is $L(q+\epsilon\Psi,\ \dot q+\epsilon\xi,\ t+\epsilon X)$. With one coordinate and $p=\partial L/\partial\dot q$, build the change of the integrand, $L'(1+\epsilon\dot X)-L$, divided by $\epsilon$.
+    tiles: ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,p\,\xi', '+\,X\dfrac{\partial L}{\partial t}', '+\,L\dot X', '+\,LX', '-\,L\dot X']
+    answers:
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,p\,\xi', '+\,X\dfrac{\partial L}{\partial t}', '+\,L\dot X']
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,p\,\xi', '+\,L\dot X', '+\,X\dfrac{\partial L}{\partial t}']
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,X\dfrac{\partial L}{\partial t}', '+\,p\,\xi', '+\,L\dot X']
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,X\dfrac{\partial L}{\partial t}', '+\,L\dot X', '+\,p\,\xi']
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,L\dot X', '+\,p\,\xi', '+\,X\dfrac{\partial L}{\partial t}']
+      - ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,L\dot X', '+\,X\dfrac{\partial L}{\partial t}', '+\,p\,\xi']
+    wrong:
+      - { answer: ['\Psi\,\dfrac{\partial L}{\partial q}', '+\,p\,\xi'], feedback: 'Two effects of the time change are missing: $L$ may depend on $t$, and the factor $1+\epsilon\dot X$ multiplies $L$.' }
+    hint: Taylor expand in all three arguments, then multiply by $1+\epsilon\dot X$.
+    explanation: |
+      Three terms come from the three arguments of $L$. The fourth comes from the factor $dt'/dt$.
+
+  - type: mcq
+    id: condition
+    title: From an integral to a condition
+    prompt: |
+      A symmetry means $\Delta S=0$, where $\Delta S$ is $\epsilon$ times the integral from $t_1$ to $t_2$ of
+      $$\sum_i\Big(\Psi_i\frac{\partial L}{\partial q_i}+p_i\xi_i\Big)+X\frac{\partial L}{\partial t}+L\dot X$$
+      This holds for every choice of $t_1$ and $t_2$. What follows?
+    options:
+      - text: The expression under the integral is zero at every instant
+        correct: true
+      - text: The expression is constant, but it need not be zero
+        feedback: A nonzero constant would give an integral proportional to $t_2-t_1$, which is not zero.
+      - text: Only its average over a long time is zero
+        feedback: The integral vanishes on every interval, including very short ones around any instant.
+    explanation: |
+      The result, expression $=0$, is called the **Noether condition**. No equation of motion has been used yet, so it is a property of $L$ and of the change, and it can be used as a test.
+
+  - type: mcq
+    id: time-only
+    title: Test a pure delay
+    prompt: |
+      The Noether condition reads
+      $$\sum_i\Big(\Psi_i\frac{\partial L}{\partial q_i}+p_i\xi_i\Big)+X\frac{\partial L}{\partial t}+L\dot X=0$$
+      with $\xi_i=\dot\Psi_i-\dot q_i\dot X$. For a pure delay, $X=1$ and every $\Psi_i=0$, what does it require?
+    options:
+      - text: '$\partial L/\partial t=0$'
+        correct: true
+      - text: '$dL/dt=0$'
+        feedback: $L$ may rise and fall along the motion as the coordinates change. What is required is that the formula for $L$ does not contain $t$.
+      - text: '$L=0$'
+        feedback: $L$ is multiplied by $\dot X$, and the derivative of $X=1$ is zero.
+    explanation: |
+      Then $\dot X=0$ and $\xi_i=0$, so one term is left.
+
+  - type: numeric
+    id: stretch-test
+    title: Find a hidden symmetry
+    prompt: |
+      A free particle has $L=\tfrac12m\dot x^2$. Stretch time and position, $t'=(1+\epsilon)t$ and $x'=(1+c\,\epsilon)x$, so $X=t$ and $\Psi=cx$. The Noether condition for one coordinate is
+      $$\Psi\frac{\partial L}{\partial x}+p\,(\dot\Psi-\dot x\dot X)+X\frac{\partial L}{\partial t}+L\dot X=0$$
+      with $p=m\dot x$. For which number $c$ is it satisfied for every velocity?
+    answer: 0.5
+    answerText: '1/2'
+    tolerance: 0.001
+    wrong:
+      - { value: 1, feedback: 'With $c=1$ the velocity does not change, but the longer time still makes the action larger.' }
+      - { value: 2, feedback: 'Check which of position and time is stretched more. Put $\dot\Psi=c\dot x$ and $\dot X=1$ in the condition.' }
+    hint: Here $\dot X=1$, $\dot\Psi=c\dot x$, and $L$ contains neither $x$ nor $t$.
+    explanation: |
+      The condition becomes $m\dot x^2(c-1)+\tfrac12m\dot x^2=0$, so $c=\tfrac12$. No coordinate or time shift alone does this, yet it is a symmetry.
+
+  - type: mcq
+    id: use-lagrange
+    title: Bring in the real motion
+    prompt: |
+      Now let the path obey Lagrange's equations, $\partial L/\partial q_i=\dot p_i$. The Noether condition contains
+      $$\sum_i\Big(\Psi_i\frac{\partial L}{\partial q_i}+p_i\dot\Psi_i\Big)$$
+      What is it equal to?
+    options:
+      - text: '$\dfrac{d}{dt}\sum_ip_i\Psi_i$'
+        correct: true
+      - text: '$0$'
+        feedback: It vanishes only for special changes. In general it is the rate of change of something.
+      - text: '$\sum_i\dot p_i\dot\Psi_i$'
+        feedback: The terms are $\dot p_i\Psi_i+p_i\dot\Psi_i$, with one dot in each.
+    explanation: |
+      It is the product rule read backwards.
+
+  - type: mcq
+    id: x-terms
+    title: The terms with X
+    prompt: |
+      The rest of the condition is
+      $$-\sum_ip_i\dot q_i\,\dot X+L\dot X+X\frac{\partial L}{\partial t}$$
+      Recall the energy function $h=\sum_ip_i\dot q_i-L$, which on the real motion obeys $dh/dt=-\partial L/\partial t$. What is the rest equal to?
+    options:
+      - text: '$-\dfrac{d}{dt}(hX)$'
+        correct: true
+      - text: '$-h\dot X$'
+        feedback: This loses the last term, $X\,\partial L/\partial t$, which equals $-X\dot h$.
+      - text: '$+\dfrac{d}{dt}(hX)$'
+        feedback: The first two terms are $-h\dot X$, so the sign is minus.
+    explanation: |
+      The first two terms are $-h\dot X$ and the last is $-\dot hX$. Together with the other part,
+      $$\frac{d}{dt}\Big(\sum_ip_i\Psi_i-hX\Big)=0$$
+
+  - type: text
+    id: result
+    title: The theorem, proved
+    body: |
+      A quantity with zero rate of change is constant, and so is its negative. Writing $h=\sum_ip_i\dot q_i-L$ out,
+      $$C=hX-\sum_ip_i\Psi_i$$
+      $$C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$$
+      The two terms with $X$ are the energy function, weighted by how far the clock moves. Two facts were used: the **symmetry** gave the Noether condition, and **Lagrange's equations** turned it into a time derivative.
+
+  - type: numeric
+    id: stretch-charge
+    title: What the stretch conserves
+    prompt: |
+      For a free particle, $L=\tfrac12m\dot x^2$, the stretch with $X=t$ and $\Psi=x/2$ is a symmetry. The conserved quantity is
+      $$C=p\,(\dot xX-\Psi)-LX$$
+      with $p=m\dot x$. Take $m=2$ kg and the motion $x=5+3t$ (metres, seconds). Find $C$ at $t=4$ s, in kg m²/s.
+    answer: -15
+    wrong:
+      - { value: 15, feedback: 'Check the order: it is $\dot xX-\Psi$, not $\Psi-\dot xX$.' }
+      - { value: 21, feedback: 'The last term, $-LX$, is missing.' }
+    hint: At $t=4$ the position is $17$ and the velocity is $3$.
+    explanation: |
+      Here $p=6$, $\dot xX-\Psi=12-8.5=3.5$ and $LX=9\times4=36$, so $C=21-36=-15$. In general $C=\tfrac12m\dot x(\dot xt-x)$, and $\dot xt-x=-5$ at every instant.
+
+  - type: mcq
+    id: same-time
+    title: A second road
+    prompt: |
+      Instead of following each point to its new time, compare the two paths at the same instant: $\bar\delta q=q'(t)-q(t)$. To first order,
+      $$q'(t+\epsilon X)=q'(t)+\epsilon X\dot q$$
+      Given that $q'(t+\epsilon X)=q(t)+\epsilon\Psi$, what is $\bar\delta q$?
+    options:
+      - text: '$\epsilon(\Psi-\dot qX)$'
+        correct: true
+      - text: '$\epsilon\Psi$'
+        feedback: That is the change between points at two different instants. Part of it is only the particle moving on during $\epsilon X$.
+      - text: '$\epsilon(\Psi+\dot qX)$'
+        feedback: Solve for $q'(t)$. The term $\epsilon X\dot q$ changes sign when it crosses the equals sign.
+    explanation: |
+      This is the arrow labelled $\delta q$ in the graph of the two curves.
+
+  - type: mcq
+    id: end-terms
+    title: The change of the limits
+    prompt: |
+      For a function $f(t)$ changed to $f+\bar\delta f$, with the ends moved from $t_1,t_2$ to $t_1+\delta t_1,\ t_2+\delta t_2$, what is the change of its integral to first order?
+    options:
+      - text: '$\int_{t_1}^{t_2}\bar\delta f\,dt+\big[f\,\delta t\big]_{t_1}^{t_2}$'
+        correct: true
+      - text: '$\int_{t_1}^{t_2}\bar\delta f\,dt$'
+        feedback: This is right only when the ends stay put. A longer interval adds area even if $f$ is unchanged.
+      - text: '$\int_{t_1}^{t_2}\bar\delta f\,dt+f\,(\delta t_2+\delta t_1)$'
+        feedback: Moving the upper end forward adds area, but moving the lower end forward removes it.
+    explanation: |
+      $[f\,\delta t]_{t_1}^{t_2}$ means $f(t_2)\,\delta t_2-f(t_1)\,\delta t_1$: a thin strip added at one end and one removed at the other.
+
+  - type: mcq
+    id: boundary
+    title: Everything sits at the ends
+    prompt: |
+      Put $f=L$ and $\delta t=\epsilon X$. On the real motion, Lagrange's equations turn the change of $L$ at fixed time into $\bar\delta L=\frac{d}{dt}\sum_ip_i\bar\delta q_i$, so
+      $$\Delta S=\Big[\sum_ip_i\bar\delta q_i+L\,\epsilon X\Big]_{t_1}^{t_2}$$
+      With $\bar\delta q_i=\epsilon(\Psi_i-\dot q_iX)$, what is this in terms of $C=\sum_ip_i(\dot q_iX-\Psi_i)-LX$?
+    options:
+      - text: '$-\epsilon\,\big[C\big]_{t_1}^{t_2}$'
+        correct: true
+      - text: '$+\epsilon\,\big[C\big]_{t_1}^{t_2}$'
+        feedback: The bracket holds $p_i(\Psi_i-\dot q_iX)+LX$, which is each term of $C$ with its sign reversed.
+      - text: '$\epsilon\,\int_{t_1}^{t_2}C\,dt$'
+        feedback: The bracket is a difference of values at the two ends, with no integral left.
+    explanation: |
+      So $\Delta S=0$ gives $C(t_2)=C(t_1)$ for any two instants. Both roads end at the same constant.
+
+  - type: widget
+    id: turn-and-delay
+    title: The puzzle, on screen
+    widget: symmetry-lab
+    config:
+      system: central
+      views: [plane, paths]
+      plots: [Q]
+      transform: rotate
+      X: 1
+      quantity: C
+      sliders: [eps, X, time]
+      readouts: [transform, verdict, noether]
+    body: |
+      The particle moves in a round well. The change turns the path by $\epsilon$ and delays it by $X\epsilon$ seconds, with $\epsilon$ measured in radians in the delay. Move the sliders, read the verdict and watch the graph of $C$.
+
+  - type: numeric
+    id: turn-charge
+    title: The constant of the puzzle
+    prompt: |
+      A particle of mass $m=2$ kg in a round well is at $x=3$, $y=1$ (metres), with velocity $\dot x=-1$, $\dot y=2$ (m/s), and the potential energy there is $V=-3$ J. The turn with delay has $X=1$, $\Psi_x=-y$, $\Psi_y=x$. Find
+      $$C=hX-(p_x\Psi_x+p_y\Psi_y)$$
+      where $h=T+V$ is the energy and $T$ the kinetic energy. Give the number in SI units.
+    answer: -12
+    wrong:
+      - { value: 16, feedback: 'The two parts are subtracted: $C=h-L_z$.' }
+      - { value: -9, feedback: 'The potential energy is missing from $h$, or has been dropped: $h=5-3=2$.' }
+      - { value: -6, feedback: 'Here $h=T+V$ with $V=-3$, not $T-V$.' }
+    hint: The momenta are $p_x=m\dot x$ and $p_y=m\dot y$.
+    explanation: |
+      $h=5-3=2$ and $p_x\Psi_x+p_y\Psi_y=2+12=14=L_z$, so $C=-12$. It is $h-L_z$. Both are constant separately here, so the combined change gives nothing new. The theorem earns more when only a combination is a symmetry.
+
+  - type: mcq
+    id: gauge
+    title: Symmetry up to a total derivative
+    prompt: |
+      Suppose the action is not unchanged, but changes by $\epsilon$ times the change of a function $G(q,t)$ between the ends. The Noether condition then reads "left side $=dG/dt$". On the real motion the left side equals $-dC/dt$. What is constant?
+    options:
+      - text: '$C+G$'
+        correct: true
+      - text: '$C-G$'
+        feedback: From $-dC/dt=dG/dt$, moving both to one side gives the sum.
+      - text: '$C$ alone'
+        feedback: Now $dC/dt=-dG/dt$, which is not zero unless $G$ is constant along the motion.
+    explanation: |
+      $\frac{d}{dt}(C+G)=0$. Such a change leaves the equations of motion alone, so it still pays with a conserved quantity.
+
+  - type: text
+    id: summary
+    body: |
+      **Next:** an observer moving at constant velocity. The Lagrangian changes by a total derivative, so what does the theorem conserve?

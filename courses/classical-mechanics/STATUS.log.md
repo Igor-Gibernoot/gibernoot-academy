@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch09-noether-proof` (guided proof, 22 cards): two-curves picture, new limits and velocity, Noether condition, stretch symmetry of the free particle, proof with $h$, Goldstein's same-time road, turn-and-delay in the round well, $C+G$. Images: none (Noether already pictured; no new person or experiment). Conventions fixed here: $\xi_i=\dot\Psi_i-\dot q_i\dot X$; $\Delta S$ = new action minus old; $\bar\delta q=q'(t)-q(t)$ (same time; the widget arrow reads $\delta q$), $\delta L$ stays "after minus before"; stretch $X=t$, $\Psi=x/2$, $C=\tfrac12m\dot x(\dot xt-x)$.
+
 - 2026-12-14: built `ch09-noether` (24 cards): guess in the round well, Psi of a turn, derivation with $X=0$, Taylor's many-particle road, screw on the helix, general $C$ stated, time shift, $C+G$. Validate and shots clean. Conventions fixed here: $\Psi$ "direction", $\epsilon$ "size"; with $X=0$ the lessons quote $\sum p_i\Psi_i$ $(=-C)$; $\delta L$ = after minus before; full $X\ne0$ proof left to `ch09-noether-proof`.
 
 - 2026-12-14: built widget `symmetry-lab` (Lemos 2.160-2.172 checked on the render; numerics by script; validate and widget-smoke clean). Conventions fixed here: $t'=t+\epsilon X$, $q'(t')=q(t)+\epsilon\Psi$, $C=\sum p(\dot qX-\Psi)-LX$ $(+G,\ \delta L=\epsilon\,dG/dt)$; boost $\mathbf r'=\mathbf r-\epsilon\hat{\mathbf n}t$ conserves $M\mathbf R-\mathbf Pt$ $=-(C+G)$.
