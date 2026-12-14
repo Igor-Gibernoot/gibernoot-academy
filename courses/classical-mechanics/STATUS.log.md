@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built widget `symmetry-lab` (Lemos 2.160-2.172 checked on the render; numerics by script; validate and widget-smoke clean). Conventions fixed here: $t'=t+\epsilon X$, $q'(t')=q(t)+\epsilon\Psi$, $C=\sum p(\dot qX-\Psi)-LX$ $(+G,\ \delta L=\epsilon\,dG/dt)$; boost $\mathbf r'=\mathbf r-\epsilon\hat{\mathbf n}t$ conserves $M\mathbf R-\mathbf Pt$ $=-(C+G)$.
+
 - 2026-12-14: built `ch09-equivalent-lagrangians` (22 cards): widget shift S′ − S, total derivative, endpoint and direct proofs, moving pivot, symmetry up to dF/dt. Validate and shots clean. Conventions fixed here: F(q,t) no velocities; equivalent Lagrangians L′ = L + dF/dt; symmetry up to a total derivative; gravity shift F = −mgat, conserved mẏ + mgt; moving pivot angle φ, speed v, F = ½mv²t + mlv sin φ.
 
 - 2026-12-14: extended widget `least-action-path` with a second action S′ (`addTerm` dF/dt presets; `boost` with `u`

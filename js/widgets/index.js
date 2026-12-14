@@ -55,6 +55,7 @@ const WIDGETS = {
   'variation-lab': ['variation-lab', 'variationLab'],
   'slide-race': ['slide-race', 'slideRace'],
   'linkage-lab': ['linkage-lab', 'linkageLab'],
+  'symmetry-lab': ['symmetry-lab', 'symmetryLab'],
   'phase-portrait': ['phase-portrait', 'phasePortrait'],
   'heat-layers': ['heat-layers', 'heatLayers'],
   'heat-pump-flow': ['heat-pump-flow', 'heatPumpFlow'],
