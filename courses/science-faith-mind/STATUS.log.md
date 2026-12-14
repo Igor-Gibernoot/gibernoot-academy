@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14 Audit of `exam-partial2`: fixed the q5d leak (printed the q5c ratio) and the order card that printed the odds method; replaced copied numbers and cases (q1a, q1c, q1d, q2b, q2c, q2d, q3a, q3c to q3f, q4b, q4d, q5c); fixed wrong-value feedback (q3a, q3b, q4d), a self-contradictory option in q4c and one phone overflow. Conventions fixed here: exam order steps carry no formulas used by another card.
+
 - 2026-12-14 Audit of `exam-partial1`: fixed the q3d leak of the q3c answer, fresh numbers in q4d (were a lesson copy), logic fixes in q1b, q2a, q5a, q5c. Conventions fixed here: none.
 
 - 2026-12-14 Open items: web-checked dates logged UNVERIFIED (see VERIFIED). Aquinas is now "c. 1225" everywhere; engraver first name dropped from the two Epictetus captions. Conventions fixed here: Aquinas c. 1225-1274.
