@@ -1,0 +1,273 @@
+id: ch07-traps
+title: Variation Traps
+kind: traps
+cards:
+  - type: text
+    id: hook
+    title: Fast questions about best curves
+    body: |
+      A **functional** takes a whole curve $y(x)$ and returns one number, such as
+      $$S=\int_{x_1}^{x_2}f[y,y',x]\,dx$$
+      with $y'=dy/dx$ and $f$ a known function of height, slope and position. It looks like ordinary calculus, and that is the danger.
+
+      Answer quickly, then read the feedback. A wrong choice says why the belief tempts and where it breaks.
+
+  - type: numeric
+    id: doubled
+    prompt: |
+      Let $S[y]=\int_0^1 y'^2\,dx$, with $y'=dy/dx$. The line $y=x$ gives $S=1$. What is $S$ for the curve $y=2x$, which is twice as high everywhere?
+    answer: 4
+    tolerance: 0.001
+    wrong:
+      - { value: 2, feedback: 'A functional need not be linear: doubling the curve need not double the number. Here the slope is doubled and then squared.' }
+      - { value: 1, feedback: '$S$ depends on the whole curve, not only on the interval. The slope of $y=2x$ is $2$.' }
+    hint: |
+      What is the slope of $y=2x$, and what does the integrand do with it?
+    explanation: |
+      $y'=2$ everywhere, so $S=\int_0^1 4\,dx=4$. A functional takes a curve to a number, and the rule can be as nonlinear as its integrand.
+
+  - type: mcq
+    id: added-slope
+    prompt: |
+      Curves $y(x)$ have fixed end heights. $S$ is **stationary** on a curve when it does not change to first order under wiggles that keep the ends. What happens to the stationary curves if the integrand $\sqrt{1+y'^2}$ is replaced by $\sqrt{1+y'^2}+5y'$, with $y'=dy/dx$?
+    options:
+      - text: Nothing changes. They are the same curves
+        correct: true
+      - text: Their equation gains a constant term $5$, so they bend
+        feedback: |
+          In $\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y'$ the new term gives $0-\frac{d}{dx}5=0$. A constant disappears when differentiated.
+      - text: They change, because every curve now has a different value of $S$
+        feedback: |
+          Every value changes by the **same** amount, $5\,[y(x_2)-y(x_1)]$, fixed by the ends. Adding one constant to all curves does not change which of them is stationary.
+      - text: They stay the same only if both ends are at height zero
+        feedback: |
+          The added amount is $5\,[y(x_2)-y(x_1)]$. It is the same for all curves with the same ends, whatever those heights are.
+    explanation: |
+      $$\int_{x_1}^{x_2}5y'\,dx=5\,[y(x_2)-y(x_1)]$$
+      This number is the same for every curve with these ends, so it cannot affect any comparison between them.
+
+  - type: numeric
+    id: no-explicit-x
+    prompt: |
+      For the length, $f=\sqrt{1+y'^2}$ contains no $x$. A student concludes that $\dfrac{d}{dx}\dfrac{\partial f}{\partial y'}=0$ for **every** curve. Test it: compute $\dfrac{d}{dx}\dfrac{\partial f}{\partial y'}$ on the parabola $y=x^2$ at $x=0$.
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'That is the partial derivative in $x$, which only sees an $x$ written in $f$. The $d/dx$ in the Euler-Lagrange equation is total: it also follows $y''(x)$, which changes along the curve.' }
+      - { value: 1, feedback: 'Check $y''''$: for $y=x^2$ it is $2$, not $1$.' }
+    hint: |
+      $\partial f/\partial y'=y'/\sqrt{1+y'^2}$. Put in $y'=2x$ and then differentiate in $x$.
+    explanation: |
+      On the parabola
+      $$\frac{\partial f}{\partial y'}=\frac{2x}{\sqrt{1+4x^2}}$$
+      and its derivative at $x=0$ is $2$. So the parabola does not satisfy the equation there, although $f$ has no $x$.
+
+  - type: numeric
+    id: sag
+    prompt: |
+      Find the curve with $y(0)=0$ and $y(4)=0$ that makes $\int_0^4\big(\tfrac12y'^2+y\big)\,dx$ stationary ($y'=dy/dx$). What is its height $y(2)$?
+    answer: -2
+    tolerance: 0.001
+    wrong:
+      - { value: 2, feedback: 'The sign of the equation is flipped. It reads $\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y''=0$, so $1-y''''=0$. The curve sags downward, which also makes the term $\int y\,dx$ smaller.' }
+      - { value: 0, feedback: 'The line $y=0$ is flattest, but it ignores the term $y$ in the integrand. Going a little below zero lowers $\int y\,dx$ to first order and costs slope only to second order.' }
+    hint: |
+      Write $\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y'=0$, solve for $y''$ and fit the two ends.
+    explanation: |
+      The equation is $1-y''=0$. With both ends at zero, $y=\tfrac12x^2-2x$, so $y(2)=-2$.
+
+  - type: numeric
+    id: explicit-x
+    prompt: |
+      Find the curve with $y(0)=0$ and $y(2)=0$ that makes $\int_0^2\big(\tfrac12y'^2+x\,y'\big)\,dx$ stationary ($y'=dy/dx$). What is its height $y(1)$?
+    answer: 0.5
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'The integrand has no $y$, but that does not make the straight line the answer. What is constant is $\partial f/\partial y''=y''+x$, so the slope changes along the curve.' }
+      - { value: -0.5, feedback: 'From $y''+x=C$ the slope is $C-x$: it decreases, so the curve arches upward.' }
+    hint: |
+      $f$ has no $y$, so $\partial f/\partial y'$ is constant along the curve.
+    explanation: |
+      $y'+x=C$ gives $y=Cx-\tfrac12x^2$. The end $y(2)=0$ sets $C=1$, so $y(1)=0.5$.
+
+  - type: mcq
+    id: straight-always
+    multiple: true
+    prompt: |
+      For which integrands is the straight line stationary between **any** two end points? Here $y'=dy/dx$, and stationary means
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+    options:
+      - text: '$f=y''^4$'
+        correct: true
+      - text: '$f=e^{y''}$'
+        correct: true
+      - text: '$f=y''^2+y^2$'
+        feedback: |
+          On a line $y''=0$, so the equation reduces to $2y=0$. Only the line $y=0$ passes. A dependence on height pulls the curve away from straight.
+      - text: '$f=x\,y''^2$'
+        feedback: |
+          On a line of slope $m$, $\partial f/\partial y'=2xm$, whose derivative is $2m$. It vanishes only for a level line. A dependence on position breaks the argument.
+    explanation: |
+      If $f$ depends only on the slope, then $\partial f/\partial y'$ depends only on the slope too. On a line the slope is constant, so its derivative is zero. Straight lines are not special to the length integrand.
+
+  - type: widget
+    id: spring-race
+    widget: least-action-path
+    title: Solves the equation, but is it smallest?
+    config:
+      mode: path
+      t0: 0
+      t1: 4
+      y0: 1
+      y1: 1
+      yMin: -4
+      yMax: 2
+      k: 1
+      points: 3
+      start: [-1.3, -2.4, -1.3]
+      show: {snap: false, grid: true}
+      readouts: [S, Strue, diff]
+      units: {time: '', distance: '', action: ''}
+      labels:
+        S: Value of S on your path
+        Strue: S on the Euler-Lagrange path
+        diff: Difference
+        y: height y
+        t: time t
+        truePath: E-L solution
+      presets:
+        - {label: Solution, start: [-1.3, -2.4, -1.3]}
+        - {label: Bulge up, start: [-0.95, -1.9, -0.95]}
+        - {label: Bulge down, start: [-1.65, -2.9, -1.65]}
+        - {label: S-shaped wiggle, start: [-0.8, -2.4, -1.8]}
+    body: |
+      Here the variable is time $t$ and $\dot y=dy/dt$. The functional is
+      $$S=\int_0^4\Big(\tfrac12\dot y^2-\tfrac12y^2\Big)dt$$
+      with $y(0)=y(4)=1$. The dashed curve solves its Euler-Lagrange equation, $\ddot y=-y$. Press the buttons, or drag the points, and watch whether $S$ goes up or down.
+
+  - type: mcq
+    id: saddle
+    prompt: |
+      For $S=\int_0^4\big(\tfrac12\dot y^2-\tfrac12y^2\big)dt$ with fixed ends, the solution of $\ddot y=-y$ gives $S\approx2.19$. A bulge added to it gives about $2.09$, and an S-shaped wiggle about $2.63$. What is the solution curve?
+    options:
+      - text: Stationary, but neither a minimum nor a maximum
+        correct: true
+      - text: A minimum, because it solves the Euler-Lagrange equation
+        feedback: |
+          The equation only says that the first-order change vanishes. The sign of the second-order change is a separate question, and here the bulge makes it negative.
+      - text: A maximum, because the bulge lowers $S$
+        feedback: |
+          One direction going down is not enough. The S-shaped wiggle raises $S$.
+      - text: Not stationary, because a nearby curve has a smaller $S$
+        feedback: |
+          Stationary means no change to **first** order. A smaller value nearby can come from the second order, as at the saddle of a surface.
+    explanation: |
+      The bulge lowers $S$ whether it points up or down, and the S-shaped wiggle raises it. This is the curve version of a saddle point.
+
+  - type: mcq
+    id: one-wiggle-up
+    prompt: |
+      A curve solves the Euler-Lagrange equation for $S=\int f\,dx$. You choose one wiggle $\eta$ that vanishes at both ends, and find that $S(\alpha)$, the value on $y+\alpha\eta$, has a minimum at $\alpha=0$. What does this show?
+    options:
+      - text: Only that $S$ rises in this one direction. Another wiggle might lower it
+        correct: true
+      - text: The curve is a minimum of $S$
+        feedback: |
+          There are infinitely many independent wiggles. A saddle also rises in some of them.
+      - text: The curve is a minimum, since the equation makes all wiggles behave alike
+        feedback: |
+          The equation makes all **first-order** changes vanish. The second-order change can be positive for one wiggle and negative for another.
+      - text: Nothing, because $S(\alpha)$ had to be flat and not have a minimum
+        feedback: |
+          A minimum is flat at its bottom, so $dS/d\alpha=0$ and a minimum in $\alpha$ agree.
+    explanation: |
+      To prove a minimum you have to control the second-order change for every wiggle. To disprove it, one wiggle that lowers $S$ is enough.
+
+  - type: mcq
+    id: which-constant
+    prompt: |
+      The curve $y=\cosh x$ is stationary for $f=y'^2+y^2$, where $y'=dy/dx$. Since $f$ contains no $x$, which quantity is the same at every $x$ along it?
+      (Recall $\cosh^2x-\sinh^2x=1$.)
+    options:
+      - text: '$y^2-y''^2$'
+        correct: true
+      - text: '$f=y^2+y''^2$'
+        feedback: |
+          No $x$ in $f$ means no **explicit** $x$. Its value still changes along the curve: here it is $\cosh^2x+\sinh^2x$.
+      - text: '$\partial f/\partial y''=2y''$'
+        feedback: |
+          That is constant when $f$ has no $y$. Here $f$ has a $y$, and $2\sinh x$ grows with $x$.
+      - text: '$y''/y$'
+        feedback: |
+          $y'/y=\tanh x$ changes with $x$. No first integral has this form here.
+    explanation: |
+      With no explicit $x$, the constant is
+      $$f-y'\frac{\partial f}{\partial y'}=y^2-y'^2$$
+      which equals $1$ for $y=\cosh x$.
+
+  - type: numeric
+    id: flat-lines
+    prompt: |
+      For $f=y'^2+(y-2)^2$ the first integral reads $(y-2)^2-y'^2=C$. Every level line $y=c$ satisfies it, with $C=(c-2)^2$. For which $c$ is the line $y=c$ really stationary?
+    answer: 2
+    tolerance: 0.001
+    wrong:
+      - { value: 0, feedback: 'Put $y=0$ in $\partial f/\partial y=2(y-2)$. It gives $-4$, so the Euler-Lagrange equation fails.' }
+    hint: |
+      Go back to $\partial f/\partial y-\frac{d}{dx}\,\partial f/\partial y'=0$.
+    explanation: |
+      The equation is $2(y-2)-2y''=0$, so a level line needs $y=2$. The first integral is obtained by multiplying by $y'$, and where $y'=0$ it no longer carries the information.
+
+  - type: mcq
+    id: below-end
+    prompt: |
+      A bead slides without friction from rest at A to a point B that lies $10\ \mathrm{m}$ to the side and only $1\ \mathrm{m}$ lower. The fastest wire is a cycloid, whose lowest point is reached at a sideways distance $\pi/2$ times its depth. What does the fastest wire do?
+    options:
+      - text: It dips below B and climbs back up to it
+        correct: true
+      - text: It goes down all the way, since climbing would waste time
+        feedback: |
+          Dipping deeper buys speed for the long sideways trip. That gain can outweigh the slow final climb.
+      - text: It first rises above A to gather speed
+        feedback: |
+          A bead released at rest cannot rise above its starting height: there would be no kinetic energy left to do it with.
+      - text: It runs straight to B, the shortest way
+        feedback: |
+          The shortest path is nearly level here, so the bead would pick up speed slowly. Shortest and fastest are different problems.
+    explanation: |
+      B is much farther sideways than $\pi/2$ times its depth, so the arc of the cycloid from A to B passes its lowest point before reaching B.
+
+  - type: numeric
+    id: scaled-slide
+    prompt: |
+      The fastest slide from A to a point $\pi\ \mathrm{m}$ to the side and $2\ \mathrm{m}$ down takes about $1.00\ \mathrm{s}$. All lengths are made four times larger, with the same gravity. How many seconds does the new fastest slide take?
+    answer: 2.007
+    tolerance: 0.02
+    answerText: '2.0'
+    wrong:
+      - { value: 4, feedback: 'Time does not scale like length. The path is four times longer, but the bead also moves twice as fast.' }
+      - { value: 1, feedback: 'The time is independent of the starting **height** on one given cycloid. A larger cycloid takes longer.' }
+      - { value: 8, feedback: 'A longer drop gives a faster bead, so the time grows more slowly than the length.' }
+    hint: |
+      Speeds go as $\sqrt{gy}$, and time is length divided by speed.
+    explanation: |
+      Lengths scale by $4$ and speeds by $\sqrt4=2$, so times scale by $2$. The same follows from the time on a cycloid being proportional to $\sqrt{a/g}$, with $a$ its radius.
+
+  - type: text
+    id: summary
+    title: What you now own
+    body: |
+      The facts that replace the tempting beliefs, for $S=\int f[y,y',x]\,dx$ with $y'=dy/dx$ and fixed end heights.
+
+      - **The equation.** A smooth curve is stationary when
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0$$
+      The $d/dx$ is total: it follows $y$ and $y'$ along the curve.
+      - **Stationary is weaker than smallest.** It can be a saddle, and one wiggle cannot prove a minimum.
+      - **First integrals.** With no $y$ in $f$,
+      $$\frac{\partial f}{\partial y'}=C$$
+      With no explicit $x$,
+      $$f-y'\frac{\partial f}{\partial y'}=C$$
+      The second one can let in level lines that are not solutions.
+      - **Free terms.** Adding a constant times $y'$ to $f$ changes no stationary curve.
+
+      **Next:** quick recall of the Euler-Lagrange equation and its first integral, checked on known curves.

@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: `ch07-traps` built (15 cards), with a `least-action-path` saddle card (k = 1, T = 4). Conventions fixed here: saddle example S = int (ydot^2/2 - y^2/2) dt, y(0) = y(4) = 1: E-L path 2.19, bulge 2.09, S-shaped wiggle 2.63.
+
 ## 2026-12-14: ch07-first-integrals (concept, 22 cards)
 
 Both first integrals (with the x(y) swap as second road), converse trap, light in layers (Snell, mirage image), several unknown functions, preview of L. Conventions fixed here: f without y gives df/dy' = C; without x gives f - y' df/dy' = C; h = sum y_j' df/dy_j' - f; "cyclic"; x(u), y(u) with primes d/du; light (0,1)-(4,1) C = 1.138, lowest y = 0.461.

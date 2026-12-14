@@ -82,6 +82,7 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Widget `slide-race`: depth y measured downward, ends A = (0, 0) and B; B = (4, 2), g = 9.8: line 1.429, parabola 1.220, circle 1.175, cycloid 1.140 s; cycloid release r = 1: 1.004 s from any height.
 - Brachistochrone (ch07): A = (0, 0), y down, B = (pi, 2) m, g = 9.8: cycloid a = 1 m, 1.004 s; straight 1.190 s. Path written x(y), x' = dx/dy; x'^2/(y(1+x'^2)) = 1/2a; theta = t sqrt(g/a); bottom reached in pi sqrt(a/g) from any height (s = distance from bottom, h = s^2/8a).
 - First integrals: f without y gives df/dy' = C; without x gives f - y' df/dy' = C (d/dx of it = y' g). n variables: h = sum y_j' df/dy_j' - f (sign flipped); "cyclic" = coordinate absent from f. Parametric: x(u), y(u), primes d/du.
+- Saddle example (traps): S = int_0^4 (ydot^2/2 - y^2/2) dt, y(0) = y(4) = 1: E-L path (ydd = -y) 2.19, bulge 2.09, S-shaped wiggle 2.63.
 - Light n = 1+0.3y: n cos(theta) = C (theta to horizontal); (0,1)-(4,1): C = 1.138, lowest y = 0.461, S = 4.998; (0,1)-(4,2): C = 1.265.
 
 ## Exams
