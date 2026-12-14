@@ -1,0 +1,490 @@
+id: ch07-challenge-2
+title: 'Level Challenge: Part 2'
+kind: challenge
+cards:
+  - type: text
+    id: recall
+    title: 'Recall: best curves'
+    body: |
+      A functional
+      $$S=\int_{x_1}^{x_2}f(y,y',x)\,dx$$
+      gives a number for each curve $y(x)$ between fixed ends, with $y'=dy/dx$. It is **stationary** (no first-order change under any small wiggle) when the Euler-Lagrange equation holds,
+      $$\frac{\partial f}{\partial y}-\frac{d}{dx}\frac{\partial f}{\partial y'}=0.$$
+      If $f$ does not contain $x$, one integration is free:
+      $$f-y'\frac{\partial f}{\partial y'}=\text{const}.$$
+      The soap film of the lesson Level Challenge: Part 1 obeyed $y/\sqrt{1+y'^2}=c$, solved by the **catenary** $y=c\cosh(x/c)$. Here $c$ is a positive constant, $\cosh u=\tfrac12(e^u+e^{-u})$, and its derivative is $\sinh u=\tfrac12(e^u-e^{-u})$.
+
+      Two new problems add a demand: **the length of the curve is fixed**.
+
+  # ---------------------------------------------------------------- Problem 4
+  - type: text
+    id: p4-setup
+    title: 'Problem 4: the most area'
+    body: |
+      A string of length $\pi$ metres is tied to two pegs on a straight wall, at $x=-1$ and $x=1$ metres. Lay it on the floor as a curve $y(x)\ge0$, with the wall along $y=0$.
+
+      We want the largest area between string and wall,
+      $$S=\int_{-1}^{1}y\,dx,$$
+      while the length stays
+      $$\ell=\int_{-1}^{1}\sqrt{1+y'^2}\,dx=\pi.$$
+      Finding the best curve of a given length is called an **isoperimetric** ("same perimeter") problem.
+
+      **Guess now:** a pointed tent, a rectangle, or something round?
+
+  - type: numeric
+    id: p4-tent
+    prompt: |
+      A string of length $\pi$ is tied at $(-1,0)$ and $(1,0)$, lengths in metres. Pull its midpoint straight out, so it forms two equal straight sides (a tent). What area lies between the string and the $x$ axis, in $\mathrm{m}^2$?
+    answer: 1.211
+    tolerance: 0.006
+    answerText: '1.21'
+    wrong:
+      - { value: 2.42, feedback: 'The triangle has area half of base times height, and the base is $2$.' }
+      - { value: 1.571, feedback: 'That is the length of one side. The height follows from Pythagoras, with half base $1$.' }
+    hint: |
+      Each side has length $\pi/2$ and spans a horizontal distance $1$. Find the height.
+    explanation: |
+      The height is
+      $$\sqrt{(\pi/2)^2-1}=1.21,$$
+      and the area is half of $2$ times that, $1.21\ \mathrm{m}^2$. A rectangle with the same string (two sides of length $h$ and a top of length $2$) has $h=0.571$ and area $1.14$.
+
+  - type: mcq
+    id: p4-naive
+    prompt: |
+      The area is $S=\int y\,dx$, so $f=y$. What happens if we apply the Euler-Lagrange equation $\partial f/\partial y-\frac{d}{dx}\partial f/\partial y'=0$ to it directly?
+    options:
+      - text: It reads $1=0$, so no curve makes the area stationary when the length is free
+        correct: true
+      - text: It gives a straight line
+        feedback: |
+          $f=y$ has no $y'$, so there is no $y''$ term to set to zero. Only $\partial f/\partial y=1$ survives.
+      - text: It gives the semicircle
+        feedback: |
+          The equation knows only $f=y$. The length of the string has not entered it.
+      - text: It gives $y=0$
+        feedback: |
+          The left side is $1$ on every curve, including $y=0$.
+    explanation: |
+      Raising a curve anywhere adds area, so without a limit on length there is no best curve. The wiggles allowed by the problem are only those that keep $\ell$ fixed. We need a new rule.
+
+  # ----------------------------------------------- the multiplier, two numbers
+  - type: text
+    id: m-setup
+    title: A warm-up with two numbers
+    body: |
+      Take the same difficulty in its smallest form. A rectangular pen leans on a wall. Its side along the wall has length $x$, its two other sides have length $y$, and there are $8$ metres of fence:
+      $$G(x,y)=x+2y=8.$$
+      We want the largest area
+      $$F(x,y)=xy.$$
+      You could eliminate $x$ by hand. A curve has infinitely many unknowns, so we look for a rule that does **not** eliminate anything.
+
+  - type: mcq
+    id: m-step
+    prompt: |
+      A pen has $x+2y=8$. We move from one allowed pen to a nearby one by a small step $(dx,dy)$. Which steps are allowed?
+    options:
+      - text: '$dx+2\,dy=0$'
+        correct: true
+      - text: 'Any $dx$ and $dy$'
+        feedback: |
+          Then the fence length $x+2y$ would change. The two numbers are tied together.
+      - text: '$dx=dy$'
+        feedback: |
+          Then $x+2y$ changes by $3\,dx$.
+      - text: '$2\,dx+dy=0$'
+        feedback: |
+          The factor $2$ goes with $y$, since there are two sides of length $y$.
+    explanation: |
+      The change of $G$ is $G_x\,dx+G_y\,dy$, where $G_x=\partial G/\partial x$ and $G_y=\partial G/\partial y$. It must vanish.
+
+  - type: mcq
+    id: m-parallel
+    prompt: |
+      At the best point, the area $F$ has no first-order change along **allowed** steps:
+      $$F_x\,dx+F_y\,dy=0$$
+      whenever
+      $$G_x\,dx+G_y\,dy=0.$$
+      Here $F_x=\partial F/\partial x$ and so on, with $G_y\ne0$. What follows?
+    options:
+      - text: 'There is a number $\lambda$ with $F_x+\lambda G_x=0$ and $F_y+\lambda G_y=0$'
+        correct: true
+      - text: '$F_x=0$ and $F_y=0$'
+        feedback: |
+          That would hold if every step were allowed. Only steps along the constraint are.
+      - text: '$F_x=G_x$ and $F_y=G_y$'
+        feedback: |
+          The two rows of numbers need only be proportional. They need not be equal.
+      - text: '$F=\lambda G$ at the best point'
+        feedback: |
+          The condition is about how $F$ and $G$ change, not about their values.
+    explanation: |
+      An allowed step has $dy=-(G_x/G_y)\,dx$. Then
+      $$\left(F_x-F_y\frac{G_x}{G_y}\right)dx=0$$
+      for any $dx$. Name $\lambda=-F_y/G_y$. The bracket reads $F_x+\lambda G_x=0$, and the name itself reads $F_y+\lambda G_y=0$. So
+      $$F+\lambda G$$
+      is stationary with $x$ and $y$ treated as **independent**. The number $\lambda$ is a **Lagrange multiplier**.
+
+  - type: numeric
+    id: m-solve
+    prompt: |
+      Maximise $F=xy$ with $x+2y=8$. The rule says $F+\lambda(x+2y)$ is stationary in $x$ and $y$ separately:
+      $$y+\lambda=0,$$
+      $$x+2\lambda=0.$$
+      Using also the constraint, what is $x$?
+    answer: 4
+    tolerance: 0.01
+    wrong:
+      - { value: 2, feedback: 'That is $y$. The first two equations give $x=2y$.' }
+    hint: |
+      Eliminate $\lambda$ to relate $x$ and $y$, then use the fence.
+    explanation: |
+      From the two equations $x=2y$. Then $4y=8$, so $y=2$, $x=4$, and $\lambda=-2$. The area is $8\ \mathrm{m^2}$. Three equations for three unknowns.
+
+  - type: numeric
+    id: m-meaning
+    prompt: |
+      With $P$ metres of fence ($x+2y=P$), the best pen has $x=P/2$ and $y=P/4$, and the multiplier is $\lambda=-P/4$. By how much does the best area grow per extra metre of fence, at $P=8$?
+    answer: 2
+    tolerance: 0.02
+    wrong:
+      - { value: -2, feedback: 'More fence gives more area, so the rate is positive. It equals $-\lambda$.' }
+      - { value: 1, feedback: 'The best area is $P^2/8$. Its derivative is $P/4$.' }
+    hint: |
+      Differentiate the best area $xy$ with respect to $P$.
+    explanation: |
+      The best area is $P^2/8$, so its rate is $P/4=2$. That is $-\lambda$. The multiplier measures the **price of the constraint**: how fast the best value changes when the constraint is relaxed.
+
+  # ----------------------------------------------- the multiplier, curves
+  - type: mcq
+    id: m-wiggle
+    prompt: |
+      Back to curves. We look for $y(x)$ making $S=\int f\,dx$ stationary with the length $\ell=\int w\,dx$ fixed, where $w=\sqrt{1+y'^2}$. Why is a single wiggle $Y=y+\alpha\eta$ (with $\eta$ zero at both ends) not enough?
+    options:
+      - text: For a general $\eta$, changing $\alpha$ changes the length, so the wiggled curve is not allowed
+        correct: true
+      - text: It moves the end points
+        feedback: |
+          $\eta$ vanishes at both ends, so the ends stay put.
+      - text: '$\alpha$ is too small to change anything'
+        feedback: |
+          The first-order change in $\alpha$ is what the method measures.
+      - text: The length does not depend on $\alpha$
+        feedback: |
+          It does. Bending a curve more generally makes it longer.
+    explanation: |
+      Use **two** wiggles:
+      $$Y=y+\alpha\eta_1+\beta\eta_2.$$
+      Choose $\alpha$ freely and then tune $\beta$ to restore the length, just as $dy$ compensated $dx$ for the pen.
+
+  - type: mcq
+    id: m-two
+    prompt: |
+      With $Y=y+\alpha\eta_1+\beta\eta_2$ (both $\eta$ zero at the ends), $S(\alpha,\beta)$ and $\ell(\alpha,\beta)$ are ordinary functions of two numbers. $S$ is stationary at $(0,0)$ among points with $\ell$ fixed, and $\partial\ell/\partial\beta\ne0$ there. What holds at $(0,0)$, for a constant $\lambda$?
+    options:
+      - text: '$\partial(S+\lambda\ell)/\partial\alpha=0$ and $\partial(S+\lambda\ell)/\partial\beta=0$'
+        correct: true
+      - text: '$\partial S/\partial\alpha=0$ and $\partial S/\partial\beta=0$'
+        feedback: |
+          That would make $S$ stationary for all wiggles, including those that change the length.
+      - text: '$\partial\ell/\partial\alpha=0$ and $\partial\ell/\partial\beta=0$'
+        feedback: |
+          That would make the length stationary, which holds for a straight line only.
+      - text: '$S+\lambda\ell=0$'
+        feedback: |
+          The rule is about derivatives, not values.
+    explanation: |
+      This is the two-number rule with $F=S$ and $G=\ell$. The $\beta$ equation fixes
+      $$\lambda=-\frac{\partial S/\partial\beta}{\partial\ell/\partial\beta}.$$
+
+  - type: mcq
+    id: m-lemma
+    prompt: |
+      Write $E_f=\partial f/\partial y-\frac{d}{dx}\partial f/\partial y'$ and $E_w$ likewise for $w$, so that $\partial S/\partial\alpha=\int E_f\,\eta_1\,dx$ and $\partial\ell/\partial\alpha=\int E_w\,\eta_1\,dx$. The number $\lambda$ is fixed by $\eta_2$ alone, and
+      $$\int(E_f+\lambda E_w)\,\eta_1\,dx=0.$$
+      Here $\eta_1$ is any smooth wiggle vanishing at the ends. What follows?
+    options:
+      - text: '$E_f+\lambda E_w=0$ at each point, the Euler-Lagrange equation of $f+\lambda w$'
+        correct: true
+      - text: '$E_f=0$ and $E_w=0$ separately'
+        feedback: |
+          Only the combination is integrated against an arbitrary $\eta_1$.
+      - text: '$\int(E_f+\lambda E_w)\,dx=0$ and nothing more'
+        feedback: |
+          $\eta_1$ is arbitrary. A narrow bump around any point tests the bracket there.
+      - text: '$\lambda$ is a different number for each $\eta_1$'
+        feedback: |
+          $\lambda$ was built from $\eta_2$ only, so it does not depend on $\eta_1$.
+    explanation: |
+      The fundamental lemma removes the integral. So the rule for a fixed-length problem is: **solve the ordinary Euler-Lagrange equation for $f+\lambda w$**, then choose $\lambda$ so the length is right.
+
+      One condition: some $\eta_2$ must change the length at first order. That fails only if $E_w=0$, a straight line, which has the shortest length and no freedom.
+
+  - type: build
+    id: p4-integrand
+    prompt: |
+      Largest area $\int y\,dx$ with fixed length $\int\sqrt{1+y'^2}\,dx$. Assemble the integrand whose Euler-Lagrange equation we solve.
+    prefix: '{}'
+    suffix: ''
+    tiles: ['y', '+\,\lambda', '\sqrt{1+y''^2}', '-\,y''', '1+y''^2']
+    answers:
+      - ['y', '+\,\lambda', '\sqrt{1+y''^2}']
+    wrong:
+      - { answer: ['y', '+\,\lambda', '1+y''^2'], feedback: 'The length integrand is the square root, $ds=\sqrt{1+y''^2}\,dx$.' }
+    hint: |
+      It is $f+\lambda w$.
+    explanation: |
+      The integrand is $y+\lambda\sqrt{1+y'^2}$. The multiplier $\lambda$ is one constant for the whole curve.
+
+  - type: mcq
+    id: p4-el
+    prompt: |
+      For $y+\lambda\sqrt{1+y'^2}$, with $\lambda$ a constant, the Euler-Lagrange equation is
+      $$1-\lambda\,\frac{d}{dx}\frac{y'}{\sqrt{1+y'^2}}=0.$$
+      Integrate it once, with $x_0$ a constant.
+    options:
+      - text: '$\dfrac{y''}{\sqrt{1+y''^2}}=\dfrac{x-x_0}{\lambda}$'
+        correct: true
+      - text: '$\dfrac{y''}{\sqrt{1+y''^2}}=\lambda(x-x_0)$'
+        feedback: |
+          Divide by $\lambda$: the derivative of the fraction equals $1/\lambda$.
+      - text: '$y''=\dfrac{x-x_0}{\lambda}$'
+        feedback: |
+          The integration undoes $d/dx$ on the whole fraction, not on $y'$ alone. This version would give a parabola.
+      - text: '$y=\dfrac{(x-x_0)^2}{2\lambda}$'
+        feedback: |
+          That treats the fraction as $y'$, which is right only for small slopes.
+    explanation: |
+      The fraction has derivative $1/\lambda$, so it grows linearly in $x$. It is the sine of the slope angle.
+
+  - type: mcq
+    id: p4-circle
+    prompt: |
+      A curve obeys $y'/\sqrt{1+y'^2}=(x-x_0)/\lambda$, with $x_0$ and $\lambda$ constants. Which curve is it? (Set $u=(x-x_0)/\lambda$, so that $y'=u/\sqrt{1-u^2}$.)
+    options:
+      - text: 'An arc of the circle $(x-x_0)^2+(y-y_0)^2=\lambda^2$'
+        correct: true
+      - text: 'A catenary of neck radius $\lambda$'
+        feedback: |
+          A catenary $y=c\cosh(x/c)$ has $y'/\sqrt{1+y'^2}=\tanh(x/c)$, which is not linear in $x$.
+      - text: 'A parabola $y=y_0+(x-x_0)^2/2\lambda$'
+        feedback: |
+          Its slope is $u$, not $u/\sqrt{1-u^2}$.
+      - text: 'A cycloid with wheel radius $\lambda$'
+        feedback: |
+          Cycloids came from a speed proportional to $\sqrt y$. No such factor is here.
+    explanation: |
+      Integrating $y'$ in $x$ gives
+      $$y=y_0-\lambda\sqrt{1-u^2},$$
+      so $(y-y_0)^2=\lambda^2-(x-x_0)^2$. The radius is $|\lambda|$.
+
+  - type: numeric
+    id: p4-semi
+    prompt: |
+      The largest area under a string of length $\pi$ tied at $(-1,0)$ and $(1,0)$ is bounded by a circular arc. Which arc has that length? Give the area, in $\mathrm{m}^2$.
+    answer: 1.571
+    tolerance: 0.008
+    answerText: '\pi/2\approx1.571'
+    wrong:
+      - { value: 3.1416, feedback: 'That is the whole disk. The string bounds only half of it.' }
+    hint: |
+      Half a circle of radius $1$ has length $\pi$.
+    explanation: |
+      A semicircle of radius $1$ fits both pegs and has length $\pi$. Its area is $\pi/2=1.57\ \mathrm{m^2}$, above the tent ($1.21$) and the rectangle ($1.14$). Here $x_0=0$, $y_0=0$ and $\lambda=-1$, negative for an arc that bulges upward.
+
+  - type: numeric
+    id: p4-price
+    prompt: |
+      Pegs $2$ m apart, and a string of length $2.094$ m forming an arc of radius $R=2$ m. The largest area has multiplier $\lambda=-R$. Give the string $0.01$ m more. By about how much does the largest area grow, in $\mathrm{m}^2$?
+    answer: 0.02
+    tolerance: 0.001
+    wrong:
+      - { value: 0.01, feedback: 'The rate is $-\lambda=2$ square metres per metre of string.' }
+      - { value: -0.02, feedback: 'A longer string can only enclose more. The rate is $-\lambda=+2$.' }
+    hint: |
+      As with the fence, the best value changes at the rate $-\lambda$.
+    explanation: |
+      $$\Delta S\approx-\lambda\,\Delta\ell=2(0.01)=0.02.$$
+      The exact arcs give $0.0196$, a little less because the radius shrinks as the string lengthens.
+
+  - type: numeric
+    id: p4-free
+    prompt: |
+      Now one end of a string of length $2$ m is fixed to the wall and the other may slide along it. For each end position the best shape is an arc. An arc of half-angle $\theta$ (radians) and length $2$ encloses
+      $$A(\theta)=\frac{\theta-\sin\theta\cos\theta}{\theta^2}.$$
+      Given $A(1.2)=0.599$ and $A(1.9)=0.611$, find $A(\pi/2)$.
+    answer: 0.637
+    tolerance: 0.003
+    answerText: '2/\pi\approx0.637'
+    wrong:
+      - { value: 1.571, feedback: 'Keep the division by $\theta^2=2.467$.' }
+    hint: |
+      $\cos(\pi/2)=0$.
+    explanation: |
+      $$A\left(\tfrac\pi2\right)=\frac{2}{\pi}=0.637.$$
+      It is the largest of the three, and in fact the maximum over $\theta$: the best shape is a **semicircle**, meeting the wall at right angles. In general its area is $\ell^2/2\pi$.
+
+  # ---------------------------------------------------------------- Problem 5
+  - type: text
+    id: p5-setup
+    title: 'Problem 5: the hanging chain'
+    body: |
+      A uniform chain of length $\ell=2.35$ m, with mass $\mu$ per metre, hangs from two hooks at the same height, at $x=-1$ and $x=1$ m, where we put $y=0$. The height $y$ points **up**.
+
+      At rest, it takes the shape of **lowest potential energy**. A piece of length $ds=\sqrt{1+y'^2}\,dx$ has mass $\mu\,ds$, so
+      $$V=\mu g\int_{-1}^{1}y\sqrt{1+y'^2}\,dx,$$
+      with the length fixed:
+      $$\int_{-1}^{1}\sqrt{1+y'^2}\,dx=\ell.$$
+
+      **Guess now:** a parabola, two straight pieces, or another curve you have met?
+
+  - type: numeric
+    id: p5-vee
+    prompt: |
+      A chain of length $2.35$ m hangs from $(-1,0)$ and $(1,0)$. Suppose it formed two straight halves (a V). Each half has mass proportional to $1.175$ and its centre at half the depth $d$. So $V/\mu g=-\ell d/2$. With $d=0.617$, what is $V/\mu g$, in $\mathrm{m^2}$?
+    answer: -0.725
+    tolerance: 0.004
+    wrong:
+      - { value: 0.725, feedback: 'The chain lies below the hooks, where $y<0$, so $V$ is negative.' }
+      - { value: -1.45, feedback: 'The centre of each half is at depth $d/2$, not $d$.' }
+    hint: |
+      Multiply $-2.35$ by $0.617$ and halve.
+    explanation: |
+      $$\frac{V}{\mu g}=-\frac{(2.35)(0.617)}{2}=-0.725.$$
+      A U shape (straight down, across, straight up) does much worse, $-0.38$. We look for something below $-0.725$.
+
+  - type: build
+    id: p5-integrand
+    prompt: |
+      Make $\int y\sqrt{1+y'^2}\,dx$ stationary with the length $\int\sqrt{1+y'^2}\,dx$ fixed (the constant $\mu g$ divided out). Assemble the integrand $f+\lambda w$.
+    prefix: '{}'
+    suffix: '\sqrt{1+y''^2}'
+    tiles: ['(y+\lambda)', 'y+\lambda', '(y\lambda)', '\lambda y''', 'y']
+    answers:
+      - ['(y+\lambda)']
+    wrong:
+      - { answer: ['y+\lambda'], feedback: 'Without brackets the root multiplies only $\lambda$. Both terms carry it.' }
+      - { answer: ['(y\lambda)'], feedback: 'The multiplier term is added, $f+\lambda w$.' }
+    hint: |
+      $f=y\sqrt{1+y'^2}$ and $w=\sqrt{1+y'^2}$.
+    explanation: |
+      $$y\sqrt{1+y'^2}+\lambda\sqrt{1+y'^2}=(y+\lambda)\sqrt{1+y'^2}.$$
+
+  - type: mcq
+    id: p5-catenary
+    prompt: |
+      The chain's integrand is $(y+\lambda)\sqrt{1+y'^2}$, with $\lambda$ a constant. The integrand $y\sqrt{1+y'^2}$ is solved by $y=c\cosh(x/c)$. What solves the chain's, for hooks placed symmetrically?
+    options:
+      - text: '$y=c\cosh(x/c)-\lambda$'
+        correct: true
+      - text: '$y=c\cosh(x/c)+\lambda$'
+        feedback: |
+          The shifted variable is $u=y+\lambda$, so $y=u-\lambda$.
+      - text: '$y=\lambda\cosh(x/\lambda)$'
+        feedback: |
+          That ties the constant of integration to the multiplier. They are separate unknowns.
+      - text: 'A circle of radius $\lambda$'
+        feedback: |
+          The circle solved the area problem, whose integrand is $y+\lambda\sqrt{1+y'^2}$, a sum rather than a product.
+    explanation: |
+      Put $u=y+\lambda$. Then $u'=y'$, and the integrand is $u\sqrt{1+u'^2}$, the soap-film one. So $u=c\cosh(x/c)$. The hanging chain is a **catenary**. (The same curve, a different problem: there the length was free.)
+
+  - type: numeric
+    id: p5-c
+    prompt: |
+      The catenary $y=c\cosh(x/c)-\lambda$ between $x=\pm1$ has length $\int\cosh(x/c)\,dx=2c\sinh(1/c)$. Three trial values are
+
+      | $c$ | $2c\sinh(1/c)$ |
+      |---|---|
+      | 0.8 | 2.56 |
+      | 1.0 | 2.35 |
+      | 1.5 | 2.15 |
+
+      Which $c$ gives the chain of length $2.35$ m?
+    answer: 1
+    tolerance: 0.01
+    hint: |
+      Read the table. A longer chain needs a smaller $c$.
+    explanation: |
+      $c=1$ m, since $2\sinh1=2.35$. A chain barely longer than $2$ m would need a very large $c$: nearly straight.
+
+  - type: numeric
+    id: p5-lambda
+    prompt: |
+      The chain is $y=\cosh x-\lambda$ (metres), with hooks at $y=0$ when $x=\pm1$. Using $\cosh1=1.543$, how far below the hooks is its lowest point, in metres?
+    answer: 0.543
+    tolerance: 0.004
+    wrong:
+      - { value: 1.543, feedback: 'That is $\lambda$. The lowest point is at $y=\cosh0-\lambda=1-\lambda$.' }
+      - { value: -0.543, feedback: 'That is the height $y$. The question asks for the depth below the hooks.' }
+    hint: |
+      The hooks give $\lambda=\cosh1$. Then look at $x=0$.
+    explanation: |
+      $\lambda=1.543$, and at $x=0$, $y=1-1.543=-0.543$.
+
+  - type: mcq
+    id: p5-compare
+    prompt: |
+      Chains of length $2.35$ m from hooks at $x=\pm1$. The values of $V/\mu g$ are: catenary $-0.8134$, parabola $-0.8130$, V shape $-0.725$. What do they show?
+    options:
+      - text: The catenary is lowest, and a parabola of the same length is very close, so the eye can hardly tell them apart
+        correct: true
+      - text: The parabola is the true shape, and the difference is rounding
+        feedback: |
+          The parabola does not satisfy the Euler-Lagrange equation of $(y+\lambda)\sqrt{1+y'^2}$. The gap is small but real.
+      - text: The V shape is lowest, since $-0.725$ is the largest number
+        feedback: |
+          Lowest energy means the most negative value, $-0.8134$.
+      - text: The catenary is a maximum, since its value is the most negative
+        feedback: |
+          Most negative is the smallest energy.
+    explanation: |
+      The two smooth curves differ by $0.05\%$ in energy. Sag the chain much more and they separate visibly.
+
+  - type: mcq
+    id: p5-forces
+    prompt: |
+      A second road, by forces. In a hanging chain the tension pulls along the curve. Its horizontal part is a constant $H$. So its vertical part is $Hy'$. A piece of length $ds$ has weight $\mu g\,ds$, which the change of the vertical part must hold up. Which equation follows?
+    options:
+      - text: '$H\,y''''=\mu g\sqrt{1+y''^2}$'
+        correct: true
+      - text: '$H\,y''''=\mu g$'
+        feedback: |
+          That is a load spread evenly in $x$, as for the deck of a bridge. It gives a parabola. A chain's weight is spread along its length.
+      - text: '$H\,y''=\mu g\sqrt{1+y''^2}$'
+        feedback: |
+          Balance involves the **change** of the vertical tension across the piece, so one more derivative.
+      - text: '$H\,y''''=\mu g\,y$'
+        feedback: |
+          The weight of a piece does not depend on its height.
+    explanation: |
+      $d(Hy')=\mu g\,ds$ gives the equation. Try $y=c\cosh(x/c)-\lambda$: here $y'=\sinh(x/c)$, $y''=\cosh(x/c)/c$ and $\sqrt{1+y'^2}=\cosh(x/c)$. It works when $c=H/\mu g$. Forces and the variational rule agree.
+
+  - type: numeric
+    id: p5-tension
+    prompt: |
+      A chain $y=\cosh x-\lambda$ (metres) has $\mu=0.5\ \mathrm{kg/m}$, with $g=9.8\ \mathrm{m/s^2}$. Its tension is $T=H\sqrt{1+y'^2}$, where $H=\mu g\times1\ \mathrm{m}$. With $\cosh1=1.543$, what is the tension at a hook ($x=1$), in newtons?
+    answer: 7.56
+    tolerance: 0.03
+    wrong:
+      - { value: 4.9, feedback: 'That is $H$, the tension at the lowest point, where the chain is level.' }
+      - { value: 5.76, feedback: 'That is the vertical part, half the weight. The full tension also has the horizontal part.' }
+    hint: |
+      $\sqrt{1+\sinh^2x}=\cosh x$.
+    explanation: |
+      $$T=H\cosh1=(4.9)(1.543)=7.56\ \mathrm{N}.$$
+      Since $\cosh x=y+\lambda$ here, $T=\mu g\,(y+\lambda)$. The multiplier sets the level from which the tension is measured: it is tied to a **force of constraint**, the one that stops the chain from stretching.
+
+  - type: text
+    id: close
+    title: What you now own
+    body: |
+      To make $S=\int f\,dx$ stationary while $\ell=\int w\,dx$ stays fixed, add a constant $\lambda$, the **Lagrange multiplier**, and solve Euler-Lagrange for
+      $$f+\lambda w.$$
+      Then fix $\lambda$ from the length. The best value of $S$ changes with the allowed length at the rate $-\lambda$.
+
+      With $w=\sqrt{1+y'^2}$, the length integrand of a curve $y(x)$: the largest area ($f=y$) is bounded by a circular arc of radius $|\lambda|$,
+      $$(x-x_0)^2+(y-y_0)^2=\lambda^2.$$
+      A hanging chain ($f=y\,w$, height $y$ upward) is a catenary, $c>0$ a constant,
+      $$y=c\cosh\frac{x}{c}-\lambda.$$
+
+      **Next:** mechanics itself as a best-curve problem, where the curve is a motion in time and multipliers return as constraint forces.

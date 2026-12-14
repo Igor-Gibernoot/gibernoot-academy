@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: built `ch07-challenge-2` (28 cards: Lagrange multiplier from first principles, isoperimetric arc, hanging chain). Conventions fixed here: multiplier enters with a plus sign, f + lambda w (as Taylor 7.10 L + lambda f); E_f names the E-L left side of f; dS_best/dl = -lambda; chain T = mu g (y + lambda).
+
 - 2026-12-14: built `ch07-challenge` part 1 (27 cards: soap film, sphere geodesics, speed v = ky); added planned node `ch07-challenge-2`; fixed boolean `start: true` to `'true'` in the variation-lab doc presets. Conventions fixed here: sphere paths phi(theta), theta polar, phi azimuth; soap film S = 2 pi int y sqrt(1+y'^2) dx, neck radius c, disks = "Goldschmidt solution"; rings radius 1 at x = +-0.6: areas 7.00 / 7.21 / 6.28.
 
 ## 2026-12-14: ch07-map (content map, 10 cards)

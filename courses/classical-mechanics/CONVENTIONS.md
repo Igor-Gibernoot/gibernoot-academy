@@ -86,6 +86,8 @@ Notation, running examples and key numbers fixed while building. Read only the s
 - Light n = 1+0.3y: n cos(theta) = C (theta to horizontal); (0,1)-(4,1): C = 1.138, lowest y = 0.461, S = 4.998; (0,1)-(4,2): C = 1.265.
 - Challenge 1: sphere paths $\varphi(\theta)$ ($\theta$ polar, $\varphi$ azimuth); soap film $S=2\pi\int y\sqrt{1+y'^2}\,dx$, neck radius $c$; rings radius 1 at $x=\pm0.6$: catenaries $c=0.745$ (7.00), $0.352$ (7.21), disks 6.28 ("Goldschmidt solution"); no catenary past separation 1.33.
 - Speed $v=ky$: circles $y\sqrt{1+y'^2}=R$ centred on the ground; $(\mp3,4)$: $R=5$, $\ln 4=1.386$ s (line 1.5 s).
+- Lagrange multiplier (challenge 2, Level 8 must match): plus sign, $f+\lambda w$ for $\int w$ fixed, so $L+\lambda f$ with constraint $f=$ const (Taylor 7.10; Goldstein 2.23); constant $\lambda$ for an integral constraint, $\lambda(t)$ for a pointwise one; $dS_{\rm best}/d\ell=-\lambda$. $E_f$ = E-L left side of $f$ (where $g$ is gravity). Goldstein's hoop example (2.37-2.38) takes $\lambda$ with the opposite sign; follow Taylor.
+- Challenge 2: pegs $(\mp1,0)$, $\ell=\pi$: semicircle $\pi/2$, $\lambda=-1$; chain $\ell=2\sinh1=2.35$: $y=\cosh x-\cosh1$, sag 0.543, $T=\mu g(y+\lambda)$.
 
 ## Exams
 - Partial 1 (`exams/partial1.yaml`, used, do not reuse in lessons): car on a circle R = 2 m, alpha = 0.6, mu_s 0.5 (skid 2.57 s); parcel 2 kg, c = 0.08, 30 m (2.99 s, 14.9 m/s); putty 2 kg at 6 m/s on a 1+1 kg dumbbell (V 3, omega 4); V = 4/x^2 - 8/x, m = 0.32 (tau 2pi/5, escape 5 m/s); oscillator m = 0.2, k = 7.2, b = 0.4, F0 = 0.48, omega = 8.
