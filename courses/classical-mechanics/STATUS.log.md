@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-14: extended `energy-diagram` with `type: hoop` (V per mR^2 = g(1 - cos θ) - (ω²/2) sin² θ, g = g/R; Taylor Ex. 7.6 render-checked, PDF 272-276), `w` slider, equilibria-against-ω plot; `hoop-*` presets in its doc; numeric equilibria match the closed form. Conventions fixed here: hoop angle θ from the bottom, side equilibria cos θ = g/(ω²R), small oscillations Ω² = g/R - ω² (bottom) and ω² - (g/R)²/ω² (sides).
+
 - 2026-12-14: built `linkage-lab` part 2 (`dynamics: true`: RK4, play and time scrub, plots of q, constraint forces, energy, horizontal momentum; damping; Level 8 presets). Checked: pendulum bottom tension, Atwood T, wedge N, energy drift, double-pendulum tensions against an independent integrator. Conventions fixed here: linkage-lab plots signed forces, tension positive when pulling, normals positive along the constraint gradient.
 
 - 2026-12-14: built widget `linkage-lab` part 1 (six systems, four supports, constraint forces, virtual vs real displacement and work). `solveState` already returns lambda, accelerations and qddot for part 2 (RK4 and plots). Conventions fixed here: linkage-lab uses $\varphi$ for pendulum angles and $\theta$ on the hoop (from the bottom); constraint forces are $\lambda\nabla f$ with rod/string $f=$ length minus $l$, so tension $T=-\lambda$.

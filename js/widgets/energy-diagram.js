@@ -13,25 +13,31 @@
 //       type 'lj':     V = 4 eps ((s / x)^12 - (s / x)^6), x > 0  { eps: 1, sigma: 1 }  view [0.85, 3, -1.3, 1.5], E -0.5, x 1.3
 //       type 'slope':  V = g x  (F = -g, gravity-like)  { g: 1 }            view [-3, 3, -3, 3],      E 0.5,  x 0.4
 //       type 'poly':   V = sum c_n x^n                  { coeffs: [c0, c1, ...] }  (give `view`)
+//       type 'hoop':   V = g (1 - cos x) - (w^2 / 2) sin^2 x     { g: 1, w: 0.6 }  view [-3.5, 3.5, -1.4 g, 2.4 g],  x 0.6
+//                      bead on a spinning hoop: x = angle from the bottom, g stands for g/R, w = spin rate, V per m R^2 (mass is fixed at 1),
+//                      x'' = (w^2 cos x - g) sin x; E = x'^2 / 2 + V (no E given: released from rest at x); x wraps at +-pi while playing;
+//                      with sliders 'w' the spin changes and the ball keeps x and x' (E follows)
 //       per potential also: view, E, x (start), direction (+1 or -1), mass; any of them overrides the global config value
 //   view: [xmin, xmax, Vmin, Vmax]               x range and energy axis range
 //   E: initial total energy                      x: initial ball position (snapped to the allowed region)     direction: 1
 //   mass: 1                                      speed: 1  (simulated time units per second of playback)       height: 190 (px of the plot)
-//   sliders: []                                  'E', 'mass', 'speed'      ranges: { E: [Vmin, Vmax, step], mass: [0.25, 4, 0.05], speed: [0.2, 3, 0.1] }
+//   sliders: []                                  'E', 'mass', 'speed', 'w' (hoop only)      ranges: { E: [Vmin, Vmax, step], mass: [0.25, 4, 0.05], speed: [0.2, 3, 0.1], w: [0, 2 sqrt(g), 0.01] }
 //   readouts: []                                 any of 'x', 'V', 'T', 'E', 'F', 'slope', 'period', 'smallPeriod'
 //   traceTime: 10                                window (time units) of the x(t) trace
 //   units: { V: '', x: '', t: '', F: '' }
 //   show: { curve, axes, zero, region, axisBand, line, handle, turning, turnLines, equilibria, eqLabels, ball, drag, forceArrow, tangent, bars,
-//           trace, readouts, flag, play, reset, potentialButtons, labels }
-//       defaults: tangent false, trace false, readouts (cells) true, everything else true.
+//           trace, readouts, flag, play, reset, potentialButtons, labels, bifurcation, bifStable, bifUnstable, bifCursor, bifCritical, bifLegend }
+//       defaults: tangent false, trace false, bifurcation false, readouts (cells) true, everything else true.
 //       curve = V(x);  axes = frame and axis names;  zero = the V = 0 line;  region = shading between the curve and the E line where E >= V;
 //       axisBand = the allowed x range as a thick band on the bottom axis;  line = the E line;  handle = the knob (and drag zone) of the E line;
 //       turning = dots at E = V;  turnLines = dashed vertical lines from them down to the axis;  equilibria = marks on the curve;
 //       eqLabels = their words;  ball = the ball;  drag = the ball can be dragged along the allowed curve;  forceArrow = F = -dV/dx at the ball;
 //       tangent = slope line at the ball;  bars = the T, V, E bars (`bars: ['T', 'V', 'E']` chooses rows);  trace = x(t) plot;
+//       bifurcation = hoop only: second plot, equilibrium angle against the spin rate w (bifStable = solid stable branches, bifUnstable = dashed
+//       unstable ones, bifCursor = vertical line at the current w with its equilibria, bifCritical = mark at w^2 = g, bifLegend = the key);
 //       flag = message when the ball leaves the view;  play, reset = buttons;  potentialButtons = the switch;  labels = all text on the picture.
-//   labels: { x, V, E, T, play, pause, replay, reset, stable, unstable, flat, left, noPeriod, slope, F, period, smallPeriod, trace, picture, mass, speed }
-//   Exported pure model for script checks: makePotential, turningPoints, equilibria, rk4, periodOf.
+//   labels: { x, V, E, T, play, pause, replay, reset, stable, unstable, flat, left, noPeriod, slope, F, period, smallPeriod, trace, picture, mass, speed, w, wAxis, critical }
+//   Exported pure model for script checks: makePotential, turningPoints, equilibria, rk4, periodOf, hoopEquilibria.
 
 import { h } from '../dom.js';
 import { mdInline } from '../render.js';
@@ -50,6 +56,7 @@ const DEFAULTS = {
   lj: { view: [0.85, 3, -1.3, 1.5], E: -0.5, x: 1.3 },
   slope: { view: [-3, 3, -3, 3], E: 0.5, x: 0.4 },
   poly: { view: [-2, 2, -1, 3], E: 1, x: -1 },
+  hoop: { view: [-3.5, 3.5, -1.4, 2.4], x: 0.6, w: 0.6 },   // no E: released from rest; the energy range of the view scales with g
 };
 
 // V, V' and V'' as functions of x for a spec { type, ... }.
@@ -69,6 +76,10 @@ export function makePotential(sp) {
       const e = sp.eps ?? 1, sg = sp.sigma ?? 1;
       return { V: x => 4 * e * ((sg / x) ** 12 - (sg / x) ** 6), dV: x => 4 * e * (-12 * sg ** 12 / x ** 13 + 6 * sg ** 6 / x ** 7), d2V: x => 4 * e * (156 * sg ** 12 / x ** 14 - 42 * sg ** 6 / x ** 8) };
     }
+    case 'hoop': {
+      const g = sp.g ?? 1, w2 = (sp.w ?? DEFAULTS.hoop.w) ** 2;
+      return { V: x => g * (1 - Math.cos(x)) - w2 / 2 * Math.sin(x) ** 2, dV: x => Math.sin(x) * (g - w2 * Math.cos(x)), d2V: x => g * Math.cos(x) - w2 * Math.cos(2 * x) };
+    }
     case 'slope': { const g = sp.g ?? 1; return { V: x => g * x, dV: () => g, d2V: () => 0 }; }
     case 'poly': {
       const c = sp.coeffs ?? [0, 0, 0.5], ev = (cs, x) => cs.reduceRight((a, b) => a * x + b, 0), d1 = c.slice(1).map((v, i) => v * (i + 1)), d2 = d1.slice(1).map((v, i) => v * (i + 1));
@@ -76,6 +87,14 @@ export function makePotential(sp) {
     }
     default: { const k = sp.k ?? 1; return { V: x => 0.5 * k * x * x, dV: x => k * x, d2V: () => k }; }
   }
+}
+
+// Equilibria of the bead on the spinning hoop in (-pi, pi] (closed form, for the plot against w): bottom, top, and +-acos(g / w^2) when w^2 > g.
+export function hoopEquilibria(g, w) {
+  const w2 = w * w, crit = Math.abs(w2 - g) < 1e-9 * g;
+  const out = [{ x: 0, kind: crit ? 'flat' : w2 < g ? 'stable' : 'unstable' }, { x: Math.PI, kind: 'unstable' }];
+  if (w2 > g && !crit) { const a = Math.acos(g / w2); out.push({ x: a, kind: 'stable' }, { x: -a, kind: 'stable' }); }
+  return out;
 }
 
 function bisect(f, a, b, n = 60) { let fa = f(a); for (let i = 0; i < n; i++) { const m = (a + b) / 2, fm = f(m); if ((fa < 0) === (fm < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
@@ -134,23 +153,28 @@ export function periodOf(P, m, xa, xb, { dt = 0.002, tcap = 400 } = {}) {
 
 // ---- widget -----------------------------------------------------------------------------
 export function energyDiagram(el, cfg) {
-  const Lb = { x: 'x', V: 'V', E: 'E', T: 'T', play: 'Play', pause: 'Pause', replay: 'Replay', reset: 'Reset', stable: 'stable', unstable: 'unstable', flat: 'V″ = 0',
+  const specs = (cfg.potentials ?? [cfg.potential ?? { type: 'spring' }]).map(p => (typeof p === 'string' ? { type: p } : p));
+  const Lb = { w: 'Spin rate ω', wAxis: 'ω', critical: 'ω² = g/R', x: specs.every(p => p.type === 'hoop') ? 'θ' : 'x', V: 'V', E: 'E', T: 'T', play: 'Play', pause: 'Pause', replay: 'Replay', reset: 'Reset', stable: 'stable', unstable: 'unstable', flat: 'V″ = 0',
     left: 'The ball has left the picture', noPeriod: 'no period', slope: 'dV/dx', F: 'F', period: 'Period', smallPeriod: 'Small-oscillation period', trace: 'x against time',
     mass: 'Mass m', speed: 'Playback speed', picture: 'Potential energy curve with the total energy line, the allowed region, turning points, equilibria and a ball', ...(cfg.labels ?? {}) };
   const show = { curve: true, axes: true, zero: true, region: true, axisBand: true, line: true, handle: true, turning: true, turnLines: true, equilibria: true, eqLabels: true,
-    ball: true, drag: true, forceArrow: true, tangent: false, bars: true, trace: false, readouts: true, flag: true, play: true, reset: true, potentialButtons: true, labels: true, ...(cfg.show ?? {}) };
+    ball: true, drag: true, forceArrow: true, tangent: false, bars: true, trace: false, readouts: true, flag: true, play: true, reset: true, potentialButtons: true, labels: true,
+    bifurcation: false, bifStable: true, bifUnstable: true, bifCursor: true, bifCritical: true, bifLegend: true, ...(cfg.show ?? {}) };
   const U = { V: '', x: '', t: '', F: '', ...(cfg.units ?? {}) };
-  const specs = (cfg.potentials ?? [cfg.potential ?? { type: 'spring' }]).map(p => (typeof p === 'string' ? { type: p } : p));
   const reads = cfg.readouts ?? [], barRows = cfg.bars ?? ['T', 'V', 'E'], dec = cfg.decimals ?? 2;
   const sliderKeys = cfg.sliders ?? [], traceTime = cfg.traceTime ?? 10, rate = () => st.speed;
-  const st = { pi: 0, E: 0, x: 0, v: 0, dir: 1, m: 1, t: 0, speed: cfg.speed ?? 1, playing: false, out: false, hist: [] };
+  const st = { pi: 0, E: 0, x: 0, v: 0, dir: 1, m: 1, w: 0, g: 1, t: 0, speed: cfg.speed ?? 1, playing: false, out: false, hist: [] };
   const opt = (k, d) => specs[st.pi][k] ?? cfg[k] ?? DEFAULTS[specs[st.pi].type ?? 'spring']?.[k] ?? d;
   let P = null, view = [0, 1, 0, 1];
-  const R = () => ({ E: [view[2], view[3], (view[3] - view[2]) / 200], mass: [0.25, 4, 0.05], speed: [0.2, 3, 0.1], ...(cfg.ranges ?? {}) });
+  const R = () => ({ E: [view[2], view[3], (view[3] - view[2]) / 200], mass: [0.25, 4, 0.05], speed: [0.2, 3, 0.1], w: [0, 2 * Math.sqrt(st.g), 0.01], ...(cfg.ranges ?? {}) });
+  const isHoop = () => specs[st.pi].type === 'hoop';
+  const wraps = () => isHoop() && view[0] <= -Math.PI && view[1] >= Math.PI;      // hoop angle is periodic
 
   // geometry (px)
   const W = 360, PXl = 34, PXr = 12, PW = W - PXl - PXr, PY = 8, PH = cfg.height ?? 190, rowH = 21;
-  const BY = PY + PH + 22, TY = BY + (show.bars ? barRows.length * rowH + 8 : 0), TH = 74, H = TY + (show.trace ? TH + 22 : 0) + 4;
+  const BY = PY + PH + 22, TY = BY + (show.bars ? barRows.length * rowH + 8 : 0), TH = 74;
+  const bif = show.bifurcation && specs.some(p => p.type === 'hoop');
+  const TE = TY + (show.trace ? TH + 22 : 0), FY = TE + (show.bifLegend && show.labels ? 18 : 4), FH = 120, H = bif ? FY + FH + 18 : TE + 4;
   const X = x => PXl + (x - view[0]) / (view[1] - view[0]) * PW, Y = v => PY + (view[3] - v) / (view[3] - view[2]) * PH;
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fs-svg', role: 'img', 'aria-label': Lb.picture });
 
@@ -167,12 +191,23 @@ export function energyDiagram(el, cfg) {
   };
   function loadPotential(i) {
     st.pi = i; const sp = specs[i];
-    P = makePotential(sp); view = opt('view'); st.m = opt('mass', 1); st.dir = opt('direction', 1) >= 0 ? 1 : -1;
-    Emin = Math.min(...grid().map(P.V));
-    st.E = clamp(opt('E', (view[2] + view[3]) / 2), Emin, view[3]);
-    st.x = nearestAllowed(opt('x', 0), st.E);
+    st.g = opt('g', 1); st.w = opt('w', 0);
+    P = makePotential(isHoop() ? { ...sp, g: st.g, w: st.w } : sp); view = opt('view'); st.m = isHoop() ? 1 : opt('mass', 1); st.dir = opt('direction', 1) >= 0 ? 1 : -1;
+    if (isHoop() && !(sp.view ?? cfg.view)) view = [view[0], view[1], view[2] * st.g, view[3] * st.g];
+    scan();
+    st.E = clamp(opt('E', isHoop() ? P.V(opt('x', 0)) : (view[2] + view[3]) / 2), Emin, view[3]);
+    st.x = isHoop() && P.V(opt('x', 0)) <= st.E + 1e-12 ? opt('x', 0) : nearestAllowed(opt('x', 0), st.E);   // hoop: start exactly at the given angle
     st.v = st.dir * speedFor(st.x, st.E); st.t = 0; st.hist = []; st.out = false; st.x0 = st.x; st.dir0 = st.dir;
-    fMax = Math.max(1e-9, ...grid().map(x => Math.abs(P.dV(x)))); vAbsMax = Math.max(Math.abs(view[2]), Math.abs(view[3]));
+    vAbsMax = Math.max(Math.abs(view[2]), Math.abs(view[3]));
+    recompute();
+  }
+  function scan() { Emin = Math.min(...grid().map(P.V)); fMax = Math.max(1e-9, ...grid().map(x => Math.abs(P.dV(x)))); }
+  // new spin rate: the ball keeps its angle and angular speed, the energy follows the new potential
+  function setSpin(w) {
+    st.w = w; P = makePotential({ ...specs[st.pi], g: st.g, w }); scan();
+    const E = 0.5 * st.v * st.v + P.V(st.x);
+    st.E = Math.min(E, view[3]);
+    if (E > view[3]) { if (P.V(st.x) > st.E) st.x = nearestAllowed(st.x, st.E); st.v = st.dir * speedFor(st.x, st.E); }
     recompute();
   }
   let fMax = 1, vAbsMax = 1;
@@ -239,7 +274,8 @@ export function energyDiagram(el, cfg) {
           : s('rect', { x: cx - 5, y: cy - 5, width: 10, height: 10, fill: 'var(--bg, #fff)', stroke: col, 'stroke-width': 2.2, transform: `rotate(45 ${cx} ${cy})` }));
       if (show.labels && show.eqLabels) {
         const below = q.kind === 'stable' || (q.kind === 'flat' && P.d2V(q.x) >= 0), w = Lb[q.kind];
-        pic.append(txt(clamp(cx, PXl + 28, PXl + PW - 28), below ? cy + 19 : cy - 11, w, { 'text-anchor': 'middle', fill: col, 'font-weight': 650, 'font-size': 10.5 }));
+        const lx = isHoop() && q.kind === 'stable' && Math.abs(q.x) > 1e-6 ? X(0) + Math.sign(q.x) * Math.max(22, Math.abs(cx - X(0))) : cx;   // keep the two side labels apart near the bifurcation
+        pic.append(txt(clamp(lx, PXl + 28, PXl + PW - 28), below ? cy + 19 : cy - 11, w, { 'text-anchor': 'middle', fill: col, 'font-weight': 650, 'font-size': 10.5 }));
       }
     }
     if (show.tangent || show.forceArrow || show.ball) {
@@ -278,9 +314,11 @@ export function energyDiagram(el, cfg) {
       const t1 = Math.max(traceTime, st.t), t0 = t1 - traceTime, TX = t => PXl + (t - t0) / traceTime * PW, TYf = x => TY + (view[1] - x) / (view[1] - view[0]) * TH;
       svg.append(s('rect', { x: PXl, y: TY, width: PW, height: TH, fill: 'none', stroke: 'var(--line, #ccc)', 'stroke-width': 1 }));
       const pts = st.hist.filter(q => q[0] >= t0);
-      if (pts.length > 1) svg.append(s('path', { d: pts.map((q, i) => `${i ? 'L' : 'M'}${TX(q[0]).toFixed(1)} ${TYf(q[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--vec)', 'stroke-width': 2 }));
+      if (pts.length > 1) svg.append(s('path', { d: pts.map((q, i) => `${i && !(wraps() && Math.abs(q[1] - pts[i - 1][1]) > Math.PI) ? 'L' : 'M'}${TX(q[0]).toFixed(1)} ${TYf(q[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--vec)', 'stroke-width': 2 }));
       if (show.labels) svg.append(txt(PXl + PW, TY + TH + 13, 't', { 'text-anchor': 'end', 'font-style': 'italic' }), txt(PXl - 6, TY + 11, Lb.x, { 'text-anchor': 'end', 'font-style': 'italic' }));
     }
+
+    if (bif && isHoop()) paintBifurcation();
 
     // readouts and controls
     const set = (k, v) => { if (rd[k]) rd[k].textContent = v; };
@@ -289,7 +327,43 @@ export function energyDiagram(el, cfg) {
     if (flagEl) { flagEl.textContent = st.out ? Lb.left : ''; flagEl.style.minHeight = '1.3em'; flagEl.style.color = st.out ? 'var(--bad)' : ''; }
     if (playBtn) playBtn.textContent = st.playing ? Lb.pause : st.out ? Lb.replay : Lb.play;
     pBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === st.pi)));
-    for (const [k, inp] of Object.entries(inps)) { const v = k === 'E' ? st.E : k === 'mass' ? st.m : st.speed; inp.value = v; vals[k].textContent = num(v); }
+    for (const [k, inp] of Object.entries(inps)) { const v = k === 'E' ? st.E : k === 'mass' ? st.m : k === 'w' ? st.w : st.speed; inp.value = v; vals[k].textContent = num(v);
+      inp.parentElement.style.display = (k === 'w' && !isHoop()) || (k === 'mass' && isHoop()) ? 'none' : ''; }
+  }
+
+  // equilibrium angle against the spin rate (closed form, see hoopEquilibria)
+  function paintBifurcation() {
+    const [w0, w1] = R().w, wc = Math.sqrt(st.g), Th = 3.5;
+    const FX = w => PXl + (w - w0) / (w1 - w0) * PW, Fy = a => FY + (Th - a) / (2 * Th) * FH;
+    svg.append(s('rect', { x: PXl, y: FY, width: PW, height: FH, fill: 'none', stroke: 'var(--line, #ccc)', 'stroke-width': 1 }));
+    const line = (a, b, f, kind) => {
+      if (b <= a || !(kind === 'stable' ? show.bifStable : show.bifUnstable)) return;
+      const d = Array.from({ length: 101 }, (_, i) => { const u = i / 100, w = a + (b - a) * u * u; return `${i ? 'L' : 'M'}${FX(w).toFixed(1)} ${Fy(f(w)).toFixed(1)}`; }).join('');   // points crowded near a, where the side branches are steep
+      svg.append(s('path', { d, fill: 'none', stroke: kind === 'stable' ? 'var(--good)' : 'var(--bad)', 'stroke-width': 2.6, ...(kind === 'stable' ? {} : { 'stroke-dasharray': '6 4' }) }));
+    };
+    const mid = clamp(wc, w0, w1), side = w => Math.acos(Math.min(1, st.g / (w * w)));
+    line(w0, mid, () => 0, 'stable'); line(mid, w1, () => 0, 'unstable');
+    line(w0, w1, () => Math.PI, 'unstable'); line(w0, w1, () => -Math.PI, 'unstable');
+    line(mid, w1, side, 'stable'); line(mid, w1, w => -side(w), 'stable');
+    const inside = wc > w0 && wc < w1;
+    if (show.bifCritical && inside) svg.append(s('line', { x1: FX(wc), x2: FX(wc), y1: FY, y2: FY + FH, stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '2 4' }));
+    if (show.bifCursor) {
+      const x = FX(clamp(st.w, w0, w1));
+      svg.append(s('line', { x1: x, x2: x, y1: FY, y2: FY + FH, stroke: 'var(--basis)', 'stroke-width': 1.6 }));
+      for (const q of hoopEquilibria(st.g, st.w)) {
+        if (q.kind === 'unstable' ? !show.bifUnstable : !show.bifStable) continue;
+        for (const a of q.x === Math.PI ? [Math.PI, -Math.PI] : [q.x]) svg.append(s('circle', { cx: x, cy: Fy(a), r: 4.5, fill: q.kind === 'unstable' ? 'var(--bg, #fff)' : q.kind === 'flat' ? 'var(--muted)' : 'var(--good)', stroke: q.kind === 'unstable' ? 'var(--bad)' : 'var(--bg, #fff)', 'stroke-width': q.kind === 'unstable' ? 2.2 : 1.3 }));
+      }
+    }
+    if (!show.labels) return;
+    for (const [a, t] of [[Math.PI, 'π'], [Math.PI / 2, 'π/2'], [0, '0'], [-Math.PI / 2, '−π/2'], [-Math.PI, '−π']]) svg.append(txt(PXl - 5, Fy(a) + 3.5, t, { 'text-anchor': 'end', 'font-size': 10 }));
+    svg.append(txt(PXl + 6, Fy(Math.PI / 2) + 4, Lb.x, { 'font-style': 'italic' }), txt(PXl, FY + FH + 13, num(w0), { 'font-size': 10 }), txt(PXl + PW, FY + FH + 13, num(w1), { 'font-size': 10, 'text-anchor': 'end' }),
+      txt(PXl + PW * (inside && Math.abs(FX(wc) - PXl - PW * 0.75) < 50 ? 0.25 : 0.75), FY + FH + 13, Lb.wAxis, { 'font-style': 'italic', 'text-anchor': 'middle' }));
+    if (show.bifCritical && inside) svg.append(txt(FX(wc), FY + FH + 13, Lb.critical, { 'font-size': 10, 'text-anchor': 'middle', fill: 'var(--muted)' }));
+    if (show.bifLegend) {
+      const key = (x, kind, on) => { if (on) svg.append(s('line', { x1: x, x2: x + 22, y1: FY - 9, y2: FY - 9, stroke: kind === 'stable' ? 'var(--good)' : 'var(--bad)', 'stroke-width': 2.6, ...(kind === 'stable' ? {} : { 'stroke-dasharray': '6 4' }) }), txt(x + 27, FY - 5.5, Lb[kind], { 'font-size': 10.5 })); };
+      key(PXl + 4, 'stable', show.bifStable); key(PXl + 110, 'unstable', show.bifUnstable);
+    }
   }
 
   // controls
@@ -300,12 +374,12 @@ export function energyDiagram(el, cfg) {
   const btn = (t, fn) => h('button', { class: 'btn ghost', type: 'button', onclick: fn }, mdInline(t));
   const pBtns = specs.length > 1 ? specs.map((sp, i) => btn(sp.label ?? `${i + 1}`, () => { stop(); loadPotential(i); refreshSliders(); paint(); })) : [];
   const playBtn = show.play ? btn(Lb.play, () => (st.playing ? (stop(), paint()) : play())) : null;
-  const resetBtn = show.reset ? btn(Lb.reset, () => { stop(); st.x = st.x0; st.dir = st.dir0; st.v = st.dir * speedFor(st.x, st.E); st.t = 0; st.hist = []; st.out = false; paint(); }) : null;
+  const resetBtn = show.reset ? btn(Lb.reset, () => { stop(); if (isHoop()) { const w = st.w; loadPotential(st.pi); setSpin(w); paint(); return; } st.x = st.x0; st.dir = st.dir0; st.v = st.dir * speedFor(st.x, st.E); st.t = 0; st.hist = []; st.out = false; paint(); }) : null;
   const flagEl = show.flag ? h('div', { class: 'fs-lab', role: 'status' }) : null;
   const sliderEls = sliderKeys.map(key => {
     const [lo, hi, step] = R()[key], inp = inps[key] = h('input', { type: 'range', min: lo, max: hi, step, value: 0, 'aria-label': Lb[key === 'E' ? 'E' : key] ?? key });
     inp.addEventListener('input', () => {
-      if (key === 'E') { setEnergy(+inp.value); } else if (key === 'mass') { st.m = +inp.value; st.v = st.dir * speedFor(st.x, st.E); st.t = 0; st.hist = []; recompute(); } else st.speed = +inp.value;
+      if (key === 'E') { setEnergy(+inp.value); } else if (key === 'w') { setSpin(+inp.value); } else if (key === 'mass') { st.m = +inp.value; st.v = st.dir * speedFor(st.x, st.E); st.t = 0; st.hist = []; recompute(); } else st.speed = +inp.value;
       paint();
     });
     return h('label', { class: 'fs-slide stack' }, h('span', { class: 'fs-lab' }, mdInline(key === 'E' ? Lb.E : Lb[key] ?? key)), inp, vals[key] = h('span', { class: 'fs-num' }));
@@ -321,6 +395,7 @@ export function energyDiagram(el, cfg) {
     const n = Math.max(1, Math.ceil(dtSim / 0.002)), dt = dtSim / n;
     for (let i = 0; i < n; i++) {
       [st.x, st.v] = rk4(P, st.m, st.x, st.v, dt); st.t += dt;
+      if (wraps() && Math.abs(st.x) > Math.PI) st.x -= Math.sign(st.x) * 2 * Math.PI;
       if (st.x < view[0] || st.x > view[1]) { st.x = clamp(st.x, view[0], view[1]); st.out = true; st.playing = false; break; }
       if (st.v !== 0) st.dir = st.v > 0 ? 1 : -1;
     }

@@ -10,7 +10,8 @@
 - **Level 7 built (2026-12-14):** shortest-path, euler-lagrange, brachistochrone, first-integrals, traps, intuition, map, challenge parts 1 and 2; light-audited.
 - **Widgets:** one doc per widget in `docs/widgets/` (index in its `README.md`).
 - **Widget `linkage-lab` built (2026-12-14):** kinematics, forces, virtual work; `dynamics: true` adds motion, constraint-force, energy and momentum plots (Level 8 presets in its doc).
-- **Next unit:** `energy-diagram` hoop extension (widget), then `ch08-hamilton-principle`.
+- **Widget `energy-diagram` extended (2026-12-14):** `type: hoop` with `w` slider and equilibria-against-`w` plot (presets `hoop-*` in its doc, for `ch08-spinning-hoop`).
+- **Next unit:** `ch08-hamilton-principle`.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
