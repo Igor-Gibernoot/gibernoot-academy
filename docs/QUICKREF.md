@@ -91,7 +91,7 @@ above"). Never name a theme-dependent colour; use labels or the fixed hues
     …
   multiple: false        # true → select all that apply
   shuffle: true          # false keeps order (True/False)
-  options:
+  options:               # same shape and length; reasons go in `explanation` (CLAUDE.md, point 4)
     - text: '$\tfrac12$'
       correct: true
     - text: '$2$'

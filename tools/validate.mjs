@@ -7,10 +7,15 @@
 //
 // Usage: node tools/validate.mjs            all courses in courses/catalog.yaml
 //        node tools/validate.mjs <course>   one course (exit code 1 on any error)
+//        node tools/validate.mjs <course> <path part>   also list style warnings for matching lessons
+//
+// Style checks (guessable options, unnamed "some scholars") are listed for lessons with
+// uncommitted changes or matching <path part>; the other lessons only add to a count.
 
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { expandLesson, ownParts } from '../js/content.js';
 import { SPRITES, BANNERS } from '../js/pixel.js';
@@ -65,9 +70,58 @@ const widgetSrc = (() => {
 })();
 const BACKREF = /\b(previous|last) (card|step|lesson|question)|\bin the (last|previous) lesson|\bas (shown|seen) above/i;
 
+// Style: the correct option must not stand out by length, and views need a named holder.
+const visible = s => String(s ?? '').replace(MATH, 'MMMM').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+const VAGUE = /\b(?:(?:some|many|most|several|certain)\s+(?:\w+\s+)?(?:scholars|critics|philosophers|thinkers|scientists|historians|researchers|theologians|researches)|(?:critics|scholars|researchers|experts|studies|research)\s+(?:say|says|argue|argues|claim|claims|show|shows|suggest|suggests)|according to (?:some|many) )/i;
+const NAMED = /\([^)]*\b[A-Z][a-z]+|\b(?:such as|including|among them|like|for example|for instance)\s+(?:the\s+)?[A-Z]/;
+const gitChanged = (() => {
+  try {
+    const out = execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--', 'courses'], { cwd: root, encoding: 'utf8' });
+    return new Set(out.split('\0').map(l => l.slice(3)));
+  } catch { return new Set(); }
+})();
+const backlog = {}; // course -> counts in lessons not listed
+
+function checkStyle(file, lesson) {
+  const found = [];
+  let asked = 0, longest = 0, shortest = 0, standsOut = 0, vague = 0;
+  for (const c of lesson.cards ?? []) {
+    const w = `${file} card ${c.id}`;
+    const opts = c.options ?? [];
+    const right = opts.filter(o => o.correct);
+    if (right.length === 1 && opts.length > 1) {
+      const r = visible(right[0].text).length;
+      const others = opts.filter(o => !o.correct).map(o => visible(o.text).length);
+      const max = Math.max(...others), min = Math.min(...others);
+      if (Math.max(r, max) > 40) { // short options (names, numbers) carry no length cue
+        asked++;
+        if (r > max) longest++;
+        if (r < min) shortest++;
+        if (r > 1.3 * max && r - max > 15) { standsOut++; found.push([w, `correct option stands out by length (${r} characters, longest wrong one ${max}): move reasons to the explanation, give wrong options their own`]); }
+      }
+    }
+    const texts = [c.body, c.prompt, c.explanation, c.hint, ...opts.flatMap(o => [o.correct ? o.text : null, o.feedback])];
+    for (const t of texts.filter(Boolean)) {
+      for (const sentence of String(t).split(/(?<=[.?!])\s+/)) {
+        const m = sentence.match(VAGUE);
+        if (m && !NAMED.test(sentence)) { vague++; found.push([w, `unnamed attribution "${m[0].trim()}": name who (web-checked) or state the argument directly`]); }
+      }
+    }
+  }
+  if (asked >= 5 && longest * 2 > asked) found.push([file, `correct option is the longest in ${longest} of ${asked} questions (aim near chance, under half)`]);
+  if (asked >= 5 && shortest * 2 > asked) found.push([file, `correct option is the shortest in ${shortest} of ${asked} questions (aim near chance, under half)`]);
+  const path = `courses/${cid}${file}`;
+  if (gitChanged.has(path) || (styleFilter && path.includes(styleFilter))) found.forEach(([w, msg]) => warn(w, msg));
+  else if (standsOut || vague) {
+    const b = backlog[cid] ??= { standsOut: 0, vague: 0 };
+    b.standsOut += standsOut; b.vague += vague;
+  }
+}
+
 const KINDS = ['concept', 'intuition', 'guided', 'traps', 'map', 'review', 'challenge', 'exam'];
 const catalog = yaml.load(readFileSync(join(root, 'courses/catalog.yaml'), 'utf8'));
 const only = process.argv[2];
+const styleFilter = process.argv[3];
 if (only && !catalog.courses?.some(c => c.id === only)) { console.log(`ERROR no course "${only}" in courses/catalog.yaml`); process.exit(1); }
 let built = 0, cardsTotal = 0;
 const courseIds = new Set();
@@ -185,6 +239,7 @@ for (const level of course.levels ?? []) {
     if (lesson.own != null) checkOwn(meta.file, lesson);
     introLevel = level === course.levels[0];
     checkLesson(meta.file, expandLesson(lesson));
+    checkStyle(meta.file, expandLesson(lesson));
     checkImages(meta.file, lesson, dir);
   }
 }
@@ -372,6 +427,7 @@ function checkLesson(file, lesson) {
   });
 }
 
+for (const [c, b] of Object.entries(backlog)) console.log(`note  ${c} older lessons: ${b.standsOut} questions with a standout correct option, ${b.vague} unnamed attributions (list: node tools/validate.mjs ${c.slice(0, -1)} <path part>)`);
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`ERROR ${e}`);
 console.log(`\n${built} built lessons, ${cardsTotal} cards, ${errors.length} errors, ${warnings.length} warnings.`);

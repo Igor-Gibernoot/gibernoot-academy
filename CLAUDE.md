@@ -167,6 +167,14 @@ for).
 4. **Misconceptions are questions.** Each wrong MCQ option or `wrong:`
    entry encodes a real misconception, with feedback on why it tempts and
    fails. Pitfalls are *explained*, not only asserted.
+   **The right answer must not be guessable from its form.** All options of
+   a question have the same shape (a claim, or a claim plus a reason) and
+   similar length. The justification of the correct option goes in
+   `explanation`, not in the option. Each wrong option states a real
+   misconception with its own plausible reason; never pad one with filler,
+   and do not mark the wrong ones with words like "only", "nothing" or
+   "proves" that the correct one avoids. Across a lesson the correct option
+   is the longest (or shortest) in under half of the questions.
 5. **Applied examples** small enough to check by hand; verify every number.
 6. **Never use a concept before it is introduced.** Recall briefly
    ("Recall: …") instead of pointing to a source section.
@@ -223,6 +231,11 @@ for).
     includes image captions and card text, and applies to agents: a report
     line "from memory" or "unchecked" is a failed unit, fix it before the
     commit, never carry it as an open doubt.
+    **Name who holds a view.** No "some researchers", "critics say" or
+    "many scholars" on its own: give one or more people and, where it helps,
+    the work, checked as above. If no name can be verified, drop the
+    attribution and state the argument itself. Claims about how many agree
+    ("most historians") need a source that says so.
 16. **Formulas are verified on the page render, not on the converted text.**
     The Markdown of a source is machine-converted and may be wrong, so a
     formula, figure label or number counts as checked only after comparing
