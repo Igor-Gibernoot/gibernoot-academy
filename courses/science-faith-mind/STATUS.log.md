@@ -1,5 +1,10 @@
 # Status log
 
+## 2026-12-22: Level 2 option rewrite (pilot)
+All 15 ch02 lessons: MCQ options evened in length and shape, reasons moved to explanations,
+defensible wrong options replaced, unnamed attributions named (web lines in VERIFIED.md) or dropped.
+Card ids, option counts and keys unchanged. Conventions fixed here: CLAUDE.md point 4 and rule 15.
+
 ## 2026-12-14: Level 24 nihilism logic fix
 "Keep P2 and reject the step to C" removed from nihilism, intuition, map and challenge: the argument is valid, so denying C means denying P1 or P2. Conventions fixed here: objectivists reject P1; Sartre can grant C and deny a further step, "nothing can matter"; believers reject P2. Also fixed: under meaning = attraction and worth, "nothing could matter" needs only that the two are never met together (ch24-nihilism; same kind of overclaim in ch25-meaning).
 
