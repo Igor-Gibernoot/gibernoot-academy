@@ -20,6 +20,8 @@ const OLD_KEY = 'dg2gr.progress.v1'; // single-course app; left in place as a ba
 // The account whose progress KEY holds (absent: made while signed out). Another
 // account never gets it: it is set aside under its owner's own key.
 const OWNER = 'gibernoot.owner';
+// Signed-out progress that its owner kept out of an account; it returns at sign-out.
+const GUEST = `${KEY}:guest`;
 const INTERVALS = [0, 1, 3, 7, 16, 35];
 
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
@@ -80,7 +82,9 @@ function emptyState() {
 function release(uid, keep) {
   try {
     if (keep) localStorage.setItem(`${KEY}:${uid}`, JSON.stringify(state));
-    state = emptyState();
+    const guest = localStorage.getItem(GUEST);
+    state = guest ? migrate(JSON.parse(guest)) : emptyState();
+    localStorage.removeItem(GUEST);
     localStorage.setItem(KEY, JSON.stringify(state)); // written, not removed: load() would fall back to OLD_KEY
     localStorage.removeItem(OLD_KEY);
     localStorage.removeItem(OWNER); // last: other tabs reload the state when it changes
@@ -299,9 +303,23 @@ export const progress = {
   setPref(name, value) { state.prefs = { ...state.prefs, [name]: { value, t: Date.now() } }; save(); },
 
   // Sign-in and sign-out (cloud.js).
-  claim(uid) {
+  // Progress made here with no account: the number of finished lessons, or null if there is nothing.
+  guestLessons() {
+    if (getItem(OWNER)) return null;
+    const any = [state.lessons, state.cards, state.recap].some(o => Object.keys(o ?? {}).length) || Object.values(state.partial ?? {}).some(p => p.at > 0);
+    return any ? Object.values(state.lessons).filter(r => r.done).length : null;
+  },
+
+  // `addGuest` false: leave the signed-out progress out of this account.
+  claim(uid, addGuest = true) {
     const owner = getItem(OWNER);
     if (owner && owner !== uid) release(owner, true);
+    if (!addGuest) try {
+      localStorage.setItem(GUEST, JSON.stringify(state));
+      state = emptyState();
+      remoteChanges++;
+      save();
+    } catch { /* private mode */ }
     const aside = getItem(`${KEY}:${uid}`);
     try {
       localStorage.setItem(OWNER, uid);

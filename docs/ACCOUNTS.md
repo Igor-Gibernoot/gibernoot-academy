@@ -28,8 +28,9 @@ readable and writable only by that user.
 - The local copy belongs to one account (`gibernoot.owner`). Sign out saves it
   to the cloud and removes it from the browser; if saving fails (offline), it is
   set aside under that account's key and comes back at its next sign-in. A
-  different account never receives it. Progress made while signed out goes to
-  the next account that signs in.
+  different account never receives it. If there is signed-out progress at
+  sign-in, the app asks whether to add it; if not, it is kept under
+  `gibernoot.progress.v2:guest` and returns at sign-out.
 - Reset and import overwrite local progress and therefore the cloud copy too.
 - The export/import code still works as a manual backup.
 

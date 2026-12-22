@@ -300,7 +300,7 @@ function accountPanel() {
         h('p', { class: 'hint-line', style: 'margin:8px 0 0' }, 'Signing out removes your progress from this browser; it stays in your account.'));
     } else {
       body.replaceChildren(
-        h('p', {}, 'Sign in with Google to keep your progress in your account and share it between your phone and laptop. Progress made here while signed out is added to the account you sign in with.'),
+        h('p', {}, 'Sign in with Google to keep your progress in your account and share it between your phone and laptop. If there is progress here from before you sign in, you are asked whether to add it to your account.'),
         h('div', { class: 'row' }, h('button', {
           class: 'btn primary', type: 'button',
           onclick: async () => { msg.textContent = ''; try { await signIn(); } catch (err) { msg.textContent = `Sign-in failed: ${err.message}`; } },

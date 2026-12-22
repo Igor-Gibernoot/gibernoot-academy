@@ -8,7 +8,12 @@
 
 import { firebaseConfig } from './firebase-config.js';
 import { progress } from './progress.js';
+import { h } from './dom.js';
 
+// Set by the sign-in button until signed-out progress has been dealt with (survives a reload).
+const ASK = 'gibernoot.ask';
+const askPending = () => { try { return localStorage.getItem(ASK) === '1'; } catch { return false; } };
+const setAsk = on => { try { on ? localStorage.setItem(ASK, '1') : localStorage.removeItem(ASK); } catch { /* ignore */ } };
 const HINT = 'gibernoot.signedin', OLD_HINT = 'dg2gr.signedin'; // set once the user signs in, so we restore the session on load
 const hasHint = () => { try { return (localStorage.getItem(HINT) ?? localStorage.getItem(OLD_HINT)) === '1'; } catch { return false; } };
 const setHint = on => { try { on ? localStorage.setItem(HINT, '1') : (localStorage.setItem(HINT, '0'), localStorage.removeItem(OLD_HINT)); } catch { /* ignore */ } };
@@ -20,7 +25,7 @@ const subs = new Set();
 const emit = () => subs.forEach(fn => fn({ ...status }));
 export function onCloudChange(fn) { subs.add(fn); fn({ ...status }); return () => subs.delete(fn); }
 
-let fb = null, auth = null, db = null, pushTimer = null, retryTimer = null, retries = 0, started = false, attached = false;
+let fb = null, auth = null, db = null, pushTimer = null, retryTimer = null, retries = 0, started = false, attached = false, attaching = null;
 const SIZE_LIMIT = 900_000, POLL_MS = 60_000, STUB = '{"lessons":{},"cards":{}}'; // STUB: old app copies still parse `progress`
 
 async function load() {
@@ -34,6 +39,39 @@ async function load() {
 
 const ref = (uid = status.user.uid) => fb.doc(db, 'users', uid);
 let leaving = false; // signing out: no sync may bring the progress back
+let asking = false; // waiting for the answer about signed-out progress: nothing may be uploaded
+
+function askGuest(n, email) {
+  return new Promise(resolve => {
+    const pick = add => () => { scrim.remove(); resolve(add); };
+    const what = n ? `${n} finished lesson${n > 1 ? 's' : ''}` : 'some answers';
+    const scrim = h('div', { class: 'scrim' },
+      h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
+        h('h3', {}, 'Add this progress to your account?'),
+        h('p', {}, `This browser has ${what} saved without an account. Add it to ${email ?? 'your account'} only if it is yours. Otherwise it stays in this browser and shows again after you sign out.`),
+        h('div', { class: 'actions' },
+          h('button', { class: 'btn', type: 'button', onclick: pick(false) }, 'Not mine'),
+          h('button', { class: 'btn primary', type: 'button', onclick: pick(true) }, 'Add it'))));
+    document.body.append(scrim);
+  });
+}
+
+// A new session: settle whose the progress in this browser is, then sync.
+async function welcome(user) {
+  if (asking) return; // the question is already on screen
+  const n = askPending() ? progress.guestLessons() : null;
+  let add = true;
+  if (n != null) {
+    asking = true;
+    add = await askGuest(n, user.email);
+    asking = false;
+    if (status.user?.uid !== user.uid) return; // signed out meanwhile (another tab)
+  }
+  setAsk(false);
+  progress.claim(user.uid, add);
+  emit();
+  run(syncNow);
+}
 
 // gzip + base64 through the browser's CompressionStream (plain JSON where it is missing).
 const toB64 = u8 => { let t = ''; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(t); };
@@ -78,7 +116,7 @@ async function push(remoteText = null) {
 }
 
 async function run(fn) {
-  if (leaving) return;
+  if (leaving || asking) return;
   clearTimeout(retryTimer);
   status.sync = 'syncing'; status.error = null; emit();
   try { await fn(); status.sync = 'synced'; status.last = Date.now(); retries = 0; }
@@ -105,8 +143,10 @@ export async function initCloud() {
   await attach();
 }
 
-async function attach() {
-  if (attached) return;
+// One listener only, however many callers ask while Firebase is still loading.
+const attach = () => (attaching ??= connect().finally(() => { if (!attached) attaching = null; }));
+
+async function connect() {
   try {
     await load();
   } catch (err) { status.sync = 'error'; status.error = 'Could not load sign-in (offline?)'; emit(); return; }
@@ -114,9 +154,8 @@ async function attach() {
   fb.onAuthStateChanged(auth, user => {
     status.user = user ? { uid: user.uid, name: user.displayName, email: user.email, photo: user.photoURL } : null;
     setHint(!!user);
-    if (user) progress.claim(user.uid);
-    emit();
-    if (user) run(syncNow);
+    if (user) welcome(user);
+    else emit();
   });
   progress.onChange(schedulePush);
   const visible = () => document.visibilityState === 'visible';
@@ -132,9 +171,11 @@ export function preloadCloud() { if (cloudConfigured) { started = true; return a
 export async function signIn() {
   if (!attached) await attach(); // slow path only; may be blocked on phones
   setHint(true);
+  setAsk(true);
   try {
     await fb.signInWithPopup(auth, new fb.GoogleAuthProvider());
   } catch (err) {
+    setAsk(false);
     if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') return;
     if (err.code === 'auth/popup-blocked') throw new Error('The browser blocked the sign-in window. Allow pop-ups for this site and tap the button again.');
     throw err;
