@@ -54,6 +54,10 @@ const strip = key => key.slice(key.indexOf(':') + 1);
 let state = load();
 
 const listeners = new Set();
+let remoteChanges = 0; // times a cloud copy brought something this browser did not have
+
+// JSON with sorted keys: merging may reorder keys without changing anything.
+const canon = v => JSON.stringify(v, (key, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x));
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: keep in memory */ }
@@ -270,13 +274,15 @@ export const progress = {
 
   // Cloud sync hooks (see cloud.js).
   snapshot: () => state,
+  remoteChanges: () => remoteChanges,
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   // Combine a remote state into the local one; returns the merged state.
   mergeRemote(remote) {
     if (!remote || !remote.lessons || !remote.cards) return state;
-    const before = JSON.stringify(state);
+    const before = JSON.stringify(state), was = canon(state);
     state = merge(state, migrate({ streak: { count: 0, last: null }, partial: {}, counts: {}, medals: {}, ...remote }));
     if (JSON.stringify(state) !== before) save(); // unchanged: no listeners, so no push loop
+    if (canon(state) !== was) remoteChanges++;
     return state;
   },
 

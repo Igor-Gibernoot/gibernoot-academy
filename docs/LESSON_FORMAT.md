@@ -284,7 +284,7 @@ a classic mistake, so every decoy needs `feedback`.
 id: ch02-map
 title: "Content Map: Vector Spaces"
 kind: map
-name: Chapter 2, Vector Spaces     # used in the (self-contained) review prompts
+name: Chapter 2, Vector Spaces     # names the map in the tag of its review cards
 intro: |
   Markdown shown before the puzzle.
 cols: 3                            # grid columns

@@ -90,7 +90,13 @@ async function playLesson(id, startAt, readOnly = false) {
     runExam(root, {
       id, title: meta.title, data,
       onExit: () => { location.hash = at(); },
-      onFinish: stats => { progress.completeLesson(id, stats); medalCheck(); },
+      onFinish: async stats => {
+        progress.completeLesson(id, stats);
+        const rest = unfinished(examLevels(await getCourse(), id));
+        if (rest.length) progress.markKnown(rest);
+        medalCheck();
+        return rest.length ? `${rest.length} unfinished lesson${rest.length > 1 ? 's' : ''} of the levels this exam covers ${rest.length > 1 ? 'are' : 'is'} now marked as known.` : null;
+      },
     });
     return;
   }
@@ -113,12 +119,13 @@ async function playLesson(id, startAt, readOnly = false) {
       const levelDone = () => counted.length > 0 && counted.every(m => m.file && progress.lesson(m.id)?.done);
       const wasDone = levelDone();
       progress.completeLesson(id, { ...stats, secs: t0 ? (Date.now() - t0) / 1000 : undefined, cards: data.cards.length });
-      // Finishing a level challenge counts the level's other lessons as done (a shortcut for readers who know the chapter).
+      // Finishing the level challenge (every built part of it) counts the level's other
+      // lessons as done: a shortcut for readers who know the chapter.
       let skipped = 0;
-      if (meta.kind === 'challenge') {
-        const rest = (level?.lessons ?? []).filter(m => m.file && m.kind !== 'review' && m.kind !== 'exam' && !progress.lesson(m.id)?.done);
+      if (meta.kind === 'challenge' && level.lessons.every(m => m.kind !== 'challenge' || !m.file || progress.lesson(m.id)?.done)) {
+        const rest = unfinished([level]);
         skipped = rest.length;
-        if (skipped) progress.markKnown(rest.map(m => m.id));
+        if (skipped) progress.markKnown(rest);
       }
       const next = await nextLessonAfter(id);
       // The lesson that finishes a level offers a picture of it to share.
@@ -137,6 +144,27 @@ async function playLesson(id, startAt, readOnly = false) {
   });
 }
 
+// A card met in review says where it is from. A content-map box needs the level
+// named, because its question ("which card belongs in the X box?") does not.
+const reviewTag = (card, meta) => card.map ? `Content map of ${card.map.name}` : meta.title;
+
+// Finishing an exam marks as known the unfinished lessons of the levels it
+// covers: every level since the previous exam (docs/EXAMS.md), never the intro.
+function examLevels(course, examId) {
+  let block = [];
+  for (const level of course.levels) {
+    if ((level.lessons ?? []).some(m => m.kind === 'exam')) {
+      if (level.lessons.some(m => m.id === examId)) return block;
+      block = [];
+    } else if (level.number !== 1) block.push(level);
+  }
+  return [];
+}
+
+const unfinished = levels => levels.flatMap(l => l.lessons ?? [])
+  .filter(m => m.file && m.kind !== 'review' && m.kind !== 'exam' && !progress.lesson(m.id)?.done)
+  .map(m => m.id);
+
 async function playReview(levelId) {
   let keys, level;
   if (levelId) {
@@ -153,7 +181,7 @@ async function playReview(levelId) {
     try {
       const { meta, data } = await getLesson(lessonId);
       const card = data?.cards.find(c => c.id === cardId);
-      if (card && isQuestion(card)) items.push({ card: { ...card, tag: meta.title }, key });
+      if (card && isQuestion(card)) items.push({ card: { ...card, tag: reviewTag(card, meta) }, key });
     } catch { /* lesson renamed or removed: skip */ }
   }
   if (!items.length) return nothingDue('The questions due were renamed or removed from their lessons.');
@@ -211,7 +239,7 @@ async function playToday() {
       const { meta, data } = await getLesson(lessonId);
       const card = data?.cards.find(c => c.id === cardId);
       const c = live.get(course);
-      if (card && isQuestion(card)) items.push({ card: { ...card, tag: `${c.short ?? c.title} · ${meta.title}` }, key, course });
+      if (card && isQuestion(card)) items.push({ card: { ...card, tag: `${c.short ?? c.title} · ${reviewTag(card, meta)}` }, key, course });
     } catch { /* lesson renamed or removed: skip */ }
   }
   setCourse(null);
@@ -364,12 +392,12 @@ window.addEventListener('hashchange', route);
 route();
 
 // A cloud sync can merge in progress made on another device while the trail is
-// already on screen: redraw it when the merged progress differs from what is shown.
+// already on screen: redraw it when the cloud brought something new.
 if (cloudConfigured) {
-  let shown = JSON.stringify(progress.snapshot());
+  let shown = 0;
   onCloudChange(st => {
     if (st.sync !== 'synced') return;
-    const now = JSON.stringify(progress.snapshot());
+    const now = progress.remoteChanges();
     if (now === shown) return;
     shown = now;
     const page = location.hash.replace(/^#\/?/, '');

@@ -270,7 +270,9 @@ export function mascotEl(name, scale = 3) {
   el.className = 'mascot';
   el.setAttribute('aria-hidden', 'true');
   el.style.cssText = `width:${sh.w * scale}px;height:${sh.h * scale}px;background-image:url(${sh.url});`
-    + `background-size:${sh.frames * 100}% 100%;--frames:${sh.frames};`;
+    + `background-size:${sh.frames * 100}% 100%;--frames:${sh.frames};`
+    // Every mascot keeps the page clock's beat: a redraw does not restart the walk (.mascot in app.css).
+    + `--phase:-${Math.round(performance.now() % 1300)}ms;`;
   return el;
 }
 

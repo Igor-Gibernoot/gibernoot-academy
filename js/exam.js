@@ -182,16 +182,21 @@ export function runExam(root, { id, title, data, onExit, onFinish }) {
       if (card.review !== false) progress.recordLessonCard(`${id}/${card.id}`, correct);
     }
     const stats = { questions: qIdx.length, firstTry: correctN };
-    onFinish?.(stats);
     sounds.finish();
     summary = { timeUp, spent, correctN, score };
     resultsScreen();
+    // The caller may answer with a line about what finishing the exam changed.
+    Promise.resolve(onFinish?.(stats)).then(line => {
+      if (!line) return;
+      summary.line = line;
+      root.querySelector('.exam-results .stats')?.after(h('p', { class: 'hint-line' }, line));
+    });
   }
 
   // ---------- results ----------
   let summary = null;
   function resultsScreen() {
-    const { timeUp, spent, correctN, score } = summary;
+    const { timeUp, spent, correctN, score, line } = summary;
     const n = qIdx.length;
     const pct = n ? Math.round((correctN / n) * 100) : 100;
     const blank = qIdx.filter(k => !results.get(k).answered).length;
@@ -205,6 +210,7 @@ export function runExam(root, { id, title, data, onExit, onFinish }) {
       h('div', { class: 'stats' },
         totalPts ? h('div', { class: 'stat' }, h('b', {}, `${fmtPts(score)}/${fmtPts(totalPts)}`), h('span', {}, 'points')) : null,
         h('div', { class: 'stat' }, h('b', {}, `${pct}%`), h('span', {}, `accuracy (${correctN}/${n} correct)`))),
+      line ? h('p', { class: 'hint-line' }, line) : null,
       h('div', { class: 'actions' },
         btn('Review your answers', 'primary', () => review(0)),
         btn('Exit exam', 'ghost', leave)),

@@ -50,7 +50,7 @@ export function expandLesson(data) {
   const cards = [{ type: 'mapview', id: 'intro', title: data.introTitle ?? 'Build the map', body: data.intro, map: data, filled: 0 }];
   data.nodes.forEach((n, k) => cards.push({
     type: 'mapstep', id: `node-${n.id}`, map: data, step: k,
-    prompt: n.prompt ?? `Content map of **${data.name}**: which card belongs in the **${n.title}** box?`,
+    prompt: n.prompt ?? `Which card belongs in the **${n.title}** box?`,
     options: [{ text: n.body, correct: true }, ...(n.decoys ?? []).map(d => ({ text: d.body, feedback: d.feedback }))],
     explanation: n.explanation,
   }));
