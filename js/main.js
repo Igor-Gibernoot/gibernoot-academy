@@ -31,6 +31,7 @@ import { sounds, soundOn, setSound } from './sound.js';
 import { initTheme, themeButton } from './theme.js';
 import { initTooltips } from './tooltip.js';
 import { shareLevel } from './share.js';
+import { PASS, examLevels, unfinished, challengePassed, levelRange } from './shortcut.js';
 import { initOffline, offlinePanel } from './offline.js';
 import { cloudConfigured, initCloud, onCloudChange, signIn, signOutUser, flushCloud, syncCloudNow } from './cloud.js';
 
@@ -92,10 +93,15 @@ async function playLesson(id, startAt, readOnly = false) {
       onExit: () => { location.hash = at(); },
       onFinish: async stats => {
         progress.completeLesson(id, stats);
-        const rest = unfinished(examLevels(await getCourse(), id));
-        if (rest.length) progress.markKnown(rest);
+        const block = examLevels(await getCourse(), id), rest = unfinished(block);
+        const score = stats.score ?? (stats.questions ? stats.firstTry / stats.questions : 1);
+        const passed = score >= PASS.exam;
+        if (passed && rest.length) progress.markKnown(rest);
         medalCheck();
-        return rest.length ? `${rest.length} unfinished lesson${rest.length > 1 ? 's' : ''} of the levels this exam covers ${rest.length > 1 ? 'are' : 'is'} now marked as known.` : null;
+        if (!rest.length) return null;
+        return passed
+          ? `${rest.length} unfinished lesson${rest.length > 1 ? 's' : ''} of ${levelRange(block)} ${rest.length > 1 ? 'are' : 'is'} now marked as known.`
+          : `Score ${PASS.exam * 100}% or more to mark the unfinished lessons of ${levelRange(block)} as known.`;
       },
     });
     return;
@@ -119,13 +125,15 @@ async function playLesson(id, startAt, readOnly = false) {
       const levelDone = () => counted.length > 0 && counted.every(m => m.file && progress.lesson(m.id)?.done);
       const wasDone = levelDone();
       progress.completeLesson(id, { ...stats, secs: t0 ? (Date.now() - t0) / 1000 : undefined, cards: data.cards.length });
-      // Finishing the level challenge (every built part of it) counts the level's other
+      // Passing the level challenge (every built part of it) counts the level's other
       // lessons as done: a shortcut for readers who know the chapter.
-      let skipped = 0;
-      if (meta.kind === 'challenge' && level.lessons.every(m => m.kind !== 'challenge' || !m.file || progress.lesson(m.id)?.done)) {
-        const rest = unfinished([level]);
-        skipped = rest.length;
-        if (skipped) progress.markKnown(rest);
+      let skipped = 0, short = false;
+      if (meta.kind === 'challenge') {
+        const rest = unfinished([level]).filter(x => x !== id);
+        if (challengePassed(level)) {
+          skipped = rest.length;
+          if (skipped) progress.markKnown(rest);
+        } else short = rest.length > 0;
       }
       const next = await nextLessonAfter(id);
       // The lesson that finishes a level offers a picture of it to share.
@@ -133,7 +141,7 @@ async function playLesson(id, startAt, readOnly = false) {
       doneScreen({
         share: entry ? { label: `Share: ${level.title} complete`, run: () => shareLevel({ course: entry, level, acc: progress.accuracy(counted.map(m => m.id)) }) } : null,
         title: entry ? 'Level complete!' : 'Lesson complete',
-        subtitle: skipped ? `${meta.title} · ${skipped} other lesson${skipped > 1 ? 's' : ''} of this level marked as done` : meta.title,
+        subtitle: skipped ? `${meta.title} · ${skipped} other lesson${skipped > 1 ? 's' : ''} of this level marked as done` : short ? `${meta.title} · score ${PASS.challenge * 100}% or more in the whole challenge to mark the rest of the level as done` : meta.title,
         stats,
         actions: [
           next ? ['primary', `Next: ${next.meta.title}`, at(`lesson/${next.meta.id}`)] : null,
@@ -147,23 +155,6 @@ async function playLesson(id, startAt, readOnly = false) {
 // A card met in review says where it is from. A content-map box needs the level
 // named, because its question ("which card belongs in the X box?") does not.
 const reviewTag = (card, meta) => card.map ? `Content map of ${card.map.name}` : meta.title;
-
-// Finishing an exam marks as known the unfinished lessons of the levels it
-// covers: every level since the previous exam (docs/EXAMS.md), never the intro.
-function examLevels(course, examId) {
-  let block = [];
-  for (const level of course.levels) {
-    if ((level.lessons ?? []).some(m => m.kind === 'exam')) {
-      if (level.lessons.some(m => m.id === examId)) return block;
-      block = [];
-    } else if (level.number !== 1) block.push(level);
-  }
-  return [];
-}
-
-const unfinished = levels => levels.flatMap(l => l.lessons ?? [])
-  .filter(m => m.file && m.kind !== 'review' && m.kind !== 'exam' && !progress.lesson(m.id)?.done)
-  .map(m => m.id);
 
 async function playReview(levelId) {
   let keys, level;
@@ -305,10 +296,11 @@ function accountPanel() {
             : `Synced${st.last ? ` at ${new Date(st.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}${st.bytes ? ` (${Math.round(st.bytes / 1000)} kB in the cloud)` : ''}. Progress is merged with your account on every change, every minute and when you return to this tab.`),
         h('div', { class: 'row' },
           h('button', { class: 'btn primary', type: 'button', onclick: () => syncCloudNow() }, 'Sync now'),
-          h('button', { class: 'btn ghost', type: 'button', onclick: () => signOutUser() }, 'Sign out')));
+          h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await signOutUser(); location.reload(); } }, 'Sign out')),
+        h('p', { class: 'hint-line', style: 'margin:8px 0 0' }, 'Signing out removes your progress from this browser; it stays in your account.'));
     } else {
       body.replaceChildren(
-        h('p', {}, 'Sign in with Google to keep your progress in your account and share it between your phone and laptop. Progress already in this browser is merged in, never lost.'),
+        h('p', {}, 'Sign in with Google to keep your progress in your account and share it between your phone and laptop. Progress made here while signed out is added to the account you sign in with.'),
         h('div', { class: 'row' }, h('button', {
           class: 'btn primary', type: 'button',
           onclick: async () => { msg.textContent = ''; try { await signIn(); } catch (err) { msg.textContent = `Sign-in failed: ${err.message}`; } },

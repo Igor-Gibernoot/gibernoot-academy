@@ -8,11 +8,9 @@ import { mdInline } from './render.js';
 import { icons } from './icons.js';
 import { getCatalog, getCourse } from './content.js';
 import { progress } from './progress.js';
-import { themeButton } from './theme.js';
-import { accountChip } from './trail.js';
 import { bannerEl } from './pixel.js';
 import { medalBar, medalCheck } from './medals.js';
-import { pageTabs } from './pages.js';
+import { pageTabs, academyToolbar } from './pages.js';
 import { mascotEl } from './pixel.js';
 import { levelStrip } from './mastery.js';
 import { openTour, tourSeen } from './tour.js';
@@ -24,11 +22,7 @@ export async function renderHome(root) {
   const top = h('header', { class: 'topbar' },
     h('h1', { class: 'course-title', 'data-hue': 0 }, catalog.title),
     catalog.tagline ? h('div', { class: 'course-sub', html: mdInline(catalog.tagline) }) : null,
-    h('div', { class: 'toolbar' },
-      h('span', { class: 'chip streak', tabindex: 0, 'data-tip': 'Days in a row you studied (any course)', html: `${icons.flame}<span>${progress.streak()}</span>` }),
-      accountChip(),
-      themeButton(h),
-      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Progress & settings', 'data-tip': 'Settings & account', html: icons.settings, onclick: () => { location.hash = '#/settings'; } })));
+    academyToolbar());
 
   const live = catalog.courses.filter(c => c.status !== 'planned');
   const courses = Object.fromEntries(await Promise.all(live.map(async c => [c.id, await getCourse(c.id)])));

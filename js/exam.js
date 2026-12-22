@@ -181,7 +181,7 @@ export function runExam(root, { id, title, data, onExit, onFinish }) {
       results.set(k, { answered, correct, feedback });
       if (card.review !== false) progress.recordLessonCard(`${id}/${card.id}`, correct);
     }
-    const stats = { questions: qIdx.length, firstTry: correctN };
+    const stats = { questions: qIdx.length, firstTry: correctN, ...(totalPts ? { score: score / totalPts } : {}) };
     sounds.finish();
     summary = { timeUp, spent, correctN, score };
     resultsScreen();

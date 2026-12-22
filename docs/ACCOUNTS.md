@@ -25,6 +25,11 @@ readable and writable only by that user.
 - Local progress is always the working copy. On sign-in the cloud copy is merged
   in (best score, run counts, newest card answer, latest streak), then the merged
   result is pushed. After that every change is pushed after 1.5 s.
+- The local copy belongs to one account (`gibernoot.owner`). Sign out saves it
+  to the cloud and removes it from the browser; if saving fails (offline), it is
+  set aside under that account's key and comes back at its next sign-in. A
+  different account never receives it. Progress made while signed out goes to
+  the next account that signs in.
 - Reset and import overwrite local progress and therefore the cloud copy too.
 - The export/import code still works as a manual backup.
 

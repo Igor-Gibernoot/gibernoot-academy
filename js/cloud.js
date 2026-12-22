@@ -32,7 +32,8 @@ async function load() {
   return fb;
 }
 
-const ref = () => fb.doc(db, 'users', status.user.uid);
+const ref = (uid = status.user.uid) => fb.doc(db, 'users', uid);
+let leaving = false; // signing out: no sync may bring the progress back
 
 // gzip + base64 through the browser's CompressionStream (plain JSON where it is missing).
 const toB64 = u8 => { let t = ''; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(t); };
@@ -56,23 +57,28 @@ async function decode(data) {
 
 // Merge the cloud copy into the local state; returns the cloud text (null if there is no document).
 async function pull() {
-  const snap = await fb.getDoc(ref());
+  const uid = status.user?.uid;
+  const snap = await fb.getDoc(ref(uid));
   if (!snap.exists()) return null;
   const text = await decode(snap.data());
+  if (status.user?.uid !== uid) return null; // signed out or switched meanwhile
   progress.mergeRemote(JSON.parse(text));
   return text;
 }
 
 async function push(remoteText = null) {
-  if (!status.user) return;
+  const uid = status.user?.uid;
+  if (!uid) return;
   const json = JSON.stringify(progress.snapshot());
   if (json === remoteText) return; // the cloud already holds exactly this
   const doc = await encode(json);
   status.bytes = (doc.z ?? doc.progress).length;
-  await fb.setDoc(ref(), doc);
+  if (status.user?.uid !== uid) return; // never write into another account
+  await fb.setDoc(ref(uid), doc);
 }
 
 async function run(fn) {
+  if (leaving) return;
   clearTimeout(retryTimer);
   status.sync = 'syncing'; status.error = null; emit();
   try { await fn(); status.sync = 'synced'; status.last = Date.now(); retries = 0; }
@@ -108,6 +114,7 @@ async function attach() {
   fb.onAuthStateChanged(auth, user => {
     status.user = user ? { uid: user.uid, name: user.displayName, email: user.email, photo: user.photoURL } : null;
     setHint(!!user);
+    if (user) progress.claim(user.uid);
     emit();
     if (user) run(syncNow);
   });
@@ -140,7 +147,16 @@ export async function flushCloud() {
   if (status.user) await run(push);
 }
 
+// Save to the account, then take the progress out of this browser. If saving
+// fails (offline), it is set aside and comes back when this account signs in again.
 export async function signOutUser() {
-  if (status.user) await run(push);
+  clearTimeout(pushTimer);
+  const uid = status.user?.uid;
+  if (uid) await run(syncNow);
+  const saved = status.sync === 'synced';
+  leaving = true;
+  clearTimeout(retryTimer);
+  if (uid) progress.release(uid, !saved);
   await fb.signOut(auth);
+  leaving = false;
 }

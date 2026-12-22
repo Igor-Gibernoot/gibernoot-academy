@@ -92,7 +92,7 @@ A few minutes of review a day keeps whole courses alive in memory, and your stre
 
 ## Shortcuts and freedom
 
-You do not have to walk every step. If you already know a chapter from somewhere else, **finishing its level challenge marks all the other lessons of that level as done**, and the challenge's menu also has a button to mark the level as known without playing it. Finished lessons can be replayed or *read through* with the answers shown (nothing is recorded), and their summaries are one tap away on the trail. A lesson you leave in the middle can be continued from the card where you stopped.
+You do not have to walk every step. If you already know a chapter from somewhere else, **scoring 50% or more on its level challenge marks the other lessons of that level as done**, and scoring 60% or more on an exam does the same for every level it covers. Finished lessons can be replayed or *read through* with the answers shown (nothing is recorded), and their summaries are one tap away on the trail. A lesson you leave in the middle can be continued from the card where you stopped.
 
 ## Progress and medals
 

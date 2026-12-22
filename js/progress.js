@@ -17,6 +17,9 @@ import { courseId, LEGACY_COURSE, RENAMED } from './course.js';
 
 const KEY = 'gibernoot.progress.v2';
 const OLD_KEY = 'dg2gr.progress.v1'; // single-course app; left in place as a backup
+// The account whose progress KEY holds (absent: made while signed out). Another
+// account never gets it: it is set aside under its owner's own key.
+const OWNER = 'gibernoot.owner';
 const INTERVALS = [0, 1, 3, 7, 16, 35];
 
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
@@ -63,6 +66,29 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: keep in memory */ }
   listeners.forEach(fn => fn(state));
 }
+
+const getItem = key => { try { return localStorage.getItem(key); } catch { return null; } };
+
+// Empty state for the next person at this browser (the welcome tour is not shown again).
+function emptyState() {
+  const s = blank(), toured = state.prefs?.toured;
+  if (toured) s.prefs.toured = { ...toured, t: 0 };
+  return s;
+}
+
+// Forget the account's progress here. `keep`: it did not reach the cloud, so set it aside.
+function release(uid, keep) {
+  try {
+    if (keep) localStorage.setItem(`${KEY}:${uid}`, JSON.stringify(state));
+    state = emptyState();
+    localStorage.setItem(KEY, JSON.stringify(state)); // written, not removed: load() would fall back to OLD_KEY
+    localStorage.removeItem(OLD_KEY);
+    localStorage.removeItem(OWNER); // last: other tabs reload the state when it changes
+  } catch { state = emptyState(); }
+}
+
+// Another tab signed out or switched account: drop this tab's copy.
+globalThis.addEventListener?.('storage', e => { if (e.key === OWNER) state = load(); });
 
 // Merge two progress states without losing anything either side learned:
 // lessons keep the best score and run count (latest run wins `score`/`last`),
@@ -271,6 +297,19 @@ export const progress = {
   // Account-wide settings, synced with the progress.
   pref: (name, dflt) => state.prefs?.[name]?.value ?? dflt,
   setPref(name, value) { state.prefs = { ...state.prefs, [name]: { value, t: Date.now() } }; save(); },
+
+  // Sign-in and sign-out (cloud.js).
+  claim(uid) {
+    const owner = getItem(OWNER);
+    if (owner && owner !== uid) release(owner, true);
+    const aside = getItem(`${KEY}:${uid}`);
+    try {
+      localStorage.setItem(OWNER, uid);
+      if (aside) { localStorage.removeItem(`${KEY}:${uid}`); state = merge(state, migrate(JSON.parse(aside))); remoteChanges++; save(); }
+    } catch { /* private mode */ }
+    if (owner && owner !== uid) remoteChanges++;
+  },
+  release,
 
   // Cloud sync hooks (see cloud.js).
   snapshot: () => state,

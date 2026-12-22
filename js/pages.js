@@ -17,6 +17,8 @@ import { h } from './dom.js';
 import { md, mdInline } from './render.js';
 import { getCatalog } from './content.js';
 import { themeButton } from './theme.js';
+import { accountChip } from './trail.js';
+import { progress } from './progress.js';
 import { icons } from './icons.js';
 import { mascotEl } from './pixel.js';
 import { renderCard } from './cards.js';
@@ -30,6 +32,13 @@ export const PAGES = [
 
 const cache = {};
 const BLOCK = /^```(cast|trail|card|widget|image|bars)[ \t]*\n([\s\S]*?)^```[ \t]*$/gm;
+
+// Streak, account, theme and settings: the same on the home page and these pages.
+export const academyToolbar = () => h('div', { class: 'toolbar' },
+  h('span', { class: 'chip streak', tabindex: 0, 'data-tip': 'Days in a row you studied (any course)', html: `${icons.flame}<span>${progress.streak()}</span>` }),
+  accountChip(),
+  themeButton(h),
+  h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Progress & settings', 'data-tip': 'Settings & account', html: icons.settings, onclick: () => { location.hash = '#/settings'; } }));
 
 // The tab bar: Courses (home, #/), Method, About.
 export function pageTabs(current = '') {
@@ -56,7 +65,7 @@ export async function renderPage(root, id) {
   const top = h('header', { class: 'topbar' },
     h('h1', { class: 'course-title', 'data-hue': 0 }, catalog.title),
     catalog.tagline ? h('div', { class: 'course-sub', html: mdInline(catalog.tagline) }) : null,
-    h('div', { class: 'toolbar' }, themeButton(h)),
+    academyToolbar(),
     pageTabs(id));
   const body = h('article', { class: 'prose page-body' });
   root.replaceChildren(h('div', { class: 'trail home academy-page' }, top, body));

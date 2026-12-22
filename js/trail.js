@@ -1,5 +1,6 @@
 // The trail map: levels (chapters) with their lessons as a winding path.
 
+import { shortcutNote } from './shortcut.js';
 import { h } from './dom.js';
 import { md, mdInline } from './render.js';
 import { icons, KIND_LABEL } from './icons.js';
@@ -101,7 +102,7 @@ export async function renderTrail(root) {
         class: `node ${state}${special ? ' special' : ''}${isNext ? ' next' : ''}`, type: 'button', 'aria-label': meta.title,
         html: (state === 'done' ? icons.check : state === 'planned' && !special ? icons.planned : ICON[meta.kind] ?? icons.concept)
           + (isReview && levelDue ? `<span class="badge">${levelDue}</span>` : ''),
-        onclick: () => openSheet(meta, state, { level, deck: deck.length, due: levelDue }),
+        onclick: () => openSheet(meta, state, { course, level, deck: deck.length, due: levelDue }),
       });
       return h('div', { class: `node-wrap${isNext ? ' has-bubble' : ''}`, 'data-id': meta.id, style: `transform: translateX(${OFFSETS[k % OFFSETS.length]}px)` },
         isNext ? h('div', { class: 'start-bubble' }, rec ? 'CONTINUE' : 'START') : null,
@@ -187,7 +188,7 @@ function openSummary(meta, sum) {
   scrim.querySelector('.btn')?.focus();
 }
 
-function openSheet(meta, state, { level, deck, due }) {
+function openSheet(meta, state, { course, level, deck, due }) {
   const close = () => scrim.remove();
   const rec = progress.lesson(meta.id);
   const kind = KIND_LABEL[meta.kind] ?? 'Lesson';
@@ -211,11 +212,10 @@ function openSheet(meta, state, { level, deck, due }) {
       h('button', { class: `btn ${part ? 'ghost' : 'primary'}`, type: 'button', onclick: go(at(`lesson/${meta.id}`)) }, part ? 'Start over' : rec ? 'Replay' : 'Start'),
       part ? h('button', { class: 'btn primary', type: 'button', onclick: go(at(`lesson/${meta.id}/${part.at + 1}`)) }, `Continue (card ${part.at + 1}${part.n ? `/${part.n}` : ''})`) : null,
     ].filter(Boolean);
-    // Challenge and exam: finishing one is the shortcut for readers who already know the material.
-    const shortcut = meta.kind === 'challenge' ? 'Already know this chapter? Finish its level challenge (all parts) and the level\u2019s other lessons are marked as known, without an accuracy score.'
-      : meta.kind === 'exam' ? 'Finishing this exam also marks the unfinished lessons of the levels it covers as known, without an accuracy score.' : null;
-    if (shortcut && !rec) body.append(h('p', { class: 'hint-line', style: 'margin:10px 0 0' }, shortcut));
   }
+  // Challenge and exam (built or not): the shortcut for readers who already know the material.
+  const note = shortcutNote(course, level, meta);
+  if (note) body.append(h('span', { class: 'hint-line', style: 'display:block;margin:10px 0 0' }, note));
   const scrim = h('div', { class: 'scrim', onclick: e => { if (e.target === scrim) close(); } },
     h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
       h('div', { class: 'kind' }, kind),
