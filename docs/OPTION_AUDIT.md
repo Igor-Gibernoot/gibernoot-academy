@@ -44,7 +44,10 @@ and which option is correct do not change.
   cue (wrong ones keep "since/because/as", a colon tail or a trailing
   "-ing/which" phrase, the correct one is bare). Within a question, all
   options have such a tail or none do, or the correct one is among those
-  that do.
+  that do. The same holds for "while/but/yet" and for qualifiers
+  ("depends", "separate", "leaves open").
+- Map decoys overlap: if each differs from the correct text in its own
+  place, majority wording rebuilds the answer.
 
 ## Review (after all blocks pass)
 A fresh Opus agent gets the task, pass rule and changed files. It tries to

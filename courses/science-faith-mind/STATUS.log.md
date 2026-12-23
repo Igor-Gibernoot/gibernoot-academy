@@ -1,5 +1,11 @@
 # Status log
 
+## 2026-12-23: Level 5 option rewrite
+All 13 ch05 lessons, 107 single-answer MCQs (chance 34.2). Longest-option guess 105 -> 38. Opus review
+caught reason words left mostly on wrong options, map decoys solvable by majority wording, and an
+np-intro card that gave away the next question; fixed. Mild cues left: lone "depends/separate/open".
+Conventions fixed here: map decoys must overlap, so no phrase is a 2-to-1 majority for the truth.
+
 ## 2026-12-23: Level 4 option rewrite
 All 11 ch04 lessons, 99 single-answer MCQs (chance 30.8). Longest-option guess 95 -> 31. Opus review
 caught defensible wrong options and two maths slips older than the rewrite (consistency of F+; a
