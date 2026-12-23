@@ -1,5 +1,11 @@
 # Status log
 
+## 2026-12-23: Level 4 option rewrite
+All 11 ch04 lessons, 99 single-answer MCQs (chance 30.8). Longest-option guess 95 -> 31. Opus review
+caught defensible wrong options and two maths slips older than the rewrite (consistency of F+; a
+"finite" axiom list with induction), all fixed. Mild cue left: the only option with a negation.
+Conventions fixed here: none new.
+
 ## 2026-12-23: Level 3 option rewrite
 All 13 ch03 lessons, 125 single-answer MCQs (chance 39.5). Longest-option guess 121 -> 34. The first
 pass made a new cue (reasons left only on wrong options; combined guess 65), fixed to 40 after Opus review.
