@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-23: Level 6 option rewrite, block A of 3
+`cosmological`, `kalam`, `design`, `ontological` rewritten; validate, structure and shots pass; no review pass yet. Conventions fixed here: none new.
+
 ## 2026-12-23: Level 5 option rewrite
 All 13 ch05 lessons, 107 single-answer MCQs (chance 34.2). Longest-option guess 105 -> 38. Opus review
 caught reason words left mostly on wrong options, map decoys solvable by majority wording, and an
