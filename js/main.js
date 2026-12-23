@@ -116,10 +116,16 @@ async function playLesson(id, startAt, readOnly = false) {
     readOnly,
     startAt: Math.max(0, Math.min(startAt || 0, data.cards.length - 1)),
     resume,
-    onProgress: (at, n, extra) => { if (at > 0 || progress.partial(id)) progress.savePartial(id, at, n, extra); },
+    // The address follows the card, so a reload (a discarded background tab) comes back
+    // to it. Card 1 is never saved: opening a lesson must not erase the saved place.
+    onProgress: (card, n, extra) => {
+      history.replaceState(null, '', at(`lesson/${id}${card ? `/${card + 1}` : ''}`));
+      if (card > 0) progress.savePartial(id, card, n, extra);
+    },
     onExit: () => { location.hash = at(); },
     onFinish: async stats => {
       if (readOnly) { location.hash = at(); return; }
+      history.replaceState(null, '', at(`lesson/${id}`));
       const level = (await getCourse()).levels.find(l => (l.lessons ?? []).some(m => m.id === id));
       const counted = (level?.lessons ?? []).filter(m => m.kind !== 'review');
       const levelDone = () => counted.length > 0 && counted.every(m => m.file && progress.lesson(m.id)?.done);
