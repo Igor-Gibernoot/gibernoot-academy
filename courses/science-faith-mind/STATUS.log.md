@@ -1,5 +1,11 @@
 # Status log
 
+## 2026-12-23: Level 3 option rewrite
+All 13 ch03 lessons, 125 single-answer MCQs (chance 39.5). Longest-option guess 121 -> 34. The first
+pass made a new cue (reasons left only on wrong options; combined guess 65), fixed to 40 after Opus review.
+Open: Ramberg's myth thesis (materialism) rests on a chapter title and a search extract, article not read.
+Conventions fixed here: balance reason tails across options (docs/OPTION_AUDIT.md).
+
 ## 2026-12-22: Level 2 option rewrite (pilot)
 All 15 ch02 lessons: MCQ options evened in length and shape, reasons moved to explanations,
 defensible wrong options replaced, unnamed attributions named (web lines in VERIFIED.md) or dropped.

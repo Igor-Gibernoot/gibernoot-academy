@@ -40,6 +40,11 @@ and which option is correct do not change.
   natural prose, not telegraphic.
 - No loaded wording in the correct option that a fair reader could reject.
 - Attribute only what the source says the person argued.
+- Balance reasons: stripping them only from the correct option makes a new
+  cue (wrong ones keep "since/because/as", a colon tail or a trailing
+  "-ing/which" phrase, the correct one is bare). Within a question, all
+  options have such a tail or none do, or the correct one is among those
+  that do.
 
 ## Review (after all blocks pass)
 A fresh Opus agent gets the task, pass rule and changed files. It tries to
