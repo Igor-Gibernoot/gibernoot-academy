@@ -7,7 +7,7 @@
 import { h } from './dom.js';
 import { md } from './render.js';
 import { icons } from './icons.js';
-import { renderCard } from './cards.js';
+import { renderCard, preloadImages } from './cards.js';
 import { isQuestion } from './content.js';
 import { progress } from './progress.js';
 import { setCourse } from './course.js';
@@ -122,6 +122,7 @@ export function runSession(root, { items, mode, startAt = 0, readOnly = false, r
 
     if (item.card.tag) stage.append(h('div', { class: 'card-tag' }, item.card.tag));
     controller = renderCard(item.card, stage);
+    preloadImages(items.slice(i + 1, i + 4).filter(x => x.course === item.course).map(x => x.card));
     const last = i === items.length - 1;
     const continueBtn = () => btn(last ? 'Finish' : 'Continue', 'primary', next);
 

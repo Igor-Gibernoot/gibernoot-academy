@@ -157,7 +157,9 @@ for).
 
 1. **Why the topic exists**: the problem it was invented to solve, flavored
    by the course's goal. Start with a hook (a concrete puzzle or
-   prediction: "before any theory, guess…").
+   prediction). The question itself already asks for a guess, so usually
+   just ask it. When a nudge helps, word it for that lesson and vary it;
+   no stock opener ("Before any theory, guess").
 2. **First principles.** Derive what can be derived; state requirements,
    valid conditions, limitations. Turn derivation steps into questions (why
    is this step allowed? build the next line).

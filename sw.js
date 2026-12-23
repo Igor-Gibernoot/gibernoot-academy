@@ -23,8 +23,21 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(networkFirst(req, req.mode === 'navigate'));
+  e.respondWith(/\/img\/[^/]+\.(webp|png|jpe?g|svg)$/.test(url.pathname) ? cacheFirst(e, req) : networkFirst(req, req.mode === 'navigate'));
 });
+
+// Pictures: the cached copy at once, a fresh one fetched for next time.
+async function cacheFirst(e, req) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req);
+  const net = fetch(req).then(res => {
+    if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+    return res;
+  });
+  if (!hit) return net;
+  e.waitUntil(net.catch(() => {}));
+  return hit;
+}
 
 async function networkFirst(req, page) {
   const cache = await caches.open(CACHE);

@@ -36,12 +36,27 @@ function header(card, el) {
 // Shown under the title, above the body/prompt; `place: bottom` puts it after the body (text cards).
 // `mat: true` gives transparent diagrams a light backing (dark theme). Tap to enlarge.
 // `beside: true` puts an image in a row with the previous one (wraps to a column on narrow screens).
+const srcOf = im => /^(https?:|\/)/.test(im.src) ? im.src : `courses/${courseId()}/${im.src}`;
+
+// Fetch and decode the pictures of coming cards, so they are ready when the card is drawn.
+const warm = new Map();
+export function preloadImages(cards) {
+  for (const im of cards.flatMap(c => [c?.image].flat().filter(Boolean))) {
+    const src = srcOf(im);
+    if (warm.has(src)) continue;
+    const img = new Image();
+    img.src = src;
+    img.decode().catch(() => warm.delete(src));
+    warm.set(src, img);
+  }
+}
+
 function images(card, el, place) {
   const list = [card.image].flat().filter(Boolean).filter(im => (im.place ?? 'top') === place);
   let row = null;
   for (const im of list) {
-    const src = /^(https?:|\/)/.test(im.src) ? im.src : `courses/${courseId()}/${im.src}`;
-    const img = h('img', { src, alt: im.alt ?? '', loading: 'lazy', decoding: 'async', class: im.mat ? 'mat' : null });
+    const src = srcOf(im);
+    const img = h('img', { src, alt: im.alt ?? '', class: im.mat ? 'mat' : null });
     const credit = im.credit && (im.link
       ? h('a', { href: im.link, target: '_blank', rel: 'noopener noreferrer' }, im.credit)
       : im.credit);
@@ -54,6 +69,13 @@ function images(card, el, place) {
       document.body.append(big);
     });
     const fig = h('figure', { class: 'card-image' }, img, cap);
+    // Until the picture arrives, hold its place instead of a thin box with a squeezed caption.
+    if (!img.complete) {
+      fig.classList.add('pending');
+      const shown = () => fig.classList.remove('pending');
+      img.addEventListener('load', shown);
+      img.addEventListener('error', shown);
+    }
     if (im.beside && row) { row.append(fig); continue; }
     row = h('div', { class: 'card-images' }, fig);
     el.append(row);
