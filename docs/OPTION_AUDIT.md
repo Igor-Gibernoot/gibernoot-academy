@@ -26,8 +26,26 @@ and which option is correct do not change.
 - `node tools/validate.mjs <course> chNN`: 0 errors, no standout-option or
   unnamed-attribution warning in the block's files.
 - `node tools/same-structure.mjs courses/<course>/chNN`: `structure ok`.
+- `node tools/form-cues.mjs <course>/chNN <the block's files>`: `form ok`.
+  It guesses by reason clauses, trailing clauses, "while/but/yet", hedges,
+  absolute words, length and commas, so removing one cue cannot quietly
+  create another. Fix by rewording wrong and right options alike, not by
+  adding filler to reach the number.
+- The read-back below, done for every changed question.
 - `node tools/shots.mjs` on each changed lesson: no problems.
 - Every added name or work is web-checked and logged in `VERIFIED.md`.
+
+## Read-back (writers, before reporting)
+Read `git diff` for each changed question, old against new:
+- **Nothing lost:** every part of the old correct option (both halves of a
+  two-part answer, its conditions) is in the new one, or was a reason now
+  stated in the `explanation`.
+- **No defensible distractor:** for each wrong option, say in one line why it
+  is false according to the lesson. If it takes "arguably" or "it depends",
+  rewrite it.
+- **Feedback matches:** read each option directly followed by its own
+  feedback. Moved, reordered or replaced options are where texts get swapped.
+- **Prompt still fits:** each option answers the prompt as asked.
 
 ## Tell the writing agents (the pilot's first review failed on these)
 - A wrong option must be clearly wrong for a careful reader of the lesson,
@@ -50,7 +68,9 @@ and which option is correct do not change.
   place, majority wording rebuilds the answer.
 
 ## Review (after all blocks pass)
-A fresh Opus agent gets the task, pass rule and changed files. It tries to
+A fresh Opus agent gets the task, pass rule and changed files. It runs
+`form-cues` on the whole level and repeats the read-back from `git diff`
+(old against new, not only the new text). It tries to
 guess the answers from form alone (longest option; hedges, absolutes,
 length) on every MCQ of the level and reports the score against chance,
 lists defensible wrong options, lost nuance and awkward sentences, and spot
@@ -58,5 +78,5 @@ checks attributions. It edits nothing. Fix what it confirms, then have the
 fixes re-reviewed.
 
 ## End of each level
-Validate, shots, `STATUS.md` Current bullet, `STATUS.log.md` entry, commit
+Validate, `form-cues` on the whole level, shots, `STATUS.md` Current bullet, `STATUS.log.md` entry, commit
 and push, with scores before and after in the report.
