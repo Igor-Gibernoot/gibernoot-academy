@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-24 option audit, Level 7 re-check
+Independent re-review: no reason-clause cue; a lone "not" (correct 22/43, now 12/32) and stiff "X being..." tails fixed, plus feedback slips and doubled apostrophes. form ok, structure ok, re-review pass.
+Conventions fixed here: hand-check a lone "not" and "-ing" absolute tails; form-cues does not measure them.
+
 - 2026-12-24: option audit, Level 9 rewritten (all 13 files), Opus review pending; stopped at Igor's request. Conventions fixed here: none.
 
 - 2026-12-24: option audit, Level 8 done (all 13 files). Opus review on 141 MCQs (ties split, chance 44): "longest" 131 before, 47 after. Conventions fixed here: none.
