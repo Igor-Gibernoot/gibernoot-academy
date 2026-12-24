@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-23: Level 6 option rewrite, block B of 3
+Rewrote `moral`, `reason`, `theism` and `traps`, `intuition`, `map` (validate: no option warnings on them; structure ok; shots clean). `challenge`, `challenge-2` and the Level 6 review still pending. Conventions fixed here: none.
+
 ## 2026-12-23: Level 6 option rewrite, block A of 3
 `cosmological`, `kalam`, `design`, `ontological` rewritten; validate, structure and shots pass; no review pass yet. Conventions fixed here: none new.
 
