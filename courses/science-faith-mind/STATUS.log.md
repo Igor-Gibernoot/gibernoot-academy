@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-24: option audit, Level 6 done (all 12 files). Opus review on 116 MCQs: "longest" scored 112 before, 36 after (chance 35.8). Conventions fixed here: none.
+
 ## 2026-12-23: Level 6 option rewrite, block B of 3
 Rewrote `moral`, `reason`, `theism` and `traps`, `intuition`, `map` (validate: no option warnings on them; structure ok; shots clean). `challenge`, `challenge-2` and the Level 6 review still pending. Conventions fixed here: none.
 
