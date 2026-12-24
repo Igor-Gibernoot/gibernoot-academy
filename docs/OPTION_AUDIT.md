@@ -29,8 +29,15 @@ and which option is correct do not change.
 - `node tools/form-cues.mjs <course>/chNN <the block's files>`: `form ok`.
   It guesses by reason clauses, trailing clauses, "while/but/yet", hedges,
   absolute words, length and commas, so removing one cue cannot quietly
-  create another. Fix by rewording wrong and right options alike, not by
-  adding filler to reach the number.
+  create another. It also checks options that are the only one in a question
+  to have, or to lack: "not"/n't; "no/never/nothing/none"; open-question words
+  ("open", "depends", "disputed"); "separate matter" wording; an "and". It
+  lists the questions behind each failure. Fix by rewording wrong and right
+  options alike, not by adding filler to reach the number.
+- The standard is no clear giveaway. Exact chance rates are not required.
+- `form ok` is not enough. Every level still needs a hand review, for cues the
+  tool cannot see, stiff "X being / X having" tails, and garbled or
+  over-shortened wording. Fixing one cue often creates another.
 - The read-back below, done for every changed question.
 - `node tools/shots.mjs` on each changed lesson: no problems.
 - Every added name or work is web-checked and logged in `VERIFIED.md`.
