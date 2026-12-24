@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-24 option audit, Level 10
+Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.95 -> about 0.26; commas 0.76 -> about 0.29. New cue found by hand: sole open-question wording was correct 24/31, now 9/16.
+Conventions fixed here: hand-check a sole "open/depends/disputed" option and a sole "no/never/nothing"; form-cues does not measure them.
+
 ## 2026-12-24 option audit, Level 9
 Review and fixes done: 12 findings plus re-review; unconfirmed Haught attribution dropped. Lone "not" correct 13/26 -> level. form ok, structure ok, validate clean.
 Conventions fixed here: none new.
