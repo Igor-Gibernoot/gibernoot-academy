@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-24: option audit, Level 9 rewritten (all 13 files), Opus review pending; stopped at Igor's request. Conventions fixed here: none.
+
 - 2026-12-24: option audit, Level 8 done (all 13 files). Opus review on 141 MCQs (ties split, chance 44): "longest" 131 before, 47 after. Conventions fixed here: none.
 
 - 2026-12-24: option audit, Level 7 done (all 12 files). Opus review on 108 MCQs: "longest" 102 before, about 39 after (chance 33); reason-clause cue fixed. Conventions fixed here: none.
