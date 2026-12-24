@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-24 option audit, Level 11
+Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.92 -> about 0.38; commas 0.76 -> 0.40 (limit 0.45). The first rewrite over-shortened several options into garbled text; a full read-through fixed them.
+Conventions fixed here: shorten by moving reasons out, never by dropping words from a sentence.
+
 ## 2026-12-24 option audit, Level 10
 Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.95 -> about 0.26; commas 0.76 -> about 0.29. New cue found by hand: sole open-question wording was correct 24/31, now 9/16.
 Conventions fixed here: hand-check a sole "open/depends/disputed" option and a sole "no/never/nothing"; form-cues does not measure them.
