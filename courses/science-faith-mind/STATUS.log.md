@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-24 option audit, Level 9
+Review and fixes done: 12 findings plus re-review; unconfirmed Haught attribution dropped. Lone "not" correct 13/26 -> level. form ok, structure ok, validate clean.
+Conventions fixed here: none new.
+
 ## 2026-12-24 option audit, Level 7 re-check
 Independent re-review: no reason-clause cue; a lone "not" (correct 22/43, now 12/32) and stiff "X being..." tails fixed, plus feedback slips and doubled apostrophes. form ok, structure ok, re-review pass.
 Conventions fixed here: hand-check a lone "not" and "-ing" absolute tails; form-cues does not measure them.
