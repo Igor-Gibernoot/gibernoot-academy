@@ -1,5 +1,9 @@
 # Status log
 
+## 2026-12-24 option audit, Level 12
+Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.92 -> about 0.31; commas 0.69 -> 0.36. New cue: a sole "separate matter" option was correct about 11/13; removed (rewording briefly raised a "not" cue, also fixed).
+Conventions fixed here: hand-check a sole "separate/different matter" option; recheck "not" after removing it.
+
 ## 2026-12-24 option audit, Level 11
 Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.92 -> about 0.38; commas 0.76 -> 0.40 (limit 0.45). The first rewrite over-shortened several options into garbled text; a full read-through fixed them.
 Conventions fixed here: shorten by moving reasons out, never by dropping words from a sentence.
