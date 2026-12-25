@@ -35,6 +35,14 @@ and which option is correct do not change.
   lists the questions behind each failure. Fix by rewording wrong and right
   options alike, not by adding filler to reach the number.
 - The standard is no clear giveaway. Exact chance rates are not required.
+- **Most cautious option.** The reviewer picks, in each question, the option
+  that sounds most careful (hedged, limited, open, "not by itself", "a further
+  step is needed"), from form and tone alone, ties split, and reports the share
+  correct against chance. It passes if at most chance + 0.12 (about 45% with
+  three options). To fix, make some correct options flat claims where the
+  lesson supports that, and give some wrong options a cautious wording of a
+  real mistake (claims too little, leaves open what the lesson settles). Do not
+  drop a qualifier that makes the answer true.
 - `form ok` is not enough. Every level still needs a hand review, for cues the
   tool cannot see, stiff "X being / X having" tails, and garbled or
   over-shortened wording. Fixing one cue often creates another.
@@ -79,7 +87,7 @@ A fresh Opus agent gets the task, pass rule and changed files. It runs
 `form-cues` on the whole level and repeats the read-back from `git diff`
 (old against new, not only the new text). It tries to
 guess the answers from form alone (longest option; hedges, absolutes,
-length) on every MCQ of the level and reports the score against chance,
+most cautious) on every MCQ of the level and reports the score against chance,
 lists defensible wrong options, lost nuance and awkward sentences, and spot
 checks attributions. It edits nothing. Fix what it confirms, then have the
 fixes re-reviewed.

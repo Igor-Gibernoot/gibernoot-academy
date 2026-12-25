@@ -176,7 +176,10 @@ for).
    misconception with its own plausible reason; never pad one with filler,
    and do not mark the wrong ones with words like "only", "nothing" or
    "proves" that the correct one avoids. Across a lesson the correct option
-   is the longest (or shortest) in under half of the questions.
+   is the longest (or shortest) in under half of the questions. Nor may
+   "pick the most cautious option" work: a wrong option can be cautious too
+   (it claims too little, or suspends judgement where the lesson settles the
+   point), and a correct one can be a plain flat claim.
 5. **Applied examples** small enough to check by hand; verify every number.
 6. **Never use a concept before it is introduced.** Recall briefly
    ("Recall: …") instead of pointing to a source section.
