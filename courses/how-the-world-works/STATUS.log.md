@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 4 (audit complete)
+Options rewritten by one writer (12 questions) and reviewed. Longest correct before 0.75, after 0.21 (chance 0.28). Most cautious about 0.31 (limit 0.40). No built exams. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 3
 Options rewritten and reviewed. Level form cues before: longest correct 0.73, most commas 0.45, sole "and" 0.65 (chance 0.27); after: longest about 0.21. Most cautious about 0.35 before the last fixes (limit 0.39). Also fixed: skyscraper detuned claim, 42 mph wind wording, a skyscraper feedback slip. Conventions fixed here: none.
 
