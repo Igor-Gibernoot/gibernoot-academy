@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 1
+Options rewritten and reviewed. Level form cues before: longest correct 0.69, sole "and" 0.76 (chance 0.32); after: 0.23, 0.29. Most cautious about 0.42 (limit 0.44). Conventions fixed here: none.
+
 ## 2026-11-07 widget boiling-curve (autonomous)
 Built `js/widgets/boiling-curve.js` (registered), `docs/widgets/boiling-curve.md` (ready-to-paste NIST tables for R-134a, isobutane, water; smoke block), index line. Monotone cubic of ln p vs 1/T through the table rows; log or linear pressure axis; low/high dots (drag or sliders) or single mode; cold/warm lines, lift band, regions, ratio. Tables from NIST WebBook (logged in VERIFIED.md). Checked by script (table reproduced to 1e-15, held-out rows within 0.05 %), throwaway lesson viewed at phone and desktop width and deleted, validate and widget-smoke run.
 Conventions fixed here: isobutane 110 kPa boils at -9.6 C, 450 kPa at 33.8 C (ratio 4.1); R-134a 350 kPa at 5.0 C, 1100 kPa at 43.0 C (ratio 3.1); water 101.325 kPa at about 100 C, 200 kPa at 120.2 C; table rows are [T in C, p in kPa].
