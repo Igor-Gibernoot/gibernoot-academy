@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 fix three `wrong:` values in ch04
+fridge `q-leak`: 0.0132 -> 0.119, 14.3 -> 11.9; insulation `q-tau`: 0.0627 -> 0.0174, so each feedback now matches its mistake. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 4 (audit complete)
 Options rewritten by one writer (12 questions) and reviewed. Longest correct before 0.75, after 0.21 (chance 0.28). Most cautious about 0.31 (limit 0.40). No built exams. Conventions fixed here: none.
 
