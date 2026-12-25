@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 13 and re-check of Levels 2-9
+Levels 3, 5, 8, 9 form-cue failures fixed; 2, 4, 6 hand-reviewed. Level 13 rewritten in three blocks, reviewed, fixed, re-reviewed (longest-option guess 0.90-1.00 -> 0.35). Level 1 still fails form-cues (not in this pass). Conventions fixed here: none.
+
 ## 2026-12-24 option audit, Level 12
 Rewritten in three blocks, reviewed, fixed, re-reviewed. Longest-option guess 0.92 -> about 0.31; commas 0.69 -> 0.36. New cue: a sole "separate matter" option was correct about 11/13; removed (rewording briefly raised a "not" cue, also fixed).
 Conventions fixed here: hand-check a sole "separate/different matter" option; recheck "not" after removing it.
