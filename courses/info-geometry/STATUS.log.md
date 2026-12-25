@@ -1,5 +1,8 @@
 # Status log
 
+## Option rewrite, Level 1 (2026-12-25)
+Options rewritten in the 10 Level 1 lessons with questions (`docs/OPTION_AUDIT.md`); correct option longest 0.74 -> 0.32, most-cautious hand pick about 0.47 -> 0.40 (chance 0.33). Fixed a geometry error in the proof-pythagoras `trap-sign` explanation (positive gap is an acute corner, not obtuse). Conventions fixed here: none.
+
 ## Images, chapter 1 (2026-11-01)
 3 images: why (leibler.webp on kl-def; pythagoras.webp on euclid), manifold (mercator.webp on define). Skipped: Kullback portrait (tiny, no author/source, US-only PD), Legendre (only a caricature, disputed), Bregman (no free portrait), Poincare/Euclid/Einstein (passing mentions). Other lessons: no person or object worth a picture. web: Annals of Math. Statistics 1951 vol 22 (search result); lives dates of Leibler not confirmed, so left out of captions. Not viewed: no image card inspected.
 

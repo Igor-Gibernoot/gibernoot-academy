@@ -98,12 +98,12 @@ cards:
     prompt: |
       On a line with one coordinate, take $P$ at $0$, $Q$ at $1$, $R$ at $2$, and $D[A:B]=\tfrac12(\xi_A-\xi_B)^2$. Compare the direct divergence $D[P:R]$ with the stopover total $D[P:Q]+D[Q:R]$.
     options:
-      - text: 'The direct one is bigger: $2>\tfrac12+\tfrac12$. The triangle inequality fails.'
+      - text: 'The direct one is bigger, $2>\tfrac12+\tfrac12$, so the triangle inequality fails.'
         correct: true
-      - text: They are equal, since $Q$ lies exactly on the way from $P$ to $R$.
+      - text: They are equal, since $Q$ lies on the straight way from $P$ to $R$.
         feedback: |
           Equal for plain distances ($1+1=2$), yes. But squares do not add: $\tfrac12\cdot2^2=2$, while two half-steps cost only $\tfrac12\cdot1^2$ each.
-      - text: The direct one is smaller, as for any good measure.
+      - text: The direct one is smaller, so the triangle inequality holds with room to spare.
         feedback: |
           Check by numbers: $D[P:R]=\tfrac12\cdot4=2$ and $D[P:Q]+D[Q:R]=\tfrac12+\tfrac12=1$.
     explanation: |
@@ -131,17 +131,17 @@ cards:
     prompt: |
       You believe the two outcomes are $q=(0.99,\,0.01)$. Reality, the belief $p=(0.5,\,0.5)$, makes the second outcome happen half the time. Which direction costs more, $D_{KL}[p:q]$ ("the world is $p$, I believed $q$") or $D_{KL}[q:p]$? Guess first.
     options:
-      - text: $D_{KL}[p:q]\approx1.61$ is much larger than $D_{KL}[q:p]\approx0.64$.
+      - text: $D_{KL}[p:q]$ costs more, since $q$ nearly rules out a common outcome.
         correct: true
-      - text: $D_{KL}[q:p]$ is larger, since $q$ is the more extreme belief.
+      - text: $D_{KL}[q:p]$ costs more, since $q$ is the more extreme belief.
         feedback: |
           It is the opposite here. In $D_{KL}[p:q]$ the logs are weighted by $p$, which gives half its weight to the outcome that $q$ thinks nearly impossible ($1\%$): that outcome contributes $0.5\ln\frac{0.5}{0.01}\approx1.96$.
-      - text: They are equal.
+      - text: They cost the same, as both compare the same two beliefs.
         feedback: |
           Swapping the arguments swaps the weights, and with a very unequal pair that changes the number a lot.
     explanation: |
       $$\begin{aligned}D_{KL}[p:q]&=0.5\ln\tfrac{0.5}{0.99}+0.5\ln\tfrac{0.5}{0.01}\\&\approx-0.34+1.96\approx1.61\end{aligned}$$
-      A belief that rules out something that does happen is punished heavily (the cost grows without limit as $q$'s probability goes to $0$ while $p$'s stays positive). That is the asymmetry at work, and it is useful: the number tells which mistake is the bad one.
+      The other direction gives only $D_{KL}[q:p]\approx0.64$. A belief that rules out something that does happen is punished heavily (the cost grows without limit as $q$'s probability goes to $0$ while $p$'s stays positive). That is the asymmetry at work, and it is useful: the number tells which mistake is the bad one.
 
   - type: text
     id: near
@@ -184,16 +184,16 @@ cards:
     prompt: |
       Close together, $D_{KL}[p:q]$ and $D_{KL}[q:p]$ are almost equal (for $p=(0.5,0.5)$, $q=(0.6,0.4)$: $0.0204$ and $0.0201$). Far apart they differ clearly (for $p=(0.6,0.3,0.1)$, $q=(0.2,0.3,0.5)$: $0.498$ and $0.585$). What is the pattern?
     options:
-      - text: The asymmetry is a large-scale effect. For nearby points KL is very nearly symmetric and behaves like a half squared distance.
+      - text: For nearby points KL is almost symmetric, behaving like half a squared distance.
         correct: true
-      - text: The asymmetry is the same size at every scale.
+      - text: The gap between the two directions is about the same size at every scale.
         feedback: |
           The numbers say otherwise: the gap between the two directions shrinks much faster than the divergences themselves as the points approach.
-      - text: KL is symmetric whenever the two points are within the same edge of the triangle.
+      - text: KL turns symmetric when both points sit near the same edge of the triangle.
         feedback: |
           Nothing special happens at an edge; what matters is how close the points are. Near an edge KL is even more lopsided (one belief can nearly rule out an outcome).
     explanation: |
-      The difference between the two directions starts at the cubic order in the step, so it vanishes faster than the divergence itself. Locally, KL looks like **half a squared distance**, with a ruler that depends on where you are: the next card says how.
+      So the asymmetry is a large-scale effect. The difference between the two directions starts at the cubic order in the step, so it vanishes faster than the divergence itself. Locally, KL looks like **half a squared distance**, with a ruler that depends on where you are: the next card says how.
 
   - type: numeric
     id: quarter
@@ -229,16 +229,16 @@ cards:
     prompt: |
       Suppose a candidate $D$ had, at some point $P$, a step direction $d\xi\neq0$ along which the quadratic term $\tfrac12\sum_{i,j} g_{ij}\,d\xi_i\,d\xi_j$ is $0$. Which of the criteria would be in danger?
     options:
-      - text: "(2): $D$ would be (nearly) $0$ for a tiny move to a different point, so $D=0$ would no longer mean $P=Q$."
+      - text: "(2), since $D$ would be (nearly) $0$ for a small step to a different point."
         correct: true
-      - text: "(1): $D$ would become negative."
+      - text: "(1), since $D$ would then turn negative."
         feedback: |
           A zero quadratic term does not make $D$ negative by itself. The trouble is the other direction: the separation is invisible along that step.
-      - text: "None: a zero quadratic term only means the points are far apart."
+      - text: "None of them, since a zero quadratic term just means the points lie far apart."
         feedback: |
           The step is tiny, so the points are close; a zero value there means $D$ cannot tell them apart to second order.
     explanation: |
-      Positive-definite is the local version of "zero only at the same point": **every** direction of motion must register a positive separation. A strict and exact way to say that no direction is blind.
+      Positive-definite is the local version of "zero only at the same point": **every** direction of motion must register a positive separation. Otherwise, to second order, $D$ could not tell a point from a near neighbour, and (2) would be in danger.
 
   - type: mcq
     id: which-div
