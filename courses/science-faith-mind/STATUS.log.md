@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, most-cautious cue in Levels 13 and 14
+Wrong options given cautious wording and some correct ones made flat; an Opus pass removed a new "too early to say" family in Level 14. Most-cautious score: L13 0.57 -> 0.39, L14 0.63 -> 0.36 (chance 0.33; not blind). Conventions fixed here: do not make the cautious wrong options one family; "perhaps/probably" must also occur in correct options.
+
 ## 2026-12-25 option audit, exam-partial1 and Level 1
 exam-partial1 options rewritten (longest-option guess 1.00 -> 0.21). Level 1 rewritten in three blocks, reviewed, fixed (longest 0.98 -> about 0.36; most-cautious 0.38 -> 0.28, scored by the writer of the fixes, then spot-checked). Stock "Before any theory" openers removed. New rule: most-cautious-option score (OPTION_AUDIT.md). Conventions fixed here: none.
 
