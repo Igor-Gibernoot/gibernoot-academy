@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, exam-partial3
+Nine questions rewritten in the main session (longest-option guess 0.89 -> 0.22), not separately reviewed. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 19
 Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess about 1.00 -> 0.3; most-cautious 0.60 -> 0.42, scored by the fixer). Zoroaster date sentence repaired. Conventions fixed here: keep "suspend / can't tell" wrong options few.
 
