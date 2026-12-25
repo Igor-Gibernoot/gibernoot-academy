@@ -1,4 +1,5 @@
 # Status log
+- option rewrite Level 5 (2026-12-25): all 10 lessons reworded and reviewed; map intros of Levels 1-5 say "at least one classic mistake". Correct option longest 77% -> passes (chance 31%), commas and lone "and" fixed; reviewer's most-cautious guess 0.35. Conventions fixed here: none.
 - option rewrite Level 4 (2026-12-25): all 8 lessons reworded and reviewed. Correct option longest 58% -> 14% (chance 26%), commas 46% fixed; reviewer's most-cautious guess 0.27. Fixed explanations saying internal forces make or change the hammer's spin, and a cm-outside distance feedback. Conventions fixed here: none.
 - option rewrite Level 3 (2026-12-25): all 9 lessons reworded and reviewed. Correct option longest 43% -> 14% (chance 26%), lone "and" 75% fixed; reviewer's most-cautious guess 0.35. Fixed a self-contradicting explanation in challenge p4-which. Conventions fixed here: none.
 - option rewrite Level 2 (2026-12-25): all 10 lessons reworded and reviewed; several weak distractors replaced. Correct option longest 56% -> 24% (chance 28%); reviewer's most-cautious guess 0.30. Conventions fixed here: none.
