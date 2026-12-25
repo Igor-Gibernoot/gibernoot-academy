@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 15
+Rewritten in three blocks, reviewed, fixed (longest-option guess 0.94 -> about 0.35; most-cautious 0.48 -> 0.43, scored by the fixer, not blind). Attributions corrected (Humphreys and Waddington: AD 33; Robeck cited by subtitle only; Mason from search extracts). Conventions fixed here: run form-cues on the whole level, since blocks can pass while the level fails.
+
 ## 2026-12-25 option audit, most-cautious cue in Levels 13 and 14
 Wrong options given cautious wording and some correct ones made flat; an Opus pass removed a new "too early to say" family in Level 14. Most-cautious score: L13 0.57 -> 0.39, L14 0.63 -> 0.36 (chance 0.33; not blind). Conventions fixed here: do not make the cautious wrong options one family; "perhaps/probably" must also occur in correct options.
 
