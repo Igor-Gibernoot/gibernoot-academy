@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, exam-partial2 and Level 14
+exam-partial2 options rewritten and reviewed. Level 14 rewritten in three blocks, reviewed, fixed, re-reviewed (longest-option guess about 0.95 -> 0.34). Dever claims cut or reworded to the read PBS NOVA interview; unconfirmed scroll shares removed from the map. A mild cue remains: the most hedged option is right about half the time. Conventions fixed here: none new (60%/35% scroll figures dropped from CONVENTIONS).
+
 ## 2026-12-25 option audit, Level 13 and re-check of Levels 2-9
 Levels 3, 5, 8, 9 form-cue failures fixed; 2, 4, 6 hand-reviewed. Level 13 rewritten in three blocks, reviewed, fixed, re-reviewed (longest-option guess 0.90-1.00 -> 0.35). Level 1 still fails form-cues (not in this pass). Conventions fixed here: none.
 
