@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 16
+Rewritten in three blocks, reviewed and fixed by one Opus pass (most-cautious 0.60 -> 0.45, scored with the answers seen; "perhaps" and "debated" no longer mark an option). Reviewer's own fixes not re-reviewed. Conventions fixed here: check that "debated/disputed" is not mostly in the correct option.
+
 ## 2026-12-25 option audit, Level 15
 Rewritten in three blocks, reviewed, fixed (longest-option guess 0.94 -> about 0.35; most-cautious 0.48 -> 0.43, scored by the fixer, not blind). Attributions corrected (Humphreys and Waddington: AD 33; Robeck cited by subtitle only; Mason from search extracts). Conventions fixed here: run form-cues on the whole level, since blocks can pass while the level fails.
 
