@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 23
+Rewritten in three blocks, reviewed by Opus with a second pass on the fixes. Longest-option guess 0.89 -> 0.29, sole "and" 0.85 -> 0.45 (chance 0.29). Most-cautious by the reviewer's hand guess 0.53 -> 0.44 (limit 0.41); nine further edits from that review were applied and expected to give about 0.41, not re-measured. Also fixed a self-contradicting feedback (secular turkey-q) and unnamed attributions. Open: none. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 22
 Rewritten in three blocks, reviewed by Opus with a second pass on the fixes (longest-option guess 0.94 -> 0.28; most-cautious 0.37 by the reviewer's word list, chance 0.26, limit 0.38). Also removed fixed option order in intuition, fixed map decoys that majority wording could rebuild, a Tillich flag sign/symbol contradiction and a head-count claim. Open: none. Conventions fixed here: none.
 
