@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 21
+Rewritten in three blocks, reviewed by Opus with a second pass on the fixes (longest-option guess 0.95 -> 0.22; most-cautious about 0.38 to 0.43 by a rough word list, borderline). Also fixed factual and feedback errors and two stock openers. Open: none. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 20
 Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess 0.98 -> about 0.37; most-cautious 0.42; map majority-wording guess 10/10 -> 2/10). Conventions fixed here: none new.
 
