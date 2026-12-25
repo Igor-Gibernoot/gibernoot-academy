@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, exam-partial1 and Level 1
+exam-partial1 options rewritten (longest-option guess 1.00 -> 0.21). Level 1 rewritten in three blocks, reviewed, fixed (longest 0.98 -> about 0.36; most-cautious 0.38 -> 0.28, scored by the writer of the fixes, then spot-checked). Stock "Before any theory" openers removed. New rule: most-cautious-option score (OPTION_AUDIT.md). Conventions fixed here: none.
+
 ## 2026-12-25 option audit, exam-partial2 and Level 14
 exam-partial2 options rewritten and reviewed. Level 14 rewritten in three blocks, reviewed, fixed, re-reviewed (longest-option guess about 0.95 -> 0.34). Dever claims cut or reworded to the read PBS NOVA interview; unconfirmed scroll shares removed from the map. A mild cue remains: the most hedged option is right about half the time. Conventions fixed here: none new (60%/35% scroll figures dropped from CONVENTIONS).
 
