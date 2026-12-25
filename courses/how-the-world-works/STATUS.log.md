@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 2
+Options rewritten and reviewed. Level form cues before: longest correct 0.62 (chance 0.32); after: 0.24. Most cautious about 0.38-0.43 (limit 0.44). Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 1
 Options rewritten and reviewed. Level form cues before: longest correct 0.69, sole "and" 0.76 (chance 0.32); after: 0.23, 0.29. Most cautious about 0.42 (limit 0.44). Conventions fixed here: none.
 
