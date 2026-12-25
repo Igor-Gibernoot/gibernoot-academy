@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 22
+Rewritten in three blocks, reviewed by Opus with a second pass on the fixes (longest-option guess 0.94 -> 0.28; most-cautious 0.37 by the reviewer's word list, chance 0.26, limit 0.38). Also removed fixed option order in intuition, fixed map decoys that majority wording could rebuild, a Tillich flag sign/symbol contradiction and a head-count claim. Open: none. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 21
 Rewritten in three blocks, reviewed by Opus with a second pass on the fixes (longest-option guess 0.95 -> 0.22; most-cautious about 0.38 to 0.43 by a rough word list, borderline). Also fixed factual and feedback errors and two stock openers. Open: none. Conventions fixed here: none.
 
