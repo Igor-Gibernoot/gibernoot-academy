@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 19
+Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess about 1.00 -> 0.3; most-cautious 0.60 -> 0.42, scored by the fixer). Zoroaster date sentence repaired. Conventions fixed here: keep "suspend / can't tell" wrong options few.
+
 ## 2026-12-25 option audit, Level 18
 Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess about 0.95 -> 0.31; most-cautious 0.42). Swapped feedback and a Lutz 2004 over-claim fixed; Burton and Lewis checked from descriptions and excerpts. Conventions fixed here: none new.
 
