@@ -17,7 +17,7 @@
 - **Widget `linkage-lab` extended (2026-12-14):** energy function h (`energyTerms` `h`, layer `energyFunction`); `ch09-energy-function` presets in its doc.
 - **Widget `least-action-path` extended (2026-12-14):** second action S′ (added dF/dt via `addTerm`, or Galilean boost with `u` slider); `ch09-equivalent-lagrangians` and `ch09-galilean-boost` presets in its doc.
 - **Next unit:** `ch10` (Central Forces and Orbits), first widget planning (which widget cards the level needs, which existing widgets fit), then widget units, then lessons.
-- **Option rewrite** (`docs/OPTION_AUDIT.md`, started 2026-12-25): Levels 1-9, then `exams/partial1.yaml`. Done: Levels 1-3. Next: Level 4.
+- **Option rewrite** (`docs/OPTION_AUDIT.md`, started 2026-12-25): Levels 1-9, then `exams/partial1.yaml`. Done: Levels 1-4. Next: Level 5.
 - **Exams:** the next unit after Level 6, 12 or 18 is its exam, before the next level's first lesson.
 - **Checked facts:** one line per lesson in `VERIFIED.md` (grep, never read whole).
 - **Paths:** lessons `courses/classical-mechanics/chNN/`, exams `exams/`.
