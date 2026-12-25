@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 20
+Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess 0.98 -> about 0.37; most-cautious 0.42; map majority-wording guess 10/10 -> 2/10). Conventions fixed here: none new.
+
 ## 2026-12-25 option audit, exam-partial3
 Nine questions rewritten in the main session (longest-option guess 0.89 -> 0.22), not separately reviewed. Conventions fixed here: none.
 
