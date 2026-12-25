@@ -125,7 +125,6 @@ vector components **blue**, covectors **orange**.
   prompt: |
     Markdown question.
   multiple: false        # true → "select all that apply"
-  shuffle: true          # false keeps the order (True/False questions)
   options:
     - text: '$\tfrac12$'
       correct: true

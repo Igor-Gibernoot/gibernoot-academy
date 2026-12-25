@@ -346,6 +346,7 @@ function checkLesson(file, lesson) {
     else if (ids.has(c.id)) err(w, 'duplicate card id');
     ids.add(c.id);
     for (const f of ['title', 'body', 'prompt', 'explanation', 'hint', 'label', 'unit']) checkText(w, c[f]);
+    if (c.shuffle === false) warn(w, 'shuffle: false is ignored; options and tiles are always shuffled, so delete it and word them to read in any order');
     if (['mcq', 'numeric', 'build', 'order', 'mapstep'].includes(c.type) && c.review !== false) {
       const texts = [c.prompt, c.hint, ...(c.options ?? []).map(o => o.feedback), ...(c.wrong ?? []).map(x => x.feedback)];
       if (texts.some(t => t && BACKREF.test(t))) warn(w, 'refers to a previous card/lesson, but review shows it alone; restate the fact instead');

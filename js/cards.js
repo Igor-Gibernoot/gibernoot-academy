@@ -122,7 +122,7 @@ function mcq(card, el) {
   if (multi) el.append(h('div', { class: 'hint-line' }, 'Select all that apply.'));
 
   const base = card.options.map((o, i) => ({ ...o, i }));
-  const opts = card.shuffle === false ? base : shuffle(base);
+  const opts = shuffle(base);
   const ev = emitter();
   let selected = new Set();
   let locked = false;
@@ -261,7 +261,7 @@ function build(card, el) {
   header(card, el);
   el.append(h('div', { class: 'prose', html: md(card.prompt) }));
   const ev = emitter();
-  const order = card.shuffle === false ? card.tiles.map((_, i) => i) : shuffle(card.tiles.map((_, i) => i));
+  const order = shuffle(card.tiles.map((_, i) => i));
   let seq = [];
   let locked = false;
 

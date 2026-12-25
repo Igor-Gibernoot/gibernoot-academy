@@ -43,8 +43,9 @@ and which option is correct do not change.
   lesson supports that, and give some wrong options a cautious wording of a
   real mistake (claims too little, leaves open what the lesson settles). Do not
   drop a qualifier that makes the answer true.
-- **Fixed order.** A card with `shuffle: false` must not list the correct option
-  first by habit; delete the line unless the options depend on their order.
+- **Fixed order.** Options are always shuffled. Never write `shuffle: false`,
+  and word options so that none depends on its position ("the first option",
+  "all of the above").
 - `form ok` is not enough. Every level still needs a hand review, for cues the
   tool cannot see, stiff "X being / X having" tails, and garbled or
   over-shortened wording. Fixing one cue often creates another.
