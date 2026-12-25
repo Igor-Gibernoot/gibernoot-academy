@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, Level 17
+Rewritten in three blocks, reviewed and fixed by one Opus pass (longest-option guess about 0.95 -> 0.27; most-cautious 0.59 -> 0.39, scored by the fixer). Conventions fixed here: in layer-sorting questions the wrong options must also be mixed, not "all three are X".
+
 ## 2026-12-25 option audit, Level 16
 Rewritten in three blocks, reviewed and fixed by one Opus pass (most-cautious 0.60 -> 0.45, scored with the answers seen; "perhaps" and "debated" no longer mark an option). Reviewer's own fixes not re-reviewed. Conventions fixed here: check that "debated/disputed" is not mostly in the correct option.
 
