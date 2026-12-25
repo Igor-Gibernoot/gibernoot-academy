@@ -1,5 +1,8 @@
 # Status log
 
+## 2026-12-25 option audit, exam-final
+Two options rewritten for length, then reviewed by Opus: one defensible distractor and two older form cues (q4-epictetus, q5-death) fixed. Longest-option guess 0.56 -> 0.38 before the review fixes. Option audit of the course complete. Conventions fixed here: none.
+
 ## 2026-12-25 option audit, Level 25
 Rewritten in three blocks, reviewed by Opus. Longest-option guess 0.93 -> 0.33, sole "and" 0.93 -> 0.35 (chance 0.28). Most-cautious by the reviewer's hand guess 0.49 before its fixes, about 0.42 after (estimate, limit 0.40, not re-run). Also fixed a misstatement of Frankl (suffering), Flew's later change (synthesis) and unsourced claims in death. Open: humanity rawls-q explanation is garbled (predates the audit). Conventions fixed here: none.
 
