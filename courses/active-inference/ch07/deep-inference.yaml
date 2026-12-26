@@ -34,12 +34,12 @@ cards:
     prompt: |
       Using the table of six sentences, you have read the first two words: *flee*, then *wait*. What can you say about the sentence?
     options:
-      - text: 'It is sentence 1 or sentence 4: both start with flee, wait. Only the third word onwards (both have feed) and the fourth word can separate them.'
+      - text: 'It is sentence 1 or 4, as only those two begin with flee, wait, and the last word will decide.'
         correct: true
-      - text: 'It is sentence 1: the order flee, wait, feed, wait is the natural one.'
+      - text: 'It is sentence 1 rather than 4, as ending on wait follows best from the two words you have just read.'
         feedback: |
-          Nothing in two words tells sentence 1 from sentence 4. Both start flee, wait, feed and differ only in the last word. Picking one would be a guess without evidence.
-      - text: 'It could be any of the six: two words are too few to learn anything.'
+          Nothing in two words tells sentence 1 from sentence 4. Both start flee, wait, feed and differ in the last word, and the six sentences are equally likely.
+      - text: 'It could still be any of the six, as two words are too few to rule any out.'
         feedback: |
           Two words already rule out four sentences. The sentences 2, 3, 5 and 6 all start with wait, so the first word *flee* removed them.
     explanation: |
@@ -202,12 +202,12 @@ cards:
     prompt: |
       Reading on, the fourth word's lower-level inference concludes that the word in play is *wait*. What does the higher level conclude about the sentence?
     options:
-      - text: 'Sentence 1 with certainty: it is the only one of the two survivors that ends with *wait*.'
+      - text: 'It is sentence 1, since sentence 4 cannot have wait in that place.'
         correct: true
-      - text: 'Still sentence 1 and sentence 4 at $1/2$ each: one word cannot change a belief held over three words.'
+      - text: 'It is still evenly 1 or 4, as one word cannot undo the first three.'
         feedback: |
-          The fourth word is exactly where the two survivors differ. *Wait* is impossible under sentence 4, which ends with *flee*, so its probability drops to $0$.
-      - text: 'Sentence 4: the prior prediction was split, so the less expected word wins.'
+          The fourth word is where the two survivors differ, and the first three fit both equally. *Wait* is impossible under sentence 4, which ends with *flee*, so its probability drops to $0$.
+      - text: 'It is sentence 4, since a split prediction makes the less expected word count more.'
         feedback: |
           Sentence 4 predicts *flee* in the last place, not *wait*. The word read is *wait*, so sentence 1 is the one that fits.
     explanation: |
@@ -218,16 +218,16 @@ cards:
     prompt: |
       The lower level does not receive the word itself, only visual input from the part of the word it is looking at (the *fovea*, the small region of sharp sight). Its policies are where to look next, and it picks them by minimising the expected free energy. Why does it look at different parts of the word in turn?
     options:
-      - text: 'To gather evidence: it looks where the outcome best tells apart the candidate words (epistemic value, information seeking), and its confidence about the word grows with each look.'
+      - text: 'Each look is picked to tell the candidate words apart, which adds evidence about the word.'
         correct: true
-      - text: 'To reach a preferred outcome: seeing the word flee is rewarding in itself.'
+      - text: 'Each look is picked to reach a preferred sight, which lets it end on a word it likes to see.'
         feedback: |
           Here the pragmatic term is not what drives the looks. What the creature needs is to find out which word is in play, so the epistemic term does the work.
-      - text: 'It looks at random parts of the word until one is clear.'
+      - text: 'Each look is picked at random, so the whole word gets covered after enough tries.'
         feedback: |
-          Random looks would waste time. Choosing the look with the largest expected information gain is exactly what $G$ with an epistemic term does.
+          Random looks would waste time. Choosing the look with the largest expected information gain is what $G$ with an epistemic term does.
     explanation: |
-      This is the same machinery as in the saccade example of information seeking, now used for a word: each fast step a new look reduces the uncertainty about which word is in play. That is why the lower level's confidence rises over its fast steps.
+      This is epistemic value, the same machinery as in the saccade example of information seeking, now used for a word: each fast step a new look reduces the uncertainty about which word is in play. That is why the lower level's confidence rises over its fast steps.
 
   - type: order
     id: loop
@@ -249,14 +249,14 @@ cards:
     prompt: |
       A student says: "The sentence level reads the letters on the page directly, and the word level is just a convenient label." Which statement is right?
     options:
-      - text: 'The higher level never touches the data: it receives only the lower level''s belief about the word, and it sends back only a prior over words.'
+      - text: 'The sentence level gets the word level''s belief about the word, and sends down a prior over words.'
         correct: true
-      - text: 'The higher level receives the same visual input as the lower one, and uses the word level to speed up its computation.'
+      - text: 'The sentence level reads the same visual input, and uses the word level to save time.'
         feedback: |
           In the figure, the only observed variables are the lower-level outcomes $\mathbf o^{(1)}$. The higher level has the unshaded $\mathbf o^{(2)}$, which are generated by the model and never seen.
-      - text: 'The two levels are independent: each one infers its own state from the visual input.'
+      - text: 'The sentence level gets the word level''s belief about the word, and leaves that level to set its own prior.'
         feedback: |
-          They are coupled by the link $\mathbf o^{(2)}\to\mathbf D^{(1)}$: the lower level's prior depends on the higher level, and the higher level's evidence depends on the lower level's result.
+          They are coupled in both directions: evidence goes up, and through the link $\mathbf o^{(2)}\to\mathbf D^{(1)}$ the lower level's prior comes down from the sentence belief.
     explanation: |
       Deep inference is a chain of inferences: data inform the words, words inform the sentence. The data reach the sentence only **through** the lower level's posterior. This is why the higher level can be slow and abstract: it works with summaries, not with raw input.
 
@@ -300,14 +300,14 @@ cards:
     prompt: |
       Learning (updating the counts $\mathbf a$ of the likelihood over many trials) and the two-level reading model both separate timescales. Which statement describes what they have in common?
     options:
-      - text: 'In both, a variable that changes slowly (the parameters, or the sentence) provides context for variables that change fast (the states, or the words); beliefs about the slow variable are updated more slowly than beliefs about the fast ones.'
+      - text: 'A hidden slow variable sets the context for the fast ones, and beliefs about it change more slowly.'
         correct: true
-      - text: 'In both, the slow variable is observed directly while the fast one is hidden.'
+      - text: 'An observed slow variable sets the context for fast ones, so it can be read off without inference.'
         feedback: |
           In both cases the slow variable is **hidden** too: the parameters and the sentence are inferred, not seen.
-      - text: 'They are the same thing: learning is the word level of a reading model.'
+      - text: 'Each slow variable is a set of parameters, as a sentence is a likelihood table learned over words.'
         feedback: |
-          They are different structures. In learning, the slow variable is the set of parameters of the model; in deep inference it is a state with its own transitions, generating priors for the next level. They can be combined.
+          In learning, the slow variable is the set of parameters of the model. In deep inference it is a state with its own transitions, which generates priors for the level below. The two can be combined.
     explanation: |
       A learning model can itself be read as a hierarchical model, with faster inference about states and slower learning about parameters. The two forms of hierarchy can be combined, even with the relations between the variables on different levels being learned.
 
@@ -316,16 +316,16 @@ cards:
     prompt: |
       Reading has words inside sentences. Add paragraphs above sentences: a three-level model. Which statement fits the idea of the section?
     options:
-      - text: 'Each added level is another POMDP above, slower than the one below; its states persist over the many steps of the level beneath it. In principle, any number of levels can be stacked, matching a world that has structure on many timescales.'
+      - text: 'Paragraphs form one more model on top, slower still, that hands priors to the sentence level.'
         correct: true
-      - text: 'Only two levels are possible: the higher level must contain the sentence and the lower the word.'
+      - text: 'Paragraphs cannot be added, since the top level must hold the sentence and the bottom the word.'
         feedback: |
           Nothing fixes the number of levels. The pattern of the first figure (outcomes of one level = empirical priors of the one below) can repeat.
-      - text: 'A third level would have to observe the visual input directly, to be useful.'
+      - text: 'Paragraphs form one more model on top, which must read the letters itself to learn anything.'
         feedback: |
           No level above the first needs the data: each level receives evidence from the one beneath it.
     explanation: |
-      The pattern repeats: levels are stacked, each providing context for the next, and the speed drops as one goes up: letters, words, sentences, paragraphs, pages. This is a model of a deeply structured world with dynamics playing out over many different temporal scales.
+      The pattern repeats: in principle any number of levels can be stacked, each providing context for the one below, and the speed drops as one goes up: letters, words, sentences, paragraphs, pages. This is a model of a deeply structured world with dynamics playing out over many different temporal scales.
 
   - type: text
     id: summary

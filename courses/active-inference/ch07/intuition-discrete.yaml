@@ -44,17 +44,17 @@ cards:
     prompt: |
       In the state update of a hidden Markov model, the belief about the state at step $\tau$ combines three messages. Which assignment is right?
     options:
-      - text: 'The data enter through $\ln\mathbf A$ (the likelihood of the outcome seen); the **past** neighbour comes forward through $\mathbf B$; the **future** neighbour comes backward through the transpose of $\mathbf B$.'
+      - text: 'Data come in through $\ln\mathbf A$, the past through $\mathbf B$, the future through $\mathbf B^{\mathsf T}$.'
         correct: true
-      - text: 'The future comes forward through $\mathbf B$ and the past backward through its transpose.'
+      - text: 'Data come in through $\ln\mathbf A$, the past through $\mathbf B^{\mathsf T}$, the future through $\mathbf B$.'
         feedback: |
           Reversed. $\mathbf B$ pushes a belief **forward** in time (next-step probabilities), so it carries the past to the present. Looking from the future back needs the transpose.
-      - text: 'Only the past and the data matter; the future has not happened yet.'
+      - text: 'Data come in through $\ln\mathbf A$, the past through $\mathbf B$, the future through $\mathbf B$ once more.'
         feedback: |
-          That is the filtered belief. When the later steps are in the model (or the data are already there), they also inform the present state: this is the retrospective belief, and it is why the message from the future exists.
-      - text: 'The three messages are multiplied as probabilities, with no logarithms.'
+          The past part is right, but the future message travels backward in time, so it needs the transposed (backward) transition and not $\mathbf B$ itself.
+      - text: 'Data come in through $\mathbf B^{\mathsf T}$, the past through $\ln\mathbf A$, the future through $\mathbf B$.'
         feedback: |
-          Multiplication of probabilities is the same as addition of logs, and the update is written in the log scale (as a sum), which is what a gradient climbs.
+          $\mathbf A$ links states to outcomes, so it is the table that reads the data. $\mathbf B$ links states at neighbouring times, so it carries the past and, transposed, the future.
     explanation: |
       $$\begin{aligned}\dot{\mathbf v}_\tau={}&\ln\mathbf A\cdot o_\tau+\ln(\mathbf B\mathbf s_{\tau-1})\\&+\ln(\mathbf B^\dagger\mathbf s_{\tau+1})-\ln\mathbf s_\tau.\end{aligned}$$
       Mnemonic: **past forward, future backward, data in the middle**; the last term pulls the log-belief back to rest when the messages agree.
@@ -73,10 +73,10 @@ cards:
         correct: true
       - text: 'With a flat $\mathbf E$ the rule reduces to $\sigma(-\mathbf G-\mathbf F)$.'
         correct: true
-      - text: 'A large $\mathbf G$ makes a policy more attractive, because it carries more to learn.'
+      - text: 'A policy with a large $\mathbf G$ gets more probability, other terms equal.'
         feedback: |
-          $\mathbf G$ is minimised. What is attractive is the information **gain**, which enters $\mathbf G$ with a minus sign.
-      - text: 'The habit prior enters as $-\ln\mathbf E$, like the two free energies.'
+          $\mathbf G$ enters with a minus sign, so a larger value means less probability. What is attractive is the information **gain**, which lowers $\mathbf G$.
+      - text: 'The habit prior enters the softmax as $-\ln\mathbf E$.'
         feedback: |
           The habit enters with a plus sign: a prior is a log-probability, and likelier policies score higher. $\mathbf F$ and $\mathbf G$ are costs, so they come with minus signs.
     explanation: |
@@ -95,36 +95,37 @@ cards:
         correct: true
       - text: 'Pragmatic value (expected log-preference of the outcomes) lowers $G$ when the outcomes are preferred.'
         correct: true
-      - text: 'A policy with nothing to learn and no preferred outcome has all three terms $0$, so $G=0$.'
+      - text: 'With nothing to learn and flat preferences over two outcomes, $G=\ln2$.'
         correct: true
-      - text: 'Novelty is the cost of leaving the model unchanged.'
+      - text: 'Novelty is the cost of leaving the model unchanged, and so it raises $G$.'
         feedback: |
           Novelty is a gain: how much the counts behind $\mathbf A$ are expected to change. It appears with a minus sign, so it makes $G$ smaller, not larger.
-      - text: 'Salience and ambiguity are the same thing.'
+      - text: 'Salience and ambiguity are two names for the same part of $G$.'
         feedback: |
           Opposite sides: salience is the entropy of the predicted outcomes **minus** the ambiguity. A blurry sensor has high ambiguity and low salience.
     explanation: |
       $$G=-\text{salience}-\text{novelty}-\text{pragmatic}.$$
       Mnemonic: **three gains, all with a minus sign**, because $G$ is minimised. And $\text{salience}=\mathcal I=H[Q(o)]-\text{ambiguity}$.
+      With flat preferences over two outcomes the pragmatic value is $\ln\tfrac12=-\ln2$, so $G=\ln2$ when both gains are $0$.
 
   - type: mcq
     id: limits
     prompt: |
       Limit checks. Pick the **wrong** statement.
     options:
-      - text: 'A policy precision $\gamma\to\infty$ on $\mathbf G$ gives a winner-take-all, and $\gamma=0$ gives a uniform choice.'
+      - text: 'With flat $\mathbf E$ and $\mathbf F$, $\gamma=0$ gives a uniform choice, and $\gamma\to\infty$ a winner-take-all.'
         feedback: |
           True: $\gamma$ is a gain on $\mathbf G$ inside the softmax, so zero switches $\mathbf G$ off and infinity makes the smallest $\mathbf G$ win.
-      - text: 'A precision $\omega=0$ on a prior $\mathbf D$ gives $\sigma(0)$: a flat prior.'
+      - text: 'At $\omega=0$ every state gets the same prior, however uneven $\mathbf D$ was.'
         feedback: |
           True: $\sigma(\omega\ln\mathbf D)\propto\mathbf D^\omega$, and any power $0$ is $1$ for every state.
-      - text: 'With flat preferences and two outcomes, $G=\ln2-\mathcal I$, so the best policy is the one with the **least** information gain.'
+      - text: 'With flat $\mathbf C$ and two outcomes, the best policy has the least gain $\mathcal I$.'
         correct: true
-      - text: 'With large counts, a new observation barely changes $\mathbf A$, so the novelty is small.'
+      - text: 'With large counts a new observation barely moves $\mathbf A$, so novelty is small.'
         feedback: |
           True: the novelty falls roughly as one over twice the count.
     explanation: |
-      The wrong one is the third: $G=\ln2-\mathcal I$ is smallest where the gain $\mathcal I$ is **largest**. With nothing to prefer, a creature picks the most informative policy. The other three are the standard limits: $\gamma$ as a gain, $\omega=0$ as a flat prior, and novelty $\sim1/(2a)$.
+      The wrong one is the claim about the least gain: $G=\ln2-\mathcal I$ is smallest where the gain $\mathcal I$ is **largest**. With nothing to prefer, a creature picks the most informative policy. The other three are the standard limits: $\gamma$ as a gain, $\omega=0$ as a flat prior, and novelty $\sim1/(2a)$.
 
   - type: numeric
     id: num-large-counts

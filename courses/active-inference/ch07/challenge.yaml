@@ -86,15 +86,15 @@ cards:
     prompt: |
       A listener hears a noisy three-note jingle. The belief about the note at step 2, computed before the third note, leaned to note 3. After hearing the third note it leaned to note 2. Why did the belief about step 2 change?
     options:
-      - text: 'A later observation carries information about the earlier state through the transitions, and only the retrospective update includes that message.'
+      - text: 'The transitions make the third note evidence about the second one too, and the filter lacked that note.'
         correct: true
-      - text: 'The likelihood matrix $\mathbf A$ changed after the third note.'
+      - text: 'The likelihood matrix $\mathbf A$ was updated by the third note, and the second note was then read again.'
         feedback: |
           $\mathbf A$ and $\mathbf B$ were the same in both calculations. Only the data used changed: the filter had not yet seen the third note.
-      - text: 'The filter was wrong and the retrospective belief is the only correct one at every time.'
+      - text: 'The filtered belief at step 2 was a computing slip, and the third note let the listener correct it.'
         feedback: |
           The filter is the correct belief **given what has been heard so far**. At the final time step the two coincide, and a listener who must act now has only the filter.
-      - text: 'The third note is more reliable than the second one.'
+      - text: 'The third note is heard more reliably than the second, and so it outweighs what was heard at step 2.'
         feedback: |
           Both notes are heard with the same likelihood. What differs is that the third note, through the transitions, also tells something about the second.
     explanation: |
@@ -150,15 +150,15 @@ cards:
     prompt: |
       For the same robot, what happens to $\boldsymbol\pi$ at the two extremes of the precision, $\gamma=0$ and very large $\gamma$?
     options:
-      - text: 'At $\gamma=0$ the robot ignores $\mathbf G$ and uses only $\ln\mathbf E-\mathbf F$ (here $\pi_1=0.864$). For very large $\gamma$ it follows $\mathbf G$ alone and puts almost all its probability on the policy with the **smallest** $\mathbf G$, the second.'
+      - text: 'At $\gamma=0$ only $\ln\mathbf E-\mathbf F$ counts; at large $\gamma$ the smallest $\mathbf G$ takes nearly all.'
         correct: true
-      - text: 'At $\gamma=0$ the policies are equally likely, and for very large $\gamma$ the robot follows its habit.'
+      - text: 'At $\gamma=0$ the two policies are equally likely; at large $\gamma$ the habit $\mathbf E$ takes over.'
         feedback: |
           At $\gamma=0$ only the $\gamma\mathbf G$ term vanishes; $\ln\mathbf E$ and $\mathbf F$ remain. And a large $\gamma$ multiplies $\mathbf G$, not the habit.
-      - text: 'For very large $\gamma$ it puts almost all its probability on the policy with the **largest** $\mathbf G$.'
+      - text: 'At $\gamma=0$ only $\ln\mathbf E-\mathbf F$ counts; at large $\gamma$ the largest $\mathbf G$ takes nearly all.'
         feedback: |
           $\mathbf G$ enters with a minus sign: a policy with a bigger expected free energy is less likely, and the one with the smallest wins when $\gamma\to\infty$.
-      - text: 'Nothing changes: $\gamma$ only matters when $\mathbf E$ is flat.'
+      - text: 'The precision $\gamma$ acts only when the habit $\mathbf E$ is flat; here both extremes give the same $\boldsymbol\pi$.'
         feedback: |
           $\gamma$ scales $\mathbf G$ whatever the habit is. A flat $\mathbf E$ only removes the habit term.
     explanation: |
@@ -230,19 +230,19 @@ cards:
     prompt: |
       The drone can also use sensor Y, with rows $(0.8,0.2)$ and $(0.2,0.8)$ (gain $0.186$), or sensor Z, with both rows $(0.7,0.3)$ (gain $0$). Same belief $Q(s)=(0.6,0.4)$, flat $\mathbf C$. Y has $H[Q(o)]=0.686$, larger than X's $0.641$. Which sensor does the drone pick, and why?
     options:
-      - text: 'X: it has the largest gain ($0.202$), hence the smallest $G$ ($0.492$, against $0.508$ for Y and $0.693$ for Z).'
+      - text: 'X, since its gain is the largest, which makes its $G$ the smallest of the three.'
         correct: true
-      - text: 'Y: its predicted reading is the most uncertain, so it is the most informative.'
+      - text: 'Y, since its predicted reading is the most uncertain, which makes it teach the most.'
         feedback: |
           Uncertainty of the prediction is not information. Y has larger ambiguity ($0.500$) than X ($0.439$): part of its uncertainty is noise that knowing the state would not remove. The gain is $0.686-0.500=0.186$, below X's.
-      - text: 'Z: it is the safest, because its reading never surprises the drone.'
+      - text: 'Z, since both states give the same readings, which makes it the least likely to mislead.'
         feedback: |
           Both rows of Z are identical, so the reading says nothing about wet or dry: gain $0$ and $G=0.693$, the worst of the three.
-      - text: 'They are tied, because the preferences are flat.'
+      - text: 'Any of the three, since flat preferences give each sensor the same pragmatic value.'
         feedback: |
           Flat preferences make the pragmatic term equal, not the whole $G$. The epistemic term still separates the sensors.
     explanation: |
-      $G=-\mathcal I+0.693$, so the ranking by $G$ is the ranking by gain: X ($0.202$) $>$ Y ($0.186$) $>$ Z ($0$). The best sensor is the one whose reading depends most on the state, not the one with the most unpredictable reading.
+      $G=-\mathcal I+0.693$, so the ranking by $G$ is the ranking by gain: X ($0.202$) $>$ Y ($0.186$) $>$ Z ($0$), with $G$ equal to $0.492$, $0.508$ and $0.693$. The best sensor is the one whose reading depends most on the state, not the one with the most unpredictable reading.
 
   # ---------------------------------------------------------------- Problem 4
   - type: numeric
@@ -292,15 +292,15 @@ cards:
     prompt: |
       Coin A (counts $(3,4)$) and coin B (counts $(53,49)$) both look nearly fair. With $G=-\text{salience}-\text{novelty}-\text{pragmatic value}$ and flat preferences, an agent with one flip to spend must choose a coin. Which coin does it flip, and why does the other model learn more slowly?
     options:
-      - text: 'Coin A: its novelty term is larger ($0.066$ against $0.0049$), so $G$ is smaller. The model with a small column total changes a lot per observation; the large total of B acts as a strong prior, so one more flip hardly moves it.'
+      - text: 'Coin A, since its novelty is larger; the large column total of coin B acts like a strong prior.'
         correct: true
-      - text: 'Coin B: more flips mean more reliable information, so its novelty is larger.'
+      - text: 'Coin B, since its 100 flips make each new one more reliable; coin A has too few to learn from.'
         feedback: |
           Reliability is the opposite of novelty. Novelty measures how much a **new** flip would change the belief, and a belief built on 100 flips changes very little.
-      - text: 'Neither: the two coins look equally fair, so a flip is equally informative.'
+      - text: 'Either coin, since both look nearly fair; one more flip moves each of the two models by a similar amount.'
         feedback: |
           Both have nearly the same believed probability, but not the same confidence. Novelty depends on the counts, not only on their ratio.
-      - text: 'Coin A, because its salience is larger.'
+      - text: 'Coin A, since its salience is larger; the 100 flips of B have already settled its state.'
         feedback: |
           Salience is information about **states**. With one coin the state is already known, so salience is $0$ for both. The difference comes from the novelty term, about parameters.
     explanation: |
@@ -312,15 +312,15 @@ cards:
     prompt: |
       A creature without preferences stands on a floor of four tiles. For each tile, the counts (black, white) of what it would see are: tile 1 $(6,5)$, tiles 2, 3 and 4 each $(1,1)$ (never visited). It picks the next tile by the largest expected novelty. It is claimed that it will keep returning to tile 1 because it is the one it knows best. Is the claim right?
     options:
-      - text: 'No: the expected novelty is $0.043$ for tile 1 and $0.193$ for each other tile, so it goes to a new tile. Not revisiting known places comes out of the novelty term, with no rule added by hand.'
+      - text: 'No, a well-counted tile has little novelty left, so the creature moves on to an unvisited one.'
         correct: true
-      - text: 'Yes: a known tile is the safest, so its expected free energy is the smallest.'
+      - text: 'Yes, a well-known tile is the safest one, so its expected free energy is the smallest.'
         feedback: |
           Safety would be a preference, and this creature has none. Without preferences the only terms left are the information gains, and a well-known tile offers little of them.
-      - text: 'Yes: tile 1 has the larger total count $11$ and so the larger novelty.'
+      - text: 'Yes, tile 1 has the largest total count, so one more look there teaches the creature the most.'
         feedback: |
           Novelty falls with the total count: a large total is a strong prior that one more observation hardly changes.
-      - text: 'It picks any tile at random, because the black and white counts of tiles 2 to 4 are equal.'
+      - text: 'No, tiles 2 to 4 have equal black and white counts, so it picks among all four tiles at random.'
         feedback: |
           Equal counts do not make the tiles equal to tile 1. Tiles 2 to 4 are tied with each other (novelty $0.193$), and they all beat tile 1 ($0.043$).
     explanation: |
@@ -374,15 +374,15 @@ cards:
     prompt: |
       In the two-level reading model, which statement about the timescales is right?
     options:
-      - text: 'The sentence (upper level, $\tau^{(2)}$) changes slowly: one sentence lasts across all the words and the fast steps inside them. It acts as an empirical prior $\mathbf D$ for the words, and each word sends back evidence about the sentence.'
+      - text: 'The sentence lasts across all the words, setting their prior and gathering evidence from them.'
         correct: true
-      - text: 'The sentence changes at every fast step, one per word.'
+      - text: 'The sentence is redrawn at every word, so that each word is predicted by a fresh upper state.'
         feedback: |
           The words change fast; the sentence stays. If it changed with each word, it could not accumulate evidence over the words.
-      - text: 'The lower level sends the prior and the upper level sends the evidence.'
+      - text: 'The words send a prior up to the sentence, and the sentence sends evidence back down to them.'
         feedback: |
           Reversed: the upper level provides the prior (through $D_t(w)$), and the lower level provides the evidence about the sentence.
-      - text: 'The two levels run on the same timescale, so the deep model is a shallow one in disguise.'
+      - text: 'The two levels step together at every word, the upper one simply holding a larger set of states.'
         feedback: |
           The slow upper level is exactly what a shallow model lacks: the sentence is remembered across words, and its posterior sharpens as words come.
     explanation: |

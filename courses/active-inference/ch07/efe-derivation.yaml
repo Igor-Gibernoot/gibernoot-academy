@@ -36,12 +36,12 @@ cards:
     prompt: |
       A creature compares two plans. Plan A leads to states it likes, but there its senses are blurry (the same state can give very different outcomes). Plan B leads to states it dislikes, but there its senses are crisp. What should a good score for plans penalise?
     options:
-      - text: 'Both things: ending in states that are far from what it prefers, **and** ending in states where outcomes are an unreliable guide to the state.'
+      - text: 'Distance from the liked states, plus the blur of the senses there.'
         correct: true
-      - text: 'Only the distance from preferred states: crisp senses are irrelevant to a plan.'
+      - text: 'Distance from the liked states, however blurry the senses are there.'
         feedback: |
           Tempting, since preferences define success. But a creature that cannot tell where it is cannot know whether it succeeded; blurry senses make a plan *uninformative about its own result*. The score should punish that too.
-      - text: 'Only the blur of the senses: preferences do not enter the plan score.'
+      - text: 'Blur in the senses, whatever states the plan happens to end in.'
         feedback: |
           Then the creature would be indifferent to food and shock, as long as it saw them clearly. Preferences must enter.
     explanation: |
@@ -102,16 +102,17 @@ cards:
     prompt: |
       The ratio $\alpha$ is the spread of behaviour in a state divided by the spread of outcomes in that state. What would a creature with $\alpha$ **very large** look like?
     options:
-      - text: 'One whose behaviour bears little relation to the state of its world, even though the world gives it precise sensory data: many different policies are plausible in each state.'
+      - text: 'Many policies are plausible for it in a state, yet its senses are precise.'
         correct: true
-      - text: 'One that always behaves the same way once it knows the state, but receives imprecise data.'
+      - text: 'One policy stands out for it in each state, although its senses are blurred.'
         feedback: |
           That is the opposite extreme, $\alpha$ very *small*: a narrow spread of behaviour in each state (numerator small) against a wide spread of outcomes (denominator large).
-      - text: 'One with no preferences, so that $P(s_\tau\mid C)$ is flat.'
+      - text: 'All states are equally welcome to it, so that $P(s_\tau\mid C)$ is flat.'
         feedback: |
           $\alpha$ compares two entropies of the creature and its world; it contains no preference $C$. Preferences enter elsewhere, in the risk term.
     explanation: |
       $\alpha=1$ is the middle case, a "relatively balanced" exchange. It is a modelling choice, which is why the lesson names it as an assumption.
+      With a very large $\alpha$, many policies are plausible in each state, even though the world gives precise sensory data.
 
   - type: mcq
     id: compare-plans
@@ -125,16 +126,17 @@ cards:
 
       With $\ln Q(\pi)=-\text{ambiguity}-\text{risk}$, which plan is more probable?
     options:
-      - text: 'A: its sum $0.72$ is lower than B''s $0.80$, even though B has the clearer senses.'
+      - text: 'A, since its two costs add to $0.72$, against $0.80$ for plan B.'
         correct: true
-      - text: 'B: its ambiguity is lower, and clear senses are what matters.'
+      - text: 'B, since its ambiguity is $0.20$, against $0.38$ for plan A.'
         feedback: |
           Only the **sum** counts. B''s small ambiguity is outweighed by its large risk ($0.20+0.60=0.80$ against $0.38+0.34=0.72$).
-      - text: 'They are equally probable, since ambiguity and risk are different kinds of cost and cannot be added.'
+      - text: 'Neither, since ambiguity and risk are costs that cannot be added.'
         feedback: |
           Both are measured in nats and both are terms of the same log-probability, so they add. This is what makes exploration and exploitation commensurable.
     explanation: |
       $\ln Q(\pi)$ is minus (ambiguity + risk), so the plan with the **smaller** sum gets the **larger** probability.
+      A wins although B has the clearer senses.
 
   - type: text
     id: outcomes
@@ -153,12 +155,12 @@ cards:
     prompt: |
       The first move adds and subtracts the same term, so that nothing changes. In the sum $\mathbb E_{Q(s\mid\pi)}H[P(o\mid s)]+D_{KL}[Q(s\mid\pi)\,\|\,P(s\mid C)]$, which term is added and then subtracted? (Recall $H[P(o\mid s)]=-\mathbb E_{P(o\mid s)}\ln P(o\mid s)$.)
     options:
-      - text: '$\mathbb E_{Q(s\mid\pi)P(o\mid s)}\big[\ln P(o\mid s)\big]$, an average of the log-likelihood over states and the outcomes they produce.'
+      - text: '$\mathbb E_{Q(s\mid\pi)P(o\mid s)}\big[\ln P(o\mid s)\big]$, the average log likelihood.'
         correct: true
-      - text: '$\mathbb E_{Q(s\mid\pi)}\big[\ln P(s\mid C)\big]$, the log of the preferred states.'
+      - text: '$\mathbb E_{Q(s\mid\pi)}\big[\ln P(s\mid C)\big]$, the average log preference for states.'
         feedback: |
           That term is already inside the KL divergence. Adding and subtracting it would not reveal anything new. The useful term is the one that lets us put the *outcome* into the divergence.
-      - text: '$\mathbb E_{Q(o\mid\pi)}\big[\ln P(o\mid C)\big]$, the log of the preferred outcomes.'
+      - text: '$\mathbb E_{Q(o\mid\pi)}\big[\ln P(o\mid C)\big]$, the average log preference for outcomes.'
         feedback: |
           That term belongs to the *final* form of $G$, but it cannot be inserted here as a zero: the preferred outcomes are not yet in the picture. We first need the log-likelihood to build the outcome into both joint distributions.
     explanation: |
@@ -169,12 +171,12 @@ cards:
     prompt: |
       After the move, the line contains $\mathbb E[\ln Q(s\mid\pi)]+\mathbb E[\ln P(o\mid s)]-\mathbb E[\ln P(s\mid C)]-\mathbb E[\ln P(o\mid s)]$, all averaged over $Q(s\mid\pi)P(o\mid s)$ (the creature's joint over states and outcomes). Regrouping the first two terms and the last two, which divergence appears?
     options:
-      - text: '$D_{KL}\big[Q(o,s\mid\pi)\,\|\,P(o,s\mid C)\big]$, with $Q(o,s\mid\pi)=Q(s\mid\pi)P(o\mid s)$ and $P(o,s\mid C)=P(s\mid C)P(o\mid s)$.'
+      - text: '$D_{KL}\big[Q(o,s\mid\pi)\,\|\,P(o,s\mid C)\big]$, on pairs of outcome and state.'
         correct: true
-      - text: '$D_{KL}\big[P(o,s\mid C)\,\|\,Q(o,s\mid\pi)\big]$.'
+      - text: '$D_{KL}\big[P(o,s\mid C)\,\|\,Q(o,s\mid\pi)\big]$, on pairs of outcome and state.'
         feedback: |
           The reverse direction. A KL divergence $D_{KL}[Q\,\|\,P]=\mathbb E_Q[\ln Q-\ln P]$ is averaged under its **first** argument. Here the average is under the creature's own joint, so $Q$ goes first.
-      - text: '$D_{KL}\big[Q(s\mid\pi)\,\|\,P(o\mid C)\big]$.'
+      - text: '$D_{KL}\big[Q(s\mid\pi)\,\|\,P(o\mid C)\big]$, from states across to outcomes.'
         feedback: |
           Mixing a distribution over states with one over outcomes is a type error: the two arguments of a KL divergence live on the same set of variables.
     explanation: |
@@ -200,16 +202,17 @@ cards:
     prompt: |
       The chain ends with $\ \mathbb E_{Q(s\mid\pi)}H[P(o\mid s)]+D_{KL}[Q(s\mid\pi)\,\|\,P(s\mid C)]\ \ge\ G(\pi)$. Which statement follows, and when is it an equality?
     options:
-      - text: 'Ambiguity plus risk on states is an **upper bound** on $G(\pi)$; equality holds when the dropped term vanishes, i.e. when the creature''s posterior over states given each outcome equals the preferred one.'
+      - text: 'The left side is at least $G(\pi)$, and equals it when the dropped term vanishes.'
         correct: true
-      - text: '$G(\pi)$ is an upper bound on ambiguity plus risk on states.'
+      - text: 'The left side is at most $G(\pi)$, and equals it when the dropped term vanishes.'
         feedback: |
           Reversed. We *removed* a nonnegative term from the line above, so what remains ($G$) is the smaller one.
-      - text: 'The two are always equal, since all steps are equalities.'
+      - text: 'The left side equals $G(\pi)$ for every policy, as each step of the chain is exact.'
         feedback: |
           Every step but the last is an equality, but the last drops a divergence that is positive in general, so the final relation is a strict inequality unless that divergence is zero.
     explanation: |
       The inequality in the last line comes from omitting the nonnegative expected divergence of the previous line, and that is the only claim the derivation makes: ambiguity plus risk (on states) bounds $G$ from above. Do not confuse this with the free energy $F_\pi$ of state inference, an approximation of a negative log evidence: here the bound relates two scores of the *future* of a policy.
+      The dropped term vanishes when the creature's posterior over states, given each outcome, equals the preferred one.
 
   - type: text
     id: example-setup
@@ -334,12 +337,12 @@ cards:
     prompt: |
       Door with flat preferences $\mathbf C=(0.5,0.5)$: push gives predicted outcomes $(0.311,0.689)$ and wait $(0.692,0.308)$, both with ambiguity $0.500$. The widget shows $G\approx0.574$ for push and $0.576$ for wait. What does the risk term reduce to, and why are the two $G$ almost equal?
     options:
-      - text: 'With flat $\mathbf C$ the risk is $D_{KL}[\mathbf o\,\|\,\mathbf C]=\ln2-H[\mathbf o]$, so $G=\ln2-\mathcal I$ with $\mathcal I$ the information gain; the two policies gain almost the same ($0.119$ and $0.117$), and nothing else distinguishes them.'
+      - text: 'Risk is $\ln2-H[\mathbf o]$, and the two plans gain about the same information.'
         correct: true
-      - text: 'Flat preferences make $G$ equal to the ambiguity, $0.500$ for both.'
+      - text: 'Risk is $H[\mathbf o]$, and the two plans predict outcomes with the same spread.'
         feedback: |
-          The risk does not vanish: the KL divergence from a uniform vector is $\ln2-H[\mathbf o]$, which is zero only if the predicted outcomes are themselves 50 / 50. Here they are not ($0.689$ vs $0.311$).
-      - text: 'Flat preferences mean $G$ is undefined, since there is nothing to prefer.'
+          The divergence from a uniform vector is $\sum_i o_i\ln(2o_i)=\ln2-H[\mathbf o]$. With a risk of $H[\mathbf o]$ alone, $G$ would be above $1.1$, far from the values shown.
+      - text: 'Risk is undefined, so the plans are compared by ambiguity, which they share.'
         feedback: |
           $G$ is well defined: a flat $\mathbf C$ is a legitimate vector. What changes is that only the **epistemic** part is left to rank the policies.
     explanation: |

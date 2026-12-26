@@ -35,19 +35,20 @@ cards:
     prompt: |
       A creature sits in the middle of a T-maze. Left arm or right arm holds food and the other a shock, and a cue (a sign) shows which. We want a model in which the creature can *choose* where to go next. Which ingredient does the hidden Markov model need?
     options:
-      - text: 'A plan variable that selects **which transition table** applies: the same hidden state leads to different next states depending on the plan.'
+      - text: 'A plan variable, so that the transition table used depends on the chosen plan.'
         correct: true
-      - text: 'A sharper likelihood, so that the creature sees the arms more clearly.'
+      - text: 'A sharper likelihood table, so that the creature can tell the two arms apart.'
         feedback: |
           Sharper seeing helps perception, but the likelihood only says how states cause outcomes. Nothing in it lets the creature *move*; a perfect observer that cannot choose is still a sessile creature.
-      - text: 'A longer sequence of time steps.'
+      - text: 'A longer run of time steps, so that the transition table is applied more often.'
         feedback: |
           More steps give a longer story, but each transition is still dictated by the world. Without something that can change the transitions, the creature is only watching.
-      - text: 'A bigger initial prior over the starting place.'
+      - text: 'A sharper initial prior, which fixes the place where the creature''s story starts.'
         feedback: |
           The initial prior says where the story starts. Choosing is about what happens *next*, which is the job of the transitions.
     explanation: |
       In an HMM the transitions have no free parameter: the next state follows the same rule whatever the creature wants. If instead several rules are available (go to the cue, go to the left arm, ...) and a variable picks one, the creature has something to choose. That variable is the **policy**.
+      With such a variable, the same hidden state can lead to different next states, depending on the plan.
 
   - type: text
     id: pomdp
@@ -68,12 +69,12 @@ cards:
     prompt: |
       A creature has two plans, $\pi_1$ and $\pi_2$. Each plan is a model that predicts the sensations the creature will get. After the first observations, the variational free energy of $\pi_1$ is $F_{\pi_1}=0.7$ nats and that of $\pi_2$ is $F_{\pi_2}=3.2$ nats. Looking only at this evidence, which plan is better supported?
     options:
-      - text: '$\pi_1$: lower $F_\pi$ means a higher evidence $P(o\mid\pi)$, since $F_\pi\approx-\ln P(o\mid\pi)$.'
+      - text: '$\pi_1$, since a lower $F_\pi$ means the plan made the data more probable.'
         correct: true
-      - text: '$\pi_2$: a larger $F_\pi$ means the plan explains more of the data.'
+      - text: '$\pi_2$, since a larger $F_\pi$ means the plan accounts for more of the data.'
         feedback: |
           Tempting if you read $F$ as a score to maximise. But $F_\pi$ is minimised: it is the surprise of the data under the plan (plus a positive gap), so large $F_\pi$ means the data were *unlikely* if that plan was in force.
-      - text: 'Neither: a plan cannot be compared with data it has not generated yet.'
+      - text: 'Neither yet, since a plan cannot be scored until its later outcomes arrive.'
         feedback: |
           A plan makes predictions about every step, including those already observed. The creature compares what the plan predicted with what it saw. That is exactly a model comparison.
     explanation: |
@@ -117,19 +118,20 @@ cards:
     prompt: |
       A rat in a T-maze starts in the middle, with a 50 / 50 belief about whether the food is on the left or on the right. It follows the plan "go to the cue place, then go to an arm". What does it **predict to see** at the second step, when it arrives at the cue place?
     options:
-      - text: 'The cue says *left* with probability $0.5$ and *right* with probability $0.5$: it will learn the context there, but cannot yet know it.'
+      - text: '*Left* or *right*, each with probability $0.5$.'
         correct: true
-      - text: 'Food, with probability $0.5$.'
+      - text: '*Food* or *shock*, each with probability $0.5$.'
         feedback: |
-          Food is found in an *arm*, not at the cue place. At the cue place the only possible outcomes are the two cue signs.
-      - text: 'The cue says *right*, because the food is more likely there.'
+          Food and shock are found in an *arm*, not at the cue place. At the cue place the possible outcomes are the two cue signs.
+      - text: '*Right* with probability above $0.5$, as food is likelier there.'
         feedback: |
           The two contexts are equally probable at the start, so the rat has no reason to expect one sign more than the other.
-      - text: 'Nothing: a place without food gives no outcome.'
+      - text: 'No sign yet, as the cue place holds neither food nor shock.'
         feedback: |
           Every place gives an outcome. The cue place gives a sign, and a sign is exactly the information that is missing.
     explanation: |
       Prediction pushes the belief through the plan: the place becomes "cue" with certainty, the context stays at $(0.5,0.5)$ (it is not affected by the plan), and the likelihood then gives cue-left $0.5$ and cue-right $0.5$. The outcome at the cue place is *random for the rat* and *informative*: that is the seed of epistemic value.
+      So the rat will learn the context at the cue place, although it cannot know it yet.
 
   - type: mcq
     id: controllable
@@ -137,14 +139,14 @@ cards:
       In the T-maze model, the rat's place has transition tables that depend on the chosen action (go to the middle, go to the cue, go to the left arm, go to the right arm), while the context has the transition table $\mathbf B^{\text{context}}_\pi$. Select **all** that are true.
     multiple: true
     options:
-      - text: '$\mathbf B^{\text{context}}_\pi=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ for every policy: the context stays the same.'
+      - text: '$\mathbf B^{\text{context}}_\pi=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ for every policy $\pi$.'
         correct: true
-      - text: 'The two arms are **absorbing**: once the rat enters one it stays, whatever action it picks afterwards.'
+      - text: 'The two arms are **absorbing**, so the rat stays in one once it enters.'
         correct: true
-      - text: 'The rat can choose the context by choosing the policy.'
+      - text: 'The rat picks the context, so choosing a policy can move the food.'
         feedback: |
           The context describes the world (where the food is). Only the rat's place is controllable. A plan can change what the rat learns about the context, never the context itself.
-      - text: 'The place transitions are the same for all policies; only the likelihood changes.'
+      - text: 'The place table is shared by all policies, so a policy acts on $\mathbf A$.'
         feedback: |
           It is the other way round. The place transitions are exactly what the policy selects; the likelihood $\mathbf A$ does not depend on the policy.
     explanation: |
@@ -216,19 +218,20 @@ cards:
     prompt: |
       A student says: "To model a rat that sometimes explores (visits the cue) and sometimes exploits (goes for the food) I need to choose a weight, something like $G=\text{(pragmatic part)}+\beta\cdot\text{(exploration bonus)}$, and tune $\beta$." In the expected free energy $G(\pi)$ above, what is the right reply?
     options:
-      - text: 'No weight is needed: information gain and expected preference are two parts of the *same* function $G$, and the creature picks the plan that minimises it, so exploring happens when the information is worth more than the preferences lost.'
+      - text: 'No weight is needed, since information and preference are both terms of $G$.'
         correct: true
-      - text: 'Yes: $G$ is only the pragmatic part, and the exploration bonus must be added by hand to avoid getting stuck.'
+      - text: 'A weight is needed, since $G$ scores the preferences and omits information.'
         feedback: |
           $G$ already contains the epistemic part ($H[Q(\tilde o\mid\pi)]-\mathbb E H[P(\tilde o\mid\tilde s)]$). Adding another bonus would count information twice.
-      - text: 'No weight is needed because exploring is chosen at random from time to time.'
+      - text: 'No weight is needed, since the rat can explore at random every now and then.'
         feedback: |
           Randomness would give exploration at the wrong moments (even after the context is known). Here exploration is purposeful: it happens exactly while the epistemic term is large, and stops when it is $0$.
-      - text: 'The rat explores while $\mathbf C$ is flat and exploits when $\mathbf C$ has large entries.'
+      - text: 'A change of $\mathbf C$ is needed, from flat while exploring to peaked for food.'
         feedback: |
           Preferences $\mathbf C$ only enter the pragmatic term. Whether the rat explores depends on the epistemic term, i.e. on whether there is uncertainty that some plan would resolve.
     explanation: |
       The classical exploration-exploitation dilemma needs an arbitrary trade-off. Here both are in service of the same function: the uncertainty about the context makes the cue-first plans attractive at the start; once the context is known the information term is $0$ and the preferences alone decide. The rat does not *switch* between two modes; one quantity changes as beliefs change.
+      The creature picks the plan with the smallest $G$, so it explores when the information is worth more than the preference it gives up.
 
   - type: widget
     id: tmaze-infer
@@ -271,15 +274,15 @@ cards:
     prompt: |
       A rat starts in the middle of a T-maze with four plans: cue-then-left, cue-then-right, left-left, right-right. At the second step it **sees the cue sign "food on the right"**. A cue sign can only be seen at the cue place. After this observation, the plans left-left and right-right have a posterior probability of almost $0$. What is the reason?
     options:
-      - text: 'Those plans predicted that at step 2 the rat would already be in an arm, where a cue sign cannot appear; the data are incompatible with them, so their free energy $F_\pi$ is huge.'
+      - text: 'They put the rat in an arm at step 2, where no cue sign can appear.'
         correct: true
-      - text: 'Their expected free energy $G_\pi$ is large, because arms are dangerous.'
+      - text: 'Their $G_\pi$ is large, as an early trip into an arm risks a shock.'
         feedback: |
           Tempting, but $G$ is about the *future*, and left-left even has a lower $G$ than cue-then-left (about $6.5$ against $17.8$ nats in the lab). The posterior collapsed because of the *evidence* term: $F_\pi$ is about $46$ nats for these plans against $0.69$ for the cue plans.
-      - text: 'The rat has not yet decided, so all plans keep the same probability.'
+      - text: 'The sign settles where the food is, so plans that skip the cue lose their use.'
         feedback: |
-          Plans are hypotheses, and the data just refuted two of them. Beliefs about plans update with every observation.
-      - text: 'Plans that visit an arm twice are always forbidden.'
+          Usefulness concerns the future, so it would show up in $G_\pi$. These plans fall because of what they predicted for step 2, which is judged by $F_\pi$.
+      - text: 'They stay in one arm for two steps, which the transition tables forbid.'
         feedback: |
           Nothing forbids them in the model. The transitions allow staying in an arm; it is only the data (the cue sign) that is incompatible with *being in an arm* at step 2.
     explanation: |
@@ -338,15 +341,15 @@ cards:
     prompt: |
       A creature has two plans. Plan A has the lower expected free energy $G$, but plan B has the lower variational free energy $F$ (it explains the observations made so far better). The habit $\mathbf E$ is flat. Which statement is right?
     options:
-      - text: 'The probabilities depend on the **sum**: plan A wins only if $G_A+F_A<G_B+F_B$.'
+      - text: 'The plan with the smaller $F+G$ is likelier, as the two scores add up.'
         correct: true
-      - text: 'Plan A wins: the creature acts on the future, so only $G$ matters.'
+      - text: 'Plan A is the more probable one, as a creature acts on the future alone.'
         feedback: |
           $\mathbf F$ and $\mathbf G$ appear side by side in the softmax. Ignoring $\mathbf F$ would let the creature keep a plan the data have already refuted.
-      - text: 'Plan B wins: $F$ is computed from facts, $G$ only from predictions.'
+      - text: 'Plan B is the more probable one, as facts outweigh mere predictions.'
         feedback: |
           Both matter. $F$ summarises how well the plan has explained the past; $G$ how well its future is expected to go. Neither takes over.
-      - text: 'They tie, because both are measured in nats.'
+      - text: 'The two plans are equally probable, as both scores are counted in nats.'
         feedback: |
           Same units do not mean same values. The softmax compares the totals, which differ.
     explanation: |

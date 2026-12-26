@@ -22,13 +22,14 @@ nodes:
       A **hidden Markov model** (HMM) is the discrete model with **no choices**: hidden states $s_\tau$ at times $\tau$, a likelihood $\mathbf A$ from state to outcome, transitions $\mathbf B$ from one state to the next, and an initial prior $\mathbf D$. It is a POMDP with a single action, so only perception is left to do.
     decoys:
       - body: |
-          A **hidden Markov model** (HMM) is the discrete model with **no choices**: the outcomes $o_\tau$ follow one another directly, with transitions $\mathbf B$ from one outcome to the next, so nothing is hidden. It is a POMDP with a single action.
+          A **hidden Markov model** (HMM) is the discrete model with **no choices**: transitions $\mathbf B$ lead from one outcome $o_\tau$ to the next, and each state $s_\tau$ is a label read off its outcome through $\mathbf A$. It is a POMDP with a single action, so only perception is left to do.
         feedback: |
           The word *hidden* matters. The transitions $\mathbf B$ act on **hidden states**, which are seen only through the likelihood $\mathbf A$. Outcomes do not drive each other.
       - body: |
-          A **hidden Markov model** (HMM) is the discrete model with hidden states $s_\tau$, likelihood $\mathbf A$, transitions $\mathbf B$ and prior $\mathbf D$. Its policies are scored by the expected free energy $G$, so it plans.
+          A **hidden Markov model** (HMM) is the discrete model in which the creature **chooses**: hidden states $s_\tau$, likelihood $\mathbf A$, transitions $\mathbf B$ from one outcome to the next, and prior $\mathbf D$. Its policies are scored by the expected free energy $G$, so it both perceives and plans.
         feedback: |
-          With a single available action there is nothing to choose between, so $G$ has no work to do. Planning appears when several policies compete.
+          A model with choices is a POMDP. An HMM has a single available action, so $G$ has no work to do; planning appears when several policies compete.
+          Also, $\mathbf B$ acts on hidden states, not on outcomes.
     explanation: |
       The amateur musician is an HMM: four notes, a likelihood that blurs what is heard, and transitions that move along the tune.
 
@@ -44,9 +45,10 @@ nodes:
         feedback: |
           Each factor still has its own square table: $12\times12$ and $4\times4$, so $144+16=160$ entries. It is a large saving, but not $16$.
       - body: |
-          When the world has independent aspects, split the state into **factors**. A note with 12 pitches and 4 loudness levels can be two factors (12 and 4), but then the model must give up inferring the pitch and loudness at the same time.
+          When the world has independent aspects, split the state into **factors**. A note with 12 pitches and 4 loudness levels can be two factors (12 and 4). The table $\mathbf B$ then needs $12+4=16$ entries, but the pitch and the loudness have to be inferred one after the other.
         feedback: |
           Both factors are inferred together, from the same outcomes. Factorising removes the cross-terms between independent aspects, not the joint inference.
+          Also, each factor has its own square table, so the count is $144+16=160$.
     explanation: |
       This is why a "what" stream and a "where" stream can be modelled apart: they rarely depend on each other.
 
@@ -62,7 +64,7 @@ nodes:
       - body: |
           The belief $\mathbf s_\tau$ about the state at time $\tau$ follows a gradient with two messages in log space:
           $$\begin{aligned}\dot{\mathbf v}_\tau&=\ln\mathbf A\cdot o_\tau\\&\quad+\ln(\mathbf B\mathbf s_{\tau-1})-\ln\mathbf s_\tau\end{aligned}$$
-          The data and the past each send a message, and $\mathbf s_\tau=\sigma(\mathbf v_\tau)$.
+          The data and the past each send a message, and $\mathbf s_\tau=\sigma(\mathbf v_\tau)$. A later outcome sends none, as the belief about a time is settled once that time has passed.
         feedback: |
           That is filtering only. The belief also hears the **future**: a later observation changes what we believe about now, which is why the retrospective belief can be sharper than the filtered one.
       - body: |
@@ -82,13 +84,14 @@ nodes:
       $F_\pi$ scores how well a policy $\pi$ explains the data **seen so far**: it approximates $-\ln P(o\mid\pi)$, the surprise of those data under the policy. It is an approximation of a log of an average, not a bound. Lower is better, so it enters the policy score as $-F_\pi$.
     decoys:
       - body: |
-          $F_\pi$ scores how well a policy $\pi$ is expected to explain the outcomes **still to come**: it averages the surprise of future data under the policy. Lower is better, so it enters the policy score as $-F_\pi$.
+          $F_\pi$ scores how well a policy $\pi$ is expected to explain the outcomes **still to come**: it averages the surprise of future data under the policy, since those data have yet to arrive. Lower is better, so it enters the policy score as $-F_\pi$.
         feedback: |
           That is the job of $G$. $F_\pi$ looks backwards at the observations already received; $G$ looks forward at the outcomes expected.
       - body: |
-          $F_\pi$ scores how well a policy $\pi$ explains the data **seen so far**: it is a bound on $-\ln P(o\mid\pi)$. **Higher** is better, so it enters the policy score as $+F_\pi$.
+          $F_\pi$ scores how well a policy $\pi$ explains the outcomes **still to come**: it is a bound on $-\ln P(o\mid\pi)$. **Higher** is better, so it enters the policy score as $+F_\pi$.
         feedback: |
           $F_\pi$ is a free energy, and free energies are minimised: a policy that explained the data well has a small $F_\pi$ and must be favoured, so it enters with a minus sign.
+          And it scores data already seen; the outcomes to come belong to $G$.
     explanation: |
       After the cue, policies that predicted a cue like the one heard keep a low $F_\pi$; the others are penalised.
 
@@ -100,7 +103,7 @@ nodes:
       The T-maze rat has 8 states (4 places, 2 contexts). Having seen only the middle place, it compares policies by $G$: **visit the cue and then go to the arm the cue indicates** has the lowest score, because the cue is the only way to remove its uncertainty about the context.
     decoys:
       - body: |
-          The T-maze rat has 8 states (4 places, 2 contexts). Having seen only the middle place, it compares policies by $G$: **go straight to one arm** has the lowest score, because the food is what it prefers and the cue only delays it.
+          The T-maze rat has 8 states (4 places, 2 contexts). Having seen only the middle place, it compares policies by $G$: **go straight to one arm** has the lowest score, because the food is what it prefers. The context stays unknown on the way, but a chance of food at once counts for more than the cue.
         feedback: |
           Going straight is a gamble on the unknown context: half the time it ends in shock. The cue costs a step but has a large epistemic value, and the total score is lower.
       - body: |
@@ -126,10 +129,12 @@ nodes:
         feedback: |
           Signs matter. $G$ is a free energy, minimised, so a gain enters with a **minus** sign: the larger the gains, the smaller $G$ and the more likely the policy.
       - body: |
-          $G_\pi$ scores the **outcomes observed** under a policy $\pi$, once they have arrived. It is **minimised**, and it subtracts two gains:
-          $$G=-\mathcal I-\mathcal P$$
+          $G_\pi$ scores the **outcomes observed** under a policy $\pi$, once they have arrived. It is **maximised**, and it adds two gains:
+          $$G=\mathcal I+\mathcal P$$
+          Here $\mathcal I$ is the epistemic value (reward for learning) and $\mathcal P$ the pragmatic value (reward for getting what the creature prefers), both read off those outcomes.
         feedback: |
           $G$ is about outcomes **not yet seen**, which is why it needs expectations under the model. The seen outcomes are in $F_\pi$.
+          And $G$ is minimised, so each gain enters with a minus sign.
     explanation: |
       Exploring and exploiting are not two modes: both are terms of the same score.
 
@@ -145,7 +150,7 @@ nodes:
       - body: |
           The **epistemic value** is the expected information gain about the hidden state:
           $$\mathcal I(\pi)=H[Q(o\mid\pi)]$$
-          The entropy of the outcomes, so a policy that leads to the most unpredictable outcomes is the most informative.
+          The entropy of the outcomes, so a policy that leads to the most unpredictable outcomes is the most informative. It is zero when the creature can tell the outcome in advance.
         feedback: |
           Unpredictability is not information. A noisy channel whose outcome is random whatever the state has a large $H[Q(o)]$ but gives no information about $s$: the ambiguity term removes exactly that part.
       - body: |
@@ -198,10 +203,11 @@ nodes:
           Ambiguity enters $G$ with a **plus**: a policy that leads to states with blurred outcomes is worse. A minus sign would make the creature seek ambiguity.
       - body: |
           The same $G$ can be regrouped, with the gains written out:
-          $$\begin{aligned}G&=\mathbb E_{Q(s\mid\pi)}H[P(o\mid s)]\\&\quad+H[Q(o\mid\pi)]\end{aligned}$$
-          **Ambiguity** (how blurred the likelihood is) plus **risk** (how spread the expected outcomes are).
+          $$\begin{aligned}G&=-\mathbb E_{Q(s\mid\pi)}H[P(o\mid s)]\\&\quad+H[Q(o\mid\pi)]\end{aligned}$$
+          **Ambiguity** (how blurred the likelihood is) plus **risk** (how spread the expected outcomes are). A policy whose outcome is sharp carries no risk, whichever outcome it is.
         feedback: |
           Risk is not the spread of the outcomes, it is the **divergence from the preferred outcomes**. A policy can have a sharp outcome and a large risk, if it is the wrong outcome.
+          And ambiguity enters with a plus sign.
     explanation: |
       With flat preferences, ambiguity plus risk equals a constant minus the epistemic value, so the two groupings give the same ranking of policies.
 
@@ -223,7 +229,7 @@ nodes:
       - body: |
           The policy probabilities are a softmax of three scores:
           $$\boldsymbol\pi=\sigma\big(\ln\mathbf E-\mathbf F-\gamma\,\mathbf G\big)$$
-          With $\gamma=0$ the creature picks the policy with the lowest $\mathbf G$ every time, and with $\gamma\to\infty$ it chooses at random.
+          Habit $\mathbf E$ is a prior over policies. With $\gamma=0$ the creature picks the policy with the lowest $\mathbf G$ every time, and with $\gamma\to\infty$ it chooses at random.
         feedback: |
           Reversed. The precision $\gamma$ is a gain on $\mathbf G$: at $\gamma=0$ the term vanishes and, with no other difference, the choice is uniform; at $\gamma\to\infty$ the smallest $\mathbf G$ wins outright.
     explanation: |
@@ -246,10 +252,11 @@ nodes:
           The state is hidden, so the count for a state column is shared out **according to the belief** $\mathbf s_\tau$. Adding to every column equally would make all columns look the same.
       - body: |
           Learning the likelihood means putting a prior on it: **Dirichlet counts** $a_{ij}$ (pseudo-observations: row $i$ outcome, column $j$ state). Each observation resets the counts to the latest one:
-          $$\mathbf a\leftarrow o_\tau\otimes\mathbf s_\tau$$
+          $$\mathbf a\leftarrow o_\tau\otimes\mathbf 1$$
           The expected likelihood is each column of $\mathbf a$ divided by its total.
         feedback: |
           Counts **accumulate**: the old pseudo-observations stay and the new one is added. That is why an old, well-counted column hardly moves while a new one moves a lot.
+          And the new count is shared out by the belief $\mathbf s_\tau$, not given to every column.
     explanation: |
       From a prior of ones, one observation $o=(1,0)$ with belief $\mathbf s=(0.9,0.1)$ gives $A_{11}=1.9/2.9\approx0.655$.
 
@@ -269,7 +276,7 @@ nodes:
         feedback: |
           Backwards: well-known columns have little left to teach. Novelty is large when the counts are **small**, and goes to zero as they grow.
       - body: |
-          Once the likelihood is uncertain, the policy score gets a **novelty** term for outcomes that would teach the counts something. It is the same as the epistemic value about states, $H[Q(o)]-\mathbb E H[P(o\mid s)]$, now computed with $\mathbf A$.
+          Once the likelihood is uncertain, the policy score gets a **novelty** term for outcomes that would teach the counts something. It is the same as the epistemic value about states, $H[Q(o)]-\mathbb E H[P(o\mid s)]$, now computed with $\mathbf A$. It is large when the state is in doubt and vanishes once the state is known, however few counts the model holds.
         feedback: |
           Salience (about states) and novelty (about the **parameters** $\mathbf A$) are different gains. A model can know its states and still have much to learn about its likelihood, and the reverse.
     explanation: |
@@ -293,7 +300,7 @@ nodes:
       - body: |
           A prior $\mathbf D$ can be made more or less sure with a precision $\omega$ that multiplies its logarithm:
           $$P(s\mid\omega)=\mathrm{Cat}\big(\sigma(\omega\ln\mathbf D)\big)$$
-          $\omega=0$ gives all probability to the largest entry, and large $\omega$ gives a uniform distribution.
+          $\omega=0$ gives all probability to the largest entry, and large $\omega$ gives a uniform distribution. For $\mathbf D=(0.6,0.3,0.1)$ a high precision thus gives about a third to each entry.
         feedback: |
           Reversed. At $\omega=0$ the log prior is erased and the softmax of equal numbers is uniform; a larger $\omega$ stretches the differences and the largest entry wins.
     explanation: |
@@ -310,13 +317,15 @@ nodes:
       - body: |
           In a two-level model, the outcomes of the higher level are **observed** from the lower level, and they become the initial prior $\mathbf D^{(1)}$ of the next lower step. For a sentence $k$ and word $w$ at step $t$:
           $$\begin{aligned}D_t(w)=\sum_k&\,Q(k\mid\text{words before }t)\\&\times P(w\mid k,t)\end{aligned}$$
+          The data therefore enter the model at both levels.
         feedback: |
           Nothing is observed at the higher level. Its outcomes are predictions, which is exactly why they work as **empirical priors** for the level below. The data enter only at the lowest level.
       - body: |
-          In a two-level model, the outcomes of the higher level are **not observed**: they are predicted, and the prediction becomes the initial prior $\mathbf D^{(1)}$ of the lower level, fixed at the start:
+          In a two-level model, the outcomes of the higher level are **observed** from the lower level, and they become the initial prior $\mathbf D^{(1)}$ of the lower level, fixed at the start:
           $$D_t(w)=\sum_k P(k)\,P(w\mid k,t)$$
         feedback: |
           The prediction must use the **posterior** over sentences after the words heard so far, $Q(k\mid\text{words before }t)$. With the prior $P(k)$ the higher level would never learn which sentence is being read.
+          And the higher level's outcomes are predicted, never observed.
     explanation: |
       After reading *flee wait feed* when two sentences share it, the posterior over the sentences stays at $0.5$: the evidence does not separate them yet.
 
@@ -328,7 +337,7 @@ nodes:
       The levels run at **different speeds**: the higher level takes one slow step $\tau^{(2)}$ for several fast steps $\tau^{(1)}$ of the lower level. The sentence persists while its words follow one another, and the state of the higher level changes only when a whole sentence is done.
     decoys:
       - body: |
-          The levels run at **different speeds**: the higher level takes several fast steps $\tau^{(2)}$ for each slow step $\tau^{(1)}$ of the lower level. The sentence changes at every word, because each word is observed in turn.
+          The levels run at **different speeds**: the higher level takes several fast steps $\tau^{(2)}$ for each slow step $\tau^{(1)}$ of the lower level. The sentence changes at every word, because each word is observed in turn, and the higher level has to update its state at each of them.
         feedback: |
           Reversed. The higher level is the **slow** one, which is what lets it carry a context (the sentence) through the quick changes of the lower level (the words).
       - body: |

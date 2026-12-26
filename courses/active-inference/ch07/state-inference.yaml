@@ -31,12 +31,12 @@ cards:
     prompt: |
       Under the plan "wait, wait", a creature has observed *closed*, *open*, *open* at steps 1, 2, 3. It wants to update its belief about the door **at step 2**. Which information is relevant to that one belief?
     options:
-      - text: 'The look at step 2, its belief about step 1 (what the door was) **and** its belief about step 3 (what the door became, since the third look also depends on it).'
+      - text: 'The look at step 2 with the beliefs about steps 1 and 3, as the three states are linked.'
         correct: true
-      - text: 'Only the look at step 2: that is the sensation produced by the state at step 2.'
+      - text: 'The look at step 2 alone, as it is the one sensation that the state at step 2 itself produces.'
         feedback: |
           Tempting, but the sensor is noisy, and a single look is weak evidence. The neighbours matter: a door that was closed a moment ago and is being waited on is probably still closed, and a later look says something about it too.
-      - text: 'The look at step 2 and the belief about step 1, but nothing from step 3: the future cannot change the past.'
+      - text: 'The look at step 2 with the belief about step 1, as the past shapes the present.'
         feedback: |
           The *world* cannot change the past, but a belief about the past can still improve. A later look is evidence about the door at step 3, and the door at step 3 depends on the door at step 2. Evidence flows in both directions along the chain.
     explanation: |
@@ -115,7 +115,7 @@ cards:
         correct: true
       - text: 'The transition square linking $s_2$ to $s_3$ (the future).'
         correct: true
-      - text: 'The prior $\mathbf D$.'
+      - text: 'The prior square $\mathbf D$ of the chain.'
         feedback: |
           $\mathbf D$ is the prior of the *first* state only. Later states get their prior from the past, through $\mathbf B$.
       - text: 'The likelihood squares of $o_1$ and $o_3$.'
@@ -188,16 +188,16 @@ cards:
     prompt: |
       Why does the update move the auxiliary vector $\mathbf v$, with $\mathbf s=\sigma(\mathbf v)$, instead of moving $\mathbf s$ directly with $\dot{\mathbf s}=-\nabla_{\mathbf s}F$?
     options:
-      - text: 'A step on $\mathbf v$ always gives a valid probability vector (positive, summing to 1), while a step on $\mathbf s$ can leave the simplex: a component can turn negative and the sum drift from 1.'
+      - text: 'Each step on $\mathbf v$ maps back to an $\mathbf s$ that stays positive and still sums to 1.'
         correct: true
-      - text: 'Because $F$ is not differentiable with respect to $\mathbf s$.'
+      - text: '$F$ cannot be differentiated in $\mathbf s$, so its gradient has to be taken in $\mathbf v$.'
         feedback: |
           It is differentiable (we just did it). The issue is the **constraint** $\sum_is_i=1$, $s_i\ge0$, not differentiability.
-      - text: 'Because the softmax makes $F$ convex, so the descent finds the global minimum.'
+      - text: 'The softmax makes $F$ convex in $\mathbf v$, so the descent reaches the exact posterior.'
         feedback: |
           The softmax is only a reparameterisation; it does not change the function being minimised, and it does not make it convex (indeed the fixed point we find is not the exact posterior; see below).
     explanation: |
-      Probabilities live on a simplex. Moving $\mathbf v$ (unconstrained) and mapping through $\sigma$ respects the constraint automatically, and $\mathbf v$ has the nice reading "log posterior". At a fixed point, $\dot{\mathbf v}=0$ means $\ln\mathbf s_{\pi\tau}$ equals the sum of the three messages up to a constant.
+      Probabilities live on a simplex. Moving $\mathbf v$ (unconstrained) and mapping through $\sigma$ respects the constraint automatically, while a direct step on $\mathbf s$ could turn a component negative or let the sum drift from 1. Also, $\mathbf v$ has the nice reading "log posterior". At a fixed point, $\dot{\mathbf v}=0$ means $\ln\mathbf s_{\pi\tau}$ equals the sum of the three messages up to a constant.
 
   - type: numeric
     id: prior-message
@@ -266,15 +266,15 @@ cards:
       $$\tfrac12\Big(\ln\mathbf B\mathbf s_{\tau-1}+\ln\mathbf B^\dagger\mathbf s_{\tau+1}\Big).$$
       What does this change in practice?
     options:
-      - text: 'The past and future messages count for half as much, so the beliefs are more conservative (more uncertainty) than with the full sum.'
+      - text: 'The past and future messages weigh half as much, and the beliefs come out less sharp.'
         correct: true
-      - text: 'The likelihood message is dropped, so beliefs ignore the data.'
+      - text: 'The likelihood message drops out of the sum, and the beliefs come to ignore the data.'
         feedback: |
           The likelihood term $\ln\mathbf A\cdot o_\tau$ is untouched in the modified scheme; only the weights of the past and future messages change.
-      - text: 'The update becomes exact for every model, since the factor $\tfrac12$ corrects the mean-field error.'
+      - text: 'The factor $\tfrac12$ cancels the mean-field error, and the beliefs come out exact.'
         feedback: |
           It is a practical remedy, not an exact solution. It makes the beliefs less sharp in the cases where mean-field is too confident, and it is the version in common use, but it is still an approximation.
-      - text: 'The beliefs become more extreme, because averaging log-messages sharpens them.'
+      - text: 'The two log-messages are pooled by averaging, and the beliefs come out sharper.'
         feedback: |
           Averaging halves the pull of the neighbours; the result is a weaker, not a stronger, push toward the extremes.
     explanation: |
@@ -294,12 +294,12 @@ cards:
     prompt: |
       How is the free energy of a policy used afterwards, and what does that tell us about perception and planning?
     options:
-      - text: 'The converged $F_\pi$ of each policy enters the policy posterior, $\boldsymbol\pi=\sigma(-\mathbf F-\mathbf G)$: plans that explain the data so far get more weight. So states must be inferred (perception) under each policy **before** the policies can be compared (planning).'
+      - text: 'It enters $\boldsymbol\pi=\sigma(-\mathbf F-\mathbf G)$, so states are inferred under each plan before plans are compared.'
         correct: true
-      - text: 'Policies are chosen first, and beliefs about states are inferred afterwards, using the chosen policy.'
+      - text: 'It is computed once a policy has been picked, so states are inferred after plans are compared.'
         feedback: |
           The order is the reverse for evidence: to know how well a plan explains the data, we must first find the beliefs about states under that plan.
-      - text: 'The free energy of a policy is used only to choose the action at the last step.'
+      - text: 'It enters just the choice of action at the very last step, so earlier steps need no inference under each plan.'
         feedback: |
           $F_\pi$ sums over all steps already seen. It scores the whole plan against the data; the future is scored by $\mathbf G$.
     explanation: |
@@ -337,14 +337,14 @@ cards:
     prompt: |
       The door, plan "wait, wait", data (closed, open, open). The descent converges to $\mathbf s_1=(0.813,0.187)$, $\mathbf s_2=(0.257,0.743)$, $\mathbf s_3=(0.099,0.901)$ over (closed, open). The exact posterior marginals are $(0.876,0.124)$, $(0.388,0.612)$ and $(0.285,0.715)$. At which step is the gap between the descent and the exact posterior largest, and what does it say?
     options:
-      - text: 'Step 3: belief in open $0.901$ against $0.715$. The descent is overconfident there, because it treats $\mathbf s_3$ as independent of $\mathbf s_2$ and counts the evidence of the last two looks twice.'
+      - text: 'Step 3, where the descent is too sure, as it treats neighbouring steps as independent.'
         correct: true
-      - text: 'Step 1: the descent is the least reliable at the start, where there is no earlier belief.'
+      - text: 'Step 1, where the descent is least reliable, as it has no earlier belief to lean on.'
         feedback: |
           Step 1 has the smallest gap here: $0.813$ against $0.876$ for closed, only $0.063$ apart. Its prior is the fixed $\mathbf D$, not a belief that has to be estimated.
-      - text: 'There is no gap: the descent converges to the exact posterior, only slower.'
+      - text: 'Step 2, where the descent has not yet settled and would close the gap with more iterations.'
         feedback: |
-          The descent minimises the mean-field $F_\pi$, whose minimum is not the exact posterior. Running it longer does not close the gap (the ticks stay where they are).
+          The descent minimises the mean-field $F_\pi$, whose minimum is not the exact posterior. Running it longer does not close the gap (the ticks stay where they are). The gap at step 2 is also not the largest.
     explanation: |
       Gaps in the probability of open: step 1 $0.063$ (in closed), step 2 $0.743-0.612=0.131$, step 3 $0.901-0.715=0.186$. The two *open* looks pull the product-form beliefs hard toward open, because each step is updated as if its neighbours were fixed and independent, so the shared evidence is counted too strongly. The scheme minimises $\mathbf F_\pi$, and the exact marginals, placed in the same $\mathbf F_\pi$, give a higher value ($2.217$ against $2.115$): the descent is doing its job, but its minimum is not the exact posterior. Marginal message passing exists to soften this.
 

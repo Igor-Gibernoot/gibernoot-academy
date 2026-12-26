@@ -36,16 +36,17 @@ cards:
     prompt: |
       A student says "$\mathbf F$ and $\mathbf G$ are the same kind of score, only computed at different moments, so they can be swapped". Which statement is right?
     options:
-      - text: '$\mathbf F$ is computed from the outcomes that **have occurred** (it is the fit of the policy to the data: perception). $\mathbf G$ is computed from outcomes **predicted** under the policy (it is a prediction of free energy to come: planning). They answer different questions.'
+      - text: '$\mathbf F$ uses outcomes already seen, and $\mathbf G$ uses outcomes the plan predicts.'
         correct: true
-      - text: 'Both are computed from the observed outcomes; $\mathbf G$ just has an extra term for the preferences $\mathbf C$.'
+      - text: '$\mathbf F$ and $\mathbf G$ both use the outcomes seen, and $\mathbf G$ also uses $\mathbf C$.'
         feedback: |
           $\mathbf G$ cannot use outcomes that have not happened yet. It takes the expectation over the outcomes the model predicts under each policy, which is why it contains preferences and information gain as quantities about the future.
-      - text: '$\mathbf G$ is the free energy after the data arrive, so it is just $\mathbf F$ evaluated one step later.'
+      - text: '$\mathbf G$ is just $\mathbf F$ worked out one step later, once the next outcome is in.'
         feedback: |
           A later $\mathbf F$ would be a score of the policy on later data. $\mathbf G$ averages over data **before** they arrive, under the model, so it can rank policies that have not been tried.
     explanation: |
       Think of $\mathbf F$ as "how well did this plan explain what I saw?" and $\mathbf G$ as "how good do I expect the outcomes of this plan to be?". Swapping them would make the agent ignore either its evidence or its goals.
+      So $\mathbf F$ belongs to perception and $\mathbf G$ to planning.
 
   - type: mcq
     id: min-or-max
@@ -53,16 +54,17 @@ cards:
     prompt: |
       For the door problem (push or wait), with flat preferences, the expected free energies were $\mathbf G_{\text{push}}=0.574$ and $\mathbf G_{\text{wait}}=0.576$. A student says "$\mathbf G$ is a value to maximise, so waiting is the better plan". Which statement is right?
     options:
-      - text: '$\mathbf G$ is a free energy, to be **minimised**: the rule $\sigma(-\mathbf G)$ gives the smaller one the larger probability. Here push is only barely ahead: $\pi=(0.5005,\,0.4995)$, practically a toss-up.'
+      - text: 'Push is barely ahead, as the smaller $\mathbf G$ earns a little more probability.'
         correct: true
-      - text: 'Maximised: $\sigma(-\mathbf G)$ gives more probability to the larger value, so waiting wins.'
+      - text: 'Wait is ahead, as the better plan is the one with the larger $\mathbf G$.'
         feedback: |
           The minus sign is the point. $-\mathbf G$ is the score, and the softmax of the score favours the largest $-\mathbf G$, that is the smallest $\mathbf G$.
-      - text: 'Minimised, and since push has the smaller $\mathbf G$ the agent will push with certainty.'
+      - text: 'Push is sure to be chosen, as any gap in $\mathbf G$ settles the whole choice.'
         feedback: |
           The direction is right, but a softmax does not turn a difference of $0.002$ into certainty: $1/(1+e^{-0.002})\approx0.5005$. Certainty needs a large gap or a large precision.
     explanation: |
       Like every free energy in this course, $\mathbf G$ is smaller for better policies. A tiny difference in $\mathbf G$ means no real preference between the plans.
+      Here $\pi=(0.5005,\,0.4995)$ for push and wait.
 
   - type: mcq
     id: gamma-zero
@@ -70,16 +72,17 @@ cards:
     prompt: |
       Two policies with $\mathbf G=(1,\,0.8)$, flat $\mathbf E$ and $\mathbf F$, and the policy precision $\gamma$ multiplying $\mathbf G$: $\pi=\sigma(-\gamma\mathbf G)$. A student says "$\gamma=0$ means no precision, so $\mathbf G$ is used raw, as it is". What really happens at $\gamma=0$?
     options:
-      - text: 'The score $-\gamma\mathbf G$ is zero for every policy, so $\pi=(0.5,\,0.5)$: the prior over policies is **uniform**, however different the $\mathbf G$ values are. $\gamma$ is a gain on $\mathbf G$.'
+      - text: 'Each policy gets $0.5$, however far apart the two values of $\mathbf G$ are.'
         correct: true
-      - text: '$\mathbf G$ is used as it is, which is the case $\gamma=1$.'
+      - text: '$\mathbf G$ enters unchanged, which gives the probabilities $(0.450,\,0.550)$.'
         feedback: |
           Raw $\mathbf G$ corresponds to $\gamma=1$, which gives $(0.450,\,0.550)$. At $\gamma=0$ the gain is switched off, not neutral.
-      - text: 'The policy with the smallest $\mathbf G$ gets probability one: low precision means a sharp choice.'
+      - text: 'The policy with the smaller $\mathbf G$ takes the whole of the probability.'
         feedback: |
           Reversed. **High** $\gamma$ sharpens the choice; low $\gamma$ flattens it. The inverse of a precision is a temperature: $\gamma\to\infty$ is a winner-take-all, $\gamma=0$ is a coin toss.
     explanation: |
       Precision is the confidence in $\mathbf G$ as a guide. With no confidence the agent does not let $\mathbf G$ steer at all.
+      At $\gamma=0$ the score $-\gamma\mathbf G$ is zero for every policy, so the choice is uniform: $\gamma$ is a gain on $\mathbf G$.
 
   - type: numeric
     id: gamma-three
@@ -121,16 +124,17 @@ cards:
     prompt: |
       An agent can look at a lamp that shows red or green at random, regardless of the hidden state. Looking has a large predictive entropy: $H[Q(o)]=\ln2=0.693$. A student says "it is surprising each time, so it has a large epistemic value". Which statement is right?
     options:
-      - text: 'The epistemic value is $\mathcal I=H[Q(o)]-\mathbb E_{Q(s)}H[P(o\mid s)]$. For this lamp the ambiguity is also $\ln2$, so $\mathcal I=0$: its outcomes are unpredictable, but they say nothing about the state.'
+      - text: '$\mathcal I=0$, as the ambiguity $\ln2$ cancels the predictive entropy.'
         correct: true
-      - text: 'The epistemic value is the predictive entropy $H[Q(o)]$, so it is $0.693$, the largest possible for two outcomes.'
+      - text: '$\mathcal I=0.693$, since the predictive entropy could not be larger.'
         feedback: |
           That forgets the subtraction. A random-number generator has the largest predictive entropy there is, and it tells you nothing. The entropy counts how unpredictable the outcome is, not how much of that unpredictability depends on the hidden state.
-      - text: 'It is negative, because a random lamp can only add confusion.'
+      - text: '$\mathcal I<0$, as a random lamp can add confusion to the belief.'
         feedback: |
           Information gain is never negative; an uninformative source gives exactly zero, and the agent expects to be no wiser after looking.
     explanation: |
       Unpredictable is not the same as informative. Information gain is the part of the outcome entropy that **depends on the state**: total entropy minus the entropy that remains once the state is known (the ambiguity).
+      For this lamp $H[Q(o)]=\ln2$ and the ambiguity is also $\ln2$, so $\mathcal I=0$.
 
   - type: numeric
     id: gain-lamp
@@ -172,16 +176,17 @@ cards:
     prompt: |
       An agent acquires a strong habit $\mathbf E$ for one policy. A student says "the habit makes that policy look cheaper, so its $\mathbf G$ goes down". Which statement is right?
     options:
-      - text: '$\mathbf G$ does not change. $\mathbf E$ is a **prior** over policies that adds $\ln\mathbf E$ to the score; the expected free energy still depends only on the model of outcomes and the preferences $\mathbf C$. The habit and $\mathbf G$ can disagree.'
+      - text: '$\mathbf G$ stays as it was, and $\ln\mathbf E$ sits beside it in the score.'
         correct: true
-      - text: '$\mathbf G$ goes down by $\ln\mathbf E$, since a habit is a kind of preference.'
+      - text: '$\mathbf G$ falls by $\ln\mathbf E$, and the habit acts as one more preference.'
         feedback: |
           Preferences over outcomes are $\mathbf C$, and they are inside $\mathbf G$. A habit is a preference over **policies themselves**, independent of what they cause, and it is not included in $\mathbf G$.
-      - text: 'The habit replaces $\mathbf G$ when it is strong enough, so $\mathbf G$ is not computed any more.'
+      - text: '$\mathbf G$ drops out, and a strong habit takes its place in the score.'
         feedback: |
           Both always enter the sum. A strong habit only makes $\ln\mathbf E$ dominate it. If the context changes, $\mathbf G$ can still pull the agent away from the habit.
     explanation: |
       Keeping $\mathbf E$ separate lets the agent distinguish "I always do this" from "this will turn out well". In the sum $\ln\mathbf E-\mathbf F-\mathbf G$, each term is its own source of evidence for a policy.
+      $\mathbf E$ is a prior over policies, while $\mathbf G$ depends on the predicted outcomes and on the preferences $\mathbf C$, so the two can disagree.
 
   - type: numeric
     id: counts-update
@@ -206,16 +211,17 @@ cards:
     prompt: |
       Coin A has counts $(3,4)$ and coin B has counts $(53,49)$. Learning one more flip makes the likelihood move far more for A than for B (to $0.5$ from $0.429$, against $0.524$ from $0.520$). The expected novelty of the next observation is $0.066$ for A and $0.0049$ for B. A student says "B has the larger counts, so it has learned quickly, and exploring it is worth more". Which statement is right?
     options:
-      - text: 'Large counts mean the likelihood is already well determined, so one more observation changes little: **little novelty**, little pull to explore. Novelty is the expected information about the parameters, and it falls as the counts grow (about $1/(2a_{ij})-1/(2a_{0j})$).'
+      - text: 'B has less to learn, as one more flip barely shifts a firm belief.'
         correct: true
-      - text: 'Large counts mean a big update, so B has more to learn.'
+      - text: 'B has more to learn, as a large count brings a large update.'
         feedback: |
           The update adds one count, whatever the counts are. Relative to a total of $102$ that is tiny. A small total, as in A, is where one count matters.
-      - text: 'Novelty depends on the true coin and not on the counts.'
+      - text: 'Counts say little here, as novelty depends on the true bias of each coin.'
         feedback: |
           The agent does not know the true coin. It computes novelty from its own counts: the uncertainty it has about the parameters.
     explanation: |
       The counts record **how much has been seen**, not how fast things were learned. A fresh model (counts near $1$) has the most novelty, and the novelty term in $\mathbf G$ pulls the agent toward what it has not yet explored.
+      Novelty is the expected information about the parameters, about $1/(2a_{ij})-1/(2a_{0j})$, so it falls as the counts grow.
 
   - type: mcq
     id: novelty-salience
@@ -223,12 +229,12 @@ cards:
     prompt: |
       A student says "novelty and salience are two names for the same term in $\mathbf G$, the part that rewards looking at new things". Which statement is right?
     options:
-      - text: 'They differ in what is uncertain. **Salience** is information about the hidden **states**, the epistemic value of the previous lessons. **Novelty** is information about the **parameters** of the model (the counts of $\mathbf A$). A well-known, reliable lamp can be very salient with almost no novelty.'
+      - text: 'Salience is about hidden states, and novelty is about model parameters.'
         correct: true
-      - text: 'Salience is for the future and novelty for the past: both are about the states.'
+      - text: 'Salience is about future states, and novelty is about past states.'
         feedback: |
           Both are terms of $\mathbf G$, so both are about the future. They differ in the object: states for salience, parameters for novelty.
-      - text: 'Novelty is the salience of the previous trial.'
+      - text: 'Salience is this trial''s gain, and novelty is the last trial''s salience.'
         feedback: |
           Novelty does not carry over a past quantity. It is the expected information gain about the counts, computed before the observation.
     explanation: |
@@ -240,12 +246,12 @@ cards:
     prompt: |
       In a hidden Markov model (a sequence of states, with the transitions $\mathbf B$) a note heard at step 3 is ambiguous. A student says "my belief about step 3 uses only what came before, because the future has not happened". After the full melody was heard, the belief that step 3 was note 3 went from $0.904$ (filtered, data so far) to $0.997$ (retrospective, all data). What explains this?
     options:
-      - text: 'State inference also uses the **later** states and outcomes: a message from step 4 (through $\mathbf B^{\mathsf T}$) says which step-3 states could have led to what was heard next. The belief about the past is revised with later data.'
+      - text: 'Later states and outcomes send a message back, which moves the belief.'
         correct: true
-      - text: 'The data at step 3 were heard twice, so the belief doubled up.'
+      - text: 'The note at step 3 is counted twice, when filtered and again afterwards.'
         feedback: |
           Each outcome enters once, in the likelihood term. The change comes from the other neighbours of the state in the chain, the ones at steps 2 and 4.
-      - text: 'The retrospective belief is a guess made without any data.'
+      - text: 'The later belief is a free guess, made without using any of the data.'
         feedback: |
           It uses **all** the data, which is why it is the sharpest one.
     explanation: |
@@ -257,16 +263,17 @@ cards:
     prompt: |
       In the reading model the lower level infers a word from its fast outcomes, and a higher level holds the sentence. A student says "the higher level also receives the raw visual data, which is why it can infer the sentence". Which statement is right?
     options:
-      - text: 'No. The higher level sees **no data of its own**: its evidence is the posterior over words that the lower level passes up. In return it sends down an empirical prior $\mathbf D^{(1)}$ for the next lower POMDP.'
+      - text: 'It takes as evidence the word posterior passed up from below.'
         correct: true
-      - text: 'Yes: every level is attached to the senses, with the higher ones using slower samples.'
+      - text: 'It reads the same raw outcomes as the level below, at a slower pace.'
         feedback: |
           Only the lowest level generates the outcomes that are observed. Levels above generate **states** for the one below, not observations.
-      - text: 'The higher level only receives data when the lower level is uncertain.'
+      - text: 'It reads the raw outcomes on the steps where the lower level is unsure.'
         feedback: |
           The upward message is not a request for help: it is the lower level's posterior, at every slow step, used as the likelihood.
     explanation: |
       Evidence climbs and priors descend. In the six-sentence example, after the first word is flee the posterior over the two flee sentences is $(\tfrac12,\tfrac12)$, and the prior for the next word then puts the word wait at probability $1$.
+      The higher level has no data of its own. In return for the word posterior it sends down an empirical prior $\mathbf D^{(1)}$ for the next lower POMDP.
 
   - type: numeric
     id: confidence-steps

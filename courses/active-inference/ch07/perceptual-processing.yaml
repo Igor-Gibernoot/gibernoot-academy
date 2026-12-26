@@ -26,17 +26,17 @@ cards:
     prompt: |
       A tune goes 1, 2, 3, 4, 1, ... and a clumsy amateur plays it. After hearing notes 1 and 2 correctly, you hear **note 2 again** instead of note 3. What is the most sensible belief about what she *intended* at that step?
     options:
-      - text: 'She intended note 3 and slipped, but there is a small chance that she really intended note 2 (the tune changed).'
+      - text: 'Probably note 3 and her hand slipped, with a small chance that she really meant note 2.'
         correct: true
-      - text: 'She intended note 2: what we hear is what she meant.'
+      - text: 'Probably note 2 and the tune changed, with a small chance that her hand slipped.'
         feedback: |
-          Tempting, because the ear gives direct evidence. But the ear is unreliable (the amateur slips) and the tune is highly predictable; trusting the ear completely ignores that.
-      - text: 'She certainly intended note 3: the tune cannot change, so the slip is certain.'
+          Tempting, because the ear gives direct evidence. But the ear is unreliable (the amateur slips) and the tune is highly predictable, so a slip is the better of the two stories.
+      - text: 'Note 3 for sure, so the note you heard can safely be put down to a slip of her hand.'
         feedback: |
-          Almost right, but "certainly" is too strong. A tune can change, and a repeated note is also a plausible human mistake in the other direction. A good listener keeps a small probability on the alternative.
-      - text: 'There is no way to say anything: one odd note carries no information.'
+          Almost right, but "for sure" is too strong. A tune can change, and a good listener keeps a small probability on the alternative.
+      - text: 'Either note equally, as a single odd note cannot favour one story over the other.'
         feedback: |
-          It carries a lot: how likely such a note is under each story can be computed, and the stories can be compared. That comparison is exactly what inference is.
+          It does favour one. How likely such a note is under each story can be computed, and the two stories compared. That comparison is what inference is.
     explanation: |
       Two stories compete: *the hand slipped* (the heard note is a mistake of the ear's source) or *the music changed* (she really intended note 2). Each has a prior (how likely is the tune to change?) and a likelihood (how likely is this sound under that intention?). The chapter's first example makes this exact.
 
@@ -105,12 +105,12 @@ cards:
     prompt: |
       In the likelihood $\mathbf A$ of the amateur, which statement is true?
     options:
-      - text: 'Each **column** sums to $1$: given an intended note, the four possible heard notes have total probability $1$.'
+      - text: 'Each column lists the chances of the four heard notes when one given note is intended.'
         correct: true
-      - text: 'Each **row** sums to $1$: given a heard note, the four possible intended notes have total probability $1$.'
+      - text: 'Each row lists the chances of the four intended notes once a given note is heard.'
         feedback: |
-          That would be the *posterior* (intended note given heard note), which also needs the prior. Here every row has $0.7+0.1+0.1+0.1=1.0$ by coincidence of the symmetric table; in a general $\mathbf A$ the rows do not sum to $1$.
-      - text: 'The diagonal entries are the probabilities of the *next* note.'
+          That would be the *posterior* (intended note given heard note), which also needs the prior. A row of $\mathbf A$ is read across different conditions, so it is not a distribution over intended notes, even though the rows of this symmetric table happen to add to $1$.
+      - text: 'Each diagonal entry is the chance that a given intended note is followed by the same note.'
         feedback: |
           The diagonal says "heard equals intended" ($0.7$). The next note is the business of $\mathbf B$.
     explanation: |
@@ -206,14 +206,14 @@ cards:
     prompt: |
       The right-hand side $\dot{\mathbf v}_\tau=-\nabla_{\mathbf s_\tau}F$ is called a **prediction error**. When is it largest in the example, and what does it become at the end of each step's settling?
     options:
-      - text: 'It spikes when a new note arrives that the current belief did not predict (most at the surprising third note), and falls to zero as the belief settles.'
+      - text: 'It is largest when an unpredicted note arrives, and it falls to zero as the belief settles.'
         correct: true
-      - text: 'It is largest for the expected notes, because those are the most probable ones.'
+      - text: 'It is largest when the most expected note arrives, and it stays high as certainty builds.'
         feedback: |
-          An expected note matches the belief, so the data message and the prediction already agree: little to correct.
-      - text: 'It never reaches zero: the belief is always chasing the data.'
+          An expected note matches the belief, so the data message and the prediction already agree and there is little to correct. The error also goes away as the belief settles.
+      - text: 'It is largest at the opening note of the tune, and it shrinks at each step but stays above zero.'
         feedback: |
-          Descent on $F$ stops at a minimum, where the gradient and hence the error vanishes. Fresh errors appear only because new data arrive.
+          The first note is the one the prior $\mathbf D$ already expects. Descent on $F$ also stops at a minimum, where the gradient and hence the error vanishes.
     explanation: |
       The error is the mismatch between what the three messages say and what the belief currently says. It is the quantity that, in the neuronal reading of the earlier levels, is carried by error units: large when something unpredicted arrives, then silent. The plots of such errors over time look like a bursts-then-decay pattern at every note, tallest at the surprise.
 
@@ -222,14 +222,14 @@ cards:
     prompt: |
       After the whole tune 1, 2, 2, 4, 1 has been heard, which belief about the **third** intended note being note 3 is higher, and why?
     options:
-      - text: 'The retrospective one (after all notes): the later notes confirm that the tune went on to note 4, and note 4 follows note 3, which the backward message uses.'
+      - text: 'The one after all the notes, since the note 4 heard later points back to a note 3 before it.'
         correct: true
-      - text: 'The one at the moment of hearing it: later data cannot change what we believed then.'
+      - text: 'The one at the third step, since the later notes only add noise about a moment already past.'
         feedback: |
-          The belief *at that moment* cannot change, but the belief *about that moment* can. Later data are evidence about the earlier hidden state, and the backward messages $\mathbf B^\dagger\mathbf s_{\tau+1}$ carry it.
-      - text: 'They are equal: the notes after step 3 are independent of the third intended note.'
+          Later notes are evidence about the earlier hidden state, not noise. The backward messages $\mathbf B^\dagger\mathbf s_{\tau+1}$ carry it.
+      - text: 'They are equal, since each later note informs the belief about its own step and not step 3.'
         feedback: |
-          They are not independent: $s_4$ depends on $s_3$ through $\mathbf B$, so a belief about $s_4$ informs $s_3$.
+          The steps are linked: $s_4$ depends on $s_3$ through $\mathbf B$, so a belief about $s_4$ informs $s_3$.
     explanation: |
       Filtering at step 3 gives note 3 about $0.90$ (the data so far); with the later notes the thick tick for step 3 rises to about $0.997$. Here the retrospective belief is sharper than the filtered one (in general later data can also move the leader). This lesson computes the retrospective belief by **exact smoothing** (forward and backward messages combined), so its numbers can differ from those of a few-step marginal message-passing scheme that keeps some leftover belief on the other notes.
 
@@ -269,12 +269,12 @@ cards:
     prompt: |
       The ear is the same, but the listener now believes the tune is loose: the next note is only $0.4$ likely and every other note $0.2$. For the same heard sequence, what happens to the belief at step 3 (filtering and ticks alike)?
     options:
-      - text: 'Most of the weight moves to note 2: with a loose tune, "she played what she heard" is no longer a bad explanation.'
+      - text: 'Most of the weight moves to note 2, since the ear now outweighs the weak tune.'
         correct: true
-      - text: 'It stays on note 3: beliefs depend on the ear, not on the tune.'
+      - text: 'Most of the weight stays on note 3, since the ear is the same as before.'
         feedback: |
-          The posterior always combines both: ear and tune. Weaken one and the other counts for more.
-      - text: 'It becomes uniform: nothing can be inferred without a strict tune.'
+          The posterior combines both ear and tune. The ear is the same, but the tune now supports note 3 much less.
+      - text: 'The weight spreads evenly over the four notes, since the tune is no longer strict.'
         feedback: |
           The ear still speaks ($0.7$ against $0.1$). With a loose tune the prior ratio is only $2:1$, not $97:1$, and the likelihood ratio decides.
     explanation: |
@@ -298,23 +298,23 @@ cards:
       Which of these statements about the amateur example are **false**? Select all.
     multiple: true
     options:
-      - text: 'The belief about the third intended note equals the third heard note, since we heard it directly.'
+      - text: 'The belief about the third intended note simply matches the third note that was heard.'
         correct: true
         feedback: |
           False: the heard note is evidence, not the state. The posterior favours note 3 although note 2 was heard.
-      - text: 'Confidence in the current note grows at every step.'
+      - text: 'The listener''s confidence in the current note rises at each step of the tune.'
         correct: true
         feedback: |
           False: at the surprising third step it dips (the filtered note-3 belief is $0.90$ against $0.9956$ for note 2 one step earlier).
-      - text: 'A surprising observation is ignored by the listener.'
+      - text: 'A note that the tune did not predict is left out of the listener''s beliefs.'
         correct: true
         feedback: |
           False: the surprise is explained: it enters the update and leaves an unresolved $\approx7\%$ on note 2 when filtering.
-      - text: 'A belief about a past step can change when later notes arrive.'
+      - text: 'A belief about an earlier step of the tune can still move when later notes arrive.'
         feedback: |
           This one is true (it is not one of the false statements): later notes are evidence about earlier hidden states, through the backward messages.
     explanation: |
-      The last statement is true (retrospective beliefs); the first three are the typical misreadings. Perception here is inference: heard notes are *data* about the hidden notes, weighed against what the tune predicts.
+      The statement about later notes is true (retrospective beliefs); the other three are the typical misreadings. Perception here is inference: heard notes are *data* about the hidden notes, weighed against what the tune predicts.
 
   - type: text
     id: summary
