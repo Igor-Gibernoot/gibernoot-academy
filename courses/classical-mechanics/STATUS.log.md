@@ -1,4 +1,5 @@
 # Status log
+- option rewrite Partial Exam 1 (2026-12-25): only q5d needed it (correct option was the longest by far); reviewed. Option rewrite of the course complete. Conventions fixed here: none.
 - option rewrite Level 9 (2026-12-25): all 11 lessons reworded and reviewed. Correct option longest 49% -> 23% (chance 31%); reviewer's most-cautious guess 0.37. Conventions fixed here: none.
 - option rewrite Level 8 (2026-12-25): all 11 lessons reworded and reviewed. Correct option longest 58% -> 30% (chance 30%); lone "no/never" cue fixed; reviewer's most-cautious guess 0.29. Replaced a p3-linear distractor that duplicated another. Conventions fixed here: none.
 - option rewrite Level 7 (2026-12-25): all 9 lessons reworded and reviewed. Correct option longest 68% -> 24% (chance 29%); reviewer's most-cautious guess 0.37. Fixed the level-trap verdict and the fermat-why prompt (false at normal incidence). Conventions fixed here: none.
