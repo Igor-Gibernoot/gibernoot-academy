@@ -27,12 +27,12 @@ cards:
     prompt: |
       The creature does not know which arm holds the cheese. A sign that tells it is a short detour away. A pure utility maximiser scores plans only by the cheese they are expected to bring. What would you expect of it?
     options:
-      - text: 'It may well skip the sign and gamble on an arm: looking at the sign yields no cheese by itself, so by cheese alone it has no value.'
+      - text: 'It may well skip the sign and gamble on an arm, because looking at a sign yields no cheese by itself.'
         correct: true
-      - text: 'It always checks the sign first, because knowledge is always worth more than cheese.'
+      - text: 'It is likely to check the sign first, because knowing where the cheese is has a value of its own.'
         feedback: |
           Nothing in a reward-only score rewards knowledge. Information is worth something to a utility maximiser only if somebody adds that worth by hand (as a "bonus"). Here the sign gives no cheese, so it is not valued for itself.
-      - text: 'It stays at the entrance, because it cannot compute anything without knowing where the cheese is.'
+      - text: 'It may well stay at the entrance, because expected cheese cannot be computed while the arm is unknown.'
         feedback: |
           It can compute expected utility under its uncertainty (say, half a chance of cheese in each arm). It simply cannot see any value in reducing that uncertainty.
     explanation: |
@@ -62,16 +62,16 @@ cards:
     prompt: |
       Scored by risk alone (the mismatch between predicted and preferred outcomes), the dash wins: risk $\approx0.03$ against $\approx0.22$ for reading the sign. What is missing from this score?
     options:
-      - text: 'Any account of how clearly each plan lets the creature see: the dash ends in a murky arm where what it finds is hard to tell apart (high ambiguity), the sign is read in good light (low ambiguity).'
+      - text: 'A term for how clearly each plan lets the creature see, so that a murky arm counts against the dash.'
         correct: true
-      - text: 'A larger preference for cheese, $P(\text{cheese}\mid C)$ close to $1$.'
+      - text: 'A stronger preference for cheese, with $P(\text{cheese}\mid C)$ pushed close to one to sharpen the risk.'
         feedback: |
           Raising the preference changes both risks, but the risk-only score still never rewards seeing clearly. The missing term is not a stronger desire but a different kind of term.
-      - text: 'Nothing: the dash really is the better plan.'
+      - text: 'A discount factor, so that cheese reached by the quick dash counts for more than cheese reached late.'
         feedback: |
-          It is the better plan for a score that ignores how well the creature will know what it is looking at. The next card adds that term.
+          Discounting would favour the quick dash even more. What is missing is a term for how clearly the creature will see.
     explanation: |
-      The risk is $D_{KL}[Q(\tilde y\mid\pi)\,\|\,P(\tilde y\mid C)]$. For the dash it is $0.7\ln\frac{0.7}{0.8}+0.3\ln\frac{0.3}{0.2}=0.028$, for the sign $0.5\ln\frac{0.5}{0.8}+0.5\ln\frac{0.5}{0.2}=0.223$. A risk-only score is a (soft) utility, and utility says dash.
+      The risk is $D_{KL}[Q(\tilde y\mid\pi)\,\|\,P(\tilde y\mid C)]$. For the dash it is $0.7\ln\frac{0.7}{0.8}+0.3\ln\frac{0.3}{0.2}=0.028$, for the sign $0.5\ln\frac{0.5}{0.8}+0.5\ln\frac{0.5}{0.2}=0.223$. A risk-only score is a (soft) utility, and utility says dash. What it leaves out is ambiguity: the dash ends in a murky arm where what the creature finds is hard to tell apart (high ambiguity), while the sign is read in good light (low ambiguity).
 
   - type: widget
     id: efe-widget
@@ -95,16 +95,16 @@ cards:
     prompt: |
       With ambiguity included, the dash has $G\approx0.63$ ($0.60+0.03$) and reading the sign has $G\approx0.32$ ($0.10+0.22$). Why does reading the sign now win?
     options:
-      - text: 'Its much lower ambiguity (an epistemic term) outweighs its larger risk: a plan that resolves uncertainty is valued with no bonus added by hand.'
+      - text: 'Its much lower ambiguity, an epistemic term, outweighs its larger risk.'
         correct: true
-      - text: 'Its risk became smaller once ambiguity was switched on.'
+      - text: 'Its risk fell below the risk of the dash once the ambiguity term was switched on.'
         feedback: |
           The risk bars did not change: $0.03$ and $0.22$. A new term was added to the score, not a different risk.
-      - text: 'Because $G$ is maximised, and the sign plan has the larger $G$.'
+      - text: 'Its risk counts for less, because $\gamma$ turns down the preference term and leaves ambiguity as it was.'
         feedback: |
-          $G$ is **minimised**, never maximised; $P(\pi)=\sigma(-\gamma G)$ gives more probability to lower $G$. The sign plan has the *smaller* $G$.
+          $\gamma$ multiplies the whole of $G$ in $P(\pi)=\sigma(-\gamma G)$, so it cannot weigh one term against the other. $G$ is the plain sum, and it is minimised.
     explanation: |
-      Two terms built from one quantity: $G$ contains both the preference-matching part (risk) and the part that favours plans giving clear observations (ambiguity). Exploring and exploiting are not two separate objectives to be balanced by hand: they are two parts of one $G$. Raising $\gamma$ only sharpens the preference for the lower-$G$ plan.
+      Two terms built from one quantity: $G$ contains both the preference-matching part (risk) and the part that favours plans giving clear observations (ambiguity). The second is an epistemic term, so a plan that resolves uncertainty is valued with no bonus added by hand. Exploring and exploiting are not two separate objectives to be balanced by hand: they are two parts of one $G$. Raising $\gamma$ only sharpens the preference for the lower-$G$ plan.
 
   - type: text
     id: value-functions
@@ -134,16 +134,16 @@ cards:
     prompt: |
       Active inference differs from this value-function approach in two main ways. Which pair is right?
     options:
-      - text: 'It minimises expected free energy, which also contains epistemic imperatives (disambiguating the current state, seeking novelty), and the notion of cost is absorbed into the prior.'
+      - text: 'It minimises expected free energy, with epistemic terms such as seeking novelty, and it absorbs cost into the prior.'
         correct: true
-      - text: 'It uses a bigger discount factor, and it solves the Bellman equation by sampling instead of dynamic programming.'
+      - text: 'It maximises expected utility over observations rather than states, and it adds a novelty bonus to the reward by hand.'
+        feedback: |
+          It does not consider utility maximisation alone: the objective is the broader expected free energy, where epistemic terms arise without being added.
+      - text: 'It solves the Bellman equation by sampling instead of dynamic programming, and it discounts future costs less steeply.'
         feedback: |
           The difference is not in how the Bellman equation is solved: finding the optimal policy is recast as inference and does not require a value function or the Bellman equation (though a similar recursive logic can be appealed to).
-      - text: 'It maximises utility, but only over observations instead of states.'
-        feedback: |
-          It does not consider utility maximisation alone: the objective is the broader expected free energy. Priors over observations are part of the story (next cards), but not a version of utility maximisation.
     explanation: |
-      Epistemic terms are sometimes added on to classical rewards as a "novelty bonus" or "intrinsic reward"; in active inference they **arise automatically**, which is how it resolves exploration-exploitation trade-offs. The reason is that free energies are **functionals of beliefs** (we optimise beliefs, not an external reward function), which is essential when success depends on resolving uncertainty. The preferred outcomes, or a trajectory to follow, are specified by the prior (prior preference), which may be more expressive than utilities.
+      The epistemic terms express imperatives such as disambiguating the current state and seeking novelty. Such terms are sometimes added on to classical rewards as a "novelty bonus" or "intrinsic reward"; in active inference they **arise automatically**, which is how it resolves exploration-exploitation trade-offs. The reason is that free energies are **functionals of beliefs** (we optimise beliefs, not an external reward function), which is essential when success depends on resolving uncertainty. The preferred outcomes, or a trajectory to follow, are specified by the prior (prior preference), which may be more expressive than utilities.
 
   - type: mcq
     id: priors-vs-values
@@ -168,32 +168,32 @@ cards:
     prompt: |
       A reader asks: "What in active inference plays the role of the value function?" The best answer is:
     options:
-      - text: 'The expected free energy $G$ of a policy is the closest analogue, but it is a functional of beliefs about states, not a function of states.'
+      - text: 'The expected free energy $G$ of a policy, which is a functional of beliefs about states rather than a function of the states.'
         correct: true
-      - text: 'The prior over observations $C$, since it is the numerical score attached to each state.'
+      - text: 'The prior preference $C$ over observations, which gives a numerical score to each state of the creature.'
         feedback: |
           $C$ is a preference over observations, not a score attached to states and not an expected return. The analogue of an expected return appears only once $G$ is computed from $C$ together with the beliefs.
-      - text: 'There is none: active inference has nothing comparable to a value function.'
+      - text: 'The variational free energy $F$, which stores the expected return of each state once beliefs settle.'
         feedback: |
-          Overstated: $G$ is the closest analogue (with the stated difference), and one can even construct priors that resemble value functions of states.
+          $F$ scores how well current beliefs account for observations already received. It holds no expected return of future rewards. The analogue is $G$, computed for policies.
     explanation: |
-      It is possible to build priors resembling value functions of states in RL, for example by **caching expected free energy calculations** in these states. Without the caching step, $G$ is computed from beliefs for each policy and is not stored as a number per state.
+      $G$ is the closest analogue, not a copy: it is computed from beliefs about states and is not a function of a state. It is possible to build priors resembling value functions of states in RL, for example by **caching expected free energy calculations** in these states. Without the caching step, $G$ is computed from beliefs for each policy and is not stored as a number per state.
 
   - type: mcq
     id: optimism
     prompt: |
       Absorbing utility into the prior has a theoretical consequence: priors play the role of goals and render the generative model biased. In what sense?
     options:
-      - text: 'Optimistic: the creature believes it will encounter preferred outcomes, and it is this optimism that underwrites inferred plans that achieve desired outcomes. A failure of it may correspond to apathy.'
+      - text: 'Optimistic: the creature expects preferred outcomes to occur, and infers plans from that belief.'
         correct: true
-      - text: 'Pessimistic: it expects the worst outcomes and plans to avoid them.'
+      - text: 'Pessimistic: the creature expects to meet dispreferred outcomes and infers plans to escape from them.'
         feedback: |
           The bias is toward the preferred outcomes being the expected ones; plans are inferred from the belief that they will occur.
-      - text: 'Unbiased: it weighs all outcomes equally and only the utility function adds a bias afterwards.'
+      - text: 'Cautious: the creature spreads belief evenly over outcomes and brings in its preferences after planning.'
         feedback: |
           That describes an approach that separates probability and utility. In active inference the preference sits in the prior itself, so the generative model is biased from the start.
     explanation: |
-      If a creature stopped believing in preferred outcomes, its inferred plans would lose their pull: this could correspond to apathy. (The source flags this as a possibility, not a settled result.)
+      If a creature stopped believing in preferred outcomes, its inferred plans would lose their pull: this could correspond to apathy. (This is a possibility, not a settled result.)
 
   - type: text
     id: bayesian-dt
@@ -211,16 +211,16 @@ cards:
     prompt: |
       Bayesian decision theory keeps probability and utility apart; active inference puts preferences in the prior. How different is this, really?
     options:
-      - text: 'Somewhat superficial: a utility function can always be rewritten as encoding a prior belief, since behaviour that maximises utility is a priori (by design) more probable. In this deflationary view that is the definition of utility.'
+      - text: 'The gap is somewhat superficial, since any utility function can be rewritten as a prior belief.'
         correct: true
-      - text: 'Fundamental: priors and utilities can never be translated into each other.'
+      - text: 'The gap is fundamental, since utilities express rankings that probabilities cannot.'
         feedback: |
-          They can: any utility function can be rewritten as a prior. The complete class theorems say the converse side of the same coin: for any decisions and cost functions there exist prior beliefs that make the decisions Bayes optimal.
-      - text: 'Irrelevant: active inference has no preferences at all.'
+          They can be translated: any utility function can be rewritten as a prior. The complete class theorems say the converse side of the same coin: for any decisions and cost functions there exist prior beliefs that make the decisions Bayes optimal.
+      - text: 'The gap is largely one of scale, since priors can mimic simple utilities but not complex ones.'
         feedback: |
-          Preferences are central, as the prior preference $C$ (and the expected free energy built from it).
+          The rewriting holds for any utility function, however complex. The complete class theorems add that for any decisions and cost functions there exist prior beliefs that make the decisions Bayes optimal.
     explanation: |
-      The complete class theorems imply a duality or degeneracy: prior beliefs and cost functions cannot be told apart from the decisions alone. In one sense active inference resolves the degeneracy by absorbing utility or cost functions into prior beliefs in the form of preferences.
+      Behaviour that maximises utility is a priori, by design, more probable, and in this deflationary view that is the definition of utility. The complete class theorems imply a duality or degeneracy: prior beliefs and cost functions cannot be told apart from the decisions alone. In one sense active inference resolves the degeneracy by absorbing utility or cost functions into prior beliefs in the form of preferences.
 
   - type: text
     id: rl
@@ -240,16 +240,16 @@ cards:
     prompt: |
       In RL, goal-directed and habitual choices correspond to model-based and model-free learning, acquired in parallel and competing for control. How does active inference treat habits?
     options:
-      - text: 'Habits come from repeatedly executing goal-directed policies and caching which ones succeed in which contexts; the cached information is a prior value of policies, so habit and deliberation (expected free energy) cooperate in the prior over policies.'
+      - text: 'Habits are cached results of past goal-directed policies, kept as a prior that works alongside $G$.'
         correct: true
-      - text: 'Habits are a separate model-free system, learned independently of goal-directed choice and competing with it.'
+      - text: 'Habits are stimulus-response links learned by a separate model-free system that competes with $G$.'
         feedback: |
           That is the RL picture. In active inference habits are acquired *by* repeatedly pursuing goal-directed policies, not independently of them.
-      - text: 'There are no habits: every choice is deliberated afresh from the expected free energy.'
+      - text: 'Habits are a name for very fast deliberation, in which $G$ is worked out afresh on each occasion.'
         feedback: |
-          Habits exist: a policy with a high prior value in a given context can be executed without deliberation ("I am the sort of creature that tends to do this").
+          A habit is a prior value of a policy, cached from past success. A policy with a high prior value in a given context can be executed without deliberation ("I am the sort of creature that tends to do this").
     explanation: |
-      The prior over policies depends on a habitual term (a prior value of policies) and a deliberative term (expected free energy), so the two mechanisms can cooperate. In model-based RL, actions are selected prospectively but controlled reactively (stimulus-response); in active inference they can also be controlled proactively, by fulfilling proprioceptive predictions.
+      Habits come from repeatedly executing goal-directed policies and caching which ones succeed in which contexts. The prior over policies depends on a habitual term (a prior value of policies) and a deliberative term (expected free energy), so the two mechanisms can cooperate. In model-based RL, actions are selected prospectively but controlled reactively (stimulus-response); in active inference they can also be controlled proactively, by fulfilling proprioceptive predictions.
 
   - type: text
     id: planning
@@ -266,16 +266,16 @@ cards:
     prompt: |
       In the maze, the creature fixes "I eat cheese" as its desired future and asks which sequence of moves most probably leads from here to there. What is this?
     options:
-      - text: 'Planning as inference: the desired future is clamped in the generative model and the sequence of control states (a policy) is inferred.'
+      - text: 'Planning as inference, with the desired future clamped in the model and a sequence of control states inferred.'
         correct: true
-      - text: 'Model-free RL: the sequence is read off a cached value of each state.'
+      - text: 'Model-free learning, with the moves read off values that were cached for each state of the maze.'
         feedback: |
           Model-free methods learn value functions from experience without a transition model. Here a model predicts the path from the present state to the desired one.
-      - text: 'Dynamic programming: the values of states are computed backwards from the goal.'
+      - text: 'Dynamic programming, with the value of each state computed backwards, starting from the cheese.'
         feedback: |
           Dynamic programming computes state values with the Bellman equation. Planning as inference infers a posterior over control sequences instead.
     explanation: |
-      The inferred object is a sequence of control states (a policy), not a single action and not a value table.
+      The desired future is clamped in the generative model, and the inferred object is a sequence of control states (a policy), not a single action and not a value table.
 
   - type: mcq
     id: traps
@@ -292,7 +292,7 @@ cards:
       - text: 'In active inference, the prior preferences are the discounted sum of future rewards, as in an RL value function.'
         feedback: |
           Priors in active inference do not usually sum or discount future rewards; something like an expected return appears only in the expected free energy of a policy.
-      - text: 'In active inference, goal-directed and habitual mechanisms can only compete.'
+      - text: 'In active inference, goal-directed and habitual mechanisms are two separate systems that compete.'
         feedback: |
           They can cooperate: the prior over policies has a habitual term and a deliberative term (expected free energy).
     explanation: |

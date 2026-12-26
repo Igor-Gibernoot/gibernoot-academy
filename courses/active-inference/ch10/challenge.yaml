@@ -71,15 +71,15 @@ cards:
     prompt: |
       A creature has a belief $\mu$, a prior mean $\eta$ far from the sensed value $y$, and moves only if $\dot u$ is large. Which description fits an arm that actually **starts** to move toward $\eta$?
     options:
-      - text: 'The prior is precise against the senses ($\Pi_v$ large against $\Pi_y$): the belief stays near $\eta$ despite the conflicting senses, and the reflex discharges the error.'
+      - text: 'The prior is precise against the senses, so $\mu$ stays near $\eta$ and the reflex works off the sensory error.'
         correct: true
-      - text: 'The senses are precise and the prior imprecise: the creature trusts what it feels, so it feels the need to move.'
+      - text: 'The senses are precise against the prior, so $\mu$ settles near $y$ and the reflex has a large error to work off.'
         feedback: |
-          Then the belief simply follows the senses ($\mu\approx y$), the conflict largely disappears into perception and little is left to drive the reflex.
-      - text: 'The prior sends a motor command $u$ directly, and the senses play no role.'
+          With precise senses the belief does follow them ($\mu\approx y$). Then the sensory error is small: the conflict disappears into perception and little is left to drive the reflex.
+      - text: 'The descending signal is itself a motor command, so the arm obeys it and the senses can be left out of the loop.'
         feedback: |
-          The descending signal is a prediction, not a command. The movement comes from the reflex arc acting on the sensory prediction error.
-      - text: 'The creature must first learn the exact inverse model that maps the target to a motor command.'
+          The descending signal is a prediction, not a command. The movement comes from the reflex arc acting on the sensory prediction error, so the senses are part of the loop.
+      - text: 'An inverse model turns the target angle into a motor command, so the arm first has to learn that mapping.'
         feedback: |
           In active inference the generative (forward) model does the work and the inverse model shrinks to a simple reflex, with $\dot u=-(\partial y/\partial u)\,\Pi_y\epsilon_y$.
     explanation: |
@@ -143,17 +143,17 @@ cards:
     prompt: |
       Policy A predicts exactly the preferred outcomes ($Q=C$), yet the creature does not rank it first. Why?
     options:
-      - text: 'Its risk is zero, but its ambiguity is high: the outcomes it would meet are uninformative about the hidden state, and expected free energy also rewards policies that reduce uncertainty.'
+      - text: 'Its risk is zero, but its high ambiguity gives it the largest $G$ of the three.'
         correct: true
-      - text: 'Because a risk of zero is impossible: the KL divergence is always positive.'
+      - text: 'Its risk is zero, but a KL divergence cannot vanish, so the table must understate the risk of A.'
         feedback: |
-          The KL divergence is zero when the two distributions are equal. A risk of zero means the predicted outcomes match the preferences.
-      - text: 'Because preferred outcomes are never chosen by the creature.'
+          The KL divergence is zero when the two distributions are equal. A risk of zero is allowed: it means the predicted outcomes match the preferences.
+      - text: 'Its outcomes match $C$, but risk rewards a policy that brings even more fruit than $C$ asks for.'
         feedback: |
-          Preferences are exactly what the risk term encodes; policies whose predicted outcomes fit them are favoured, other things equal.
-      - text: 'Because $G$ is maximised, not minimised.'
+          The risk is a divergence from $C$, so overshooting the preferred share raises it just as falling short does. Outcomes equal to $C$ already give the lowest possible risk.
+      - text: 'Its predicted outcomes are the most spread out, and risk penalises a spread $Q$ even when it equals $C$.'
         feedback: |
-          $G$ is minimised, and the rule $P(\pi)=\sigma(-\gamma G)$ with the minus sign makes low $G$ more probable.
+          Risk compares $Q$ with $C$ and is zero when they are equal, however spread out they are. What raises $G(A)$ is the ambiguity, the uncertainty about outcomes that remains once the hidden state is given.
     explanation: |
       Expected free energy balances a pragmatic part (risk, fit to the preferences) and an epistemic part (ambiguity, the uncertainty that remains). Looking under the leaves is a little off the preferred mix, but it is far more informative.
 
@@ -178,17 +178,17 @@ cards:
     prompt: |
       The same three policies are scored with $\gamma=0$ and then with $\gamma=20$. Which statement is right?
     options:
-      - text: 'At $\gamma=0$ all three policies are equally probable ($1/3$ each); at $\gamma=20$ policy B takes about $74\%$ and A almost none.'
+      - text: 'At $\gamma=0$ each policy gets $1/3$; at $\gamma=20$ B gets about $74\%$ and A almost none.'
         correct: true
-      - text: 'At $\gamma=0$ the creature always picks the lowest $G$; at $\gamma=20$ it picks at random.'
+      - text: 'At $\gamma=0$ B gets about $74\%$ and A almost none; at $\gamma=20$ each policy gets $1/3$.'
         feedback: |
-          Reversed. $\gamma$ multiplies $G$ inside the softmax: zero precision makes $G$ irrelevant (uniform), large precision makes the choice nearly deterministic.
-      - text: 'The probabilities do not depend on $\gamma$; it only rescales $G$ itself.'
+          Reversed. $\gamma$ multiplies $G$ inside the softmax: zero precision makes $G$ irrelevant (uniform), large precision separates the policies sharply.
+      - text: 'At $\gamma=0$ and at $\gamma=20$ alike, B gets about $44\%$ and the other two share the rest.'
         feedback: |
-          $\gamma$ is the precision over policies: it sets how sharply the softmax separates them. It is a surrogate for the expected change of $F$ (a good policy has been found).
-      - text: 'At $\gamma=20$ policy A is the most probable, since its risk is zero.'
+          That is the result for $\gamma=4$. $\gamma$ is the precision over policies: it sets how sharply the softmax separates them, so changing it changes the probabilities.
+      - text: 'At $\gamma=0$ each policy gets $1/3$; at $\gamma=20$ A gets about $74\%$ and B almost none.'
         feedback: |
-          A has the highest $G$ ($0.5$) because of its ambiguity, so a high precision makes it the **least** probable.
+          A has the highest $G$ ($0.5$) because of its ambiguity, so a high precision makes it the **least** probable, even though its risk is zero.
     explanation: |
       For $\gamma=20$ the probabilities are $(0.023,\,0.742,\,0.235)$. A high $\gamma$ (linked to dopamine and to motivation) expresses confidence that a good policy has been found.
 
@@ -257,17 +257,17 @@ cards:
     prompt: |
       Habit priors $E=(0.7,0.2,0.1)$, free energies $F=(0.1,0.5,0.3)$ and $G=(1.0,0.4,0.9)$. With the habit term **removed** (only $-F-G$ in the softmax), the probabilities become $(0.32,\,0.39,\,0.29)$. What does this tell the commuter's tutor?
     options:
-      - text: 'Deliberation alone prefers the new bridge (lowest $G$), but the habit prior tips the combined choice to the usual road: the components coexist and are added in one rule.'
+      - text: 'Without the habit the bridge leads, and the habit prior, added inside the same softmax, tips the choice to the usual road.'
         correct: true
-      - text: 'The commuter has two separate systems, and the habitual one has overridden the rational one.'
+      - text: 'Habit runs as a second system of its own, and here it has overridden the one that deliberates about $G$.'
         feedback: |
           That is the dual-system picture. Here there is one scheme: the three components enter one softmax and are traded off continuously.
-      - text: 'The bridge is bad because its $F$ is larger than that of the usual road.'
+      - text: 'Without the habit the bridge leads, but its larger $F$ then rules it out, so the usual road wins on $F$ alone, whatever $E$ is.'
         feedback: |
-          $F$ is only one part ($0.5$ against $0.1$). Without the habit the bridge is still the most probable route, because of its much lower $G$.
-      - text: 'Removing the habit makes the choice random.'
+          $F$ is added to $\ln E$ and $G$ in one sum and does not rule a route out by itself. Without the habit the bridge is still the most probable, because of its much lower $G$.
+      - text: 'Without the habit the choice is random, so the habit prior is what makes the three routes differ at all.'
         feedback: |
-          The three probabilities $(0.32,0.39,0.29)$ are close but not equal; the free energies still discriminate between the routes.
+          The three probabilities $(0.32,0.39,0.29)$ are close but not equal: the free energies still discriminate between the routes.
     explanation: |
       Which component dominates depends on experience and on the resources available for deliberation: with strong habits the usual plan dominates even when it is not the best by $G$.
 
@@ -302,7 +302,7 @@ cards:
       - { value: 132, feedback: 'That adds the two numbers. A prediction error is a difference: sensed minus predicted.' }
     explanation: |
       $$\epsilon_y=y-g(\mu)=62-70=-8$$
-      The negative sign says the body is drier than predicted. An autonomic reflex (for instance seeking water, or conserving it) acts to cancel this error, as a motor reflex cancels a proprioceptive one.
+      The negative sign says the body is drier than predicted. An autonomic reflex (conserving water, for instance) acts to cancel this error, as a motor reflex cancels a proprioceptive one.
 
   - type: mcq
     id: p4-allostasis
@@ -310,17 +310,17 @@ cards:
     prompt: |
       The tortoise smells rain far away and walks to a burrow with a pool **before** its hydration drops, and its model raises the set-point it will defend after the trip. Which description fits, and why?
     options:
-      - text: '**Allostasis**: it acts before an error appears, using predictions, and may change the prior over interoceptive observations in advance.'
+      - text: '**Allostasis**: it acts on a prediction before any error appears, and shifts the prior over observations in advance.'
         correct: true
-      - text: '**Homeostasis**: the reflex corrects the error $\epsilon_y$ once the sensed value has left its range.'
+      - text: '**Homeostasis**: it runs a reflex that cancels the error once the sensed value has left the viable range around the set-point.'
         feedback: |
           Homeostasis reacts after the sensed value leaves its range. Here no error exists yet when the tortoise moves; it acts on a prediction.
-      - text: 'Neither: a prior over observations cannot change, only the sensed value $y$ changes.'
+      - text: '**Neither**: interoceptive priors are met by autonomic reflexes, so a walk to a pool falls outside the regulation of the body.'
         feedback: |
-          Priors over interoceptive observations are part of the generative model and can be adjusted in advance (as cardiac output is raised before a long run). That is the allostatic part.
-      - text: '**Allostasis**, because the tortoise has stopped minimising free energy while it travels.'
+          Body variables can also be regulated by behaviour, such as walking to water, and not only by autonomic reflexes. Acting ahead of the error is the allostatic part.
+      - text: '**Allostasis**: it switches free energy minimisation off during the trip, and resumes it once a real error appears.'
         feedback: |
-          It is still descending free energy. Anticipating means the descent uses predicted error before the actual error is large, not that the descent stops.
+          It is still descending free energy. Anticipating means acting on a predicted error before the actual error is large, not that the descent stops.
     explanation: |
       Homeostasis is reactive (correct $\epsilon_y$ after it appears); allostasis is predictive (act, and adjust the interoceptive priors, before it appears).
 
@@ -344,17 +344,17 @@ cards:
     prompt: |
       With the rate $dF/dt=-1.5$ of the drinking tortoise, which statement follows from the **proposal** that valence is read off the rate of change of $F$?
     options:
-      - text: 'Free energy is falling, so the proposal gives **positive** valence. If valence had been negative while it was dehydrated and rose to positive on drinking, the proposal names that change **relief** (from low to high valence).'
+      - text: '$F$ is falling, so valence is positive, and a rise from the negative valence of the dry spell counts as relief.'
         correct: true
-      - text: 'Free energy is falling, so valence is **negative**: lower free energy means a smaller reward.'
+      - text: '$F$ is falling, so valence is negative, and a lower free energy leaves the tortoise with a smaller reward.'
         feedback: |
           The proposal ties negative valence to $dF/dt>0$ (free energy rising), not to a low value of $F$. A falling $F$ gives positive valence.
-      - text: 'Valence is read off the value of $F$ itself: $F=0.5$ is small, so valence is zero.'
+      - text: '$F$ is still above zero, so valence stays negative until the drinking has brought $F$ all the way down to zero.'
         feedback: |
           The proposal uses the **rate of change** of $F$, not its level. The same level can come with either sign, depending on whether $F$ is rising or falling.
-      - text: 'The proposal is a proven law: any creature with $dF/dt<0$ feels positive emotion.'
+      - text: '$F$ is falling, so valence is positive, and a rise from the negative valence of the dry spell counts as disappointment.'
         feedback: |
-          It is a proposal for how valence may be computed, not an established law. Richer states such as relief or disappointment would need second time-derivatives.
+          The sign is right but the name is not. Disappointment is a change from high to low valence; a change from low to high is relief.
     explanation: |
       Proposal: $dF/dt>0$ gives negative valence and $dF/dt<0$ positive valence. Relief is a change from low to high valence; disappointment is the opposite change.
 
@@ -379,17 +379,17 @@ cards:
     prompt: |
       The sailor must now decide where to look next: the horizon or the sails. Which statement keeps **attention** and **salience** apart correctly?
     options:
-      - text: 'Attention is the precision $\Pi_y$ she gives to a channel she already has (how much it weighs in updating $\mu$). Salience is the expected information gain of a **policy**, such as turning her gaze, a term inside $G$: $G=-\text{information gain}-\text{pragmatic value}$.'
+      - text: 'Attention is the precision $\Pi_y$ of a channel she reads; salience is the information gain a gaze policy is expected to bring.'
         correct: true
-      - text: 'Attention and salience are the same quantity: both are the precision $\Pi_y$.'
+      - text: 'Attention and salience are one quantity, the precision $\Pi_y$, applied once to a channel and again to a gaze.'
         feedback: |
           They are often conflated because precise data are unambiguous, so they deserve attention and the actions that obtain them are salient. But precision belongs to beliefs about input; information gain belongs to a policy.
-      - text: 'Salience is the pragmatic value in $G$: how well the outcome matches the preferences $C$.'
+      - text: 'Attention is the precision $\Pi_y$ of a channel she reads; salience is the pragmatic value a gaze policy is expected to bring.'
         feedback: |
-          Pragmatic value is the other term of $G$. Salience is the epistemic term, the expected information gain.
-      - text: 'A policy with a larger information gain has a larger $G$, so it is less likely to be chosen.'
+          Pragmatic value is the other term of $G$, the fit to the preferences $C$. Salience is the epistemic term, the expected information gain.
+      - text: 'Attention belongs to a gaze policy and raises its $G$; salience is the precision $\Pi_y$ of the channel that the gaze reaches.'
         feedback: |
-          $G$ is minimised and the information gain enters it with a minus sign, so more gain makes $G$ smaller and the policy more probable, through $P(\pi)=\sigma(-\gamma G)$.
+          The two are swapped. Precision of a channel is attention; salience belongs to the policy, and its information gain lowers $G$.
     explanation: |
       Attention: a precision on already-measured data (gain control). Salience: the information-gain term of $G$ for the action that will acquire new data. Analogy: attention picks the best of what was measured; salience designs the next experiment.
 
@@ -413,15 +413,15 @@ cards:
     prompt: |
       Adding counts to the columns of the likelihood of a **fixed** model is one kind of learning. Which of the following is instead **structure learning**?
     options:
-      - text: 'Discovering a hidden rule that explains several observations at once (a latent cause), such as one weather front that explains both the barometer and the cloud pattern.'
+      - text: 'Adding a hidden cause, a weather front, that accounts for both the barometer reading and the cloud pattern.'
         correct: true
-      - text: 'Changing $a_{3j}$ from $2$ to $5$ after seeing a reading three times.'
+      - text: 'Raising the count $a_{3j}$ from $2$ to $5$ after the reading "rising" is seen three more times in state $j$.'
         feedback: |
           That is parameter learning: the model keeps its structure and only the counts (the likelihood values) change.
-      - text: 'Raising $\Pi_y$ when the sails are inspected.'
+      - text: 'Raising $\Pi_y$, the precision of the sails, while she inspects them, so that they move her belief further.'
         feedback: |
-          That is attention, a change of precision within inference, not learning a new model.
-      - text: 'Lowering $\gamma$ after a bad outcome.'
+          That is attention, a change of precision within inference, not a change in the model.
+      - text: 'Lowering the precision $\gamma$ after a bad outcome, so that her policies become closer in probability.'
         feedback: |
           That changes the precision of beliefs about policies, not the structure of the generative model.
     explanation: |
