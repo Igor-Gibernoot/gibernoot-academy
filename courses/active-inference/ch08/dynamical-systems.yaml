@@ -28,12 +28,12 @@ cards:
     prompt: |
       A model has three hidden quantities $x_1,x_2,x_3\ge 0$ (think of three groups of neurons) that evolve smoothly by a rule $\dot x=f(x)$. No clock, no step counter. What kind of rule could make the quantity that is *highest* run through $x_1$, then $x_2$, then $x_3$, then $x_1$ again, over and over?
     options:
-      - text: 'Each quantity grows while it is small, and is pushed down by the others once it is large, in a ring: each one is suppressed by the previous peak, so the lead is handed on.'
+      - text: 'Each quantity grows on its own until a large neighbour pushes it down, with these pushes set in a ring.'
         correct: true
-      - text: 'A hidden timer variable $t$ that the rule reads, so each quantity switches on at a fixed time.'
+      - text: 'The rule reads a hidden timer $t$, which switches each of the three quantities on at its own fixed time.'
         feedback: |
           That puts the clock back by hand, and a clock that never resets cannot repeat; we would also have to explain the timer. The point is that no timer is needed.
-      - text: 'It is impossible: smooth rules can only move a state toward one resting point.'
+      - text: 'No smooth rule can do this, since a smooth rule carries the state to one resting point and leaves it there.'
         feedback: |
           A point attractor is only the simplest case. Rules with feedback between components can loop forever. That is the whole subject of this lesson.
     explanation: |
@@ -126,19 +126,19 @@ cards:
   - type: mcq
     id: lv-slider
     prompt: |
-      In the ring of three populations, $A_{12}+A_{13}=-2$ gives an exactly repeating cycle. Suppose you make both $A_{12}$ and $A_{13}$ less negative (their sum rises above $-2$): the species hurt each other less. What do you expect, and what did you see?
+      In the ring of three populations, $A_{12}+A_{13}=-2$ gives an exactly repeating cycle. Suppose you make both $A_{12}$ and $A_{13}$ a little less negative (their sum rises above $-2$): the species hurt each other less. What do you expect, and what did you see?
     options:
-      - text: 'The cycle still goes $p\to h\to c$, but each turn takes longer (the peaks come further apart).'
+      - text: 'The lead still passes $p\to h\to c$, but the swings shrink and all three approach steady levels.'
         correct: true
-      - text: 'The sequence order changes to $p\to c\to h$.'
+      - text: 'The lead now passes $p\to c\to h$, but the swings keep their size from turn to turn.'
         feedback: |
-          The order is set by *who hurts whom*, i.e. by which entries of $\mathbf A$ are large. Weakening the hurts does not reverse the ring.
-      - text: 'Nothing changes, since only the diagonal entries of $\mathbf A$ matter.'
+          The order is set by *who hurts whom*, i.e. by which entries of $\mathbf A$ are large. Weakening the hurts a little does not reverse the ring, and the swings do not keep their size either.
+      - text: 'The plot stays as it was, since the cycle is set by the diagonal entries of $\mathbf A$.'
         feedback: |
-          The off-diagonal entries are what pass the lead from one population to the next. Try the sliders: the period in the readout moves.
-    hint: Move the sliders in the widget above and read the period of the first species.
+          The off-diagonal entries are what pass the lead from one population to the next. Try the sliders: the plot of the populations changes.
+    hint: Move both sliders a little toward zero in the widget above and watch the height of the swings.
     explanation: |
-      The interaction strengths set both the **order** of the peaks (the ring structure) and their **timing** (how long each takes). A creature that wants to change the length of an interval does not need a clock: it changes numbers in $\mathbf A$.
+      With less mutual harm the three can live side by side: after the first peaks, each swing is smaller than the one before, and the populations approach steady levels. The interaction strengths set the **order** of the peaks (the ring structure), their **timing** (how long each takes) and whether the cycle lasts. A creature that wants to change the length of an interval does not need a clock: it changes numbers in $\mathbf A$.
 
   - type: text
     id: eyeblink
@@ -235,16 +235,16 @@ cards:
     prompt: |
       Two copies of the Lorenz system with $\rho=28$ start $10^{-6}$ apart. They follow the same exact equations, with no noise added. After a while their trajectories look unrelated. What does this show?
     options:
-      - text: 'The system is **deterministic but chaotic**: tiny differences in the start grow exponentially, so long-term prediction from imperfect knowledge fails, while the overall shape of the trajectory stays the same.'
+      - text: 'The system is deterministic and chaotic, so a tiny gap at the start grows until the two runs part ways.'
         correct: true
-      - text: 'The equations contain hidden random noise that kicks the copies apart.'
+      - text: 'The equations carry a small hidden noise term, which kicks the two copies of the system in different directions.'
         feedback: |
           There is no noise in the equations; with the nudge set to 0 the run is perfectly repeatable. The divergence is produced by the dynamics themselves.
-      - text: 'The numerical simulation is unstable and the results are wrong.'
+      - text: 'The numerical solver is unstable here, so its own errors swamp both runs and the plot is wrong.'
         feedback: |
           The solver is accurate; the divergence is a property of the equations. Both copies keep the same butterfly-shaped attractor, only their positions on it differ.
     explanation: |
-      **Sensitive dependence on initial conditions** is the signature of chaos. For a generative model it matters twice: the model produces rich, non-repeating behaviour from a three-line rule, and an agent that wants to track it must keep correcting its beliefs with fresh data.
+      **Sensitive dependence on initial conditions** is the signature of chaos. The gap grows exponentially, so long-term prediction from imperfect knowledge fails, although the overall shape of the trajectory stays the same. For a generative model it matters twice: the model produces rich, non-repeating behaviour from a three-line rule, and an agent that wants to track it must keep correcting its beliefs with fresh data.
 
   - type: widget
     id: lab-rho
@@ -287,14 +287,14 @@ cards:
     prompt: |
       Three tools can all represent "what happens over time". Which pairing of tool and job is right?
     options:
-      - text: 'Generalized coordinates: the rate of change (and higher derivatives) of the *current* state. Lotka-Volterra: a *sequence* of discrete-like stages with no clock. A POMDP: a discrete-time sequence for planning, with explicit steps and policies.'
+      - text: 'Generalized coordinates: how the present state is moving. Lotka-Volterra: stages in turn, with no clock. POMDP: counted steps, for planning.'
         correct: true
-      - text: 'Generalized coordinates and Lotka-Volterra both represent sequences of events; the POMDP represents only a single instant.'
+      - text: 'Generalized coordinates: a run of stages over time. Lotka-Volterra: that same run of stages. POMDP: a single instant, used for planning.'
         feedback: |
           Generalized coordinates are a local description (Taylor coefficients) of how one state is moving now, not a sequence of stages. A POMDP represents sequences very explicitly, over time steps $\tau$.
-      - text: 'All three are the same thing, written differently.'
+      - text: 'Generalized coordinates: counted steps, for planning. Lotka-Volterra: how the present state is moving. POMDP: stages in turn, with no clock.'
         feedback: |
-          Each answers a different question. Rate-of-change terms are about the present motion of a variable; Lotka-Volterra and POMDPs are about ordering of stages, and the POMDP has been the standard choice for planning, since it handles policies and expected free energy.
+          The jobs have been swapped. Rate-of-change terms are about the present motion of a variable; Lotka-Volterra and POMDPs are about ordering of stages, and the POMDP has been the standard choice for planning, since it handles policies and expected free energy.
     explanation: |
       The POMDP of the lessons on planning has largely taken over the job that Lotka-Volterra systems were once used for. They remain a plausible *continuous* mechanism that could underlie the discrete steps, and they show clearly that **sequences of stages** and **rates of change in generalized coordinates** are different things, each suited to its own problems.
 
@@ -303,16 +303,16 @@ cards:
     prompt: |
       Back to the hook: a continuous model with no clock produces "A, then B, then C, then A again". What makes the lead pass from one to the next?
     options:
-      - text: 'Interactions in a ring (Lotka-Volterra, $\dot x=x\circ(v+\mathbf Ax)$): each state grows, then is suppressed by the next; "which state is highest now" plays the role of a discrete step.'
+      - text: 'Interactions among the states, set in a ring, so that each one grows and is then pushed down by the next.'
         correct: true
-      - text: 'An internal timer counts seconds and switches the states.'
+      - text: 'A single resting point in the rule, which draws each of the three states toward its own target, one after the other.'
         feedback: |
-          A timer is a clock. The model has none: its only ingredients are the rule $f$ and the current state.
-      - text: 'Random noise decides which state comes next.'
+          A resting point brings the state to a halt there, so it cannot keep handing the lead on.
+      - text: 'Random noise added to the rule, which picks at each moment the state that will be the next one to lead.'
         feedback: |
           The sequence is deterministic: it comes from the numbers in $\mathbf A$ and $v$, and repeats in the same order. Noise would give an irregular order.
     explanation: |
-      The puzzle is solved: sequencing and timing live in the *structure* of a dynamical rule. Changing a few numbers changes the order and the length of the intervals, and learning those numbers (the accumulated-gradient rule above) is how an animal learns to time a blink.
+      The puzzle is solved: sequencing and timing live in the *structure* of a dynamical rule, and "which state is highest now" plays the role of a discrete step. In the Lotka-Volterra rule, $\dot x=x\circ(v+\mathbf Ax)$, the ring sits in the entries of $\mathbf A$. Changing a few numbers changes the order and the length of the intervals, and learning those numbers (the accumulated-gradient rule above) is how an animal learns to time a blink.
 
   - type: text
     id: summary

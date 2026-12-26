@@ -28,12 +28,12 @@ cards:
     prompt: |
       A monkey has decided, in a categorical sense, "look up". What must happen for its eye to follow a smooth path to the upper target?
     options:
-      - text: 'The decision must be turned into a *continuous* quantity, a target location, that the movement system then fulfils.'
+      - text: 'The category "up" is turned into a target location in continuous space, which the movement system then reaches.'
         correct: true
-      - text: 'The decision itself is already a movement: "up" is a smooth path.'
+      - text: 'The category "up" is itself a smooth upward path, so the movement system can run it as it stands.'
         feedback: |
           A category is just a label. "Up" says nothing about where the eye starts, how fast it goes or when it stops. Something must translate the label into coordinates and a trajectory.
-      - text: 'The eye tries the four directions one after another until it hits the target.'
+      - text: 'The movement system tries the four directions one after another, until the eye lands on the place where the light was shown.'
         feedback: |
           That would be a search by trial and error. The brain already holds the decision, so no search is needed; it needs a way to convert the decision into a movement.
     explanation: |
@@ -73,12 +73,12 @@ cards:
     prompt: |
       In the four-step task (cue, delay, saccade, fixate) the top level believes the target was up. At the second step (the delay: the target has vanished, the saccade has not started), where does the top level expect the eye to be?
     options:
-      - text: 'Still at the fixation cross. The memory of the target ("up") is kept in the hidden states, ready for the saccade step.'
+      - text: 'At the fixation cross, with "up" stored in the hidden states for the saccade step.'
         correct: true
-      - text: 'Already at the upper location: the decision was made, so the eye moves right away.'
+      - text: 'At the upper location, because the choice has been made and the eye can already be expected to move there.'
         feedback: |
           The signal to move has not come: during the delay the monkey must keep fixating. The decision is stored, not yet executed. The expected eye position (the outcome) changes only at the saccade step.
-      - text: 'Nowhere in particular: with the target gone, the beliefs are flat.'
+      - text: 'At no particular place, because the target has vanished and the beliefs about the later steps have gone flat.'
         feedback: |
           The target is gone from the screen, not from memory. The hidden states keep it, so the belief about the later steps stays focused on "up".
     explanation: |
@@ -103,16 +103,17 @@ cards:
     prompt: |
       In the simulated trial, the discrete beliefs say fixation in steps 1 and 2 and "up" (about 85%) in steps 3 and 4. What does the eye do?
     options:
-      - text: 'It stays at the centre during steps 1 and 2, moves smoothly to the upper target during step 3 (fast in the middle, slow at the ends) and stays there in step 4.'
+      - text: 'It holds the centre for two steps, then sweeps smoothly up towards the target during step 3 and settles near it.'
         correct: true
-      - text: 'It jumps instantly to the upper target at the start of step 3 and stays.'
+      - text: 'It holds the centre for two steps, jumps close to the upper target as step 3 begins and rests there.'
         feedback: |
           A physical eye cannot jump: it takes time, which is why the path is a smooth curve with a speed that rises and falls.
-      - text: 'It drifts slowly towards the target during all four steps.'
+      - text: 'It starts drifting towards the upper target in step 1 and covers about a quarter of the way in each of the four steps.'
         feedback: |
           The movement follows the discrete steps: nothing happens while the belief says fixation, and the whole movement is packed into the step where the belief says "up".
     explanation: |
-      The discrete level changes its message once per step; the continuous level turns each change into a smooth segment of path. The saccade fits inside step 3 (it takes about 240 ms of the 250 ms available with the precision used here).
+      The discrete level changes its message once per step; the continuous level turns each change into a smooth segment of path, fast in the middle and slow at the ends. The saccade fits inside step 3 (it takes about 240 ms of the 250 ms available with the precision used here).
+      It stops a little short of the target because the belief in "up" is not complete.
     review: false
 
   - type: text
@@ -207,12 +208,12 @@ cards:
     prompt: |
       In the third step the discrete belief is split $0.5$ up and $0.5$ down. What does the eye do, and what is the best name for this?
     options:
-      - text: 'It stays near the centre: the prior mean is the average of the two targets, between them. The model hedges but looks at neither.'
+      - text: 'It stays at the centre, midway between the two targets and looking at neither: the model hedges.'
         correct: true
-      - text: 'It goes up half of the time and down the other half, alternating.'
+      - text: 'It goes to the upper target on half of the trials and to the lower one on the rest: the model samples.'
         feedback: |
           Nothing in the average samples one target: it yields *one* mean, $\mathbf q=(0,0)$, and the eye is pulled towards it. The same logic with a flat belief over all outcomes gives $\mathbf q$ at the centre and no movement at all.
-      - text: 'It goes to one target at random, since the model must choose.'
+      - text: 'It picks one of the two targets at random and goes there: the model is forced to make a choice.'
         feedback: |
           A random choice would need a separate sampling step. The averaged prior does not choose: it blends. In practice the movement is rarely like this, because beliefs sharpen before the saccade (evidence arrives, and the cue is certain), but the blend is what the equation says.
     explanation: |
@@ -223,9 +224,9 @@ cards:
     prompt: |
       Two readings of "the model average" for a hybrid model with beliefs $Q(o)$: (A) the continuous level receives **one Gaussian prior** centred on $\mathbf q=\sum_oQ(o)\eta_o$; (B) it receives **one separate prior per outcome** and the eye's trajectory is the probability-weighted average of the trajectories produced by each. Which matches the equation $P(\tilde v)\approx\mathcal N(\tilde{\mathbf q},\tilde\Pi_v)$?
     options:
-      - text: '(A): the average is taken over the prior means (the points $\tilde\eta_o$), once, and the continuous level then runs a single trajectory.'
+      - text: '(A), since the averaging is applied to the points $\tilde\eta_o$ before the continuous level runs.'
         correct: true
-      - text: '(B): each outcome drives its own trajectory and the results are averaged afterwards.'
+      - text: '(B), since the averaging is applied to the finished trajectories, after the continuous level has run once for each outcome.'
         feedback: |
           The weighting happens *before* the continuous level, on the prior mean. One trajectory is produced, not one per outcome. (For linear dynamics the two readings agree on where the eye ends, but only (A) is what the model does and it needs one pass, not four.)
     explanation: |
@@ -306,12 +307,12 @@ cards:
     prompt: |
       How does the hybrid saccade model relate to a mixture of Gaussians used for clustering?
     options:
-      - text: 'Same generative structure: a discrete label chooses a Gaussian over a continuous variable. Here the Gaussian means (target locations) are known, and only the label has to be inferred.'
+      - text: 'A label picks a Gaussian over a continuous variable in both; here the means are given and the label is inferred.'
         correct: true
-      - text: 'They are unrelated: clustering has no discrete variable.'
+      - text: 'Clustering sorts continuous points with no discrete variable, so the two models are unrelated.'
         feedback: |
           Clustering is exactly the problem of assigning a continuous point to a discrete cluster, so the discrete label is the heart of it.
-      - text: 'The hybrid model is a mixture of Gaussians in which the means $\eta$ and the precisions are learned from the eye movements.'
+      - text: 'The hybrid model is a mixture of Gaussians whose means and precisions are learned afresh from each eye movement the monkey makes.'
         feedback: |
           In clustering they are learned. In the saccade example they are fixed beforehand (the target coordinates are known), which is what makes the inference of the label cheap.
     explanation: |
@@ -364,12 +365,12 @@ cards:
     prompt: |
       In the stacked circuit, the discrete outcome $\tilde{\mathbf o}^{(2)}$ sits between the two levels. Which message carries the prior over the cause **down** to the continuous level, and where does it arrive?
     options:
-      - text: 'The prediction $\tilde\eta$ (the point tied to the outcome), arriving at the error cells for the cause, $\tilde\epsilon_v$, in the cortex of the continuous level.'
+      - text: 'The point $\tilde\eta$ tied to the outcome, arriving at the error cells for the cause in the cortex of the continuous level.'
         correct: true
-      - text: 'The policy beliefs $\boldsymbol\pi$, arriving at the proprioceptive error cells in the spinal cord.'
+      - text: 'The policy beliefs $\boldsymbol\pi$, arriving at the proprioceptive error cells $\tilde\epsilon_y$ in the spinal cord of the continuous level.'
         feedback: |
           The policy beliefs stay in the discrete level (they weight the state beliefs there). The proprioceptive errors compare *sensed position* with a prediction; they sit at the bottom, far from the interface.
-      - text: 'The expected free energy $\mathbf G$, arriving at the motor neurons.'
+      - text: 'The expected free energy $\mathbf G$, arriving at the motor neurons in the spinal cord.'
         feedback: |
           $\mathbf G$ scores policies inside the discrete level. Motor neurons are driven by proprioceptive prediction errors, not directly by $\mathbf G$.
     explanation: |
