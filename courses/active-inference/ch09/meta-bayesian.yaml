@@ -26,19 +26,19 @@ cards:
     prompt: |
       The experimenter has the ten choices (8 left, 2 right) and a model of how a free-energy-minimising creature picks levers. What is it sensible to **fit** to the data?
     options:
-      - text: 'The unknown **parameters** of the volunteer''s model (for example how deterministic its choices are, or what outcomes it prefers) that make these choices likely.'
+      - text: 'The unknown parameters of the volunteer''s model (precision, preferences) that make these choices likely.'
         correct: true
-      - text: 'The choices themselves: we adjust the numbers until the model reproduces 8 left and 2 right.'
+      - text: 'The choices themselves, editing the recorded pulls until they match what the model already predicts.'
         feedback: |
-          The choices are the **data**, they are fixed. What we do not know, and may adjust, are the quantities inside the volunteer''s model that produced them.
-      - text: 'The hidden state of the world, since that is what the volunteer is trying to infer.'
+          The choices are the **data**, they are fixed. What we do not know, and may adjust, are the quantities inside the volunteer's model that produced them.
+      - text: 'The hidden state of the world, since that is the one unknown that the volunteer is trying to infer.'
         feedback: |
-          That is the volunteer''s own inference problem. Ours is one level up: we infer what is going on *inside the volunteer*, not (only) what is going on in the world.
-      - text: 'Nothing: free energy minimisation always gives one fixed behaviour, so there is nothing to fit.'
+          That is the volunteer's own inference problem. Ours is one level up: we infer what is going on *inside the volunteer*, not (only) what is going on in the world.
+      - text: 'No quantity, since free energy minimisation gives one fixed behaviour whatever the creature believes.'
         feedback: |
           The behaviour of an active inference agent depends on its generative model, and different priors or precisions give different behaviour. That dependence is exactly what lets us run the logic backwards.
     explanation: |
-      Under active inference, behaviour is fixed by the subject''s **generative model**: its priors, precisions and preferences. Different parameters give different choices. So from the choices we can work backwards to the parameters that would make them likely. This is the idea of the whole chapter.
+      Under active inference, behaviour is fixed by the subject's **generative model**: its priors, precisions and preferences. Different parameters give different choices. So from the choices we can work backwards to the parameters that would make them likely. This is the idea of the whole chapter.
 
   - type: text
     id: two-reasons
@@ -56,12 +56,12 @@ cards:
     prompt: |
       Bayes' rule gives, for a model $m$, parameters $\theta$ and data $u$, a **posterior** $P(\theta\mid u,m)$ and an **evidence** (marginal likelihood) $P(u\mid m)$. Which job uses which?
     options:
-      - text: 'Parameter estimation uses the posterior $P(\theta\mid u,m)$; model comparison uses the evidence $P(u\mid m)$ of each model.'
+      - text: 'Estimation uses the posterior $P(\theta\mid u,m)$ and comparison uses the evidence $P(u\mid m)$.'
         correct: true
-      - text: 'Parameter estimation uses the evidence; model comparison uses the posterior.'
+      - text: 'Estimation uses the evidence $P(u\mid m)$ and comparison uses the posterior $P(\theta\mid u,m)$.'
         feedback: |
           Swapped. The evidence is a single number per model (it has no $\theta$ left in it), so it can only rank models. A distribution over $\theta$ is the posterior.
-      - text: 'Both use only the posterior of the best-fitting model.'
+      - text: 'Both use the posterior $P(\theta\mid u,m)$, read from whichever model fits the data best.'
         feedback: |
           Comparing models needs a number *for each model*; the posterior of one model says nothing about a rival that was not computed. The evidence is that number.
     explanation: |
@@ -134,21 +134,21 @@ cards:
     id: gamma-effect
     review: false
     prompt: |
-      The volunteer pulled left 8 times and right 2 times out of 10, with $\Delta G=0.8$ as in the widget. Think of the likelihood of exactly these choices as a function of $\gamma$. Why can the best $\gamma$ be neither tiny nor huge?
+      The volunteer pulled left 8 times and right 2 times out of 10, with $\Delta G=0.8$ as in the widget. Think of the likelihood of these choices as a function of $\gamma$. Which $\gamma$ fits them best, and why?
     options:
-      - text: 'At tiny $\gamma$ the lever choice is nearly a coin toss, so 8 of 10 on one side is unlikely; at huge $\gamma$ the agent almost never pulls right, so the 2 right pulls are nearly impossible. A moderate $\gamma$ makes both counts reasonably likely.'
+      - text: 'A moderate one, since tiny $\gamma$ makes 8 of 10 unlikely and huge $\gamma$ all but rules out the 2 right pulls.'
         correct: true
-      - text: 'A huge $\gamma$ is always best, since the volunteer mostly pulled the lower-$G$ lever.'
+      - text: 'A huge one, since the volunteer mostly pulled the lever with the lower $G$, and that is what large $\gamma$ predicts.'
         feedback: |
           The 2 right pulls count too. At huge $\gamma$ the probability of right is almost $0$, so ten choices with two rights have a likelihood close to $0$. Fitting must explain *every* choice.
-      - text: 'A tiny $\gamma$ is always best, since it makes every choice possible.'
+      - text: 'A tiny one, since it keeps both levers in play and so every sequence of ten pulls stays possible.'
         feedback: |
           A tiny $\gamma$ spreads the probability evenly: each choice gets about $\tfrac12$, so ten choices get about $\left(\tfrac12\right)^{10}$ whatever they were. It cannot explain a strong preference for left.
-      - text: '$\gamma$ does not affect the likelihood, only $G$ does.'
+      - text: 'Every $\gamma$ fits equally well, since the choices follow $G$, and $G$ stays the same throughout.'
         feedback: |
           $\gamma$ sets how strongly choices follow $G$. Same $G$, different $\gamma$: different choice probabilities, hence a different likelihood of the same observed choices.
     explanation: |
-      The likelihood of the data is the product of the probabilities of the choices actually made. Changing $\gamma$ moves $P(\text{left})$ and $P(\text{right})$ in opposite directions, so the likelihood has a **peak**: this is what lets the data pin $\gamma$ down.
+      The likelihood of the data is the product of the probabilities of the choices actually made. Changing $\gamma$ moves $P(\text{left})$ and $P(\text{right})$ in opposite directions, so the likelihood has a **peak** at a moderate $\gamma$, where both the 8 left pulls and the 2 right pulls are reasonably likely. This is what lets the data pin $\gamma$ down.
 
   - type: numeric
     id: p-left
@@ -214,15 +214,15 @@ cards:
     prompt: |
       In our objective model, what does the likelihood $P(u\mid\theta,\tilde o,m)$ contain?
     options:
-      - text: 'The probability that a subject with parameters $\theta$, shown the stimuli $\tilde o$ and minimising free energy, would have taken exactly the observed actions $u$.'
+      - text: 'The probability that a subject with $\theta$, shown $\tilde o$ and minimising $F$, takes the actions $u$.'
         correct: true
-      - text: 'The subject''s variational free energy $F$ at the end of the experiment.'
+      - text: 'The variational free energy $F$ that a subject with $\theta$, shown $\tilde o$, reaches while acting.'
         feedback: |
-          $F$ is a quantity inside the *subject''s* inference; we use the subject''s resulting beliefs about action, not $F$ itself, to get a probability for the observed choices.
-      - text: 'Our prior belief about which parameter values are plausible.'
+          $F$ is a quantity inside the *subject's* inference; we use the subject's resulting beliefs about action, not $F$ itself, to get a probability for the observed choices.
+      - text: 'Our belief about how plausible each value of $\theta$ is, stated before we have seen $u$.'
         feedback: |
-          That is $P(\theta\mid m)$, the other factor on the left of Bayes'' rule. The likelihood says how the data depend on the parameters.
-      - text: 'The probability of the stimuli $\tilde o$ that we presented.'
+          That is $P(\theta\mid m)$, the other factor on the left of Bayes' rule. The likelihood says how the data depend on the parameters.
+      - text: 'The probability that a subject with $\theta$, before any action, is shown the stimuli $\tilde o$.'
         feedback: |
           The stimuli are chosen by us and are given: they stand to the right of the bar. The thing being predicted is the behaviour $u$.
     explanation: |
@@ -250,12 +250,12 @@ cards:
         correct: true
       - text: 'The subject''s prior preferences $C$ over outcomes.'
         correct: true
-      - text: 'How quickly the subject learns from experience.'
+      - text: 'The subject''s learning rate from experience.'
         correct: true
-      - text: 'The ten observed choices $u$.'
+      - text: 'The subject''s ten recorded choices $u$.'
         feedback: |
           The observed choices are the **data**, known to us, to the left of the bar in $P(\theta\mid u,m)$. We fit parameters to them, not the other way round.
-      - text: 'The stimuli $\tilde o$ we showed the subject.'
+      - text: 'The stimuli $\tilde o$ that the subject saw.'
         feedback: |
           We designed and presented the stimuli, so they are known inputs to the likelihood, not unknowns.
     explanation: |
@@ -264,32 +264,32 @@ cards:
   - type: mcq
     id: trap-good-fit
     prompt: |
-      A model with a fitted $\gamma$ explains the volunteer''s ten choices very well (high likelihood). A colleague says: "so this is the volunteer''s true $\gamma$ and the volunteer does reason this way." What is wrong?
+      A model with a fitted $\gamma$ explains the volunteer's ten choices very well (high likelihood). A colleague says: "so this is the volunteer's true $\gamma$ and the volunteer does reason this way." What is wrong?
     options:
-      - text: 'The posterior is conditional on our model $m$. A rival model (other preferences, other learning rule) might fit as well or better, and several $\theta$ values can fit about equally; only the evidence $P(u\mid m)$ ranks models.'
+      - text: 'The fit takes $m$ for granted, and a rival model with a higher evidence might explain the choices better.'
         correct: true
-      - text: 'Nothing: a high likelihood proves the subject''s parameters.'
+      - text: 'Nothing is wrong, since a model that fits this well has shown how the volunteer reasons.'
         feedback: |
           A high likelihood shows the model can reproduce the data, not that it is the only way. Different $\theta$, or a different $m$, may reproduce them too.
-      - text: 'A good fit is impossible, because behaviour is random.'
+      - text: 'The $\gamma$ is still uncertain, and more pulls analysed under the same $m$ would settle how the volunteer reasons.'
         feedback: |
-          Behaviour is probabilistic, but a model can still assign it high probability. The problem is the conclusion drawn, not the fit.
+          More pulls sharpen the posterior over $\theta$ **within** $m$. They cannot show that another structure would not explain them better; that needs a rival model and its evidence.
     explanation: |
-      **A good fit is not the truth.** The result "$\gamma\approx2$" means "*if* the subject worked like $m$, $\gamma\approx2$ would explain the choices". To test the structure of $m$ itself we compare models through their evidence.
+      **A good fit is not the truth.** The result "$\gamma\approx2$" means "*if* the subject worked like $m$, $\gamma\approx2$ would explain the choices". A rival model (other preferences, another learning rule) might fit as well or better, and several values of $\theta$ can fit about equally. To test the structure of $m$ itself we compare models through their evidence $P(u\mid m)$.
 
   - type: mcq
     id: trap-two-models
     prompt: |
       Which statement about the **subjective** and **objective** models is correct?
     options:
-      - text: 'The subjective model is what we assume the subject uses to act, with unknown $\theta$; the objective model is ours: it puts a prior on $\theta$ and uses the subjective model to predict behaviour. They are different models.'
+      - text: 'The subject acts with the subjective model; our objective model contains it, with a prior on $\theta$, to predict choices.'
         correct: true
-      - text: 'They are the same generative model: the subject and the scientist both infer hidden states of the world.'
+      - text: 'They are one generative model, used by the subject and the scientist to infer the same hidden states of the world.'
         feedback: |
           The subject infers states of the *world*; the scientist infers *parameters of the subject*. Same Bayes' rule, different unknowns and different data.
-      - text: 'The objective model is the true model of the world, the subjective one an approximation of it.'
+      - text: 'The objective model is the true process in the world, and the subjective model is the subject''s rough copy of it.'
         feedback: |
-          "Objective" only means that it is the scientist''s model of the experiment. It is not claimed to be true, and the subject''s model need not be a copy of the real process either.
+          "Objective" only means that it is the scientist's model of the experiment. It is not claimed to be true, and the subject's model need not be a copy of the real process either.
     explanation: |
       Two models and two inferences: the subject infers states from $\tilde o$; we infer $\theta$ from $u$. Mixing them up is the commonest confusion.
 

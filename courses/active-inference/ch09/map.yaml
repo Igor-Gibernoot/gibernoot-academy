@@ -22,13 +22,13 @@ nodes:
       The subject (a rat) has a **subjective** model: a generative model with parameters $\theta$ that produces its actions. We, the scientists, see the stimuli $\tilde o$ and the choices $u$, and use an **objective** model $m$, with a prior over $\theta$, to infer $\theta$: inference about an inferrer.
     decoys:
       - body: |
-          The subject (a rat) has a **subjective** model: a generative model with parameters $\theta$ that produces its actions. We, the scientists, see the choices $u$ and the rat's **hidden states** $s$, and infer $\theta$ directly from those states.
+          The subject (a rat) has a **subjective** model: a generative model with parameters $\theta$ that produces its actions. We, the scientists, see the choices $u$ and the rat's **hidden states** $s$, and use an **objective** model $m$, with a prior over $\theta$, to infer $\theta$ from those states.
         feedback: |
           The hidden states $s$ belong to the subject and are never observed. We see only stimuli and choices, and must infer $\theta$ through a model of how $\theta$ produces those choices.
       - body: |
-          The subject (a rat) has an **objective** model of the world. We, the scientists, use a **subjective** model with a prior over $\theta$ to infer what the rat does.
+          The subject (a rat) has an **objective** model: a generative model with parameters $\theta$ that produces its actions. We, the scientists, see the choices $u$ and the rat's **hidden states** $s$, and use a **subjective** model $m$, with a prior over $\theta$, to infer $\theta$.
         feedback: |
-          The labels are swapped. The rat's own model is the subjective one (it is inside the rat's head); the scientist's model $m$, which predicts the rat's choices, is the objective one.
+          Two slips. The labels are swapped: the rat's model is the subjective one and ours is the objective one. And the hidden states $s$ are never observed, only stimuli and choices.
     explanation: |
       Two inferences run at once: the rat infers states from stimuli, and we infer the rat's parameters from its choices.
 
@@ -41,15 +41,15 @@ nodes:
       $$\text{preference scale}=e^{\theta}$$
     decoys:
       - body: |
-          The model-building step maps $\theta$ to a fully **solved** POMDP: the policies and action probabilities are already decided before the likelihood is specified. A positive scale enters on a log scale:
+          The model-building step maps $\theta$ to a fully **solved** POMDP, with its action probabilities already computed. A positive scale such as the preference scale enters on a log scale, so $\theta$ may be any real number and $\theta=0$ means scale $1$:
           $$\text{preference scale}=e^{\theta}$$
         feedback: |
           Solving the POMDP is the next step: for a given $\theta$, belief updating produces the action probabilities. The model-building step only specifies the model.
       - body: |
-          The model-building step maps $\theta$ to a fully specified, unsolved POMDP. A positive scale such as the preference scale is set directly equal to the parameter:
+          The model-building step maps $\theta$ to a fully **solved** POMDP, with its action probabilities already computed. A positive scale such as the preference scale is set equal to the parameter itself, so $\theta$ is a positive number and $\theta=1$ means scale $1$:
           $$\text{preference scale}=\theta$$
         feedback: |
-          Then $\theta$ would be forced to be positive, and a Gaussian prior on it (which allows negative values) would be wrong. With $e^{\theta}$, any real $\theta$ gives a valid positive scale.
+          Two slips. Solving the POMDP is the next step. And with the scale equal to $\theta$, the parameter would be forced to be positive, so a Gaussian prior on it (which allows negative values) would be wrong. With $e^{\theta}$, any real $\theta$ gives a valid positive scale.
     explanation: |
       Fixing $\theta=0$ gives scale $e^0=1$; $\theta=0.7$ gives about $2.01$.
 
@@ -62,15 +62,15 @@ nodes:
       $$\mathcal{L}(\theta)=\sum_t\ln P(u_t\mid\theta,m,\tilde o)$$
     decoys:
       - body: |
-          For a given $\theta$, solve the POMDP to get the probability of each action. The likelihood of the observed actions is a product, so its **log** is a sum over time steps $t$, of the probabilities themselves:
+          For a given $\theta$, solve the POMDP to get the probability of each action. The likelihood of the observed actions is a product, so its **log** is a sum over time steps $t$ of the probabilities themselves:
           $$\mathcal{L}(\theta)=\sum_t P(u_t\mid\theta,m,\tilde o)$$
         feedback: |
           The log turns a product into a sum of **logs**. A sum of raw probabilities is not a probability of the whole sequence: with probabilities $.8,.5,.9$ the product is $.36$, not $2.2$.
       - body: |
-          The likelihood is the probability of the **parameter** given the actions, summed over time steps $t$:
-          $$\mathcal{L}(\theta)=\sum_t\ln P(\theta\mid u_t,m,\tilde o)$$
+          For a given $\theta$, solve the POMDP to get the probability of the **parameter** after each action. The likelihood of $\theta$ is a product, so its **log** is a sum over time steps $t$ of those probabilities:
+          $$\mathcal{L}(\theta)=\sum_t P(\theta\mid u_t,m,\tilde o)$$
         feedback: |
-          That is a posterior, not a likelihood. The likelihood runs from the parameter to the data: how probable are the observed actions if the subject has parameter $\theta$.
+          Two slips. $P(\theta\mid u_t)$ is a posterior, while the likelihood runs from the parameter to the observed actions. And the log of a product is a sum of **logs**, not of raw probabilities.
     explanation: |
       Probabilities $.8,.5,.9$ give $\mathcal{L}=\ln.8+\ln.5+\ln.9\approx-1.02$.
 
@@ -83,15 +83,15 @@ nodes:
       $$P(\theta\mid u,m)=\frac{P(u\mid\theta,m)\,P(\theta\mid m)}{P(u\mid m)}$$
     decoys:
       - body: |
-          The prior is Gaussian, $P(\theta\mid m)=\mathcal{N}(\eta,\Pi^{(1)})$, with mean $\eta$ and **variance** $\Pi^{(1)}$. Bayes' rule gives the posterior, and the normalising constant is the model evidence:
+          The prior is Gaussian, $P(\theta\mid m)=\mathcal{N}(\eta,\Pi^{(1)})$, with mean $\eta$ and **variance** $\Pi^{(1)}$. Bayes' rule gives the posterior, and the normalising constant is the model **evidence**:
           $$P(\theta\mid u,m)=\frac{P(u\mid\theta,m)\,P(\theta\mid m)}{P(u\mid m)}$$
         feedback: |
           In this notation $\Pi^{(1)}$ is a precision, an inverse covariance, so the covariance is $\left(\Pi^{(1)}\right)^{-1}$. Mixing the two makes a "very precise" prior wide.
       - body: |
-          The prior is Gaussian, $P(\theta\mid m)=\mathcal{N}(\eta,\left(\Pi^{(1)}\right)^{-1})$. Bayes' rule gives the posterior, and the normalising constant is the **maximum** of the likelihood:
+          The prior is Gaussian, $P(\theta\mid m)=\mathcal{N}(\eta,\Pi^{(1)})$, with mean $\eta$ and **variance** $\Pi^{(1)}$. Bayes' rule gives the posterior, and the normalising constant is the **maximum** of the likelihood:
           $$P(\theta\mid u,m)=\frac{P(u\mid\theta,m)\,P(\theta\mid m)}{\max_\theta P(u\mid\theta,m)}$$
         feedback: |
-          The evidence is the likelihood averaged over the prior, $\sum_\theta P(u\mid\theta,m)P(\theta\mid m)$, not its peak. Averaging punishes models that spread prior weight on parameters that fit badly.
+          Two slips. $\Pi^{(1)}$ is a precision, so the covariance is its inverse. And the evidence is the likelihood averaged over the prior, $\sum_\theta P(u\mid\theta,m)P(\theta\mid m)$, not its peak. Averaging punishes models that spread prior weight on parameters that fit badly.
     explanation: |
       There is always a prior: even "no prior" is a very flat Gaussian. The three-grid toy gives evidence $.00342$ for 8 left choices of 10.
 
@@ -104,15 +104,15 @@ nodes:
       $$\Pi^{\text{post}}=\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}(\mu)$$
     decoys:
       - body: |
-          Approximate the posterior by a Gaussian at the **mode** $\mu$ of $\mathcal{L}(\theta)-\tfrac12(\theta-\eta)\cdot\Pi^{(1)}(\theta-\eta)$, found by gradient ascent. Its precision is the prior precision plus the curvature:
+          Approximate the posterior by a Gaussian at the **mode** $\mu$ of $\mathcal{L}(\theta)-\tfrac12(\theta-\eta)\cdot\Pi^{(1)}(\theta-\eta)$, found by gradient ascent. Its precision is the prior precision plus the curvature of the log likelihood:
           $$\Pi^{\text{post}}=\Pi^{(1)}+\nabla_{\mu\mu}\mathcal{L}(\mu)$$
         feedback: |
-          At a peak the second derivative of $\mathcal{L}$ is negative, so adding it would **lower** the precision below the prior's. The sign is minus: $\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}$ is larger than $\Pi^{(1)}$. For $\mathcal{L}=-2(\theta-3)^2$ and $\Pi^{(1)}=2$ it gives $6$.
+          At a peak the second derivative of $\mathcal{L}$ is negative, so adding it would **lower** the precision below the prior's. The sign is minus. For $\mathcal{L}=-2(\theta-3)^2$ and $\Pi^{(1)}=2$, $\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}$ gives $6$.
       - body: |
-          Approximate the posterior by a Gaussian by **drawing samples** of $\theta$ from the prior and keeping the best ones. Its precision is the prior precision plus the curvature:
-          $$\Pi^{\text{post}}=\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}(\mu)$$
+          Approximate the posterior by a Gaussian at the **best sample** $\mu$ of $\theta$, found by drawing many values from the prior and keeping the one that fits best. Its precision is the prior precision plus the curvature of the log likelihood:
+          $$\Pi^{\text{post}}=\Pi^{(1)}+\nabla_{\mu\mu}\mathcal{L}(\mu)$$
         feedback: |
-          Variational Laplace is not a sampler. It climbs to the mode with gradients (finite differences if needed) and reads the curvature there; sampling would require many costly POMDP solutions.
+          Two slips. Variational Laplace does not sample: it climbs to the mode with gradients and reads the curvature there. And the curvature term is subtracted, since $\nabla_{\mu\mu}\mathcal{L}$ is negative at a peak.
     explanation: |
       The Gaussian reports the mode, not the true mean, and cannot show skew or several peaks.
 
@@ -125,15 +125,15 @@ nodes:
       $$\begin{aligned}\ln P(u\mid m)\approx\;&\mathcal{L}(\mu)-\tfrac12\varepsilon\cdot\Pi^{(1)}\varepsilon\\&-\tfrac12\ln|\Pi^{\text{post}}|\end{aligned}$$
     decoys:
       - body: |
-          With $\varepsilon=\eta-\mu$, the approximate log evidence is just the **best fit** of the data, the value of the log likelihood at the mode:
+          With $\varepsilon=\eta-\mu$ (mode against prior mean), the approximate log evidence rewards fit alone, so it is the value of the log likelihood at the mode, with no penalty for $\varepsilon$ or $\Pi^{\text{post}}$:
           $$\ln P(u\mid m)\approx \mathcal{L}(\mu)$$
         feedback: |
           That is maximum likelihood. It ignores how far the mode moved from the prior and how precisely it is pinned down, so a model with many free parameters would always win.
       - body: |
-          With $\varepsilon=\eta-\mu$, the approximate log evidence rewards fit and **adds** the complexity terms:
+          With $\varepsilon=\eta-\mu$ (mode against prior mean), the approximate log evidence rewards fit and also rewards complexity:
           $$\begin{aligned}\ln P(u\mid m)\approx\;&\mathcal{L}(\mu)+\tfrac12\varepsilon\cdot\Pi^{(1)}\varepsilon\\&+\tfrac12\ln|\Pi^{\text{post}}|\end{aligned}$$
         feedback: |
-          The sign is flipped. Moving far from the prior and having a sharp posterior are costs (Occam penalties), so they are subtracted.
+          The signs are flipped. Moving far from the prior and having a sharp posterior are costs (Occam penalties), so they are subtracted.
     explanation: |
       In the lever toy the approximation gives $-5.358$ against the exact $-5.354$.
 
@@ -145,11 +145,11 @@ nodes:
       Before real data, **simulate fictive data** with a known $\theta$: do they look plausible (face validity)? Then invert them and check **parameter recovery**: the estimate should land near the $\theta$ that was used.
     decoys:
       - body: |
-          Before real data, **fit the real data** first. If the fit is good, the model has been validated, and the estimate is right whatever the true $\theta$ was.
+          Before fictive data, **fit real pilot data**: do the fits look plausible (face validity)? Then fit them again and check **parameter recovery**: the second estimate should land near the first.
         feedback: |
-          With real data the true $\theta$ is unknown, so a good fit cannot show that the pipeline recovers anything. Recovery needs a known truth.
+          With real data the true $\theta$ is unknown, so two fits that agree cannot show that the pipeline recovers it. Recovery needs a known truth.
       - body: |
-          Before real data, **simulate fictive data** with a known $\theta$: if they look plausible, the pipeline is validated, and no inversion is needed.
+          Before real data, **simulate fictive data** with a known $\theta$: do they look plausible (face validity)? If they do, parameter recovery is settled, and there is no need to invert them and compare the estimate with that $\theta$.
         feedback: |
           Plausible data show only face validity. You must also invert the fictive data and check that the estimate comes back near the known $\theta$.
     explanation: |
@@ -164,17 +164,17 @@ nodes:
       $$P(\theta\mid\beta,X)=\mathcal{N}\big(X\beta,\ \Pi^{(2)}\big)$$
     decoys:
       - body: |
-          The fitted parameters of all subjects are treated as data of a **general linear model** with explanatory variables $X$, effect sizes $\beta$ and group **variance** $\Pi^{(2)}$:
+          The fitted parameters of all subjects, one entry per subject, are treated as data of a **general linear model** with explanatory variables $X$ (a column of ones, age, ...), effect sizes $\beta$ and group **variance** $\Pi^{(2)}$:
           $$P(\theta\mid\beta,X)=\mathcal{N}\big(X\beta,\ \Pi^{(2)}\big)$$
         feedback: |
           $\Pi^{(2)}$ is a precision, the inverse of the subject-to-subject variance. A larger $\Pi^{(2)}$ means subjects scatter **less** around the line.
       - body: |
-          The fitted parameters of all subjects are first **averaged**, and the single average is treated as data of a general linear model with effect sizes $\beta$:
-          $$P(\bar\theta\mid\beta)=\mathcal{N}\big(\beta,\ \Pi^{(2)}\big)$$
+          The fitted parameters of all subjects are first **averaged**, and that single number is treated as data of a **general linear model** with explanatory variables $X$, effect sizes $\beta$ and group **variance** $\Pi^{(2)}$:
+          $$P(\bar\theta\mid\beta,X)=\mathcal{N}\big(X\beta,\ \Pi^{(2)}\big)$$
         feedback: |
-          Averaging throws away the covariates: with one number there is no slope against age. The model needs one row of $X$ per subject.
+          Two slips. Averaging throws away the covariates, since the model needs one row of $X$ per subject. And $\Pi^{(2)}$ is a precision, the inverse of a variance.
     explanation: |
-      The first column of ones makes $\beta_0$ the group mean; a column of ages makes $\beta_1$ the slope.
+      The first column of ones gives the baseline $\beta_0$ (the group mean if ages are measured from their mean); a column of ages makes $\beta_1$ the slope.
 
   - id: shrink
     title: Shrinkage
@@ -185,12 +185,12 @@ nodes:
       $$\hat m_i=\frac{\Pi_i\,m_i+\Pi^{(2)}\,\ell_i}{\Pi_i+\Pi^{(2)}}$$
     decoys:
       - body: |
-          Re-read subject $i$ (first-level mean $m_i$, precision $\Pi_i$) under the group prediction $\ell_i=\beta_0+\beta_1x_i$. The new mean is a precision-weighted average, with the weights swapped:
+          Re-read subject $i$ (first-level mean $m_i$, precision $\Pi_i$) under the group prediction $\ell_i=\beta_0+\beta_1x_i$. The new mean is a precision-weighted average:
           $$\hat m_i=\frac{\Pi^{(2)}\,m_i+\Pi_i\,\ell_i}{\Pi_i+\Pi^{(2)}}$$
         feedback: |
-          Swapped weights would pull precisely measured subjects hardest toward the group. It is the reverse: a large $\Pi_i$ keeps $\hat m_i$ near $m_i$.
+          The weights are swapped, which would pull precisely measured subjects hardest toward the group. It is the reverse: a large $\Pi_i$ keeps $\hat m_i$ near $m_i$.
       - body: |
-          Re-read subject $i$ (first-level mean $m_i$, precision $\Pi_i$) under the group prediction $\ell_i=\beta_0+\beta_1x_i$. The new mean is the plain **mean** of the two:
+          Re-read subject $i$ (first-level mean $m_i$, precision $\Pi_i$) under the group prediction $\ell_i=\beta_0+\beta_1x_i$. The new mean is the plain **average** of the two, whatever their precisions:
           $$\hat m_i=\tfrac12\big(m_i+\ell_i\big)$$
         feedback: |
           Equal weights ignore how well each is known. The weights are the precisions: a subject measured imprecisely moves a lot, a precise one hardly.
@@ -206,14 +206,15 @@ nodes:
       $$\ln\frac{P(\text{data}\mid\beta_1\text{ free})}{P(\text{data}\mid\beta_1=0)}$$
     decoys:
       - body: |
-          Does age matter? Compare the **fit** of the model with $\beta_1$ free against one with $\beta_1=0$, after refitting every subject. A larger fit favours an effect:
+          Does age matter? Compare the **fit** of the model with $\beta_1$ free against one with $\beta_1=0$, after **refitting** every subject under each. A positive log ratio of the fits favours an effect:
           $$\ln\frac{P(\text{data}\mid\hat\beta_1,\theta)}{P(\text{data}\mid\beta_1=0,\theta)}$$
         feedback: |
-          A model with more free parameters always fits at least as well, so fit alone always favours the effect. The evidence includes the complexity cost, and model reduction avoids the refit.
+          A model with more free parameters fits at least as well, so fit alone always favours the effect. The evidence includes the complexity cost, and model reduction avoids the refit.
       - body: |
-          Does age matter? Check whether the **point estimates** $m_i$ correlate with age; if they do, the effect is real.
+          Does age matter? Compare the **fit** of a line through the **point estimates** $m_i$, with $\beta_1$ free against $\beta_1=0$, after refitting the line. A positive log ratio of the fits favours an effect:
+          $$\ln\frac{P(m\mid\hat\beta_1)}{P(m\mid\beta_1=0)}$$
         feedback: |
-          Raw estimates ignore each subject's precision, so noisy subjects add scatter that is treated as signal. The group model weights by precision and returns a Bayes factor.
+          Two slips. Fit alone always favours the free slope, so the evidence with its complexity cost is needed. And point estimates ignore each subject's precision.
     explanation: |
       A log Bayes factor of $3.3$ is a Bayes factor of about $27$.
 
@@ -226,15 +227,15 @@ nodes:
       $$\mu^*=\frac{\Pi_y\,y+\Pi_v\,\eta}{\Pi_y+\Pi_v}$$
     decoys:
       - body: |
-          One hidden cause $v$ with prior mean $\eta$ and precision $\Pi_v$, data $y$ with precision $\Pi_y$, and $g(\mu)=\mu$. Minimising $F$ gives a compromise with the weights swapped:
+          One hidden cause $v$ with prior mean $\eta$ and precision $\Pi_v$, data $y$ with precision $\Pi_y$, and $g(\mu)=\mu$. Minimising $F$ gives a precision-weighted compromise:
           $$\mu^*=\frac{\Pi_v\,y+\Pi_y\,\eta}{\Pi_y+\Pi_v}$$
         feedback: |
-          Then precise data would be ignored. A large $\Pi_y$ must pull $\mu^*$ toward $y$, so $y$ carries the weight $\Pi_y$.
+          The weights are swapped, so precise data would be ignored. A large $\Pi_y$ must pull $\mu^*$ toward $y$, so $y$ carries the weight $\Pi_y$.
       - body: |
-          One hidden cause $v$ with prior mean $\eta$ and precision $\Pi_v$, data $y$ with precision $\Pi_y$. Minimising $F$ gives the **data**, once the prior is ignored:
-          $$\mu^*=y$$
+          One hidden cause $v$ with prior mean $\eta$ and precision $\Pi_v$, data $y$ with precision $\Pi_y$, and $g(\mu)=\mu$. Minimising $F$ gives a precision-weighted **sum**, with nothing to divide by:
+          $$\mu^*=\Pi_v\,y+\Pi_y\,\eta$$
         feedback: |
-          That holds only in the limit $\Pi_y\gg\Pi_v$. With a finite prior precision the percept is pulled toward $\eta$: for $y=0$, $\eta=2$, $\Pi=(4,1)$ it is $0.4$, not $0$.
+          Two slips. The weights are swapped: $y$ must carry $\Pi_y$. And the sum has to be divided by $\Pi_y+\Pi_v$, or two sources that both report $3$ would not in general give a percept of $3$.
     explanation: |
       There is no "no prior" perception: the prior is always part of the compromise.
 
@@ -249,11 +250,13 @@ nodes:
       $$\Pi_v\gg\Pi_y\Rightarrow\mu^*\approx\eta$$
     decoys:
       - body: |
-          A hallucination arises only from **too little prior precision**: the brain has no expectation, so it invents percepts from noise.
+          A hallucination comes **only** from too little prior precision. With the data over-weighted, there is hardly any expectation to check them, so noise is overinterpreted into a percept that the world does not contain:
+          $$\Pi_y\gg\Pi_v\Rightarrow\mu^*\approx y$$
         feedback: |
           Too little prior is one direction (overinterpretation). A prior that is too precise produces the other: a voice that the data do not contain but that the data cannot remove.
       - body: |
-          A hallucination is a **broken inference rule**: the brain no longer minimises free energy, so the percept is random.
+          A hallucination is a **broken inference rule**, in either direction. Whether data or prior is over-weighted, the brain stops minimising free energy, so the percept leaves the compromise:
+          $$\mu^*\neq\frac{\Pi_y\,y+\Pi_v\,\eta}{\Pi_y+\Pi_v}$$
         feedback: |
           The rule can run normally. With $y=0$, $\eta=2$, $\Pi=(1,16)$ it gives $\mu^*=1.88$: a normal minimisation of $F$ that returns a voice, because the prior is too precise.
     explanation: |
@@ -267,13 +270,13 @@ nodes:
       A delusion is a fixed, false belief: a **very precise** belief without supporting evidence, which stays fixed against contradictory data. An absent synapse likewise cannot be modulated, like an extremely confident prior about a conditional probability.
     decoys:
       - body: |
-          A delusion is a fixed, false belief: a belief with **very low precision**, so that it wanders and is easily replaced by whatever data arrive.
+          A delusion is a fixed, false belief: a belief with **very low precision** and no supporting evidence, which stays in place because it makes no strong claim. An absent synapse cannot be modulated, like an extremely confident prior about a conditional probability.
         feedback: |
-          A low-precision belief is overwritten by data. A delusion is fixed, which is the mark of a posterior that is too precise to update.
+          A low-precision belief is overwritten by data. A delusion is fixed, which is the mark of a belief too precise to update.
       - body: |
-          A delusion is a fixed, false belief: a very precise belief. An absent synapse, by contrast, is a prior with **zero precision**, so new data change it instantly.
+          A delusion is a fixed, false belief: a belief with **very low precision** and no supporting evidence, which stays in place because it makes no strong claim. An absent synapse is likewise a prior with **zero precision**, so new data change it at once.
         feedback: |
-          An absent synapse cannot be changed at all, which is the confident-prior picture. A zero-precision prior would be rewritten by the first data, the opposite.
+          Two slips. A delusion resists data, so its precision is very high. And an absent synapse cannot be changed at all, which is the picture of a very confident prior.
     explanation: |
       A parameter that cannot change cannot be learned about, which cuts the information gain of policies that would probe it.
 
@@ -285,15 +288,15 @@ nodes:
       A disorder is a flawed **model**, not a flawed rule: inference runs normally with aberrant priors. Put the suspected aberration in a parameter, for example $\Pi_v=e^{\theta}$, run the pipeline for each person, and compare patients with controls at the group level.
     decoys:
       - body: |
-          A disorder is a flawed **rule**: inference itself breaks. Put the suspected aberration in a parameter, for example $\Pi_v=e^{\theta}$, run the pipeline for each person, and compare patients with controls.
+          A disorder is a flawed **rule**, not a flawed model: inference itself breaks down under ordinary priors. Put the suspected break in a parameter, for example $\Pi_v=e^{\theta}$, run the pipeline for each person, and compare patients with controls at the group level.
         feedback: |
           The account keeps the rule (minimise $F$, Bayes) and changes the priors. That is also what makes the pipeline usable: the aberration lives in a parameter $\theta$ that can be estimated.
       - body: |
-          A disorder is a flawed **model**. Estimate it by fitting each person's parameter, averaging over all people, and reporting the **correlation** of the point estimates with the diagnosis.
+          A disorder is a flawed **model**, not a flawed rule: inference runs normally with aberrant priors. Put the suspected aberration in a parameter, for example $\Pi_v=e^{\theta}$, fit **one** value to the pooled choices of patients and controls, and read the diagnosis from it.
         feedback: |
-          Averaging and correlating point estimates loses each person's uncertainty. The group-level model uses each posterior, with shrinkage, and compares models by evidence.
+          One pooled value leaves no difference between people to study. Each person needs a posterior of their own, and the group level then compares patients with controls.
     explanation: |
-      Table-style pathologies (addiction, neglect, hallucinations) become parameters with a posterior and a group comparison.
+      Pathologies such as addiction, neglect and hallucinations become parameters with a posterior and a group comparison.
 
 edges:
   - { from: meta, to: pomdp, label: needs }

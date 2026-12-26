@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-26 Option rewrite Level 9: 8 lessons rewritten and reviewed; form-cues longest correct about 0.23 after (before: up to 1.00 in one block), most cautious about 0.41. Also fixed: peb beta0 was called the average parameter (it is the prediction at age 0 unless ages are mean-centred), a false claim about e^theta in analysis-steps, a wrong Occam-penalty feedback in challenge p2-prior, doubled apostrophes in meta-bayesian. Conventions fixed here: none.
+
 - 2026-12-26 Option rewrite Level 8: 9 lessons rewritten and reviewed; form-cues longest correct about 0.16 after (before: up to 0.89 in one block), most cautious about 0.45 (borderline). Also fixed: a false correct option in dynamical-systems lv-slider (swings decay, checked by simulation), two explanations referring to option position. Conventions fixed here: none.
 
 - 2026-12-26 Option rewrite Level 7: 11 lessons rewritten and reviewed; form-cues longest correct about 0.22 after (before: up to 0.94 in one block), most cautious about 0.31; map majority wording 13.5/15 to 7/15. Also fixed: false correct options (g-signs G=0, limits), option-position references in two explanations, named the sleep/rest metaphor authors. Conventions fixed here: none.

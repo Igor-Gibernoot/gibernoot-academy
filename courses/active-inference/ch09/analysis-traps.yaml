@@ -17,16 +17,16 @@ cards:
     prompt: |
       Two rats choose the same arms in the same order (left, left, right) and the scientist uses the same parameter $\theta$ for both. Rat 1 saw the cue sequence $\tilde o_1$ and rat 2 saw a different sequence $\tilde o_2$. A student says "the likelihood only depends on the actions and on $\theta$, so it is the same". What is wrong?
     options:
-      - text: 'The likelihood is $P(\tilde u\mid\theta,m,\tilde o)$: the model''s predicted choice at each trial comes from belief updating **on the cues that rat saw**, so different stimuli give different probabilities for the same arm.'
+      - text: 'The cues matter too: each choice probability comes from beliefs updated on what that rat saw, trial by trial.'
         correct: true
-      - text: 'Nothing is wrong: the cues are hidden states of the rat, so the scientist does not need them.'
+      - text: 'The claim holds here, since the cues are hidden states of the rat that the scientist has to average over.'
         feedback: |
           The scientist **does** know the cues, because the scientist chose them. They are the data fed to the subject's model. What is hidden is $\theta$, not $\tilde o$.
-      - text: 'The likelihood depends only on the cues $\tilde o$; the actions play no role.'
+      - text: 'The student has it backwards: the likelihood scores the cues $\tilde o$, with the actions taken as given.'
         feedback: |
           The actions are the thing being predicted: the likelihood is the probability the model gives to the **observed** actions.
     explanation: |
-      To score a choice the model must first "see" what the subject saw. Same $\theta$ and same actions with different cues are generally different data for the scientist.
+      The likelihood is $P(\tilde u\mid\theta,m,\tilde o)$. To score a choice the model must first "see" what the subject saw, so the same arm can get different probabilities under different cues. Same $\theta$ and same actions with different cues are generally different data for the scientist.
 
   - type: numeric
     id: sum-logs
@@ -80,16 +80,16 @@ cards:
     prompt: |
       A student says "variational Laplace assumes the subject's choices are Gaussian, and it draws many random samples of $\theta$ to build the posterior". Which statement is correct?
     options:
-      - text: 'The Gaussian is the form given to the **posterior over the parameters** $\theta$ (fitted by climbing $\mathcal{L}$ to the mode and measuring the curvature there); the choices can follow any distribution the model assigns, such as a softmax.'
+      - text: 'The Gaussian is over the parameters $\theta$; the choices follow whatever distribution the model gives them.'
         correct: true
-      - text: 'Right: it is a sampler, and with enough draws it is exact for any posterior.'
+      - text: 'The student is right about sampling: enough random draws of $\theta$ recover a posterior of any shape.'
         feedback: |
-          It is not a sampler. It follows the gradient of $\mathcal{L}$ to a mode and reads the curvature, which takes few evaluations, and it is exact only if the posterior is Gaussian.
-      - text: 'The Gaussian is a prior on the observed actions $\tilde u$.'
+          Variational Laplace is not a sampler. It follows the gradient to a mode and reads the curvature there, which takes few evaluations, and it is exact only if the posterior is Gaussian.
+      - text: 'The Gaussian is a noise model for the actions $\tilde u$, and the posterior over $\theta$ can take any shape.'
         feedback: |
-          Actions are discrete arm choices here. The Gaussian prior is on the parameter $\theta$, and the Gaussian posterior is a second-order approximation of the true posterior over $\theta$.
+          Actions are discrete arm choices here. The Gaussian is on the parameter $\theta$: it is the form of the prior, and the form chosen to approximate the true posterior.
     explanation: |
-      Two different objects: the **likelihood** of the actions (whatever the POMDP gives, for example a softmax over arms) and the **Gaussian** over $\theta$ (prior and approximate posterior). The approximation is only about $\theta$.
+      Two different objects: the **likelihood** of the actions (whatever the POMDP gives, for example a softmax over arms) and the **Gaussian** over $\theta$ (prior and approximate posterior, the latter found by climbing to the mode and measuring the curvature there). The approximation is only about $\theta$.
 
   - type: numeric
     id: log-scale
@@ -128,14 +128,14 @@ cards:
     prompt: |
       After the group model is fitted, every subject's estimate is re-read under the group prior. How does the spread of the estimates across subjects compare with the raw first-level spread, and why is that not a defect?
     options:
-      - text: 'It is **smaller**: each estimate moves toward the group line, the noisiest most. Part of the raw spread was measurement noise, so the shrunk values are the better estimates of the true differences.'
+      - text: 'Smaller: estimates move toward the group line, the noisiest most, which removes part of the measurement noise.'
         correct: true
-      - text: 'It is larger, because the group model adds the subject-to-subject scatter $1/\Pi^{(2)}$ on top.'
+      - text: 'Larger: the group model adds the real subject-to-subject scatter $1/\Pi^{(2)}$ on top of each first-level estimate, as it should.'
         feedback: |
           The group precision $\Pi^{(2)}$ tells how far true values scatter around the line, and it enters as a weight in a precision-weighted average. An average of two numbers lies between them, so the estimates move **inward**.
-      - text: 'It is unchanged: every subject keeps their own first-level estimate, and the group model is only used to test $\beta$.'
+      - text: 'The same: each subject keeps the first-level mean, so the group fit leaves the individuals as they were.'
         feedback: |
-          The group model also feeds back and sharpens each subject's estimate (new mean $\hat m_i$ and precision $\Pi_i+\Pi^{(2)}$), which is exactly the shrinkage.
+          The group model also feeds back to each subject (new mean $\hat m_i$, new precision $\Pi_i+\Pi^{(2)}$). That feedback is the shrinkage, and it moves the means.
     explanation: |
       Raw spread = true spread + noise. Pulling noisy estimates toward the line removes more of the noise than of the signal, so the shrunk estimates are on average closer to the truth even though they are less spread.
 
@@ -160,15 +160,17 @@ cards:
     prompt: |
       Adding two extra free parameters to the model raises the log likelihood at the best fit, $\mathcal{L}(\mu)$. A student says "the evidence must also rise, since the model explains the actions better". What is wrong?
     options:
-      - text: 'The approximate log evidence is $\mathcal{L}(\mu)-\tfrac12(\varepsilon^{\top}\Pi^{(1)}\varepsilon+\ln|\Pi^{\text{post}}|)$: the second term is a **complexity penalty** that grows when parameters must move away from the prior ($\varepsilon=\eta-\mu$) and when the posterior is sharp. A small gain in fit may not pay for it.'
+      - text: 'The evidence also subtracts a penalty for complexity, and a small gain in fit may not make up for that penalty.'
         correct: true
-      - text: 'Nothing: extra parameters always raise the evidence, because they can only fit better.'
+      - text: 'The claim holds, since a model with more parameters can fit the actions at least as well as before.'
         feedback: |
-          They can only raise the **fit** $\mathcal{L}(\mu)$. The evidence also weighs how much the data forced the parameters away from their priors, so unneeded parameters lower it.
-      - text: 'Evidence ignores the fit and measures only how many parameters there are.'
+          Extra parameters raise the **fit** $\mathcal{L}(\mu)$. The evidence also weighs how much the data forced the parameters away from their priors, so unneeded parameters can lower it.
+      - text: 'The evidence is set by how many parameters the model has, so the gain in $\mathcal{L}(\mu)$ does not enter into it.'
         feedback: |
-          The fit is the first term. The evidence is an accuracy-minus-complexity balance, not just a parameter count.
+          The fit $\mathcal{L}(\mu)$ is the first term of the evidence. The evidence is a balance of accuracy and complexity, not a parameter count.
     explanation: |
+      The approximate log evidence is $\mathcal{L}(\mu)-\tfrac12(\varepsilon^{\top}\Pi^{(1)}\varepsilon+\ln|\Pi^{\text{post}}|)$. The second term is the penalty: it grows when parameters must move away from the prior ($\varepsilon=\eta-\mu$) and when the posterior is sharp.
+
       Model comparison by evidence is automatic Occam's razor: accuracy $\mathcal{L}(\mu)$ minus complexity. This is why we compare evidences instead of picking the model with the highest likelihood.
 
   - type: mcq
@@ -177,14 +179,14 @@ cards:
     prompt: |
       On fictive data generated with known parameters, the pipeline recovers them within their error bars. A colleague concludes "so the model describes how real rats behave". What does this check actually show?
     options:
-      - text: 'Only that the **pipeline works for this model**: the parameters are identifiable and the inversion is trustworthy if the model were true. Whether real rats behave like the model is a separate question, answered by comparing model evidences on real data.'
+      - text: 'That the pipeline works for this model, which is a fact about the method and not about the rats.'
         correct: true
-      - text: 'That the model is true of the rats, since the same likelihood is used in both cases.'
+      - text: 'That the model is a fair description of the rats, since the same likelihood will be applied to their real choices.'
         feedback: |
           The fictive data were generated **by the model itself**, so it can hardly fail to describe them. Recovery cannot say anything about the rats.
-      - text: 'That the group analysis will find an effect of age.'
+      - text: 'That fitted values for real rats will probably lie close to those used in the simulation.'
         feedback: |
-          Recovery concerns individual parameters on simulated data. Whether the group shows an effect depends on the real rats.
+          We picked the simulated values ourselves. Recovery says that the value behind some data can be found again, not what values real rats have.
     explanation: |
       Parameter recovery is a test of the method (identifiability); face validity checks that simulated behaviour looks sensible; neither tests the model against nature. That is the role of the evidence, with rival models.
 
@@ -211,16 +213,16 @@ cards:
     options:
       - text: 'The prior precision $\Pi_v$ is very large compared with $\Pi_y$.'
         correct: true
-      - text: 'The sensory precision $\Pi_y$ is very small compared with $\Pi_v$ (the senses are treated as unreliable).'
+      - text: 'The sensory precision $\Pi_y$ is very small compared with $\Pi_v$.'
         correct: true
-      - text: 'The data $y$ are exactly equal to $0$.'
+      - text: 'The data $y$ are very small compared with the prior value $\eta$.'
         feedback: |
-          The value of $y$ does not decide it: what matters is how much the data are **weighted**. With $\Pi_y\gg\Pi_v$ the percept would follow $y$, whatever it is.
-      - text: 'The prior mean $\eta$ is large.'
+          The value of $y$ does not decide it: what matters is how much the data are **weighted**. With $\Pi_y\gg\Pi_v$ the percept would follow $y$, however small it is.
+      - text: 'The prior value $\eta$ is very far from the values $y$ usually takes.'
         feedback: |
-          A large $\eta$ moves the target, not the weight. The percept sticks to $\eta$ only when the prior is weighted heavily.
+          A distant $\eta$ moves the target, not the weight. The percept sticks to $\eta$ only when the prior is weighted heavily.
     explanation: |
-      Only the **ratio** $\Pi_v/\Pi_y$ matters, so a precise prior and a blunted likelihood look the same from the percept alone. Telling them apart needs more data or a model comparison: this is why the pathology is localised by model-based analysis.
+      A large $\Pi_v/\Pi_y$ means the senses are treated as unreliable next to the prior. Only the **ratio** matters, so a precise prior and a blunted likelihood look the same from the percept alone. Telling them apart needs more data or a model comparison: this is why the pathology is localised by model-based analysis.
 
   - type: numeric
     id: fixed-belief
@@ -243,12 +245,12 @@ cards:
     prompt: |
       A model of a disconnection syndrome has an extremely confident prior about one conditional probability (how likely a cause is to produce a given observation, as if the connection were absent). A student says "show the patient many more observations and the connection will be learned". What is the problem?
     options:
-      - text: 'An extremely confident prior cannot be updated by new data, however many: like an absent synapse, it is not modulated, and it changes the information gain that policies are expected to bring.'
+      - text: 'A prior that confident is not moved by data, so the connection stays absent however many observations come.'
         correct: true
-      - text: 'Nothing: with enough data every prior is overwritten, so the confident prior only slows down learning.'
+      - text: 'The pace is the one difficulty: learning is a little slower than usual, so a few extra sessions would do.'
         feedback: |
-          That holds for a moderately confident prior. When the prior precision is extreme, the posterior precision is dominated by it and the update is negligible, just as in the fixed-belief computation.
-      - text: 'The prior makes the data unavailable, so the patient never receives the observations.'
+          Slow learning would fit a moderately confident prior. Here the prior is like an absent synapse, which new data cannot modulate, so extra sessions do not help.
+      - text: 'The patient will not receive the new observations, since the confident prior stops them from reaching the model.'
         feedback: |
           The observations arrive normally. The failure is in how the model weighs them: the inference is normal, the prior is aberrant.
     explanation: |

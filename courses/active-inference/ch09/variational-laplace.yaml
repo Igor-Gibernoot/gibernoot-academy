@@ -32,16 +32,16 @@ cards:
     prompt: |
       We can compute the log likelihood $\mathcal{L}(\theta)$ at any chosen $\theta$ by simulating the subject, but each evaluation is expensive. Why is computing the exact posterior over $\theta$ hard?
     options:
-      - text: 'Normalising needs the evidence, an integral of likelihood times prior over **all** $\theta$. With a simulated likelihood and many parameters there is no formula for it, and a grid explodes with the number of parameters.'
+      - text: 'The evidence integrates likelihood times prior over all $\theta$, and a grid of simulations explodes with more parameters.'
         correct: true
-      - text: 'Because Bayes'' rule only works for discrete parameters.'
+      - text: 'Bayes'' rule needs discrete parameters, and cutting continuous ones into a grid makes the posterior lose its meaning.'
         feedback: |
           Bayes' rule holds for continuous parameters too (sums become integrals). The trouble is evaluating those integrals when the likelihood is a simulation.
-      - text: 'Because the prior $P(\theta\mid m)$ cannot be written down.'
+      - text: 'The prior $P(\theta\mid m)$ has no formula, and without one its product with the likelihood cannot be formed.'
         feedback: |
           The prior is ours to choose (we will take a Gaussian), so it is the easy part. The hard parts are the simulated likelihood and the integral that normalises.
     explanation: |
-      A grid with 10 values per parameter needs $10^k$ simulations for $k$ parameters. The remedy is to **summarise the posterior by a simple shape** found with a handful of evaluations: a Gaussian.
+      The evidence is that integral, and a simulated likelihood gives no formula for it. A grid with 10 values per parameter needs $10^k$ simulations for $k$ parameters. The remedy is to **summarise the posterior by a simple shape** found with a handful of evaluations: a Gaussian.
 
   - type: text
     id: eq-9-2
@@ -62,12 +62,12 @@ cards:
     prompt: |
       In $\sigma(\theta_\alpha\ln\tilde{\mathbf{u}})$ the parameter $\theta_\alpha$ is applied to the log action probabilities $\ln\tilde{\mathbf{u}}$ of the simulated subject. What happens when $\theta_\alpha$ is **very large**?
     options:
-      - text: 'The emitted action is the one with the largest probability under the subject''s beliefs: the subject always picks its most probable option.'
+      - text: 'The subject takes the action that has the largest probability under its beliefs.'
         correct: true
-      - text: 'The subject picks every action with equal probability.'
+      - text: 'The subject picks each of the available actions equally often, whatever it believes about them.'
         feedback: |
           That is the limit $\theta_\alpha\to0$: all log probabilities are multiplied by zero, so all actions look equal.
-      - text: 'The subject samples actions in proportion to its beliefs.'
+      - text: 'The subject samples each action with the same probability that its beliefs give to it.'
         feedback: |
           That is $\theta_\alpha=1$, called matching behaviour: $\sigma(\ln\tilde{\mathbf{u}})=\tilde{\mathbf{u}}$ itself.
     explanation: |
@@ -108,12 +108,12 @@ cards:
     prompt: |
       A skewed density has a longer tail on the right. After the Laplace button (a Gaussian at the mode with precision $-(\ln p)^{\prime\prime}$ at the mode), which description is right?
     options:
-      - text: 'The Gaussian matches the peak and its width, but it is symmetric, so it misses the long tail on one side.'
+      - text: 'It matches the peak and the curvature there, and its symmetry makes it miss the long tail.'
         correct: true
-      - text: 'The Gaussian matches $p$ everywhere, because $\ln p$ is quadratic.'
+      - text: 'It matches $p$ on both sides of the peak, since the log of a smooth density like $p$ is quadratic.'
         feedback: |
           $\ln p$ is quadratic **only near the mode**. Away from it the true $\ln p$ bends differently (that is what the skew is).
-      - text: 'The Gaussian sits at the mean of $p$, which is to the right of the peak.'
+      - text: 'It sits at the mean of $p$, right of the peak, and so it takes in the long tail on that side.'
         feedback: |
           Laplace uses the **mode**. For a skewed density the mean is pulled toward the long tail, so the two differ.
     explanation: |
@@ -206,12 +206,12 @@ cards:
     prompt: |
       Two models fit the same choices equally well at their modes, $\mathcal{L}(\mu)$ equal. Model A needs its parameter at $\mu$ far from its prior mean $\eta$ (large $\varepsilon\cdot\Pi^{(1)}\varepsilon$); model B's mode lies close to its prior mean. Other terms equal, which has the higher approximate evidence?
     options:
-      - text: 'Model B: its fit did not require the parameter to depart from what the prior expected.'
+      - text: 'Model B, since it fits the choices with a parameter close to what its prior expected.'
         correct: true
-      - text: 'Model A: moving far from the prior shows the data are informative.'
+      - text: 'Model A, since moving far from the prior shows that its data are the more informative ones.'
         feedback: |
           Evidence is the probability of the data **averaged over the prior**. A model that must put its parameter where the prior gave little weight predicted the data less well, so the term is subtracted.
-      - text: 'Equal: the evidence depends only on $\mathcal{L}(\mu)$.'
+      - text: 'Neither, since equal values of $\mathcal{L}(\mu)$ mean that the two fits carry equal evidence.'
         feedback: |
           The evidence also contains the two penalty terms; dropping them is only legitimate when comparing different values of $\mu$ **within** one model.
     explanation: |
@@ -280,20 +280,20 @@ cards:
       Which statements about the variational Laplace posterior are **true**? (Select all.)
     multiple: true
     options:
-      - text: 'It is a **local** approximation: it uses only the mode and the curvature there.'
+      - text: 'It is built from the mode of the log posterior and the curvature at that point.'
         correct: true
-      - text: 'It is accurate when the true posterior is close to Gaussian near its peak, as it usually is with enough data.'
+      - text: 'It is accurate when the true posterior is close to Gaussian in shape.'
         correct: true
-      - text: 'Its centre is the mode, which need not equal the mean of the true posterior when that is skewed.'
+      - text: 'For a skewed posterior, its centre sits at the mode and misses the mean.'
         correct: true
-      - text: 'It is exact for any posterior, because $\ln p$ can always be written as a quadratic.'
+      - text: 'It stays exact for a skewed posterior, since $\ln p$ can be expanded as a quadratic.'
         feedback: |
           Only the **second-order Taylor expansion** of $\ln p$ is quadratic, and it is accurate only near the mode. In the toy above the exact mean is $1.927$, not $1.867$.
-      - text: 'For a posterior with two separated peaks it gives a Gaussian covering both.'
+      - text: 'With two separated peaks, it can widen into one Gaussian that covers them both.'
         feedback: |
           It sits on **one** peak (the one the ascent finds) and describes its width. The other peak is invisible to it.
     explanation: |
-      Laplace trades exactness for tractability: two numbers per parameter (mode, curvature) from a handful of simulations. It is trusted when the posterior is unimodal and roughly symmetric; a start at the prior mean followed by ascent finds one mode.
+      Laplace trades exactness for tractability: two numbers per parameter (mode, curvature) from a handful of simulations. It is a **local** approximation, trusted when the posterior is unimodal and roughly symmetric, as it often is with enough data; a start at the prior mean followed by ascent finds one mode.
 
   - type: text
     id: summary

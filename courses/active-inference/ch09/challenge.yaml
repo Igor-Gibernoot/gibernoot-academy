@@ -77,17 +77,17 @@ cards:
     prompt: |
       The experiment is repeated with more trials, so the likelihood becomes $\mathcal{L}(\theta)=-3(\theta-2)^2$ (twice the curvature, same peak at $2$), and the prior is unchanged. What happens to $\mu$ and to $\Pi^{\text{post}}$?
     options:
-      - text: '$\mu$ moves toward $2$ (it becomes $1.625$) and $\Pi^{\text{post}}$ grows (it becomes $8$).'
+      - text: '$\mu$ moves toward $2$ (to $1.625$) and $\Pi^{\text{post}}$ grows (to $8$), as the curvature doubled.'
         correct: true
-      - text: '$\mu$ stays at $1.4$ and only $\Pi^{\text{post}}$ changes.'
+      - text: 'The likelihood still peaks at $2$, so $\mu$ stays at $1.4$ while $\Pi^{\text{post}}$ grows (to $8$).'
         feedback: |
           The mode balances the data's pull against the prior's. Doubling the data's strength changes that balance, so the mode moves toward the likelihood peak.
-      - text: '$\mu$ moves toward the prior mean $0.5$, because more data make the model more cautious.'
+      - text: '$\mu$ stays at $1.4$ and $\Pi^{\text{post}}$ stays at $5$, as the peak and the prior are the same as before.'
         feedback: |
-          More data give the likelihood more weight, not the prior. The weights are the precisions $6$ and $2$ now, against $3$ and $2$ before.
-      - text: '$\Pi^{\text{post}}$ stays at $5$, because it only depends on the prior.'
+          The peak and the prior are the same, but the likelihood now has twice the curvature. The weights are the precisions $6$ and $2$, against $3$ and $2$ before, so both $\mu$ and $\Pi^{\text{post}}$ change.
+      - text: '$\mu$ moves toward $2$ (to $1.625$) and $\Pi^{\text{post}}$ stays at $5$, as the prior is unchanged.'
         feedback: |
-          $\Pi^{\text{post}}=\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}$ includes the curvature of the likelihood, which doubled: $2+6=8$.
+          $\Pi^{\text{post}}=\Pi^{(1)}-\nabla_{\mu\mu}\mathcal{L}$ includes the curvature of the log likelihood, which doubled: $2+6=8$.
     explanation: |
       Now $-6(\mu-2)+2(0.5-\mu)=0$ gives $\mu=13/8=1.625$, and $\Pi^{\text{post}}=2+6=8$. More informative data pull the estimate to the likelihood peak and sharpen it.
 
@@ -114,19 +114,19 @@ cards:
     id: p2-prior
     tag: Problem 2 · A new experiment
     prompt: |
-      The model says the participant's preferences over outcomes are scaled by a **positive** number written $e^{\theta}$, and the fit is done on $\theta$. Which prior on $\theta$ is a sensible choice?
+      The model says the participant's preferences over outcomes are scaled by a **positive** number written $e^{\theta}$, and the fit is done on $\theta$. Which prior is a sensible choice?
     options:
-      - text: '$\theta\sim\mathcal{N}(0,1)$: it keeps the scale $e^{\theta}$ positive, centres it near $1$ and allows it to be a few times larger or smaller.'
+      - text: '$\theta\sim\mathcal{N}(0,1)$, which puts the typical scale near $1$ and allows a few times more or less.'
         correct: true
-      - text: 'A Gaussian prior on the scale $e^{\theta}$ itself, centred at $1$.'
+      - text: 'A Gaussian on the scale $e^{\theta}$ itself, centred at $1$ with variance $1$, so that a scale near $1$ is typical.'
         feedback: |
-          A Gaussian puts mass on negative scales, which would reverse the participant's preferences. Fitting $\theta$ and writing the scale as $e^{\theta}$ is precisely what prevents that.
-      - text: '$\theta\sim\mathcal{N}(0,10^4)$, "so the prior has no influence".'
+          A Gaussian puts mass on negative scales, which would reverse the participant's preferences. Fitting $\theta$ and writing the scale as $e^{\theta}$ is what prevents that.
+      - text: '$\theta\sim\mathcal{N}(0,10^4)$, which is so broad that it has no influence on the fit or on model comparison.'
         feedback: |
-          A very broad prior is not neutral for model comparison: the Occam penalty $\tfrac12\ln|\Pi^{\text{post}}|$ and the cost of departing from the prior grow when the posterior is much sharper than the prior. It also allows absurd scales like $e^{50}$.
-      - text: 'A prior sharply peaked at the value that fits the pilot data.'
+          A very broad prior is not neutral for model comparison. The evidence averages the likelihood over the prior, and this prior spreads its weight over absurd scales such as $e^{50}$, where the choices fit badly, so the evidence falls.
+      - text: 'A prior sharply peaked at the value that best fits the very choices about to be analysed.'
         feedback: |
-          The prior must be set before seeing the data to be fitted. A prior built on them double counts the data and inflates the evidence.
+          The prior must be set before seeing the data to be fitted. A prior built on them counts the data twice and inflates the evidence.
     explanation: |
       Positivity is built into the parametrisation, and a unit-variance prior on $\theta$ says that the scale is within a factor of about $e^{2}\approx7$ of $1$, which is plausible for a preference scale.
 
@@ -166,17 +166,17 @@ cards:
     prompt: |
       Before using real participants, the lab simulates fictive choices with a known $\theta=0.5$, with only $4$ trials, and fits them. The posterior mean comes out at $0.03$ with a posterior standard deviation of $0.95$, almost the prior ($\mathcal{N}(0,1)$). What does this say?
     options:
-      - text: 'With so few trials the data barely constrain $\theta$: the design cannot recover the parameter, so it needs more trials (or a more informative design) before real data are collected.'
+      - text: 'Four trials barely constrain $\theta$, so the design needs more or better trials before real data.'
         correct: true
-      - text: 'The fit is correct, because $0.03$ lies within one posterior standard deviation of $0.5$.'
+      - text: 'The fit has recovered $\theta$, since $0.03$ lies within one posterior standard deviation of $0.5$.'
         feedback: |
-          The posterior sd is almost the prior sd: the data have barely sharpened anything. Being "within one sd" of the truth is then guaranteed by the prior and shows nothing about the method.
-      - text: 'The model is wrong, because it did not return $0.5$.'
+          The posterior sd is almost the prior sd: the data have barely sharpened anything. Being "within one sd" of the truth then comes from the prior and shows nothing about the method.
+      - text: 'The model of the task is wrong, since a correct model would have returned a mean close to $0.5$.'
         feedback: |
-          Recovery is judged against the posterior uncertainty, not the point value. Here the failure is not a wrong model but too little information: the posterior stayed at the prior.
-      - text: 'The participants'' real behaviour will be informative anyway, so recovery tests are unnecessary.'
+          Recovery is judged against the posterior uncertainty, not the point value. Here the failure is too little information: the posterior stayed at the prior.
+      - text: 'The recovery test can be dropped, since real participants make more informative choices than simulated ones.'
         feedback: |
-          Real participants run the same number of trials. If the design cannot recover a parameter with known truth, it cannot with unknown truth either.
+          Real participants run the same number of trials. If the design cannot recover a parameter with known truth, it will not do so with unknown truth.
     explanation: |
       Parameter recovery with fictive data is a check of the design: if a known parameter is recovered with a narrow posterior, the real estimates can be trusted; if the posterior equals the prior, nothing was learned.
 
@@ -223,17 +223,17 @@ cards:
     prompt: |
       With the table, the line $\ell=0.4+0.2x$ and $\Pi^{(2)}=2$, which of these participants has the estimate that **moves furthest** under shrinkage? (The shift is $\frac{\Pi^{(2)}}{\Pi_i+\Pi^{(2)}}\,|\ell-m|$.)
     options:
-      - text: 'Participant 3 ($x=3$, $m=0.4$, sd $1.0$): the line predicts $1.0$, and the shift is $\tfrac{2}{3}\cdot0.6=0.40$.'
+      - text: 'Participant 3 ($m=0.4$, sd $1.0$), a rather imprecise fit that also lies well off the line.'
         correct: true
-      - text: 'Participant 8 ($x=11$, $m=2.1$, sd $1.25$), the least precise of all: the shift is $\tfrac{2}{2.64}\cdot0.5=0.38$.'
+      - text: 'Participant 8 ($m=2.1$, sd $1.25$), the least precise fit of the eight and also off the line.'
         feedback: |
-          Participant 8 is the least precise, so it has the largest fraction ($0.76$), but it lies only $0.5$ from the line. Participant 3 has a smaller fraction ($0.67$) but is $0.6$ away: the shift is fraction times distance.
-      - text: 'Participant 4 ($x=5$, $m=1.9$, sd $0.5$): it is the furthest from the line in relative terms.'
+          Participant 8 has the largest fraction ($0.76$), but lies only $0.5$ from the line. Participant 3 has a smaller fraction ($0.67$) but is $0.6$ away: the shift is fraction times distance.
+      - text: 'Participant 4 ($m=1.9$, sd $0.5$), a high value that lies well above the line at its $x$.'
         feedback: |
           Its precision is high ($4$), so it keeps most of its value: the shift is $\tfrac{2}{6}\cdot0.5=0.17$.
-      - text: 'Participant 6 ($x=8$, $m=2.0$, sd $0.4$): it has the highest first-level precision.'
+      - text: 'Participant 6 ($m=2.0$, sd $0.4$), a very precise fit with a large value and many years.'
         feedback: |
-          Participant 6 lies exactly on the line ($\ell=2.0$), so nothing moves, whatever its precision.
+          Participant 6 lies on the line ($\ell=2.0$), so nothing moves, whatever its precision.
     explanation: |
       The shift is a product of two things: how little you trust the individual ($\Pi^{(2)}/(\Pi_i+\Pi^{(2)})$) and how far it is from the line. Participant 3 has a fraction $0.67$ and a distance $0.6$ (shift $0.40$); participant 8 has $0.76$ and $0.5$ (shift $0.38$).
 
@@ -271,17 +271,17 @@ cards:
     prompt: |
       The analysis found a Bayes factor of $16.4$ for the slope. Which conclusion is justified?
     options:
-      - text: 'The data favour a model in which the parameter changes with experience, over one where it does not; the size of the slope is read from the posterior of $\beta_1$, not from the Bayes factor.'
+      - text: 'The data favour the model with a slope over the one without; its size is read from the posterior of $\beta_1$.'
         correct: true
-      - text: 'Each year of experience raises $\theta$ by exactly $0.2$, since the fitted slope is $0.2$.'
+      - text: 'The data leave it open whether there is a slope, since $16.4$ is a ratio of evidences and not a probability.'
         feedback: |
-          The value $\beta_1=0.2$ was a given of the exercise; even for a fitted slope, the Bayes factor only says the slope model is better, and the estimate has its own uncertainty.
-      - text: 'There is a $16.4\%$ chance that the slope is real.'
+          It is a ratio of evidences, and that ratio favours the slope model: with equal prior odds it gives a probability of $94\%$.
+      - text: 'There is a $16.4\%$ chance that the slope is real; its size can be read from that same number.'
         feedback: |
-          A Bayes factor is a ratio of evidences, not a percentage. With equal prior odds it corresponds to $94\%$ for the slope model.
-      - text: 'The slope is important, so participants with more experience must all lie above the line.'
+          A Bayes factor is a ratio of evidences, not a percentage, and it does not give the size. With equal prior odds it corresponds to $94\%$ for the slope model.
+      - text: 'The effect of experience is large, so a participant with more years has a higher $\theta$ than one with fewer.'
         feedback: |
-          The group model says the *mean* of $\theta_i$ changes with $x_i$; individuals scatter around the line with precision $\Pi^{(2)}$.
+          A Bayes factor does not measure size. The group model says the *mean* of $\theta_i$ changes with $x_i$, and individuals scatter around the line with precision $\Pi^{(2)}$.
     explanation: |
       Model comparison answers "which model explains the group data better, accounting for complexity", and parameter estimation answers "how large". PEB gives both: the evidence for the slope and its posterior.
 
@@ -323,17 +323,17 @@ cards:
     prompt: |
       Keep $\eta=4$ for the prior mean, and let the prior be precise, $\Pi_v=12$, with $\Pi_y=3$. (a) The nose reports $y=1$ and the percept is $3.4$. (b) Now there really is a thick smoke, $y=4$, but suppose the prior mean had been $\eta=0$ ("nothing is burning"): the percept is $\mu^*=(3\cdot4+12\cdot0)/15=0.8$. What do (a) and (b) have in common?
     options:
-      - text: 'In both the percept is dominated by the prior rather than by the senses: in (a) it invents smoke the nose barely reports, in (b) it hides smoke that the nose reports. Too precise a prior makes internally generated percepts resist conflicting input.'
+      - text: 'The prior outweighs the senses in both, adding smoke in (a) and hiding it in (b).'
         correct: true
-      - text: 'In both the senses win, so the percept is accurate; the prior only matters when $\Pi_y=0$.'
+      - text: 'The senses outweigh the prior in both, so each percept stays close to what the nose reports.'
         feedback: |
           With $\Pi_v=12$ against $\Pi_y=3$, the prior has four times the weight. The percepts $3.4$ and $0.8$ are far from the data $1$ and $4$.
-      - text: 'Only (a) is a false inference; in (b) the percept is simply the cautious, correct answer.'
+      - text: 'Only (a) is a false inference; in (b) the percept is the cautious answer that a good prior should give.'
         feedback: |
-          In (b) there is a thick smoke ($y=4$) and the percept says almost nothing. That is as much a false inference as (a): the percept does not follow the evidence, because the prior is too strong.
-      - text: 'They show that the inference rule is broken: the precision-weighted average should never be used when the prior is precise.'
+          In (b) there is a thick smoke ($y=4$) and the percept says almost nothing. That is as much a false inference as (a): the prior is too strong for the evidence to move it.
+      - text: 'The rule breaks down in both, so a precision-weighted average should be dropped when the prior is precise.'
         feedback: |
-          The rule is the same in both. What differs is the weights, and for a precise prior the rule correctly returns a percept close to the prior.
+          The rule is the same in both. What differs is the weights, and for a precise prior the rule returns a percept close to the prior.
     explanation: |
       A hallucination as false perceptual inference can come from an imbalance of precisions in either direction: too much sensory precision overinterprets noisy input; too much prior precision makes the percept resist conflicting input, either by adding something the data do not show (a) or by hiding something they do (b).
 
@@ -393,19 +393,19 @@ cards:
     prompt: |
       The Bayes factor is $24.5$ in favour of a group effect on the prior-precision parameter $\theta$ (patients higher). Which statement is supported by this analysis?
     options:
-      - text: 'In this model of the task, the patients'' behaviour is better explained by a more precise prior than the controls'', accounting for model complexity. It is evidence for a difference in a parameter of the subject model, estimated without invasive measurement.'
+      - text: 'A model in which patients have a more precise prior explains the choices better than one with no difference.'
         correct: true
-      - text: 'The patients have a damaged brain region that holds the prior.'
+      - text: 'The patients have damage in the brain region that holds the prior, which is why their estimates of $\theta$ are higher.'
         feedback: |
           The analysis only fits a parameter of a generative model to behaviour. It says nothing about which neural structure implements it, nor about damage.
-      - text: 'Every patient has a more precise prior than every control.'
+      - text: 'Each patient holds a more precise prior than each control, so the two sets of estimates do not overlap.'
         feedback: |
           The group model compares means: individuals scatter around the group line with precision $\Pi^{(2)}$, and a Bayes factor does not say there is no overlap.
-      - text: 'The result proves that the condition is caused by aberrant priors and could be treated by changing them.'
+      - text: 'The condition is caused by the more precise prior, so a treatment that lowers that precision would remove it.'
         feedback: |
           A better-fitting model is evidence for a description, not proof of cause, and it gives no treatment. It also depends on the task and on the model chosen.
     explanation: |
-      Computational models of pathology are stories of aberrant priors, and the pipeline turns one into a testable estimate: a parameter per subject and a group comparison. The claim is bounded by the task, the model and the evidence; it is a hypothesis about the subject's own generative model.
+      Computational models of pathology are stories of aberrant priors, and the pipeline turns one into a testable estimate: a parameter of the subject model for each person, inferred from behaviour with no invasive measurement, and a group comparison. The Bayes factor already accounts for model complexity. The claim is bounded by the task, the model and the evidence; it is a hypothesis about the subject's own generative model.
 
   - type: mcq
     id: p5-pipeline
@@ -413,15 +413,15 @@ cards:
     prompt: |
       A reviewer worries that the estimates of $\theta_i$ are unreliable. Which step of the analysis does the worry concern, and which check addresses it?
     options:
-      - text: 'The inversion step (the fit of each subject). Check it with fictive data: simulate choices from the model with known $\theta$ and see whether the fit recovers it (parameter recovery), and whether the model produces sensible behaviour (face validity).'
+      - text: 'The fit of each subject; simulate choices with a known $\theta$ and see whether the fit recovers it.'
         correct: true
-      - text: 'The group-level step. Check it by adding more controls until the Bayes factor exceeds $100$.'
+      - text: 'The group level; add more controls to the sample until the Bayes factor for the group effect passes $100$.'
         feedback: |
           Collecting data until the evidence passes a threshold does not test the reliability of the individual estimates, which is a question about the first level.
-      - text: 'The data collection. Check it by asking the patients whether their prior is precise.'
+      - text: 'The data collection; ask each patient and control how precise their own prior expectations feel to them.'
         feedback: |
           The parameter belongs to the model of the behaviour and is not something a subject can report. The check is on the model, with simulated data of known truth.
-      - text: 'The choice of the prior of the group level. Check it by raising $\Pi^{(2)}$ until the shrunk means all lie on the line.'
+      - text: 'The group-level prior; raise $\Pi^{(2)}$ until the shrunk means of all the subjects lie close to the line.'
         feedback: |
           Raising $\Pi^{(2)}$ forces the estimates onto the line and so hides the problem instead of testing it.
     explanation: |
