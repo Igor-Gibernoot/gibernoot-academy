@@ -7,6 +7,8 @@ into the chapter's section of `CONVENTIONS.md`, not into Current.
 
 ## Current (2026-10-24)
 
+- **Option rewrite** (`docs/OPTION_AUDIT.md`, started 2026-12-26): in progress, Level 1 done, next Level 2; then Levels 3-10, then the three exams.
+
 - **State:** the whole trail is built: Levels 1-10 (every concept, guided, intuition, traps,
   map, review and challenge node in `course.yaml`), `exam-partial` (after Level 5; audited) and
   `exam-partial2` (after Level 8, the professor's exam; audited, follow-ups print no earlier answers) and `exam-final` (after Level 10, original, Levels 9 and 10 only; audited). No planned nodes left.
