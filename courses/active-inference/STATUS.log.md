@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-26 ch02 and ch04 map intros: removed "minimised, never negated", which gave away "maximised" decoys. Conventions fixed here: none.
+
 - 2026-12-26 Small fixes after the option audit: stock "before any theory" openers removed (ch01 guessing, ch03 least-action, ch10 action-theories); ch01 map error card no longer equates a large gap with large surprise; ch03 self-evidencing now says only action changes P(y); ch03 map intro no longer gives away a decoy. Conventions fixed here: none.
 
 - 2026-12-26 Option rewrite exams: partial and final option wording rewritten and reviewed; exam-check 10/10 at phone and desktop width. Wording pass only, not the card-by-card exam audit of docs/EXAMS.md. Audit of the course complete. Conventions fixed here: none.
