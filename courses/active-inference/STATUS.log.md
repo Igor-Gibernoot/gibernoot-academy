@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-25 Option rewrite Level 1: options of all five lessons rewritten and reviewed; form-cues longest correct 0.86 to 0.30, most cautious about 0.41. Conventions fixed here: none.
+
 ## 2026-12-14 Open items
 Fixed "weak prior: nothing happens" (ch10 action-theories, map, challenge); web-checked the caption dates earlier logged UNVERIFIED (all confirmed). Conventions fixed here: none.
 
