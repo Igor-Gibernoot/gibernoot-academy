@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-26 Option rewrite exams: partial and final option wording rewritten and reviewed; exam-check 10/10 at phone and desktop width. Wording pass only, not the card-by-card exam audit of docs/EXAMS.md. Audit of the course complete. Conventions fixed here: none.
+
 - 2026-12-26 Option rewrite Level 10: 7 lessons rewritten and reviewed; form-cues longest correct 0.31 after (before: up to 1.00 in one block), most cautious 0.40, map longest card 16/16 -> about 7/16. Also fixed: valence card credited Joffily and Coricelli with more than the source does, p4-error called seeking water an autonomic reflex. Conventions fixed here: none.
 
 - 2026-12-26 Option rewrite Level 9: 8 lessons rewritten and reviewed; form-cues longest correct about 0.23 after (before: up to 1.00 in one block), most cautious about 0.41. Also fixed: peb beta0 was called the average parameter (it is the prediction at age 0 unless ages are mean-centred), a false claim about e^theta in analysis-steps, a wrong Occam-penalty feedback in challenge p2-prior, doubled apostrophes in meta-bayesian. Conventions fixed here: none.

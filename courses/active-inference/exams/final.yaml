@@ -212,17 +212,18 @@ cards:
       Same Mole and the same $F=(0.2,0.9,0.4)$, $G=(1.1,0.3,0.6)$, but with $\gamma=1$ and a very strong habit $E=(0.97,\,0.02,\,0.01)$. Burrow 1 has the **highest** (worst) $G$. What is the probability of burrow 1?
     multiple: false
     options:
-      - text: 'About $0.96$: the habit prior outweighs the planning terms.'
+      - text: 'About $0.96$: the habit gap between burrows is far larger than the gap in $G$.'
         correct: true
-      - text: 'About $0.21$: burrow 1 has the worst $G$, so it is the least likely.'
+      - text: 'About $0.21$: burrow 1 has the worst $G$, and planning is what settles the choice.'
         feedback: |
           That is the probability from $G$ alone ($\sigma(-G)$ for burrow 1). The habit term $\ln E$ is added to the exponent and here it is large for burrow 1 and very negative for the others.
-      - text: 'About $0.33$: three burrows, so a third each.'
+      - text: 'About $0.33$: the habit and the bad $G$ of burrow 1 cancel out.'
         feedback: |
-          Equal probabilities appear only if all the terms are equal. They are not: the habit differs by a factor of 97 between burrows.
-      - text: 'About $0.04$: a habit is a prior that planning always overrides.'
+          They do not cancel. The habit gap, $\ln(0.97/0.02)=3.9$ against burrow 2, is much larger than the gap of $0.8$ in $G$, so the three burrows are far from equally likely.
+      - text: 'About $0.04$: a habit is a prior, and planning overrides it whatever its strength.'
         feedback: |
-          Planning overrides a habit only if the differences in $\gamma G$ are large compared with those in $\ln E$. Here $\ln(0.97/0.02)=3.9$ against a $G$ difference of $0.8$ at $\gamma=1$.
+          Planning overrides a habit only if the differences in $\gamma G$ are large compared with those
+          in $\ln E$. Here $\ln(0.97/0.02)=3.9$ against a $G$ difference of $0.8$ at $\gamma=1$.
     explanation: |
       The exponents $\ln E-F-G$ are: burrow 1 gives $\ln0.97-0.2-1.1=-1.330$, burrow 2 gives $\ln0.02-0.9-0.3=-5.112$, burrow 3 gives $\ln0.01-0.4-0.6=-5.605$. The softmax gives $P(1)\approx0.965$. A strong habit (or a precision $\gamma$ too low) makes the agent act automatically.
 
@@ -235,17 +236,17 @@ cards:
       In $P(\pi)=\sigma(\ln E-F-\gamma G)$ the precision $\gamma$ is changed. Select the correct description.
     multiple: false
     options:
-      - text: 'As $\gamma\to0$ the expected free energy $G$ stops mattering and the choice follows $\sigma(\ln E-F)$; as $\gamma$ grows, the policy with the lowest $G$ takes over.'
+      - text: 'As $\gamma\to0$ the choice follows $\sigma(\ln E-F)$; as $\gamma$ grows, the lowest-$G$ policy takes over.'
         correct: true
-      - text: 'As $\gamma\to0$ the policies become equally likely, whatever $E$ and $F$ are.'
+      - text: 'As $\gamma\to0$ the policies become equally likely; as $\gamma$ grows, $E$ and $F$ gain more say.'
         feedback: |
-          Only the $G$ term is scaled by $\gamma$. At $\gamma=0$ the habit and the free energy of the past still shape $P(\pi)$.
-      - text: 'A larger $\gamma$ makes the habit $E$ stronger, because $\gamma$ multiplies the whole exponent.'
+          Only the $G$ term is scaled by $\gamma$. At $\gamma=0$ the habit and the free energy of the past still shape $P(\pi)$, and a larger $\gamma$ gives them less relative say.
+      - text: 'As $\gamma\to0$ the choice follows $\sigma(-F-G)$; as $\gamma$ grows, the habit $E$ becomes much stronger.'
         feedback: |
-          $\gamma$ multiplies only $G$. The habit and the perseverative term are untouched by it.
-      - text: 'A larger $\gamma$ makes the agent consider more policies, since it is a measure of exploration.'
+          $\gamma$ multiplies only $G$. The habit and the perseverative term are untouched by it, and at $\gamma=0$ it is $G$ that drops out.
+      - text: 'As $\gamma\to0$ the choice settles on the lowest-$G$ policy; as $\gamma$ grows, it spreads over the policies.'
         feedback: |
-          The opposite: large $\gamma$ concentrates the probability on the best policy (more confident, more deterministic), and small $\gamma$ spreads it.
+          The opposite: large $\gamma$ concentrates the probability on the policy with the lowest $G$ (more confident, more deterministic), and small $\gamma$ takes that term away.
     explanation: |
       The precision $\gamma$ is the confidence in the expected free energy. It scales only the deliberative term, which is why it has been proposed to be encoded by dopamine. At $\gamma=0$ the previous Mole would choose with $\sigma(\ln E-F)=(0.615,\,0.183,\,0.201)$, dominated by habit.
 
@@ -258,7 +259,7 @@ cards:
       In $P(\pi)=\sigma(\ln E-F-\gamma G)$, select **all** the true statements.
     multiple: true
     options:
-      - text: 'The habit prior $E$ is a prior over policies that does not depend on the outcomes observed in the current trial.'
+      - text: 'The habit prior $E$ is a prior over policies, and it does not depend on the outcomes observed in the current trial.'
         correct: true
       - text: 'The term $F$ is perseverative: it favours policies that would have explained the data so far well (low $F$).'
         correct: true
@@ -267,10 +268,10 @@ cards:
       - text: 'The term $F$ is future-oriented: it predicts outcomes that have not been observed yet.'
         feedback: |
           That describes $G$. The variational free energy $F$ is computed with the observations already made, so it looks at the past.
-      - text: 'The habit $E$ can only be learned from rewards received after each policy.'
+      - text: 'The habit prior $E$ is learned from the rewards that followed each policy in earlier trials.'
         feedback: |
           There is no reward signal in this scheme. A habit is a prior over policies that is updated by how often policies are selected, independently of the outcomes they brought.
-      - text: 'The three components are redundant: the rule would give the same choices with $G$ alone.'
+      - text: 'The three terms overlap, so the rule with $G$ alone would rank the policies in the same way.'
         feedback: |
           They differ: with $E=(0.5,0.3,0.2)$, $F=(0.2,0.9,0.4)$, $G=(1.1,0.3,0.6)$ and $\gamma=1$, $G$ alone gives burrow 2 the probability $0.457$, while all three components give it $0.301$ and make burrow 1 the likeliest. Habit and perseveration change the choice.
     explanation: |
@@ -356,15 +357,17 @@ cards:
       Eye has $y=2$, $\eta=-4$, $\Pi_y=5$, $g(\mu)=\mu$ and the reflex $\dot u=-\Pi_y\epsilon_y$ (with $\partial y/\partial u=1$), but its prior is now very weak: $\Pi_v=0.05$. The belief first settles while the eye is still at $y=2$. At about what rate does the reflex then **start** to move the eye?
     multiple: false
     options:
-      - text: '$\dot u\approx-0.3$: the belief stays close to the data, so there is little error for the reflex to cancel.'
+      - text: '$\dot u\approx-0.3$: the precise data hold the belief near $y$, leaving a small error.'
         correct: true
-      - text: '$\dot u\approx-15$: the belief settles midway between data and prior, so the reflex has half the gap to cancel.'
+      - text: '$\dot u\approx-15$: the belief settles midway between data and prior, leaving half the gap.'
         feedback: |
-          Midway would be the plain average. The data ($\Pi_y=5$) weigh a hundred times more than the prior ($\Pi_v=0.05$), so the belief stays near $y$.
-      - text: '$\dot u\approx-30$: a weak prior leaves the belief free to jump to $\eta=-4$, so the reflex has the whole gap to cancel.'
+          Midway would be the plain average. The data ($\Pi_y=5$) weigh a hundred times more than the
+          prior ($\Pi_v=0.05$), so the belief stays near $y$.
+      - text: '$\dot u\approx-30$: the weak prior leaves the belief free to move all the way to $\eta=-4$.'
         feedback: |
-          This reads precision backwards. A weak prior pulls the belief very little; the precise data hold it near $y=2$.
-      - text: '$\dot u=0$: a weak prior cannot move the belief at all, so there is no error.'
+          This reads precision backwards. A weak prior pulls the belief very little; the precise data
+          hold it near $y=2$.
+      - text: '$\dot u=0$: a weak prior cannot pull the belief, leaving no error.'
         feedback: |
           Weak is not zero. With $\Pi_v=0.05$ the belief is pulled a little below $y$, which leaves a small error.
     explanation: |
@@ -404,17 +407,20 @@ cards:
       Two birds each infer the state of a chaotic system and exchange their beliefs. Their joint trajectory, plotting the first bird's belief $x$ against the second's $y$, stays on a **curved line** $y=T(x)=1.5x+0.01x^3$ rather than on the straight line $y=x$. What does this show?
     multiple: false
     options:
-      - text: 'Generalized synchronization: $y$ is a fixed smooth function of $x$, so one bird can infer the other from its own state.'
+      - text: 'Generalized synchronization: a fixed smooth map ties the belief of one bird to that of the other.'
         correct: true
-      - text: 'Identical synchronization: the two beliefs are the same at every time.'
+      - text: 'Identical synchronization: the two birds hold the same belief about the system at every time.'
         feedback: |
-          Identical synchronization means $y=x$, the diagonal. A curve $y=T(x)$ with $T\neq\text{id}$ means the beliefs differ but are tied by a map.
-      - text: 'No synchronization: the points would fill the whole plane.'
+          Identical synchronization means $y=x$, the diagonal. A curve $y=T(x)$ with $T\neq\text{id}$
+          means the beliefs differ but are tied by a map.
+      - text: 'No synchronization: each bird''s belief wanders on its own, as the departure from $y=x$ shows.'
         feedback: |
-          Without synchronization the trajectory fills a region of the $(x,y)$ plane. A one-dimensional curve is a strong constraint.
-      - text: 'The birds have learnt nothing about each other, and the curve is the effect of noise.'
+          Without synchronization the trajectory fills a region of the $(x,y)$ plane. A one-dimensional
+          curve is a strong constraint, even when it is not the diagonal.
+      - text: 'Shared noise: the curve comes from random fluctuations, and neither bird tracks the other.'
         feedback: |
-          Noise would blur a relation, not create one. A thin curve means that one bird's belief nearly fixes the other's, so the two are coupled.
+          Noise would blur a relation, not create one. A thin curve means that one bird's belief nearly
+          fixes the other's, so the two are coupled.
     explanation: |
       Identical synchronization lies on $y=x$, generalized synchronization on a graph $y=T(x)$ of a fixed map. It is the continuous-time picture of a primitive theory of mind: the state of one agent encodes the state of the other.
 
@@ -500,17 +506,19 @@ cards:
       Comparing two models of a subject, the scientist finds $\ln\text{BF}=\ln\dfrac{P(u\mid m_1)}{P(u\mid m_2)}=2.2$ in favour of model 1, with equal prior probabilities for the two models. Which conclusion is justified?
     multiple: false
     options:
-      - text: 'The data are about $9$ times more probable under model 1 ($e^{2.2}\approx9.0$), so model 1 has posterior probability about $0.90$.'
+      - text: 'The data are about $9$ times likelier under model 1, whose posterior probability is now about $0.90$.'
         correct: true
-      - text: 'Model 1 is proven true, since the Bayes factor is above 1.'
+      - text: 'Model 1 is now established as the true account of the subject, since its Bayes factor is larger than 1.'
         feedback: |
-          A Bayes factor weighs two models against each other. Both could be poor, and a better model not in the set could exist. It is evidence, not proof.
-      - text: 'The data are $2.2$ times more probable under model 1.'
+          A Bayes factor weighs two models against each other. Both could be poor, and a better model not
+          in the set could exist. It is evidence, not proof.
+      - text: 'The data are about $2.2$ times likelier under model 1, whose posterior probability is now about $0.69$.'
         feedback: |
-          $2.2$ is the *logarithm* of the ratio. The ratio itself is $e^{2.2}\approx9.0$.
-      - text: 'Model 2 is rejected with certainty because model 1 explains the data better.'
+          $2.2$ is the *logarithm* of the ratio, and $2.2/3.2\approx0.69$ treats it as the ratio itself. The ratio is $e^{2.2}\approx9.0$, which gives $9.0/10.0\approx0.90$.
+      - text: 'Model 2 is now ruled out, since model 1 explains these data better.'
         feedback: |
-          Model 2 keeps a posterior probability of about $0.10$. Evidence updates beliefs; it does not eliminate alternatives.
+          Model 2 keeps a posterior probability of about $0.10$. Evidence updates beliefs; it does not
+          eliminate alternatives.
     explanation: |
       $\text{BF}=e^{2.2}=9.03$ and with equal priors $P(m_1\mid u)=\text{BF}/(1+\text{BF})=0.900$. The result is relative to the models compared.
 
@@ -549,17 +557,20 @@ cards:
       A patient's percept stays close to a prior expectation $\eta=-1$ (precision $\Pi_v=12$) although the sensory evidence is $y=3$ (precision $\Pi_y=1$). Which interpretation is consistent with the framework of false inference?
     multiple: false
     options:
-      - text: 'The inference rule is normal; the abnormality is in the prior, held with too much precision relative to the evidence.'
+      - text: 'The inference rule is intact, and the prior is too precise relative to the evidence.'
         correct: true
-      - text: 'The inference itself is broken: the patient no longer combines evidence with prior knowledge.'
+      - text: 'The inference rule is broken, and the patient no longer weighs evidence against the prior.'
         feedback: |
-          Such a percept is the optimal one for these precisions. What is aberrant is the balance of precisions, not the rule.
-      - text: 'The sensory evidence has been lost: with $\Pi_y=1$ the patient receives no data.'
+          Such a percept is the optimal one for these precisions. What is aberrant is the balance of
+          precisions, not the rule.
+      - text: 'The sensory evidence is lost before inference, and the percept is the prior alone.'
         feedback: |
-          The evidence still enters with precision $1$ and moves the percept a little. It is simply outweighed by the prior.
-      - text: 'Lowering the prior precision $\Pi_v$ would move the percept even further from the evidence.'
+          The evidence still enters with precision $1$ and moves the percept a little. It is simply
+          outweighed by the prior.
+      - text: 'The inference rule is intact, and a higher prior precision would bring the percept to the evidence.'
         feedback: |
-          Lowering $\Pi_v$ brings the percept closer to the evidence $y=3$, not further.
+          The prior is already far more precise than the evidence ($12$ against $1$). Raising $\Pi_v$
+          would pull the percept even closer to $\eta=-1$ and further from $y=3$.
     explanation: |
       In the false-inference account of pathology, perception can go wrong with normal inference if the priors or their precisions are aberrant. What differs is a parameter of the model, which can be estimated from behaviour.
 
@@ -615,20 +626,22 @@ cards:
     tag: Question 5 · Learning and valence
     title: (c) Parameter or structure
     prompt: |
-      A learner has a model of a room with a likelihood $\mathbf A$ over (light, dark). It then discovers that the readings depend on a hidden switch it never represented. Which statement is correct?
+      A learner has a model of a room with a likelihood $\mathbf A$ over (light, dark). It then discovers that the readings depend on a hidden switch it never represented. What kind of change does the learner need?
     multiple: false
     options:
-      - text: 'This needs structure learning (a new hidden factor); updating the Dirichlet counts of $\mathbf A$ only changes the numbers within the existing structure.'
+      - text: 'Structure learning, since the model needs a hidden factor that its present form lacks.'
         correct: true
-      - text: 'Dirichlet counts can learn it: with enough observations they will add the switch as a new state.'
+      - text: 'Parameter learning, since with enough observations the counts of $\mathbf A$ add the switch as a state.'
         feedback: |
-          Counts learn the parameters of a fixed model (the entries of $\mathbf A$, $\mathbf B$, ...). They cannot add a hidden factor that the model does not have.
-      - text: 'It is a case of attention: raising the sensory precision $\Pi_y$ reveals the switch.'
+          Counts learn the parameters of a fixed model (the entries of $\mathbf A$, $\mathbf B$, ...). They
+          cannot add a hidden factor that the model does not have.
+      - text: 'Attention, since a higher sensory precision $\Pi_y$ reveals the hidden switch.'
         feedback: |
           Precision changes how much the data weigh against the prior, not what the model contains.
-      - text: 'No learning is needed; the model with the extra switch gives the same free energy.'
+      - text: 'No learning, since a model that includes the switch would have the same free energy as this one.'
         feedback: |
-          A model missing a real cause of the data has a worse evidence. Finding that out is the aim of structure learning (model comparison).
+          A model missing a real cause of the data has a worse evidence. Finding that out is the aim of
+          structure learning (model comparison).
     explanation: |
       Parameter learning updates entries of a model of fixed form (counts). Structure learning changes the form (the hidden factors), typically by comparing models by their evidence.
 
@@ -638,18 +651,19 @@ cards:
     tag: Question 5 · Learning and valence
     title: (d) Valence
     prompt: |
-      A creature's variational free energy falls from $F=6.0$ at $t=0$ to $F=4.5$ at $t=3$ minutes (so $\mathrm{d}F/\mathrm{d}t=-0.5$ per minute), though $F$ is still high. According to the (hedged) proposal that links valence to the rate of change of $F$, how does the creature feel?
+      A creature's variational free energy falls from $F=6.0$ at $t=0$ to $F=4.5$ at $t=3$ minutes, though $F$ is still high. According to the (hedged) proposal that ties valence to $F$, how does the creature feel?
     multiple: false
     options:
-      - text: 'Positive valence: $F$ is decreasing ($\mathrm{d}F/\mathrm{d}t<0$), whatever its current level.'
+      - text: 'Positive: $F$ is falling, and the proposal reads the sign from that rate of change.'
         correct: true
-      - text: 'Negative valence, because $F=4.5$ is still high.'
+      - text: 'Negative: $F=4.5$ is still high, and the proposal reads the sign from that current level.'
         feedback: |
-          In this proposal the sign is given by the *rate of change* of $F$, not by its level. A high $F$ that is going down is a relief.
-      - text: 'Neutral, because valence is zero unless $F$ reaches its minimum.'
+          In this proposal the sign is given by the *rate of change* of $F$, not by its level. A high $F$
+          that is going down is a relief.
+      - text: 'Neutral: $F$ has yet to reach its minimum, which is where the proposal places any feeling.'
         feedback: |
           Valence is defined by the rate of change. It is zero when $F$ is flat, not when $F$ is high.
-      - text: 'Positive valence, because $F$ is a reward that grows over time.'
+      - text: 'Positive: $F$ is a reward, and the creature is collecting more of it.'
         feedback: |
           $F$ is minimised, not a reward. It is falling here, and that falling is the positive signal.
     explanation: |
@@ -664,17 +678,20 @@ cards:
       An animal believes $Q(s)=(0.5,\,0.5)$ over two hidden states and can look at one of two cues. Cue U has likelihood columns $(0.85,\,0.15)$ and $(0.15,\,0.85)$; cue V has $(0.7,\,0.3)$ and $(0.3,\,0.7)$. In both cases the predicted outcomes are $(0.5,0.5)$. Which cue is more salient, and by how much (information gain in nats)?
     multiple: false
     options:
-      - text: 'Cue U: its gain is about $0.270$, against $0.082$ for V.'
+      - text: 'Cue U, with a gain of about $0.270$ against $0.082$ for V.'
         correct: true
-      - text: 'They are equally salient: the gain is about $0.693$ for both.'
+      - text: 'Both equally, with a gain of about $0.693$ for each of the two cues.'
         feedback: |
-          $0.693$ is the entropy of the predicted outcomes. The information gain subtracts from it the ambiguity, which differs between the cues.
-      - text: 'Cue V: its gain is about $0.611$, against $0.423$ for U.'
+          $0.693$ is the entropy of the predicted outcomes. The information gain subtracts from it the
+          ambiguity, which differs between the cues.
+      - text: 'Cue V, with a gain of about $0.611$ against $0.423$ for U.'
         feedback: |
-          These are the ambiguities, the uncertainty of the outcome *given the state*. They are what is subtracted from the outcome entropy, so a larger one means a less informative cue.
-      - text: 'Neither: the gain is zero for both, since no preference over outcomes is given.'
+          These are the ambiguities, the uncertainty of the outcome *given the state*. They are what is
+          subtracted from the outcome entropy, so a larger one means a less informative cue.
+      - text: 'Neither, with a gain of zero for both as long as no preferences are given.'
         feedback: |
-          Salience is the epistemic part of $G$ and needs no preference. A preference would add the pragmatic part.
+          Salience is the epistemic part of $G$ and needs no preference. A preference would add the
+          pragmatic part.
     explanation: |
       The information gain is $H[Q(o)]-\sum_s Q(s)H[P(o\mid s)]$:
       $$\begin{aligned}\text{U}:&\ 0.693-0.423=0.270\\\text{V}:&\ 0.693-0.611=0.082\end{aligned}$$
