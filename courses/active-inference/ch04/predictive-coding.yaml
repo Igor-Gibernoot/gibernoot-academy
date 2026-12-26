@@ -20,16 +20,16 @@ cards:
     prompt: |
       A quantity $v$ (say the brightness of a lamp) is expected to be about $0$. A sensor reports $y=2$, and it measures $v$ directly. The sensor is **four times more reliable** than your expectation (in the language we meet below: its precision is $4$, the expectation's is $1$). What is your best single estimate of $v$?
     options:
-      - text: '$0$: the expectation came first, so keep it.'
+      - text: 'About $0$: the expectation should hold against one noisy reading.'
         feedback: |
           Throwing the data away is as wrong as throwing the prior away. A reliable sensor must be able to move you.
-      - text: '$2$: data are data; trust the sensor.'
+      - text: 'About $2$: the reliable sensor should replace the expectation.'
         feedback: |
           Tempting, but the sensor is noisy, and a reading far from what you expected is partly noise. Ignoring the expectation wastes information.
-      - text: 'About $1$: the midpoint of the two.'
+      - text: 'About $1$: the two sources should meet at their midpoint.'
         feedback: |
           The midpoint treats both sources as equally reliable. Here the sensor is four times more reliable, so it should pull harder.
-      - text: 'About $1.6$: much closer to the data, but not all the way.'
+      - text: 'About $1.6$: the data should pull harder than the expectation.'
         correct: true
     explanation: |
       The reliable source gets four times the weight: $\dfrac{4\cdot2+1\cdot0}{4+1}=1.6$. Each source pulls the estimate toward itself with a strength equal to its precision. This lesson builds the model, the free energy and the dynamics behind that compromise, first for one number and then for a quantity that moves in time.
@@ -71,16 +71,16 @@ cards:
     prompt: |
       A one-level model with $g(\mu)=\mu$ has data $y=2$ and prior mean $\eta=0$. Its free energy is $F=\tfrac12\Pi_y\epsilon_y^2+\tfrac12\Pi_v\epsilon_v^2$. The sensor is made **much less reliable** ($\Pi_y$ small) while $\Pi_v$ stays large. At the minimum of $F$, which error is the larger one?
     options:
-      - text: 'The sensory error $\epsilon_y$: the belief stays near the prior and the data are left unexplained.'
+      - text: 'The sensory error $\epsilon_y$, as the belief stays near the prior.'
         correct: true
-      - text: 'The prior error $\epsilon_v$: the belief runs off to the data.'
+      - text: 'The prior error $\epsilon_v$, as the belief moves across to the data.'
         feedback: |
           That is what happens when the *sensor* is precise. A small $\Pi_y$ makes the sensory error cheap, so the belief can afford to ignore the data.
-      - text: 'Both are equal, whatever the precisions.'
+      - text: 'Neither one, as the minimum makes the two errors equal in size.'
         feedback: |
           They are equal only when the precisions are. At the minimum $\Pi_y\epsilon_y$ and $\Pi_v\epsilon_v$ balance each other (equal and opposite pulls), so the error with the **smaller** precision is the **larger** one.
     explanation: |
-      Setting the slope of $F$ to zero gives $\Pi_y\epsilon_y=\Pi_v\epsilon_v$ when $g(\mu)=\mu$, the two weighted errors balance. So the less trusted source absorbs most of the disagreement. With $\Pi_y=0.25$ and $\Pi_v=4$ the minimum is $\mu^*=0.118$, so $\epsilon_y=1.88$ is huge while $\epsilon_v=0.118$.
+      Setting the slope of $F$ to zero gives $\Pi_y\epsilon_y=\Pi_v\epsilon_v$ when $g(\mu)=\mu$, the two weighted errors balance. So the less trusted source absorbs most of the disagreement, and here the data are left largely unexplained. With $\Pi_y=0.25$ and $\Pi_v=4$ the minimum is $\mu^*=0.118$, so $\epsilon_y=1.88$ is huge while $\epsilon_v=0.118$.
 
   - type: numeric
     id: closed-form
@@ -151,12 +151,12 @@ cards:
     prompt: |
       A chain: a prior $\eta=0$ predicts an upper belief $\mu_2$, which predicts a lower belief $\mu_1$, which predicts the data $y=2$ (every mapping is the identity). All three precisions are $1$. The free energy is $\tfrac12\big[(y-\mu_1)^2+(\mu_1-\mu_2)^2+(\mu_2-\eta)^2\big]$. At its minimum, how big are the three errors?
     options:
-      - text: 'All three are equal, each $\tfrac23$: the total disagreement $2$ is shared equally by three links.'
+      - text: 'All three are $\tfrac23$: the gap of $2$ is split evenly over the links.'
         correct: true
-      - text: 'The data error is $2$ and the other two are $0$: beliefs follow the data exactly.'
+      - text: 'The data error is $0$, the others $1$ each: the lower belief sits on the data.'
         feedback: |
-          That makes the data error $0$, not $2$, and it would leave the prior error large. The minimum spreads the disagreement over all three links, since each costs the same per unit.
-      - text: 'The prior error is $2$ and the others are $0$: the beliefs stay at the prior.'
+          That gives $F=1$, while splitting the gap over all three links gives $F=\tfrac23$. Fitting the data exactly loads the whole gap on the other two links, and each link costs the same per unit.
+      - text: 'The data error is $2$, the others $0$: both beliefs stay at the prior.'
         feedback: |
           Then the data error would be the whole $2$, and moving the beliefs a little would reduce $F$ (a squared error falls quadratically while the others rise only slightly). The minimum is a compromise.
     explanation: |
@@ -217,31 +217,31 @@ cards:
     prompt: |
       A belief about a moving quantity keeps only **one** coordinate (the current position estimate, no velocity or acceleration). The data are a smooth wave. What does its prediction do compared with the data?
     options:
-      - text: 'It lags behind: with no velocity it only learns where the data *were* and cannot anticipate where they are going.'
+      - text: 'It lags behind: without a velocity it cannot anticipate the change.'
         correct: true
-      - text: 'It leads ahead of the data, because it expects the change to continue.'
+      - text: 'It runs ahead: each new reading pushes it past where the data are.'
         feedback: |
           Expecting a continuing change needs a velocity. A one-coordinate belief has no notion of the trend, so it cannot lead.
-      - text: 'It matches the data perfectly, since only the position is observed anyway.'
+      - text: 'It stays level with the data: position is the quantity that is observed.'
         feedback: |
           The data have derivatives too (their velocity). A belief that keeps them can be compared with the data at each order and extrapolates the wave; one that drops them can only chase the position.
     explanation: |
-      With only a position, the belief is pulled toward the current data, and it takes time to move, so it trails. Keeping the velocity and acceleration lets the belief predict the next instant and removes most of the lag. That is why the model is written in generalized coordinates: it can represent where the data are heading, not only where they are.
+      With only a position, the belief is pulled toward the current data, and it takes time to move, so it trails: it learns where the data were. Keeping the velocity and acceleration lets the belief predict the next instant and removes most of the lag. That is why the model is written in generalized coordinates: it can represent where the data are heading, not only where they are.
 
   - type: mcq
     id: d-operator
     prompt: |
       A trajectory in generalized coordinates is the vector $\tilde x=(x,x',x'')=(3,-2,5)$. The operator $D$ is a matrix with ones just above the diagonal and zeros elsewhere, and it represents "differentiate". What is $D\tilde x$?
     options:
-      - text: '$(-2,\,5,\,0)$: every entry moves up one place, the last becomes $0$.'
+      - text: '$(-2,\,5,\,0)$: each entry moves up one place.'
         correct: true
-      - text: '$(0,\,3,\,-2)$: every entry moves down one place.'
+      - text: '$(0,\,3,\,-2)$: each entry moves down one place.'
         feedback: |
           That would integrate rather than differentiate. The derivative of $x$ is $x'$, so the first entry of $D\tilde x$ is the second entry of $\tilde x$.
-      - text: '$(3,\,-2,\,5)$: differentiating changes nothing.'
+      - text: '$(3,\,-2,\,5)$: each entry keeps its own place.'
         feedback: |
           Differentiating $x$ gives $x'$, not $x$. Each order is replaced by the next one.
-      - text: '$(-3,\,2,\,-5)$: differentiating flips the sign.'
+      - text: '$(-3,\,2,\,-5)$: each entry flips its own sign.'
         feedback: |
           Differentiating a quantity is not negating it; here the entries just shift one place up.
     explanation: |
@@ -285,12 +285,12 @@ cards:
     prompt: |
       Someone says: "Prediction errors are the mismatch between the data and the prediction, so a model of this kind has only **sensory** prediction errors." Which is the right correction?
     options:
-      - text: 'There are three kinds: sensory (data against prediction), dynamics (the belief about change against the model dynamics) and prior (belief against its prior), each weighted by its own precision.'
+      - text: 'There are three: sensory, dynamics and prior errors, each weighted by its precision.'
         correct: true
-      - text: 'There is one kind, but it is weighted by the variance of the noise.'
+      - text: 'There are three: sensory, dynamics and prior errors, each weighted by its noise variance.'
         feedback: |
-          There are three, and the weights are precisions (inverse variances): a noisy source gets a *small* weight, not a large one.
-      - text: 'The prediction errors concern only the hidden states, not the data.'
+          The count is right, but the weights are precisions (inverse variances): a noisy source gets a *small* weight, not a large one.
+      - text: 'There are two: dynamics and prior errors, as the data enter through the beliefs.'
         feedback: |
           The sensory error is exactly about the data. All three matter: the beliefs balance them against each other.
     explanation: |
@@ -318,14 +318,14 @@ cards:
     prompt: |
       The update is $\dot{\tilde\mu}-D\tilde\mu=-\nabla_{\tilde\mu}F$, not simply $\dot{\tilde\mu}=-\nabla_{\tilde\mu}F$. At the minimum the right-hand side is $0$. What does the extra term $D\tilde\mu$ say about the belief there?
     options:
-      - text: 'It still moves: $\dot{\tilde\mu}=D\tilde\mu$, so the belief about the trajectory keeps changing at the rate the belief itself says (velocity into position).'
+      - text: 'It still moves, with $\dot{\tilde\mu}=D\tilde\mu$: each order changes at the rate held by the next.'
         correct: true
-      - text: 'It stops: $\dot{\tilde\mu}=0$, because at a minimum nothing changes.'
+      - text: 'It stops, with $\dot{\tilde\mu}=0$: at a minimum the belief has settled on its values.'
         feedback: |
           Without the $D\tilde\mu$ term that would be true, and the belief about a moving object would freeze. But the belief is about a **trajectory**, whose position is supposed to change with time at the rate of its own velocity entry.
-      - text: 'It moves downhill forever: the gradient never vanishes.'
+      - text: 'It drifts at random, with $\dot{\tilde\mu}=\tilde\omega_x$: the noise keeps driving it.'
         feedback: |
-          The gradient does vanish at the minimum. What does not vanish is the motion carried by the $D\tilde\mu$ term.
+          The fluctuations $\tilde\omega_x$ belong to the model of how the world moves; the update of the belief has no noise term. The motion that remains at the minimum is carried by $D\tilde\mu$.
     explanation: |
       The gradient part makes the belief **settle**, and the $D\tilde\mu$ part makes it **travel**: at the minimum the belief moves exactly as its own coordinates say (the position changes at the speed it believes, the speed changes at the acceleration it believes). Without it, even a perfect belief about a moving ball would stay put and be wrong a moment later. Descent happens in a frame that moves with the trajectory.
 

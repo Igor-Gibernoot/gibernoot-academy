@@ -76,15 +76,15 @@ cards:
     prompt: |
       In the door model the sensor says the right thing $80\%$ of the time. Over many sampled steps, about how often does the reported outcome disagree with the true state?
     options:
-      - text: 'Never: the outcome is the state.'
+      - text: 'Almost never.'
         feedback: |
-          That would be a sensor with an identity table. A model with *hidden* states exists precisely because the data are a noisy view of the state, not the state itself.
+          That would need a sensor table close to the identity. Here each column puts $0.2$ on the wrong outcome, so the data are a noisy view of the state.
       - text: 'About one step in five.'
         correct: true
-      - text: 'About four steps in five.'
+      - text: 'About one step in ten.'
         feedback: |
-          $0.8$ is the chance of being *right*; the disagreement is the other column entry, $0.2$.
-      - text: 'It depends on the policy.'
+          That halves the error, as if only one of the two states could be misread. Both columns put $0.2$ on the wrong outcome, so the rate is $0.2$ in either state.
+      - text: 'It varies with the policy.'
         feedback: |
           The policy changes which states occur (through the transitions) but not how a state is read: that is the sensor table alone, the same under every policy.
     explanation: |
@@ -229,15 +229,15 @@ cards:
     prompt: |
       In the door model $\mathbf C=(0.2,0.8)$, with outcomes ordered (looks closed, looks open). What does it say?
     options:
-      - text: 'The door is open with probability $0.8$.'
+      - text: 'The door is open at every step, with probability $0.8$.'
         feedback: |
           That would be a belief about a **state**. $\mathbf C$ is over **outcomes**: what the sensor reads. It never states what the door is doing.
-      - text: 'The sensor reads "looks open" $80\%$ of the time.'
+      - text: 'The sensor reports "looks open" in $80\%$ of all the steps.'
         feedback: |
           That is a fact about the world (a column of $\mathbf A$). $\mathbf C$ is about what the agent wants or expects: it need not match any fact.
-      - text: 'The agent prefers to see "looks open", with prior probability $0.8$ on that outcome.'
+      - text: 'The agent prefers "looks open", with prior probability $0.8$.'
         correct: true
-      - text: 'Looking open earns $0.8$ units of reward, looking closed $0.2$.'
+      - text: 'Each "looks open" earns the agent a reward of $0.8$ units.'
         feedback: |
           Tempting, from reinforcement learning, but there is no value table here: $\mathbf C$ is a probability vector (it adds to $1$) and acts as a prior belief about outcomes.
     explanation: |
@@ -309,19 +309,19 @@ cards:
     prompt: |
       The earlier expected free energy contains an **information gain** term, $-\mathbb{E}\,D_{\mathrm{KL}}[Q(\tilde s\mid\tilde o,\pi)\,\|\,Q(\tilde s\mid\pi)]$, with the expectation over outcomes and states predicted by the policy. Compared with the divergence inside the variational free energy $F$, which also compares a posterior to a prior but with an expectation over **the current beliefs**, why does it appear with the sign reversed (a minus in $G$)?
     options:
-      - text: 'Because $G$ is maximised, not minimised.'
+      - text: '$G$ is a score to be maximised, so its terms carry signs opposite to those in $F$.'
         feedback: |
           Both $F$ and $G$ are minimised. The minus sign in front of the information gain is why *large information gain makes $G$ small*, and so makes the policy probable.
-      - text: 'Because the expectation is taken over outcomes that have **not** been observed yet, under the predictive distribution, which reverses the order of the two averages and the sign of the divergence.'
+      - text: 'The outcomes are still unseen, so averaging over the predicted ones flips the sign.'
         correct: true
-      - text: 'Because a KL divergence can be negative for predicted data.'
+      - text: 'A divergence between predicted beliefs can be negative, so $G$ takes it with a minus.'
         feedback: |
           A KL divergence is never negative. The sign comes from the *order of expectations*, not from a negative divergence.
-      - text: 'It is a convention with no consequence.'
+      - text: 'The sign is a free convention, so a plus in $G$ would rank the policies the same way.'
         feedback: |
           It has a large consequence: $F$ is lowest when data **agree** with beliefs, $G$ is lowest for policies expected to make beliefs **change a lot** (explore). Opposite signs, opposite jobs.
     explanation: |
-      For $G$ the outcomes are *future*: we average over what the model expects to see. The expected log difference between the belief before and after seeing an outcome then equals *minus* the expected divergence of posterior from prior. Reading the minus sign: more expected belief change means lower $G$, so information-seeking policies get more probability. For $F$, with the outcome already in hand, the divergence adds to the cost with a plus.
+      For $G$ the outcomes are *future*: we average over what the model expects to see, which swaps the order of the two averages. The expected log difference between the belief before and after seeing an outcome then equals *minus* the expected divergence of posterior from prior. Reading the minus sign: more expected belief change means lower $G$, so information-seeking policies get more probability. For $F$, with the outcome already in hand, the divergence adds to the cost with a plus.
 
   - type: text
     id: F-intro
@@ -349,17 +349,17 @@ cards:
   - type: mcq
     id: F-min
     prompt: |
-      Same door data (looks open at the first step). If we move the belief $\mathbf s$ to the value that gives the lowest free energy, $\mathbf F_{\pi1}$ becomes $1.347$ instead of $1.427$. What is that lowest value?
+      Same door data (looks open at the first step), where the belief $(0.5,0.5)$ gave $\mathbf F_{\pi1}=1.427$. If we move the belief $\mathbf s$ to lower the free energy as far as it can go, what is the lowest value?
     options:
-      - text: 'The surprise of the outcome, $-\ln P(o_1)=-\ln0.26$, reached when $\mathbf s$ is the exact posterior $(0.692,0.308)$.'
+      - text: 'The surprise $-\ln0.26$, reached by the exact posterior.'
         correct: true
-      - text: '$0$, reached when $\mathbf s$ is one-hot.'
+      - text: 'Zero, reached by a one-hot belief about the state.'
         feedback: |
           A one-hot belief makes the entropy term vanish but the other terms stay positive (the data are noisy). The minimum is bounded below by the surprise of the data.
-      - text: '$-\ln0.8$, because the sensor is $80\%$ accurate.'
+      - text: 'The value $-\ln0.8$, reached by a belief matching the sensor.'
         feedback: |
           $0.8$ is the sensor accuracy, a likelihood. The evidence of the outcome also involves the prior: $P(\text{looks open})=0.2\cdot0.9+0.8\cdot0.1=0.26$.
-      - text: 'There is no lower value: $\mathbf F$ can be made arbitrarily small.'
+      - text: 'Minus infinity, reached as the belief grows ever sharper.'
         feedback: |
           $\mathbf F$ is a bound on surprise: $\mathbf F=D_{\mathrm{KL}}[Q\,\|\,P(s\mid o)]-\ln P(o)\ge-\ln P(o)$.
     explanation: |
@@ -398,15 +398,15 @@ cards:
     prompt: |
       The free energy of a whole trajectory splits into a sum $\mathbf F_\pi=\sum_\tau\mathbf F_{\pi\tau}$ because the beliefs are assumed to factorise over time, $Q(\tilde s\mid\pi)=\prod_\tau Q(s_\tau\mid\pi)$ (a *mean-field* approximation). Why does a product give a **sum**, and what is thrown away?
     options:
-      - text: 'The logarithm of a product is a sum of logarithms; what is thrown away is the correlation between beliefs at different steps.'
+      - text: 'Logs turn products into sums; the correlations between steps are lost.'
         correct: true
-      - text: 'The logarithm of a sum is a product; what is thrown away is the data.'
+      - text: 'Logs turn sums into products; the data from earlier steps are lost.'
         feedback: |
           The identity runs the other way: $\ln(ab)=\ln a+\ln b$. And all the data are kept: each $\mathbf F_{\pi\tau}$ uses its own outcome $o_\tau$.
-      - text: 'The factorisation means states are independent in the world.'
+      - text: 'Each step is independent in the world; the links between steps are lost.'
         feedback: |
           The *world* (the model $P$) is not independent: $\mathbf B$ links neighbouring steps, and the term $\ln\mathbf B\mathbf s_{\tau-1}$ in $\mathbf F$ uses exactly that. Only the **belief** $Q$ is a product.
-      - text: 'Nothing is thrown away: the product is exact.'
+      - text: 'Averages add over the steps; the product matches the posterior in full.'
         feedback: |
           Only if the true posterior over the trajectory happens to factorise. When the same data affect two steps jointly, a product of one-step beliefs cannot represent their dependence, which is why the exact posterior (ticks in the widget) can differ from where the belief settles.
     explanation: |
@@ -424,9 +424,9 @@ cards:
         correct: true
       - text: '$\mathbf C$ is a prior over outcomes and $\mathbf D$ a prior over the first state.'
         correct: true
-      - text: '$\mathbf A$ says how states change in time.'
+      - text: '$\mathbf A$ says how states change and $\mathbf B$ how outcomes arise.'
         feedback: |
-          That is the job of $\mathbf B$. $\mathbf A$ links a state to the outcome seen at the *same* step.
+          The roles are swapped. $\mathbf B$ says how states change in time, and $\mathbf A$ links a state to the outcome seen at the *same* step.
       - text: 'The policy $\pi$ is a hidden state that the world updates.'
         feedback: |
           A policy is a sequence of actions the agent considers. It enters the model by choosing which $\mathbf B$ applies, and it gets its own prior $\sigma(-\mathbf G)$.

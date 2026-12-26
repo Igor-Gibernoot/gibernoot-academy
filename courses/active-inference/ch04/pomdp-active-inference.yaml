@@ -21,12 +21,12 @@ cards:
     prompt: |
       A door is probably closed, and the agent likes seeing it open. Its best-looking plan *before* any data is "push, then push again", because pushing a closed door usually opens it. Now the agent pushes, and its sensor keeps reporting **looks closed**, step after step. Should its confidence in the plan "push, push" stay the same?
     options:
-      - text: 'Yes: the plan was chosen for what it promises, and the future is what matters.'
+      - text: 'It should stay: a plan is judged by the future it promises.'
         feedback: |
           The promise of a plan is computed from the model. If the data keep contradicting what the plan predicts (an opening door), the model is likely wrong about the plan, so the promise is worth less. Planning must listen to the past.
-      - text: 'It should drop: the plan explained the data badly.'
+      - text: 'It should drop: the plan has predicted the data badly so far.'
         correct: true
-      - text: 'It should rise: pushing more is the only way to open it.'
+      - text: 'It should rise: a door that is still closed calls for more pushing.'
         feedback: |
           Data that clash with a plan's predictions count against the plan, not for it. Repeating a push that has not worked is a way of ignoring the evidence.
     explanation: |
@@ -91,15 +91,15 @@ cards:
     prompt: |
       In a door model, step 1 starts from the prior $\mathbf D=(0.9,\,0.1)$ (closed, open) and has **no outcome of its own**. The only outcome is *looks open* at step 2. After the belief updates, the probability of *open* at step 1 has gone from $0.10$ to about $0.11$. Which message moved it?
     options:
-      - text: 'The outcome message $\ln\mathbf A\cdot o_1$ of step 1.'
+      - text: 'The outcome message: *looks open* at step 2 also counts as an outcome of step 1.'
         feedback: |
-          Step 1 has no outcome (a flat likelihood adds nothing). That term is the same for both states, so it moves nothing.
-      - text: 'The message from the past: step 1 is the first step, so its past is the prior $\mathbf D$ and the prior is unchanged.'
+          Step 1 has no outcome, and a later outcome is not copied into it: the outcome at step 2 enters the outcome term of step 2. The term at step 1 is the same for both states, so it moves nothing.
+      - text: 'The message from the past: the prior $\mathbf D$ is itself revised by the later outcome.'
         feedback: |
           The prior $\mathbf D$ is fixed, so the message from the past does not change; it is what keeps the belief near $(0.9,0.1)$.
-      - text: 'The message from the future: step 2 has seen *looks open*, and that is a little more likely if the door was already open at step 1.'
+      - text: 'The message from the future: step 2 saw *looks open*, which favours open at step 1.'
         correct: true
-      - text: 'Nothing moved it: the change is a rounding error of the descent.'
+      - text: 'No message: the shift is numerical error, left over from stopping the descent early.'
         feedback: |
           The change is real: the exact posterior (the ticks) shows it too. Data about a later step carry information about earlier steps through the transition, and the future message is how a step hears of it.
     explanation: |
@@ -217,15 +217,15 @@ cards:
     prompt: |
       In the door model, $\mathbf G$ alone favours *push, push* ($\mathbf G=1.04$, the lowest; *wait, wait* has $2.05$). The outcomes seen are now **looks closed at all three steps**. After computing $\mathbf F_\pi$ for each policy, which policy has the highest probability $\sigma(-\mathbf G-\mathbf F)$, roughly?
     options:
-      - text: '*push, push*, since it has the lowest $\mathbf G$.'
+      - text: '*push, push*: its $\mathbf G$ is lowest, and the data leave $\mathbf G$ unchanged.'
         feedback: |
           Its $\mathbf G$ is lowest, but its $\mathbf F$ is large ($2.7$ nats): it predicted a door that opens, and the sensor never saw it. The sum $\mathbf G+\mathbf F$ is what counts, and that is now worst for it.
-      - text: '*wait, wait*: its $\mathbf F$ is smallest because it predicted a door that stays closed.'
+      - text: '*wait, wait*: it predicted a closed door, and its low $\mathbf F$ outweighs its high $\mathbf G$.'
         correct: true
-      - text: '*push, wait*: half of the actions are the best ones.'
+      - text: '*push, wait*: it keeps a low $\mathbf G$ while hedging against a closed door.'
         feedback: |
-          Mixing does not average away the mismatch: a policy is judged as a whole, and *push, wait* still predicts a door that opens at step 2.
-      - text: 'All equal: three equal outcomes carry no information.'
+          A policy is judged as a whole, by $\mathbf G+\mathbf F$. *push, wait* still predicts a door that opens at step 2, so its $\mathbf F$ is large ($2.05$) and its total stays above that of *wait, wait*.
+      - text: 'All four equally: a repeated outcome carries no information about the policy.'
         feedback: |
           Three identical outcomes are still data: they say the door stayed closed, which fits a policy that does not open it.
     explanation: |
@@ -251,17 +251,17 @@ cards:
     prompt: |
       In $\boldsymbol\pi=\sigma(-\mathbf G-\mathbf F)$, what do $\mathbf F$ and $\mathbf G$ measure?
     options:
-      - text: '$\mathbf F$ is how well the policy explained the outcomes seen so far (retrospective); $\mathbf G$ is how good the outcomes it will cause are expected to be (prospective).'
+      - text: '$\mathbf F$ scores the fit to outcomes already seen; $\mathbf G$ scores the outcomes expected ahead.'
         correct: true
-      - text: 'Both are about the future: $\mathbf F$ is risk and $\mathbf G$ is ambiguity.'
+      - text: '$\mathbf F$ scores the risk that the policy runs ahead; $\mathbf G$ scores the ambiguity it meets ahead.'
         feedback: |
           Risk and ambiguity are the two parts of $\mathbf G$. $\mathbf F$ needs the actual outcomes $o_\tau$, which exist only for the past.
-      - text: '$\mathbf F$ is a reward and $\mathbf G$ a cost.'
+      - text: '$\mathbf F$ scores the reward collected so far; $\mathbf G$ scores the cost still to be paid.'
         feedback: |
           Both are costs to be minimised (free energies). $\mathbf G$ contains the preferences $\mathbf C$ (a pragmatic part) and an epistemic part, but neither is a "reward" added with the opposite sign.
-      - text: 'Both are about the past, since both are computed from the model.'
+      - text: '$\mathbf F$ scores the fit to outcomes expected ahead; $\mathbf G$ scores the outcomes already seen.'
         feedback: |
-          $\mathbf G$ uses only *predicted* outcomes $\mathbf o_{\pi\tau}$ and the preferences, never the actual data.
+          This swaps the two. $\mathbf G$ uses *predicted* outcomes $\mathbf o_{\pi\tau}$ and the preferences, never the actual data; $\mathbf F$ is the one computed with the outcomes seen.
     explanation: |
       $\mathbf F_\pi$ contains $\ln\mathbf A\cdot o_\tau$ with the real outcomes: it is the evidence for the policy as a model. $\mathbf G_\pi$ contains the predicted outcomes and $\mathbf C$: it is what the policy promises. Each one separately gives an incomplete choice: $\mathbf G$ alone ignores the data, $\mathbf F$ alone ignores what we want.
 
@@ -335,11 +335,11 @@ cards:
         correct: true
         feedback: |
           Wrong: both enter as $-\mathbf F-\mathbf G$. Both are free energies to be minimised, and neither is negated.
-      - text: 'Beliefs about states are computed once, for a single policy chosen in advance.'
+      - text: 'Beliefs about states are computed for one chosen policy, as the others will not be acted on.'
         correct: true
         feedback: |
           Wrong: beliefs $\mathbf s_{\pi\tau}$ are computed **for every policy** (each one is a model), and $\mathbf F_\pi$ then scores them. Only afterwards is one chosen.
-      - text: 'The auxiliary variable $\mathbf v$ is the log of the belief, so that $\sigma(\mathbf v)$ is always a probability vector.'
+      - text: 'The update moves $\mathbf v$, the log of the belief, so that $\sigma(\mathbf v)$ stays a probability vector.'
         feedback: |
           This is correct: it is the reason for $\mathbf v$.
     explanation: |

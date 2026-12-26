@@ -19,33 +19,33 @@ cards:
       $$\mathbf A=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$$
       Row 1 is "looks closed", row 2 is "looks open"; column 1 is "door closed", column 2 is "door open". A student says "each row sums to one, like a probability table". Which statement is right?
     options:
-      - text: 'Each **column** sums to one: given a hidden state, the outcomes form a probability distribution. The rows ($0.9+0.2=1.1$) do not.'
+      - text: 'Each **column** sums to one, as a distribution over outcomes for one state.'
         correct: true
-      - text: 'Each row sums to one, so $\mathbf A$ is a distribution over states.'
+      - text: 'Each **row** sums to one, as a distribution over states for one outcome.'
         feedback: |
           The rows sum to $1.1$ and $0.9$. $\mathbf A$ is a conditional $P(o\mid s)$: normalised over the outcomes $o$ for a **fixed** state, not over the states.
-      - text: 'Neither: only the whole array sums to one.'
+      - text: 'The **whole array** sums to one, as a joint distribution of the two variables.'
         feedback: |
           The whole array sums to $2$, one per column. The normalisation is column by column, since each state has its own distribution over outcomes.
     explanation: |
-      $P(o\mid s)$ sums to one over $o$ (down a column). The rows of $\mathbf A$ say how a given outcome is spread over the states, and nothing forces them to sum to one: a likelihood is not a posterior.
+      $P(o\mid s)$ sums to one over $o$ (down a column). The rows sum to $1.1$ and $0.9$. The rows of $\mathbf A$ say how a given outcome is spread over the states, and nothing forces them to sum to one: a likelihood is not a posterior.
 
   - type: mcq
     id: d-vs-c
     title: Prior belief or wish?
     prompt: |
-      In the door model, $\mathbf D=(0.9,0.1)$ is the prior over the hidden states (closed, open) and $\mathbf C=(0.2,0.8)$ is the preference over the outcomes (looks closed, looks open). A student says: "$\mathbf D$ says the agent wants the door closed, since it gives it $0.9$." What is wrong?
+      In the door model, $\mathbf D=(0.9,0.1)$ is the prior over the hidden states (closed, open) and $\mathbf C=(0.2,0.8)$ is the preference over the outcomes (looks closed, looks open). A student says: "$\mathbf D$ says the agent wants the door closed, since it gives it $0.9$." How should we answer the student?
     options:
-      - text: '$\mathbf D$ is a **belief** about the hidden state at the start (the door is probably closed). The wish lives in $\mathbf C$, a prior over **outcomes**, and here it favours seeing the door open.'
+      - text: 'The student is wrong; $\mathbf D$ is a belief, and the wish sits in $\mathbf C$.'
         correct: true
-      - text: 'Nothing: a prior probability is always a preference.'
+      - text: 'The student is right; any prior states what the agent wants to be so.'
         feedback: |
           A prior says what the agent expects, not what it likes. Here the agent expects a closed door and prefers an open one, which is exactly why it will act.
-      - text: '$\mathbf C$ is the belief and $\mathbf D$ the wish, but the student read the numbers wrongly.'
+      - text: 'The student is half right; $\mathbf D$ and $\mathbf C$ are two wishes that conflict.'
         feedback: |
-          The roles are fixed: $\mathbf D$ is over hidden **states**, $\mathbf C$ over **outcomes**. Beliefs about the world and preferences about what to observe are different objects.
+          $\mathbf D$ is not a wish. It is what the agent takes to be the case at the start. Only $\mathbf C$ says what it prefers.
     explanation: |
-      Expectation and desire differ, and the gap between them drives behaviour: a policy such as "push" is attractive because its predicted outcomes ($\mathbf o$) move from what $\mathbf D$ expects towards what $\mathbf C$ prefers.
+      Expectation and desire differ, and the gap between them drives behaviour: $\mathbf C$ is over **outcomes**, and here it favours seeing the door open. A policy such as "push" is attractive because its predicted outcomes ($\mathbf o$) move from what $\mathbf D$ expects towards what $\mathbf C$ prefers.
 
   - type: numeric
     id: policy-count
@@ -101,16 +101,16 @@ cards:
     prompt: |
       A posterior over one hidden variable has two equal humps, at $x=-2.2$ and $x=+2.2$, each of width $0.7$. A student fits a Gaussian by the Laplace method (a Gaussian at a mode, with precision equal to minus the curvature of $\ln p$ there) and says "the Laplace approximation works for any posterior". What actually happens?
     options:
-      - text: 'It sits on **one** hump and ignores the other: it uses only the local behaviour at the chosen mode, so it can miss half of the probability mass. It is good for single-humped, roughly symmetric posteriors.'
+      - text: 'The Gaussian sits on one hump and misses the other half of the mass.'
         correct: true
-      - text: 'It lands at $x=0$ between the humps, with a wide Gaussian covering both.'
+      - text: 'The Gaussian lands between the humps at $x=0$ and spreads to cover both.'
         feedback: |
           That would be a moment match. The Laplace method looks at a mode and the curvature there; at $x=0$ the curvature of $\ln p$ is positive (a dip), so it is not a mode.
-      - text: 'It works, because every posterior looks Gaussian near its peak.'
+      - text: 'The Gaussian fits well, since a posterior looks Gaussian near each peak.'
         feedback: |
           Near a peak yes, but only **near** it. The approximation says nothing about a second peak far away.
     explanation: |
-      Laplace buys a cheap Gaussian by a second-order Taylor expansion at a mode. It requires that one Gaussian is a fair description: a single dominant, smooth hump. For multimodal or strongly skewed posteriors the result is local and can be badly off.
+      Laplace buys a cheap Gaussian by a second-order Taylor expansion at a mode, using only the local behaviour there. Here one hump holds about half of the probability mass. It requires that one Gaussian is a fair description: a single dominant, smooth hump. For multimodal or strongly skewed posteriors the result is local and can be badly off.
 
   - type: mcq
     id: forward-reverse
@@ -118,16 +118,16 @@ cards:
     prompt: |
       Fit one Gaussian $Q$ to the two-hump posterior $P$ above (humps at $\pm2.2$, width $0.7$). Minimising $D_{\mathrm{KL}}[Q\,\|\,P]$ (the free-energy direction) gives about $0.69$ nats on one hump, against about $1.08$ for the wide Gaussian at $0$ that matches the mean and spread of $P$. A student says "the best fit must be the wide one, since it covers both humps". What is wrong?
     options:
-      - text: 'With $D_{\mathrm{KL}}[Q\,\|\,P]$, $Q$ is penalised for putting mass where $P$ has little, so one hump ($0.69=\ln2$ nats, the missing half) beats the wide Gaussian ($1.08$). The wide fit is best for the **other** direction, $D_{\mathrm{KL}}[P\,\|\,Q]\approx0.50$.'
+      - text: 'One hump wins, since this direction charges $Q$ for mass where $P$ has little.'
         correct: true
-      - text: 'The divergence is symmetric, so both fits cost the same.'
+      - text: 'One hump wins, since a narrower $Q$ has a smaller divergence from any $P$.'
         feedback: |
-          $D_{\mathrm{KL}}$ is not symmetric: here $D_{\mathrm{KL}}[Q\,\|\,P]$ and $D_{\mathrm{KL}}[P\,\|\,Q]$ rank the two fits in opposite ways.
-      - text: 'The wide Gaussian wins: it has the smaller divergence in both directions.'
+          Narrowness alone is not rewarded. For a single broad $P$, a very narrow $Q$ costs a lot: the best fit is the one with the matching width.
+      - text: 'One hump wins, since this direction charges $Q$ for missing part of $P$.'
         feedback: |
-          Only in the direction $D_{\mathrm{KL}}[P\,\|\,Q]$ ($0.50$ against about $9$ for one hump). In the free-energy direction the wide Gaussian costs $1.08$, more than one hump.
+          That describes the other direction, $D_{\mathrm{KL}}[P\,\|\,Q]$. There the wide fit wins ($0.50$ against about $9$ for one hump).
     explanation: |
-      Free energy is built on $D_{\mathrm{KL}}[Q\,\|\,P]$, which punishes $Q$ for mass where $P$ is small. Because the wide Gaussian puts most of its mass in the empty valley, variational inference tends to be **mode-seeking**: it commits to one hump. The reverse direction is **mass-covering**.
+      Free energy is built on $D_{\mathrm{KL}}[Q\,\|\,P]$, which punishes $Q$ for mass where $P$ is small. One hump costs $0.69=\ln2$ nats (the missing half), less than the wide Gaussian's $1.08$. The wide fit is best for the other direction, $D_{\mathrm{KL}}[P\,\|\,Q]\approx0.50$. Because the wide Gaussian puts most of its mass in the empty valley, variational inference tends to be **mode-seeking**: it commits to one hump. The reverse direction is **mass-covering**.
 
   - type: numeric
     id: f-and-g
@@ -152,33 +152,33 @@ cards:
     prompt: |
       In the predictive-coding model of movement, the brain holds a prediction of the limb's sensed position (say a raised arm) and the real limb is elsewhere. A student says "the brain must compute the motor command that moves the arm there, like a controller". How does the model do it?
     options:
-      - text: 'Action is driven by the **sensory prediction error** itself: the motor system changes $u$ so as to reduce the error between the predicted and the sensed data, so the prediction is fulfilled. No inverse model of the body is needed.'
+      - text: 'The motor system changes $u$ so as to shrink the sensory prediction error.'
         correct: true
-      - text: 'A separate optimiser computes the exact torque from the target position, then the prediction is updated.'
+      - text: 'A separate optimiser solves for the torque that takes the limb to the target.'
         feedback: |
           That is classical control. Here $\dot u=-\nabla_u F$ only needs the (reflex) arc from the error to the motor neurons.
-      - text: 'Action changes the belief $\mu$, never the data $y$.'
+      - text: 'The motor system changes the belief $\mu$ until it matches where the limb is.'
         feedback: |
           Reversed. Perception changes $\mu$; action changes the **data** $y$ through the body. Both reduce $F$, in complementary ways.
     explanation: |
-      Perception moves the belief towards the data; action moves the data towards the belief. The descending prediction plays the role of a goal, and the spinal reflex arc fulfils it by minimising the prediction error.
+      No inverse model of the body is needed. Perception moves the belief towards the data; action moves the data towards the belief. The descending prediction plays the role of a goal, and the spinal reflex arc fulfils it by minimising the prediction error.
 
   - type: mcq
     id: error-levels
     title: Errors only at the senses?
     prompt: |
-      A hierarchy of predictive coding has levels stacked above the data $y$. A student says "prediction errors exist only at the bottom, where the senses are". Which statement is right?
+      A hierarchy of predictive coding has levels stacked above the data $y$. A student says "prediction errors exist only at the bottom, where the senses are". Where does the model have prediction errors?
     options:
-      - text: 'Every level has errors: each level predicts the one below, and the mismatch between a level''s belief and the prediction from above is an error, weighted by its precision. The sensory error is the lowest member of the chain.'
+      - text: 'At every level, since a belief can differ from the prediction sent from above.'
         correct: true
-      - text: 'Only the bottom level has errors; the upper levels hold plain beliefs.'
+      - text: 'At the bottom level alone, since data arrive there to contradict a belief.'
         feedback: |
           Upper beliefs are also pulled by the predictions descending from above and by the errors rising from below. The free energy is a precision-weighted sum over **all** the errors in the chain.
-      - text: 'Errors exist at upper levels only, since the senses are exact.'
+      - text: 'At the upper levels alone, since the senses deliver their data free of noise.'
         feedback: |
           Sensory data carry noise too, with its own precision $\Pi_y$. The sensory error is as real as the others.
     explanation: |
-      Descending signals carry predictions, ascending signals carry errors, at every level. Each error is weighted by its precision, so the same chain can trust the senses more or less than its prior.
+      Each level predicts the one below, so descending signals carry predictions and ascending signals carry errors, at every level. The sensory error is the lowest member of this chain. Each error is weighted by its precision, so the same chain can trust the senses more or less than its prior.
 
   - type: mcq
     id: notation
@@ -186,16 +186,16 @@ cards:
     prompt: |
       A student says: "$s,o$ and $x,y$ are just two spellings of the same model, so the discrete model also has derivatives $\dot s$ and noise precisions". Which statement is right?
     options:
-      - text: 'They are two different model families: the discrete one (categorical $s,o$, arrays $\mathbf A,\mathbf B$, steps $\tau$) updates beliefs over a finite list of values with no derivatives; the continuous one (Gaussian $x,y$, rates $\dot x$, precisions $\Pi$) evolves smoothly in time.'
+      - text: 'They are two families: one steps through categories, one flows through real values.'
         correct: true
-      - text: 'The same: every discrete update is also a differential equation.'
+      - text: 'They are one family, whose states $s$ obey differential equations like those of $x$.'
         feedback: |
-          The discrete model moves between **time steps**, with $\mathbf s_{\tau+1}=\mathbf B\mathbf s_\tau$; there is no rate of change inside a step.
-      - text: 'The continuous model has arrays $\mathbf A,\mathbf B$ too, only larger.'
+          The discrete states jump between **time steps**, with $\mathbf s_{\tau+1}=\mathbf B\mathbf s_\tau$. Its beliefs can be updated by a gradient flow, but that is how inference is computed, not how the states of the world change.
+      - text: 'They are one family, whose continuous form has very large arrays $\mathbf A,\mathbf B$.'
         feedback: |
           Its mappings are functions $f$ and $g$ (written $\dot x=f(x)+\omega_x$, $y=g(x)+\omega_y$), not tables; the arrays belong to the categorical model.
     explanation: |
-      Both are generative models inside the same free-energy principle, but with different building blocks: categorical distributions and arrays for discrete choices, Gaussians and functions for smooth signals. Keeping the symbols apart keeps the model apart.
+      Both are generative models inside the same free-energy principle, but with different building blocks: categorical distributions and arrays for discrete choices, Gaussians and functions for smooth signals. The discrete states have no rate of change $\dot s$: they jump from step to step. Their uncertainty sits in the columns of $\mathbf A$ and $\mathbf B$, not in noise precisions $\Pi$. Keeping the symbols apart keeps the model apart.
 
   - type: text
     id: summary

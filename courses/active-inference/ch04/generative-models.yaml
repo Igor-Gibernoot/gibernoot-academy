@@ -145,12 +145,12 @@ cards:
     prompt: |
       In the factor graph of a diagnosis, the circle $x$ is the disease and the circle $y$ is the test result. One square touches only $x$ and another touches both $x$ and $y$. Where do the test's **sensitivity** and **false-positive rate** live?
     options:
-      - text: 'In the square that touches only $x$: it is the prior $P(x)$.'
+      - text: 'In the square on $x$ alone, as part of the prior $P(x)$.'
         feedback: |
           The prior says how common the disease is, before any test. It knows nothing about the test.
-      - text: 'In the square that touches $x$ and $y$: it is the likelihood $P(y\mid x)$.'
+      - text: 'In the square on $x$ and $y$, the likelihood $P(y\mid x)$.'
         correct: true
-      - text: 'In neither: they are the posterior $P(x\mid y)$.'
+      - text: 'In neither square, as they belong to the posterior $P(x\mid y)$.'
         feedback: |
           The posterior is not a factor of the model; it is what we *compute* from the factors after seeing $y$. The test's properties are fixed numbers of the model, known before any patient arrives.
     explanation: |
@@ -333,7 +333,7 @@ cards:
       - text: |-
           Continuous time: a state with its derivatives $x,x',x''$, and data $y$.
         correct: true
-      - text: 'Discrete time (POMDP): a list of categorical states $s_t$ and outcomes $o_t$ with a policy.'
+      - text: 'Discrete time (POMDP): categorical states $s_t$ and outcomes $o_t$.'
         feedback: |
           The variables here (angle, speed) vary smoothly rather than hopping between a few labelled values, and the sensor works at every instant. A discrete list of states would need to chop the motion into steps first.
     explanation: |
@@ -344,10 +344,10 @@ cards:
     prompt: |
       An agent must choose, at each of three steps, to turn left or right in a maze whose rooms are labelled A to D, and at each room it observes a colour. Which family fits best?
     options:
-      - text: 'Continuous time with generalized coordinates of motion.'
+      - text: 'Continuous time: room and colour with derivatives, and a cause $v$.'
         feedback: |
           Rooms, colours and left/right are labels from short lists, and decisions are taken step by step. These are categorical variables in discrete time.
-      - text: 'Discrete time (POMDP): hidden room $s_t$, colour $o_t$, a policy $\pi$ as a sequence of turns.'
+      - text: 'Discrete time (POMDP): hidden room $s_t$, colour $o_t$, and a policy of turns.'
         correct: true
     explanation: |
       The state (which room) takes one of four values, time moves in steps, and the thing to choose is a policy, a sequence of actions. That is the POMDP.
@@ -357,14 +357,14 @@ cards:
     prompt: |
       In the two-diseases model, $x$ and $z$ each have a prior square ($P(x)$, $P(z)$), and one square $P(y\mid x,z)$ links both to the test $y$. To update the belief about $x$, which squares must be read?
     options:
-      - text: 'All three squares: $P(x)$, $P(z)$ and $P(y\mid x,z)$.'
+      - text: 'All three squares: $P(x)$, $P(z)$ and the shared $P(y\mid x,z)$.'
         feedback: |
           $P(z)$ is not needed directly. What $x$ needs from $z$ is carried by the belief about $z$ and by the likelihood square that links them, and that square is already on the list.
-      - text: 'Only $P(x)$ and $P(y\mid x,z)$ (plus the current belief about $z$).'
+      - text: '$P(x)$ and $P(y\mid x,z)$, with the current belief about $z$.'
         correct: true
-      - text: 'Only $P(x)$: the prior is all that concerns $x$.'
+      - text: '$P(x)$ and $P(z)$, the priors of the two parents of $y$.'
         feedback: |
-          Then the data would never change the belief. $x$ also touches the likelihood square, which carries the evidence from $y$ (and the competition with $z$).
+          Then the data would never change the belief. $x$ also touches the likelihood square, which carries the evidence from $y$ (and the competition with $z$). The prior of $z$ is not read directly.
     explanation: |
       Only squares touching $x$ matter. This is the **Markov blanket** of $x$: its parents (here the prior), its child $y$, and the *other parents of its child* ($z$, through the shared square). Everything else in the graph is irrelevant once these are known.
 
@@ -387,14 +387,14 @@ cards:
     prompt: |
       Two common message-passing schemes for approximate inference are **variational message passing** and **belief propagation**. Both update $\ln Q(x)$ by summing contributions from parents and children. What is the key difference?
     options:
-      - text: 'Belief propagation is local and variational message passing needs the whole graph.'
+      - text: 'Belief propagation reads messages from the Markov blanket of a variable, while variational message passing must gather them from the whole graph.'
         feedback: |
           Both are local: each variable reads only its Markov blanket.
-      - text: 'In belief propagation each message is itself built from the messages arriving at its sender (all but the one from the receiver); in variational message passing the messages use the neighbours'' current beliefs $Q$.'
+      - text: 'Belief propagation builds a message from those reaching its sender, except the receiver''s, while variational message passing uses the current beliefs $Q$.'
         correct: true
-      - text: 'Variational message passing minimises the free energy and belief propagation does not use probabilities.'
+      - text: 'Belief propagation builds a message from the current beliefs $Q$ of the neighbours, while variational message passing uses every message reaching its sender.'
         feedback: |
-          Both work with probabilities. The difference is in how a message is defined, not in what it is about.
+          This swaps the two. The messages built from other messages are those of belief propagation; variational message passing uses the current beliefs of the neighbours.
     explanation: |
       The two have the same overall structure: $\ln Q(x)$ is a sum of a parent term and a child term. Belief propagation defines messages recursively and directionally (the message from $a$ to $b$ uses everything arriving at $a$ except from $b$, to avoid telling $b$ its own news); variational message passing uses the current beliefs of the neighbours. The next lessons use the variational one.
 

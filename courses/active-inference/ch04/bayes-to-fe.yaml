@@ -20,16 +20,16 @@ cards:
     prompt: |
       A doctor sees a positive test $y$ and wants the probability of each hidden condition $x$ (healthy, disease A, disease B, and so on). The model is known: a prior $P(x)$ and a likelihood $P(y\mid x)$. With the test result fixed, which of these is **cheap** to compute for one given condition $x$?
     options:
-      - text: 'The joint $P(y,x)=P(x)\,P(y\mid x)$: one multiplication.'
+      - text: 'The joint $P(y,x)$, from one prior value times one likelihood value.'
         correct: true
-      - text: 'The posterior $P(x\mid y)$: Bayes gives it directly.'
+      - text: 'The posterior $P(x\mid y)$, from Bayes'' theorem applied to that one condition.'
         feedback: |
           Bayes' theorem says $P(x\mid y)=P(y,x)/P(y)$, and the denominator $P(y)=\sum_x P(y,x)$ adds the joint over **every** condition. With many conditions (or a continuous $x$, where the sum is an integral) that sum can be impossible to evaluate. The numerator is easy; the normaliser is the obstacle.
-      - text: 'The evidence $P(y)$: it is just a number.'
+      - text: 'The evidence $P(y)$, from the single test result that was in fact observed.'
         feedback: |
           It is a single number, but computing it needs the joint for every possible $x$ and their sum. That is exactly the expensive part.
     explanation: |
-      The joint, one condition at a time, is cheap. The evidence $P(y)$ (a sum over all conditions) and therefore the exact posterior are not. Everything in this lesson is a way around that one sum.
+      The joint, one condition at a time, is cheap: a single multiplication, $P(x)\,P(y\mid x)$. The evidence $P(y)$ (a sum over all conditions) and therefore the exact posterior are not. Everything in this lesson is a way around that one sum.
 
   - type: text
     id: recall
@@ -121,16 +121,16 @@ cards:
     prompt: |
       Rewriting the score gives $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$. We would like to minimise the divergence alone, but it cannot be evaluated (it contains the unknown posterior). Why can we evaluate $F$, which is the same divergence **plus** $-\ln P(y)$?
     options:
-      - text: 'The unknown posterior and the unknown evidence enter in the combination $\ln P(x\mid y)+\ln P(y)=\ln P(y,x)$, which is the known joint.'
+      - text: 'The two unknown terms add up to the log of the joint, which the model supplies.'
         correct: true
-      - text: 'Adding $-\ln P(y)$ makes the divergence smaller, so it becomes easy.'
+      - text: 'The added term shrinks the divergence to a size that the model can work out.'
         feedback: |
           It does not simplify the divergence; it makes $F$ *larger* (the bound is $F\ge-\ln P(y)$). What helps is that the two unknowns combine into the known joint inside the average.
-      - text: 'Because $\ln P(y)$ is zero for a well-chosen model.'
+      - text: 'The added term vanishes for a well-chosen model, which leaves a computable divergence.'
         feedback: |
           The evidence is a probability below one for any realistic observation, so $-\ln P(y)>0$. It is a constant for the data at hand, but not zero.
     explanation: |
-      Inside the average, $\ln Q(x)-\ln P(x\mid y)-\ln P(y)=\ln Q(x)-\ln P(y,x)$. The two quantities we cannot compute are glued together into the one we can: the generative model. And since $-\ln P(y)$ does not depend on $Q$, minimising $F$ over $Q$ minimises the divergence.
+      The unknown posterior and evidence enter as $\ln P(x\mid y)+\ln P(y)=\ln P(y,x)$, so inside the average $\ln Q(x)-\ln P(x\mid y)-\ln P(y)=\ln Q(x)-\ln P(y,x)$. The two quantities we cannot compute are glued together into the one we can: the generative model. And since $-\ln P(y)$ does not depend on $Q$, minimising $F$ over $Q$ minimises the divergence.
 
   - type: widget
     id: blind-descent
@@ -171,12 +171,12 @@ cards:
     prompt: |
       In $F[Q,y]=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$, what does minimising $F$ **over $Q$** do, and what does it leave alone?
     options:
-      - text: 'It makes $Q$ approach the exact posterior $P(x\mid y)$ and leaves the surprise term $-\ln P(y)$ unchanged; that term moves only if the data $y$ (action) or the model (learning) changes.'
+      - text: 'It pulls $Q$ toward the exact posterior and leaves the surprise $-\ln P(y)$ where it was.'
         correct: true
-      - text: 'It lowers the surprise $-\ln P(y)$ itself, because $F$ is the surprise.'
+      - text: 'It lowers the surprise $-\ln P(y)$ itself, and $Q$ follows it down toward the data.'
         feedback: |
           $F$ is **not** the surprise: it is an upper bound on it. Changing $Q$ cannot change $-\ln P(y)$, which depends only on the model and the data. $F$ falls toward the surprise from above.
-      - text: 'It makes the divergence negative, so $F$ ends below the surprise.'
+      - text: 'It drives the divergence below zero and leaves the surprise $-\ln P(y)$ where it was.'
         feedback: |
           The divergence is never negative, so $F\ge-\ln P(y)$ always. The best $Q$ makes the divergence exactly $0$ (if the family allows it), not negative.
     explanation: |
@@ -188,12 +188,12 @@ cards:
     prompt: |
       Suppose the exact posterior has **two equally likely humps**, at $x=-2.2$ and $x=+2.2$ (width $0.7$ each), and our family $Q$ contains only single Gaussians. A Gaussian cannot copy two humps. Minimising $D_{KL}[Q\,\|\,P]=\mathbb{E}_Q[\ln Q-\ln P]$ penalises $Q$ for putting weight where $P$ is small. Where does the best single Gaussian sit?
     options:
-      - text: 'On one hump, ignoring the other.'
+      - text: 'On one of the two humps, with about that hump''s width.'
         correct: true
-      - text: 'In the middle, at $x=0$, wide enough to cover both humps.'
+      - text: 'Midway between the humps, wide enough to cover them both.'
         feedback: |
           That is where the *other* divergence, $D_{KL}[P\,\|\,Q]$, would put it (it penalises $Q$ for missing weight where $P$ has mass). Here the penalty is on $Q$ having mass where $P$ is tiny, and the middle, $x=0$, is a valley of $P$.
-      - text: 'It cannot be decided without the normalising constant of $P$.'
+      - text: 'At a place set by the normalising constant of $P$, still to be found.'
         feedback: |
           The constant only shifts $D_{KL}[Q\,\|\,P]$ by a number that does not depend on $Q$, so the best $Q$ is the same. That is a key point of the next cards.
     explanation: |
@@ -239,16 +239,16 @@ cards:
     prompt: |
       Both $D_{KL}[Q\,\|\,P(x\mid y)]$ and $D_{KL}[P(x\mid y)\,\|\,Q]$ measure how far $Q$ is from the exact posterior. Free energy uses the first. What is the practical reason?
     options:
-      - text: 'It is an average under $Q$, which we hold, of $\ln Q-\ln P(x\mid y)$, and the unknown normaliser of the posterior only adds a constant $-\ln P(y)$ that does not depend on $Q$. The swapped one is an average under the unknown posterior itself.'
+      - text: 'It averages over $Q$, and the unknown normaliser adds a term that is the same for each $Q$.'
         correct: true
-      - text: 'It is always smaller than the swapped divergence, so the bound is tighter.'
+      - text: 'It is smaller than the swapped divergence for each $Q$, and so it gives a tighter bound.'
         feedback: |
           Neither is always smaller: in the two-humps example the reverse one is $0.69$ for one hump and the forward one is about $9$, but for the straddling fit it is $1.07$ against $0.50$. Size is not the reason.
-      - text: 'The swapped divergence can be negative, which would break the bound.'
+      - text: 'It stays positive for each $Q$, and the swapped divergence can fall below zero for some.'
         feedback: |
           Both directions are non-negative, zero only at $Q=P(x\mid y)$. The difference is what each needs to be evaluated.
     explanation: |
-      Under $Q$ we can average; under $P(x\mid y)$ we would need the very posterior we are trying to find. There is also a deeper reason from the creature's point of view: its aim is to maximise the evidence (self-evidencing), and the divergence is only secondary. The Jensen route to $F$ gives exactly this direction, with no choice to make.
+      The posterior's normaliser only adds $-\ln P(y)$, which does not depend on $Q$. Under $Q$ we can average; under $P(x\mid y)$ we would need the very posterior we are trying to find. There is also a deeper reason from the creature's point of view: its aim is to maximise the evidence (self-evidencing), and the divergence is only secondary. The Jensen route to $F$ gives exactly this direction, with no choice to make.
 
   - type: mcq
     id: misconceptions
@@ -256,14 +256,14 @@ cards:
       Which statements about minimising the free energy over a family of beliefs are **true**? Select all.
     multiple: true
     options:
-      - text: 'The minimiser is the best member of the family, so it equals the exact posterior only if the exact posterior belongs to the family.'
+      - text: 'The minimiser is the best member of the family, so it reaches the exact posterior when the family contains it.'
         correct: true
-      - text: 'At the minimum, $F$ is still above $-\ln P(y)$ whenever the family cannot reproduce the posterior (as with one Gaussian on two humps).'
+      - text: 'If the family cannot copy the posterior (one Gaussian, two humps), the minimum of $F$ stays above $-\ln P(y)$.'
         correct: true
-      - text: 'The value of $F$ is the surprise $-\ln P(y)$ for every $Q$, because $F$ is defined to equal it.'
+      - text: '$F$ is built to measure the surprise, so for each $Q$ its value cannot differ from $-\ln P(y)$.'
         feedback: |
           $F$ is an upper bound on the surprise, equal to it only when $Q$ is the exact posterior. For any other $Q$ it is larger by the divergence.
-      - text: 'Minimising $D_{KL}[Q\|P]$ and minimising $D_{KL}[P\|Q]$ give the same $Q$.'
+      - text: 'Minimising $D_{KL}[Q\|P]$ or $D_{KL}[P\|Q]$ leads to the same $Q$, since both vanish at $Q=P$.'
         feedback: |
           They agree only if the family contains the exact posterior. Otherwise they trade off differently: one-hump versus straddling in the two-humps example.
     explanation: |

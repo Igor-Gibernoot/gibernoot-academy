@@ -19,12 +19,12 @@ cards:
     prompt: |
       Your arm hangs at your side and you decide to raise it. For a moment the arm is **not** where you "want" it. Which description of how the movement is produced do you find most plausible?
     options:
-      - text: 'The brain first computes the sequence of muscle forces that will lift the arm, then sends them as explicit commands.'
+      - text: 'The brain works out the muscle forces that will raise the arm, and sends them down to the muscles as explicit commands.'
         feedback: |
           This is the classical picture (an inverse model plus a controller), and it is natural. But it needs a separate machinery: it must work out forces for a body it does not directly see. The picture we build is simpler.
-      - text: 'The brain predicts what the arm should feel like (its angle, its stretch), and the muscles act to remove the mismatch between that prediction and what the arm really feels.'
+      - text: 'The brain predicts how the arm should feel once raised, and the muscles act to remove the mismatch with what it feels now.'
         correct: true
-      - text: 'The arm moves by itself, and the brain only watches and updates its belief about where the arm is.'
+      - text: 'The brain watches where the arm is and keeps its belief up to date, and the arm rises on its own with the belief following it.'
         feedback: |
           That is perception alone: a belief that follows the data. It never moves the arm. Something must also change the data.
     explanation: |
@@ -48,12 +48,12 @@ cards:
     prompt: |
       A continuous-time model has $F=\tfrac12\Pi_y\epsilon_y^2+\tfrac12\Pi_x\epsilon_x^2+\tfrac12\Pi_v\epsilon_v^2$, where $\epsilon_y=y-g(\mu)$ compares data with the prediction, $\epsilon_x$ compares the belief about the state's rate of change with the dynamics, and $\epsilon_v=\mu_v-\eta$ compares the belief about the cause with its prior. An action $u$ changes the data $y$ through the muscles, but does not directly change any belief $\mu$ or the prior $\eta$. Which terms of $F$ **depend directly on $u$**?
     options:
-      - text: 'Only the sensory term $\tfrac12\Pi_y\epsilon_y^2$.'
+      - text: 'The sensory term $\tfrac12\Pi_y\epsilon_y^2$ alone.'
         correct: true
-      - text: 'All three: action changes the world, so every error changes.'
+      - text: 'All three terms of the sum together.'
         feedback: |
           Action changes the world, but the other two errors are built only from beliefs, the dynamics and the prior, none of which contains $y$. They change only after perception has updated the beliefs.
-      - text: 'Only the prior term $\tfrac12\Pi_v\epsilon_v^2$, because the goal of the action is stored in the prior.'
+      - text: 'The prior term $\tfrac12\Pi_v\epsilon_v^2$ alone.'
         feedback: |
           The prior encodes the goal, but it does not contain $y$, so a muscle contraction cannot change it directly. The prior is the fixed target; the data are what move.
     explanation: |
@@ -133,16 +133,16 @@ cards:
     prompt: |
       A one-level model has an arm at angle $y=0$, a descending prediction (prior mean) $\eta=1$, a mapping $g(\mu)=\mu$, sensory precision $\Pi_y=4$ and prior precision $\Pi_v=1$. The reflex is **switched off**: only perception acts, $\dot\mu=-\nabla_\mu F$. Where do the belief $\mu$ and the arm $y$ end up?
     options:
-      - text: 'The arm stays at $0$; the belief settles at $\mu=0.2$, close to the arm because the senses are more precise than the prior.'
+      - text: 'The arm stays at $0$ and the belief settles at $0.2$.'
         correct: true
-      - text: 'The arm moves to $1$ and the belief to $1$: the prediction is carried out.'
+      - text: 'The arm moves to $1$ and the belief settles at $1$.'
         feedback: |
           Nothing moves the arm without the reflex: perception only changes beliefs. The data $y$ are untouched.
-      - text: 'The belief goes to the prediction $\eta=1$ and ignores the arm.'
+      - text: 'The arm stays at $0$ and the belief settles at $1$.'
         feedback: |
-          Only if the prior were infinitely precise. Here $\Pi_y=4>\Pi_v=1$, so the belief is pulled four times harder toward the data.
+          The belief would sit at the prediction and ignore the arm only if the prior were infinitely precise. Here $\Pi_y=4>\Pi_v=1$, so the belief is pulled four times harder toward the data.
     explanation: |
-      Perception alone gives the compromise $\mu^*=\dfrac{\Pi_yy+\Pi_v\eta}{\Pi_y+\Pi_v}=\dfrac{0+1}{5}=0.2$. The sensory error stays at $\epsilon_y=0-0.2=-0.2$ forever: the creature "believes" the arm is nearly where it is, and is just mildly surprised about the prior. Only the reflex can resolve the conflict in favour of the prediction.
+      Perception alone gives the compromise $\mu^*=\dfrac{\Pi_yy+\Pi_v\eta}{\Pi_y+\Pi_v}=\dfrac{0+1}{5}=0.2$, close to the arm because the senses are more precise than the prior. The sensory error stays at $\epsilon_y=0-0.2=-0.2$ forever: the creature "believes" the arm is nearly where it is, and is just mildly surprised about the prior. Only the reflex can resolve the conflict in favour of the prediction.
 
   - type: numeric
     id: reflex-rate
@@ -164,17 +164,17 @@ cards:
     prompt: |
       Same arm at $y=0$, prediction $\eta=1$, $g(\mu)=\mu$, prior precision $\Pi_v=1$. Compare two sensory precisions: **A** $\Pi_y=0.25$ and **B** $\Pi_y=4$. In both cases the belief first settles, then the reflex starts. Which statement is correct?
     options:
-      - text: 'In A the belief sits closer to the prediction ($\mu=0.8$), in B the arm starts faster ($0.8$ against $0.2$).'
+      - text: 'In A the belief sits closer to the prediction, and in B the arm starts faster.'
         correct: true
-      - text: 'In A the belief sits closer to the prediction and the arm also starts faster, because weak senses cannot hold the arm back.'
+      - text: 'In A the belief sits closer to the prediction, and in A the arm starts faster.'
         feedback: |
-          Weak senses let the belief follow the prediction ($\mu=0.8$), but the same low $\Pi_y$ weakens the reflex: the drive is $\Pi_y\,|\epsilon_y|=0.25\times0.8=0.2$, only a quarter of B.
-      - text: 'In B the belief sits closer to the prediction and the arm starts faster, because a precise sensor corrects the arm.'
+          Weak senses do let the belief follow the prediction ($\mu=0.8$), but the same low $\Pi_y$ weakens the reflex: the drive is $\Pi_y\,|\epsilon_y|=0.25\times0.8=0.2$, only a quarter of B.
+      - text: 'In B the belief sits closer to the prediction, and in B the arm starts faster.'
         feedback: |
-          A precise sensor keeps the belief close to the **arm** ($\mu=0.2$), not to the prediction. It does give a strong reflex ($0.8$), but only because the sensory error is weighted by a large $\Pi_y$.
-      - text: 'Neither differs: the precision of the senses does not matter for action.'
+          B does start faster ($0.8$), through the large $\Pi_y$. But a precise sensor keeps the belief close to the **arm** ($\mu=0.2$), not to the prediction.
+      - text: 'In B the belief sits closer to the prediction, and in A the arm starts faster.'
         feedback: |
-          It matters twice: it sets where the belief settles, $\mu=\Pi_v\eta/(\Pi_y+\Pi_v)$, and the gain of the reflex.
+          Both are the other way round. The sensory precision sets where the belief settles, $\mu=\Pi_v\eta/(\Pi_y+\Pi_v)$, and also how hard the reflex pushes: A has $\mu=0.8$ and rate $0.2$, B has $\mu=0.2$ and rate $0.8$.
     explanation: |
       $\mu=\dfrac{\Pi_v\eta}{\Pi_y+\Pi_v}$ gives $0.8$ for A and $0.2$ for B; the initial rate is $\Pi_y\,|y-\mu|$: $0.25\times0.8=0.2$ for A and $4\times0.2=0.8$ for B. In general the rate is $\dfrac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}(\eta-y)$, which never falls as $\Pi_y$ grows and saturates at $\Pi_v(\eta-y)$.
 
@@ -197,16 +197,16 @@ cards:
     prompt: |
       In a hierarchy of continuous-time models, level $i+1$ sits above level $i$ and is slower. Which message goes **down** from level $i+1$ to level $i$, and which goes **up**?
     options:
-      - text: 'Down: a prediction $g^{(i+1)}(\tilde\mu^{(i+1)})$ of the cause of level $i$. Up: the prediction error $\tilde{\mathcal E}_v^{(i)}$ (the mismatch).'
+      - text: 'Down goes a prediction of the cause at level $i$, and up goes the error in that prediction.'
         correct: true
-      - text: 'Down: the prediction error. Up: the prediction.'
+      - text: 'Down goes the error in the cause at level $i$, and up goes a fresh prediction of that cause.'
         feedback: |
-          Reversed. Error cannot be computed above, because the data (what is being predicted) live below. The higher level predicts; the lower level compares and reports.
-      - text: 'Down and up: both send the raw sensory data $y$.'
+          Reversed. Error cannot be computed above, because what is being predicted lives below. The higher level predicts; the lower level compares and reports.
+      - text: 'Down goes the error in the cause at level $i$, and up go the raw sensory data $y$.'
         feedback: |
-          Only the lowest level sees the data. Higher levels see only what the levels below pass up, namely errors.
+          Only the lowest level sees the data. Higher levels see what the levels below pass up, namely errors, and what they send down is a prediction.
     explanation: |
-      Predictions travel down and errors travel up. At the very bottom the "prediction" is the descending proprioceptive prediction and the "error" is the sensory error $\tilde\epsilon_y$, which is the one the reflex arc reads.
+      Predictions travel down and errors travel up: down goes $g^{(i+1)}(\tilde\mu^{(i+1)})$, up goes the mismatch $\tilde{\mathcal E}_v^{(i)}$. At the very bottom the "prediction" is the descending proprioceptive prediction and the "error" is the sensory error $\tilde\epsilon_y$, which is the one the reflex arc reads.
 
   - type: build
     id: build-hier-error
@@ -263,12 +263,12 @@ cards:
     prompt: |
       Level $i$ models the position of a limb ($x$ changes every few hundred milliseconds). Its hidden cause $v$ is the target the limb is heading for, provided by level $i+1$. Why can level $i$ treat $v$ as if it **did not change** while it works?
     options:
-      - text: 'Because level $i+1$ has slower dynamics: the target changes on a longer time scale than the limb, so over the timescale of level $i$ it is practically constant.'
+      - text: 'The level above has slower dynamics, so the target barely changes while the limb moves.'
         correct: true
-      - text: 'Because $v$ is known exactly: its precision is infinite.'
+      - text: 'The level above sends the target with infinite precision, so level $i$ takes it as certain and fixed.'
         feedback: |
           A cause may be very uncertain and still slowly varying. Constant-in-time and certain are different properties: the first is about the rate of change, the second about precision.
-      - text: 'Because there is no noise in the cause.'
+      - text: 'The level above sends the target free of noise, so it reaches level $i$ as the same value each time.'
         feedback: |
           Noise is about unexplained fluctuations, not about the speed of the underlying process. A slow cause can be noisy and a fast one can be noise-free.
     explanation: |
@@ -295,18 +295,18 @@ cards:
     prompt: |
       Select **all** the statements that are correct in this model of movement.
     options:
-      - text: 'The descending signal from the cortex is a prediction of the sensory (proprioceptive) consequences of the movement, not an explicit force command.'
+      - text: 'The descending signal from the cortex is a prediction of what the muscles and joints should sense.'
         correct: true
-      - text: 'Prediction errors can be reduced by acting on the world (changing the data), not only by updating beliefs.'
+      - text: 'The sensory data change when the body moves, so a prediction error can also be met by action.'
         correct: true
-      - text: 'The goal of a movement lives in the prior (the descending prediction) rather than in a separate cost function.'
+      - text: 'The goal of a movement is held in the prior, as the position the arm is predicted to reach.'
         correct: true
-      - text: 'The motor cortex computes the muscle forces, and the reflex arc only adds small corrections.'
+      - text: 'The descending signal from the cortex is a list of the forces that each muscle should produce.'
         feedback: |
           This is the classical picture. Here the cortex supplies a prediction and the reflex arc does the work of fulfilling it; no force is computed anywhere.
-      - text: 'Prediction errors are minimised only by updating beliefs; the world cannot be changed by the model.'
+      - text: 'The sensory data lie outside the model''s reach, so a prediction error has to be met by changing beliefs.'
         feedback: |
-          Only perception has that property. Action, $\dot u=-\nabla_uF$, changes the data so that the same errors shrink.
+          That describes perception alone. Action, $\dot u=-\nabla_uF$, changes the data so that the same errors shrink.
     explanation: |
       Three correct statements, in one line each: descending signals are predictions; errors can be removed by action as well as by perception; goals are priors. The two false ones are the reverse of the first two.
 

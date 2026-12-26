@@ -53,16 +53,16 @@ cards:
     prompt: |
       Two hidden causes $x_1,x_2\in\{1,2\}$ have exact posterior $p(x_1,x_2\mid y)$ with entries $0.48,\ 0.12$ (row $x_1=1$) and $0.08,\ 0.32$ (row $x_1=2$). Can **any** product $q_1(x_1)q_2(x_2)$ reproduce it exactly?
     options:
-      - text: 'No: in a product, the ratio between the two columns is the same $q_2(1):q_2(2)$ in every row, but here it is $4:1$ in row 1 and $1:4$ in row 2.'
+      - text: 'No: a product keeps the same column ratio in both rows, and this posterior reverses it.'
         correct: true
-      - text: 'Yes: choose $q_1=(0.6,0.4)$ and $q_2=(0.56,0.44)$, the two exact marginals.'
+      - text: 'Yes: taking $q_1$ and $q_2$ to be the two exact marginals rebuilds the four entries.'
         feedback: |
           The marginals are $(0.6,0.4)$ and $(0.56,0.44)$, but their product has entries $0.336,\ 0.264,\ 0.224,\ 0.176$, which is far from $0.48,\ 0.12,\ 0.08,\ 0.32$. Matching the marginals does not match the **correlation** between $x_1$ and $x_2$.
-      - text: 'Yes: a good enough choice of $q_2$ fixes it after $q_1$ is chosen.'
+      - text: 'No: a product gives its two rows equal total weight, and these rows carry $0.6$ and $0.4$.'
         feedback: |
-          Each row of a product is the same row $q_2$ scaled by $q_1(x_1)$, so no choice of the two factors can make row 1 favour $x_2=1$ and row 2 favour $x_2=2$.
+          The rows of a product add up to $q_1(x_1)$, so totals of $0.6$ and $0.4$ are easy to get. The obstacle is inside the rows: each one is $q_2$ rescaled.
     explanation: |
-      A product says "knowing $x_1$ tells you nothing about $x_2$". The posterior here says the opposite: the causes are **correlated** (they were independent a priori, but the observation $y$ ties them). So a product always throws that correlation away, and the best we can hope for is the **closest** product. We now find it, one factor at a time.
+      In a product each row is $q_2$ rescaled, so the columns stand in the ratio $q_2(1):q_2(2)$ in both rows; here it is $4:1$ in row 1 and $1:4$ in row 2. A product says "knowing $x_1$ tells you nothing about $x_2$". The posterior here says the opposite: the causes are **correlated** (they were independent a priori, but the observation $y$ ties them). So a product always throws that correlation away, and the best we can hope for is the **closest** product. We now find it, one factor at a time.
 
   - type: text
     id: step-family
@@ -151,14 +151,14 @@ cards:
     prompt: |
       Stationarity gave $\ln q_1(x_1)=g(x_1)-1-\lambda$. The numbers $1$ and $\lambda$ are the same for every $x_1$. What fixes this common constant?
     options:
-      - text: 'Normalisation: it must be such that $\sum_{x_1}q_1(x_1)=1$, so $q_1=e^{g}/\sum e^{g}$.'
+      - text: 'Normalisation: the constant is set so that the values of $q_1$ add up to one.'
         correct: true
-      - text: 'The observation $y$: the constant is the log evidence $\ln p(y)$.'
+      - text: 'The observation: the constant is set to the log evidence $\ln p(y)$ of the seen $y$.'
         feedback: |
           The observation already sits inside $g(x_1)=\mathbb E_{q_2}\ln p(y,x_1,x_2)$ (the joint is evaluated at the seen $y$). The leftover constant only has to make $q_1$ a proper belief.
-      - text: 'It is zero.'
+      - text: 'Stationarity: the constant is set to zero, which leaves $q_1=e^{g}$ at the solution.'
         feedback: |
-          $1+\lambda$ is generally not zero: $\lambda$ was introduced precisely as the free number that makes the sum equal $1$.
+          $1+\lambda$ is generally not zero, and the numbers $e^{g(x_1)}$ need not add up to one. $\lambda$ was introduced as the free number that makes the sum equal $1$.
     explanation: |
       The result (constants omitted) is
       $$\ln q_1(x_1)=\mathbb E_{q_2}\big[\ln p(y,x_1,x_2)\big]+\text{const}$$
@@ -171,14 +171,14 @@ cards:
       $$\sum_{x_1}q_1(\ln q_1-g)=D_{KL}\big[q_1\,\|\,\tilde q_1\big]-\ln Z$$
       Why does this show that $q_1=\tilde q_1$ is the **minimum**?
     options:
-      - text: 'A KL divergence is never negative and is zero only when its two arguments are equal, and $\ln Z$ does not depend on $q_1$.'
+      - text: 'The KL term is smallest at $q_1=\tilde q_1$, and $\ln Z$ is the same for each choice of $q_1$.'
         correct: true
-      - text: 'Because $-\ln Z$ is negative, so $F$ is always below zero.'
+      - text: 'The term $-\ln Z$ varies with the choice of $q_1$, and it is smallest at $q_1=\tilde q_1$.'
         feedback: |
-          The sign of $\ln Z$ is irrelevant: it is a constant that does not depend on $q_1$, so it cannot say where the minimum is.
-      - text: 'Because $\tilde q_1$ is normalised, any normalised $q_1$ gives the same $F$.'
+          $Z=\sum_{x_1}e^{g(x_1)}$ is built from $g$ alone. It does not depend on $q_1$, so it cannot say where the minimum is.
+      - text: 'Both $q_1$ and $\tilde q_1$ are normalised, so the KL term is zero for each choice of $q_1$.'
         feedback: |
-          Different $q_1$ give different $D_{KL}[q_1\|\tilde q_1]$, so different $F$. Only $q_1=\tilde q_1$ makes it zero.
+          Two normalised beliefs need not be equal. Different $q_1$ give different $D_{KL}[q_1\|\tilde q_1]$, and only $q_1=\tilde q_1$ makes it zero.
     explanation: |
       Check: $\ln\tilde q_1=g-\ln Z$, so $\sum q_1(\ln q_1-g)=\sum q_1(\ln q_1-\ln\tilde q_1)-\ln Z$. Since $D_{KL}\ge0$ with equality only at $q_1=\tilde q_1$, the update rule is the **global** minimum of $F$ over $q_1$ with $q_2$ frozen. This is a second derivation of the same rule, with no calculus of variations at all. (What can go wrong is not this step but the **alternation** between the factors.)
 
@@ -224,12 +224,12 @@ cards:
     prompt: |
       Alternating the two updates on a posterior whose two hidden variables are **correlated**, the free energy $F$ falls at every update and then flattens, at a value **above** $-\ln p(y)$ (the gap to the posterior stays positive). Why does it not reach $-\ln p(y)$?
     options:
-      - text: 'Every update is the best possible for one factor, but the family of products does not contain the exact posterior, so the smallest gap among products is positive.'
+      - text: 'The family of products does not contain the exact posterior, so each product keeps a positive gap.'
         correct: true
-      - text: 'The update rule is only approximate and would reach the exact posterior with a more careful derivation.'
+      - text: 'The update rule is not exact, so each step stops a little short of the exact posterior.'
         feedback: |
           The rule is exact for its question ("the best $q_1$ with $q_2$ frozen"). The limit comes from the **family** (products), not from the rule.
-      - text: 'It would reach $-\ln p(y)$ after many more sweeps.'
+      - text: 'The sweeps converge slowly for correlated causes, so a gap stays until many more are made.'
         feedback: |
           Sweeps converge, and the floor stays above $-\ln p(y)$: a product cannot have zero KL to a correlated posterior. With independent causes ($p(x\mid y)$ a product), one sweep is enough and the gap is $0$.
     explanation: |
@@ -281,16 +281,16 @@ cards:
     prompt: |
       In the discrete-time model, the belief about the hidden state at time $\tau$ is a softmax of a sum of messages: one from the observation $o_\tau$ (the term $\ln\mathbf A\cdot o_\tau$, where $\mathbf A$ is the likelihood matrix), one from the previous state, one from the next state. In the mean-field rule, the observation message $\ln\mathbf A\cdot o_\tau$ plays the role of which kind of term?
     options:
-      - text: 'A **child** term: $\ln P(o_\tau\mid s_\tau)$, the factor in which the state $s_\tau$ is the parent of the data.'
+      - text: 'A child term, from the factor in which the state $s_\tau$ is a parent of the data.'
         correct: true
-      - text: 'A constant that drops out of the update.'
+      - text: 'A parent term, from the factor in which the state $s_\tau$ is a child of the data.'
         feedback: |
-          It contains $s_\tau$ (it is the likelihood of the data given the state), so it differs from one state to another and survives.
-      - text: 'The normalising constant $Z$.'
+          The likelihood $P(o_\tau\mid s_\tau)$ draws the arrow from the state to the outcome. The data depend on the state, so $s_\tau$ is the parent.
+      - text: 'A co-parent term, from a factor in which $s_\tau$ and $o_\tau$ jointly produce a third variable.'
         feedback: |
-          $Z$ only rescales; the observation term shifts the log-belief by an amount that depends on the state.
+          No third variable is involved. The message comes from the likelihood $P(o_\tau\mid s_\tau)$, which links the state directly to its outcome.
     explanation: |
-      The rule $\ln q_i=\mathbb E_{q_{\setminus i}}[\ln p]+\text{const}$ is the general form; the discrete-time update is a particular case in which the factors are the likelihood $\ln\mathbf A\cdot o$ (child), the transition from the past (parent) and the transition to the future (child), and the update is the softmax of their sum.
+      The observation term is $\ln P(o_\tau\mid s_\tau)$, the factor in which the state is the parent of the data. The rule $\ln q_i=\mathbb E_{q_{\setminus i}}[\ln p]+\text{const}$ is the general form; the discrete-time update is a particular case in which the factors are the likelihood $\ln\mathbf A\cdot o$ (child), the transition from the past (parent) and the transition to the future (child), and the update is the softmax of their sum.
 
   - type: numeric
     id: gaussian-variance
@@ -313,14 +313,14 @@ cards:
       Which statements about mean-field coordinate updates are true? Select all that apply.
     multiple: true
     options:
-      - text: 'Each update lowers $F$ or leaves it unchanged, never raises it.'
+      - text: 'Each update minimises $F$ over one factor, so $F$ does not rise from one update to the next.'
         correct: true
-      - text: 'When the true posterior is correlated, the factors tend to be overconfident (too narrow compared with the exact marginals).'
+      - text: 'With a correlated posterior, the factors tend to come out narrower than the exact marginals.'
         correct: true
-      - text: 'The factors converge to the exact marginals of the posterior.'
+      - text: 'With enough sweeps, the factors tend to settle on the exact marginals of the posterior.'
         feedback: |
           In the running example the exact marginals are $(0.6,0.4)$ and $(0.56,0.44)$ but the mean-field factors end near $(0.67,0.33)$ and $(0.62,0.38)$, more extreme (overconfident).
-      - text: 'The final answer does not depend on where we start, because $F$ is minimised exactly at each step.'
+      - text: 'Each starting point leads to the same final factors, since each update is an exact minimisation.'
         feedback: |
           Each step is a minimum over one factor, but the overall problem over products is generally not convex, so different starts can end in **different local minima** (and a perfectly symmetric start on a symmetric correlated joint can even sit at a saddle that the updates never leave).
     explanation: |

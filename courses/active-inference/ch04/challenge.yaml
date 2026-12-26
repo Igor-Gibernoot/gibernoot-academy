@@ -268,15 +268,15 @@ cards:
     prompt: |
       Same counting model: joint density $\ln p(y,x)=y\ln x-2x-\ln y!$ for rate $x>0$. Now no events are recorded, $y=0$, so $\ln p(0,x)=-2x$. What happens to the Laplace approximation?
     options:
-      - text: 'There is no interior mode: the slope $-2$ never vanishes, the density only decreases away from $x=0$, so there is no peak to put a Gaussian on and the recipe breaks down.'
+      - text: 'It breaks down, because the density is highest at the edge $x=0$, where the slope is still $-2$.'
         correct: true
-      - text: 'The mode is $x=0$ with precision $\infty$, a perfectly sharp and exact approximation.'
+      - text: 'It gives a spike at $x=0$ with infinite precision, because the density is largest at that edge.'
         feedback: |
           The curvature $-\partial_x^2\ln p=0$ here (a straight line), not infinite. A boundary maximum with non-zero slope is not a stationary point, and the second-order expansion that defines the precision has no quadratic term.
-      - text: 'The mode is $x=2$, where $\ln p$ has slope $-2$.'
+      - text: 'It centres the Gaussian at $x=2$, because the slope of $\ln p$ has size $2$ all along the line.'
         feedback: |
-          A mode is where the slope is **zero**, not where it equals $-2$. Setting $-2=0$ has no solution.
-      - text: 'It works exactly, because $\ln p$ is linear and linear functions are Gaussian.'
+          A mode is where the slope is **zero**. A slope of size $2$ is not a position, and setting $-2=0$ has no solution.
+      - text: 'It becomes exact, because a log density that is linear in $x$ is a Gaussian with zero curvature.'
         feedback: |
           A Gaussian has a log that is a **quadratic** in $x$ with negative curvature. A linear log density is an exponential, which is far from Gaussian (all its mass piles up at the edge, with a long tail).
     explanation: |
@@ -356,17 +356,19 @@ cards:
     prompt: |
       The arm above ($y=0$, prediction $\eta=4$, $\Pi_v=2$, $\partial y/\partial u=0.5$) has its sensory precision $\Pi_y$ lowered toward $0$ (an anaesthetised arm), the belief $\mu$ always at its minimum. What happens to the reflex $\dot u$ at the minimum?
     options:
-      - text: 'It tends to $0$: $\mu\to\eta$, the sensory error stays large ($\epsilon_y\to-4$) but its weight $\Pi_y\to0$, so $\Pi_y\epsilon_y\to0$ and the arm does not move. A smaller $\Pi_y$ is not faster: the rate rises with $\Pi_y$ and saturates at $\partial y/\partial u\,\Pi_v(\eta-y)=4$.'
+      - text: 'It tends to $0$, because the weighted error $\Pi_y\epsilon_y$ vanishes along with its weight.'
         correct: true
-      - text: 'It grows without limit: a smaller $\Pi_y$ lets the prediction through, so the arm races to $\eta=4$.'
+      - text: 'It grows without limit, because a belief freed from the senses pulls the arm much harder.'
         feedback: |
           Lowering $\Pi_y$ does let the belief reach the prediction ($\mu\to\eta$), but the reflex needs a **weighted** sensory error to act on. With weight near $0$ the product is near $0$. The belief is free; the arm has no signal to move.
-      - text: 'It stays at $3$, since it depends only on $\partial y/\partial u$ and the error.'
+      - text: 'It stays at $3$, because the arm is still just as far from its target $\eta=4$ as before.'
         feedback: |
-          The reflex multiplies the error by $\Pi_y$, and the error itself depends on $\Pi_y$ through $\mu$. Both change: $\dot u=0.5\,\Pi_y\cdot2/(\Pi_y+2)\cdot4$ is $3$ only at $\Pi_y=6$.
+          The reflex does not read the distance to $\eta$. It multiplies the sensory error by $\Pi_y$, and the error itself depends on $\Pi_y$ through $\mu$. Both change: $\dot u=0.5\,\Pi_y\cdot2/(\Pi_y+2)\cdot4$ is $3$ only at $\Pi_y=6$.
     explanation: |
       At the belief minimum, with $\partial y/\partial u=k$,
       $$\dot u=k\,\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}\,(\eta-y).$$
+      As $\Pi_y\to0$ the belief goes to the prediction ($\mu\to\eta$) and $\epsilon_y\to-4$: the error stays large, but its weight vanishes.
+
       For the arm, $\dot u=4\Pi_y/(\Pi_y+2)$: $\Pi_y=6$ gives $3$, $\Pi_y=0.5$ gives $0.8$, $\Pi_y\to0$ gives $0$, and $\Pi_y\to\infty$ gives $4$. So lowering $\Pi_y$ **never** speeds the movement up: the prediction can only be fulfilled by a body whose sensors are trusted enough to report the error. 
 
   # ---------------------------------------------------------------- Problem 5
@@ -443,12 +445,12 @@ cards:
     prompt: |
       Alternating the updates of $q_1$ and $q_2$ for the joint $\begin{pmatrix}0.16&0.04\\0.06&0.14\end{pmatrix}$ settles at a gap of about $0.146$ nats, not $0$. Why, and how does this relate to message passing?
     options:
-      - text: 'The exact posterior $\begin{pmatrix}0.4&0.1\\0.15&0.35\end{pmatrix}$ is **not a product** (the likelier column flips with the row), so no $q_1q_2$ reaches it; $0.146$ is the smallest gap of any product. Each update is a message: the new $q_1$ is built from the other factor''s belief $q_2$ averaged into the joint, and back.'
+      - text: 'No product can match this correlated posterior; each update is a message from the other factor.'
         correct: true
-      - text: 'The updates stop too early; with more sweeps the gap would reach $0$, because each update moves $F$ closer to $-\ln p(y)$.'
+      - text: 'The sweeps were stopped early; each update passes a message, so many more would close the gap.'
         feedback: |
           Each update does lower $F$, but only within the family of products. The best member of the family is $0.146$ away, so no number of sweeps gets lower.
-      - text: 'Because the update uses $\ln p$ and not $p$; with the plain sum the gap would reach $0$.'
+      - text: 'The update averages $\ln p$; each message should average $p$ itself, which would close the gap.'
         feedback: |
           The log average is exactly what minimises $F$ for one factor. Using the plain sum would give a worse belief, not a better one.
     explanation: |
