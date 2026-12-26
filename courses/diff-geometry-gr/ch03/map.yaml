@@ -40,12 +40,12 @@ nodes:
           A collection $\mathcal{O}\subseteq\mathcal{P}(\mathcal{M})$ of subsets of a set $\mathcal{M}$ ($\mathcal{P}$ = powerset, the set of all subsets) such that
 
           - $\emptyset\in\mathcal{O}$ and $\mathcal{M}\in\mathcal{O}$;
-          - $\mathcal{U}\cap\mathcal{V}\in\mathcal{O}$ for **any two** $\mathcal{U},\mathcal{V}\in\mathcal{O}$;
+          - **any** intersection of members of $\mathcal{O}$, even an infinite one, is in $\mathcal{O}$;
           - **any** union of members of $\mathcal{O}$, even an infinite one, is in $\mathcal{O}$.
 
           Members of $\mathcal{O}$ are the **open** sets; a set is **closed** when it is **not** open.
         feedback: |
-          "Closed" is not the opposite of "open": a set is closed when its **complement** is open. A set can be both ($\emptyset$ and $\mathcal{M}$ always are) or neither (the half-open interval $[0,1)$ in $\mathbb{R}$: it is not open at $0$, and its complement is not open at $1$).
+          Two things are wrong. Infinite intersections are not safe: the intervals $(-\tfrac1n, \tfrac1n)$ meet in the single point $\{0\}$, which is not open. And "closed" is not the opposite of "open": a set is closed when its **complement** is open. A set can be both ($\emptyset$ and $\mathcal{M}$ always are) or neither (the half-open interval $[0,1)$ in $\mathbb{R}$: it is not open at $0$, and its complement is not open at $1$).
     explanation: |
       Everything in the chapter starts here. A topology is the least structure needed to say "near": no distances, no coordinates, just a declared list of open sets obeying three rules.
 
@@ -56,12 +56,12 @@ nodes:
     body: |
       $\mathcal{U}\subseteq\mathbb{R}^d$ is open if **every** point of it has a ball around it inside $\mathcal{U}$:
       $$\forall p\in\mathcal{U}\ \exists r>0:\ B_r(p)\subseteq\mathcal{U},$$
-      where the open ball $B_r(p)$ is the set of points at distance less than $r$ from $p$. The radius may depend on $p$.
+      where the open ball $B_r(p)$ is the set of points at distance less than $r$ from $p$.
     decoys:
       - body: |
-          $\mathcal{U}\subseteq\mathbb{R}^d$ is open if **some** point of it has a ball around it inside $\mathcal{U}$:
-          $$\exists p\in\mathcal{U}\ \exists r>0:\ B_r(p)\subseteq\mathcal{U},$$
-          where the open ball $B_r(p)$ is the set of points at distance less than $r$ from $p$. The radius may depend on $p$.
+          $\mathcal{U}\subseteq\mathbb{R}^d$ is open if there is **one radius** $r>0$ that works for **some** point of it:
+          $$\exists r>0\ \exists p\in\mathcal{U}:\ B_r(p)\subseteq\mathcal{U},$$
+          where the open ball $B_r(p)$ is the set of points at distance less than $r$ from $p$.
         feedback: |
           One good point is not enough. $[0,1)$ has the ball of radius $\tfrac14$ around $\tfrac12$ inside it, yet every ball around $0$ pokes out to negative numbers, so $[0,1)$ is not open. The condition must hold at **every** point.
       - body: |
@@ -71,6 +71,8 @@ nodes:
         feedback: |
           The order of the quantifiers matters. In $(0,1)$ the largest ball around $p$ that fits has radius $\min(p, 1-p)$, which shrinks to $0$ near the ends, so no single $r$ works; yet $(0,1)$ is open. The radius is chosen **after** the point.
     explanation: |
+      The radius may depend on the point $p$.
+
       $\mathbb{R}^d$ is the model every manifold is compared with. Its open sets are the ones with "room to move" around each point, which is exactly what derivatives need later.
 
   - id: inherited
@@ -145,12 +147,12 @@ nodes:
       - body: |
           Two conditions on a topological space:
 
-          - **Hausdorff**: any two distinct points $p\neq q$ lie in **disjoint** open sets $\mathcal{U}\ni p$, $\mathcal{V}\ni q$;
+          - **Hausdorff**: for any two distinct points $p\neq q$ there is an open set containing $p$ but not $q$;
           - **second countable**: some **countable** family of open sets (a basis) builds every open set as a union of its members.
 
           Both hold automatically once every point has a neighbourhood that looks like an open set of $\mathbb{R}^d$.
         feedback: |
-          Looking like $\mathbb{R}^d$ near each point is a **local** property; these two are **global**. The line with two origins is locally like $\mathbb{R}$ at every point but not Hausdorff, and the "long line" (uncountably many intervals glued end to end) is locally like $\mathbb{R}$ but not second countable. That is why a manifold has to demand both separately.
+          The Hausdorff condition here is too weak: it asks for **disjoint** open sets. And looking like $\mathbb{R}^d$ near each point is a **local** property, while these two conditions are **global**. The line with two origins is locally like $\mathbb{R}$ at every point but not Hausdorff, and the "long line" (uncountably many intervals glued end to end) is locally like $\mathbb{R}$ but not second countable. That is why a manifold has to demand both separately.
     explanation: |
       These conditions are defined for any topological space. The dashed arrow marks $\mathbb{R}^d$ as the model that has them; a manifold must demand them, because charts alone do not supply them. Hausdorff gives unique limits; second countable keeps the space from being too big.
 
@@ -180,13 +182,13 @@ nodes:
       - body: |
           $\phi:\mathcal{M}\to\mathcal{N}$ such that
 
-          - $\phi$ is **surjective**;
+          - $\phi$ is **surjective**, so $\phi^{-1}$ exists;
           - $\phi$ is continuous;
-          - $\phi$ sends open sets to open sets.
+          - then $\phi^{-1}$ is automatically continuous.
 
           Homeomorphic spaces are the same topological space with the points renamed.
         feedback: |
-          Without injectivity there is no renaming. The projection $\mathbb{R}^2\to\mathbb{R}$, $(q_1, q_2)\mapsto q_1$, is surjective, continuous and sends open sets to open sets, but it squashes a whole plane onto a line. A homeomorphism must be a **bijection**; then "sends open sets to open sets" is exactly continuity of $\phi^{-1}$.
+          Two things are wrong. Being surjective does not give an inverse: the projection $\mathbb{R}^2\to\mathbb{R}$, $(q_1, q_2)\mapsto q_1$, is surjective and continuous, but it squashes a whole plane onto a line. And even a continuous **bijection** can have a discontinuous inverse, as wrapping $[0,2\pi)$ around the circle shows.
     explanation: |
       Homeomorphism is the "sameness" of topology, just as isomorphism is for vector spaces. A chart is a homeomorphism, so this box feeds directly into the next one.
 
@@ -256,9 +258,9 @@ nodes:
       - body: |
           For charts $(\mathcal{U},\mathscr{X})$ and $(\mathcal{V},\mathscr{Y})$ with $\mathcal{U}\cap\mathcal{V}\neq\emptyset$:
           $$\mathscr{X}^{-1}\circ\mathscr{Y},$$
-          defined on $\mathcal{U}\cap\mathcal{V}\subseteq\mathcal{M}$, and its inverse $\mathscr{Y}^{-1}\circ\mathscr{X}$. They take **points to points**, so calculus applies to them.
+          defined on all of $\mathcal{U}\subseteq\mathcal{M}$, and its inverse $\mathscr{Y}^{-1}\circ\mathscr{X}$. They take **points to points**, so calculus applies to them.
         feedback: |
-          The order is reversed. $\mathscr{X}^{-1}\circ\mathscr{Y}$ would first read a point with $\mathscr{Y}$ and then feed the resulting numbers to $\mathscr{X}^{-1}$, which is a different map; and points of $\mathcal{M}$ carry no calculus. The transition map goes numbers $\to$ point $\to$ numbers, which is why derivatives make sense for it.
+          The order is reversed. $\mathscr{X}^{-1}\circ\mathscr{Y}$ would first read a point with $\mathscr{Y}$ and then feed the resulting numbers to $\mathscr{X}^{-1}$, which is a different map; points of $\mathcal{M}$ carry no calculus, and only points of the overlap can be read by both charts. The transition map goes numbers $\to$ point $\to$ numbers, which is why derivatives make sense for it.
     explanation: |
       Where two charts overlap, a point gets two sets of coordinates; the transition map translates between them. Being a composition of homeomorphisms, it is always continuous; whether it is also smooth is the next question.
 
@@ -294,9 +296,9 @@ nodes:
           Charts $(\mathcal{U},\mathscr{X})$ and $(\mathcal{V},\mathscr{Y})$ are **$C^\infty$-compatible** if either
 
           - $\mathcal{U}\cap\mathcal{V} = \emptyset$, or
-          - **both** $\mathscr{Y}\circ\mathscr{X}^{-1}$ and $\mathscr{X}\circ\mathscr{Y}^{-1}$ are **continuous**.
+          - **one** of $\mathscr{Y}\circ\mathscr{X}^{-1}$ and $\mathscr{X}\circ\mathscr{Y}^{-1}$ is **continuous**.
         feedback: |
-          Continuity is automatic (transition maps are compositions of homeomorphisms), so every pair of charts would be compatible and the condition would say nothing. On $\mathbb{R}$, the charts $x(p) = p$ and $y(p) = p^3$ have continuous transitions $a\mapsto a^3$ and $b\mapsto\sqrt[3]{b}$; but $f(p) = p$ reads $a$ in one chart and $\sqrt[3]{b}$ in the other, smooth in one and not differentiable at $0$ in the other.
+          Both directions are needed, and continuity is too weak. It is automatic (transition maps are compositions of homeomorphisms), so every pair of charts would be compatible and the condition would say nothing. On $\mathbb{R}$, the charts $x(p) = p$ and $y(p) = p^3$ have continuous transitions $a\mapsto a^3$ and $b\mapsto\sqrt[3]{b}$; but $f(p) = p$ reads $a$ in one chart and $\sqrt[3]{b}$ in the other, smooth in one and not differentiable at $0$ in the other.
       - body: |
           Charts $(\mathcal{U},\mathscr{X})$ and $(\mathcal{V},\mathscr{Y})$ are **$C^\infty$-compatible** if either
 
@@ -319,9 +321,9 @@ nodes:
         feedback: |
           On $\mathbb{R}$, the atlases $\{x\}$ with $x(p) = p$ and $\{y\}$ with $y(p) = p^3$ are each smooth (one chart is always compatible with itself), but their union is not, since $b\mapsto\sqrt[3]{b}$ is not smooth at $0$. So they generate two **different** smooth structures on the same topological space.
       - body: |
-          An atlas $\mathcal{A}_{C^\infty}$ is **smooth** if **every pair** of its charts is $C^\infty$-compatible. Adding **every chart of the space** (every homeomorphism of an open set onto an open set of $\mathbb{R}^d$) gives its **maximal atlas**, a **smooth structure**.
+          An atlas $\mathcal{A}_{C^\infty}$ is **smooth** if **every pair** of its charts is $C^\infty$-compatible. Adding **every chart of the space** (every homeomorphism of an open set onto an open set of $\mathbb{R}^d$) gives its **maximal atlas**, a **smooth structure**. Any two smooth atlases on the same space give the same structure.
         feedback: |
-          The collection of all charts is not smooth: on $\mathbb{R}$ it contains both $x(p) = p$ and $y(p) = p^3$, which are not compatible. The maximal atlas collects only the charts compatible with **all charts of the given smooth atlas**, and those are then compatible with each other.
+          The collection of all charts is not smooth: on $\mathbb{R}$ it contains both $x(p) = p$ and $y(p) = p^3$, which are not compatible. The maximal atlas collects only the charts compatible with **all charts of the given smooth atlas**, and those are then compatible with each other. So two smooth atlases can give different structures, as $\{x\}$ and $\{y\}$ do.
     explanation: |
       The maximal atlas removes an arbitrary choice: $\{\theta, \varphi\}$ and $\{\theta, \sigma\}$ on the circle generate the same smooth structure, so they describe the same calculus.
 
@@ -357,10 +359,10 @@ nodes:
         feedback: |
           These compositions do not fit together: $\mathscr{X}$ outputs numbers, while $f$ eats points of $\mathcal{M}$. The representative must first turn numbers back into a point, $\mathscr{X}^{-1}$, then apply $f$: it is a function of $d$ real variables, which ordinary calculus can test.
       - body: |
-          $f:\mathcal{M}\to\mathbb{R}$ is **smooth** if every chart representative $f\circ\mathscr{X}^{-1}$ is $C^\infty$; a continuous $\phi:\mathcal{M}\to\mathcal{N}$ is smooth if every $\mathscr{Y}\circ\phi\circ\mathscr{X}^{-1}$ is. Chart-independent on **any topological manifold**, since
-          $$f\circ\mathscr{Y}^{-1} = (f\circ\mathscr{X}^{-1})\circ(\mathscr{X}\circ\mathscr{Y}^{-1}).$$
+          $f:\mathcal{M}\to\mathbb{R}$ is **smooth** if every chart representative $f\circ\mathscr{X}$ is $C^\infty$; a continuous $\phi:\mathcal{M}\to\mathcal{N}$ is smooth if every $\mathscr{Y}\circ\phi\circ\mathscr{X}$ is. Chart-independent on **any topological manifold**, since
+          $$f\circ\mathscr{Y} = (f\circ\mathscr{X})\circ(\mathscr{X}^{-1}\circ\mathscr{Y}).$$
         feedback: |
-          The identity holds, but it only transfers smoothness if $\mathscr{X}\circ\mathscr{Y}^{-1}$ is smooth, and on a topological manifold it is merely continuous. With the charts $x(p) = p$ and $y(p) = p^3$ on $\mathbb{R}$, $f(p) = p$ reads $a$ (smooth) in one and $\sqrt[3]{b}$ (not differentiable at $0$) in the other. Chart independence needs $C^\infty$-compatibility.
+          These compositions do not fit together: the representative needs $\mathscr{X}^{-1}$, which turns numbers into a point before $f$ acts. Even with that repaired, the identity only transfers smoothness if $\mathscr{X}\circ\mathscr{Y}^{-1}$ is smooth, and on a topological manifold it is merely continuous. With the charts $x(p) = p$ and $y(p) = p^3$ on $\mathbb{R}$, $f(p) = p$ reads $a$ (smooth) in one and $\sqrt[3]{b}$ (not differentiable at $0$) in the other. Chart independence needs $C^\infty$-compatibility.
     explanation: |
       This is the payoff of the whole construction: calculus on $\mathcal{M}$ means calculus on chart representatives, and compatibility makes the answer independent of the chart.
 
@@ -381,12 +383,12 @@ nodes:
           $\phi:\mathcal{M}\to\mathcal{N}$ such that
 
           - $\phi$ is a **bijection**;
-          - $\phi$ is smooth;
+          - $\phi$ is continuous;
           - then $\phi^{-1}$ is automatically smooth.
 
           Diffeomorphic manifolds are the same smooth manifold with the points renamed.
         feedback: |
-          Not automatic. On $\mathbb{R}$ with its standard structure, $\phi(p) = p^3$ is a smooth bijection, but its inverse $p\mapsto\sqrt[3]{p}$ has no derivative at $0$ (the slope of $p^3$ there is $0$). Smoothness of $\phi^{-1}$ is a separate condition, just as continuity of the inverse was for homeomorphisms.
+          Two things are wrong: $\phi$ must be smooth, not merely continuous, and the inverse needs its own condition. Even for a smooth $\phi$ it is not automatic. On $\mathbb{R}$ with its standard structure, $\phi(p) = p^3$ is a smooth bijection, but its inverse $p\mapsto\sqrt[3]{p}$ has no derivative at $0$ (the slope of $p^3$ there is $0$). Smoothness of $\phi^{-1}$ is a separate condition, just as continuity of the inverse was for homeomorphisms.
       - body: |
           $\phi:\mathcal{M}\to\mathcal{N}$ such that
 
