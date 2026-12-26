@@ -1,5 +1,6 @@
 # Status log
 
+- 2026-12-26: option audit Level 4: all blocks rewritten; fixed a defensible distractor, map majority cue and a wrong feedback, re-reviewed. Stopped here at Igor's request. Conventions fixed here: none.
 - 2026-12-26: option audit Level 3: all blocks rewritten; review found True/False, Yes/No and map-decoy cues, fixed and re-reviewed. Conventions fixed here: none.
 - 2026-12-26: option audit Level 2: all blocks rewritten and reviewed; fixed a false decoy feedback in the map, stock openers and an unsourced quotation. Conventions fixed here: none.
 - 2026-12-26: option audit Level 1: 15 questions rewritten (yes/no cue removed), reviewed; correct-is-longest 12/16 before, 3/16 after. Conventions fixed here: none.
