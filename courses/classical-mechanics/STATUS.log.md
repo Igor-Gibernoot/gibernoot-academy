@@ -1,4 +1,5 @@
 # Status log
+- option rewrite Level 9 (2026-12-25): all 11 lessons reworded and reviewed. Correct option longest 49% -> 23% (chance 31%); reviewer's most-cautious guess 0.37. Conventions fixed here: none.
 - option rewrite Level 8 (2026-12-25): all 11 lessons reworded and reviewed. Correct option longest 58% -> 30% (chance 30%); lone "no/never" cue fixed; reviewer's most-cautious guess 0.29. Replaced a p3-linear distractor that duplicated another. Conventions fixed here: none.
 - option rewrite Level 7 (2026-12-25): all 9 lessons reworded and reviewed. Correct option longest 68% -> 24% (chance 29%); reviewer's most-cautious guess 0.37. Fixed the level-trap verdict and the fermat-why prompt (false at normal incidence). Conventions fixed here: none.
 - option rewrite Level 6 (2026-12-25): all 12 lessons reworded and reviewed. Correct option longest 46% -> passes (chance 26%); reviewer's most-cautious guess about 0.35. Fixed the anchored-spring explanation (natural-length condition), the quasiperiodic "never repeats" wording and a garbled damped beta feedback. Conventions fixed here: none.
