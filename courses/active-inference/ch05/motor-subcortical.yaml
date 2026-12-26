@@ -31,12 +31,12 @@ cards:
     prompt: |
       A model holds the belief "my arm is at the raised angle" while the arm sensors report "the arm is down". A reflex circuit acts to **reduce** the mismatch between predicted and sensed arm angle, and it can change the arm (not only the belief). What happens?
     options:
-      - text: 'The arm is moved until the sensed angle matches the prediction: the mismatch is removed by changing the data.'
+      - text: 'The arm is moved toward the predicted angle, until the sensed data come to match the belief.'
         correct: true
-      - text: 'Nothing: a prediction is only a belief and cannot change the world.'
+      - text: 'The arm is held still and the belief is revised to the sensed angle, until the two values agree.'
         feedback: |
-          True for perception alone, where only the belief moves toward the data. The new ingredient is a second way to cancel the error: act on the body so that the data move toward the belief.
-      - text: 'The reflex needs a separate "go" command on top of the prediction, otherwise the arm cannot start.'
+          That is perception alone, where only the belief moves toward the data. The new ingredient here is a second way to cancel the error: act on the body so that the data move toward the belief.
+      - text: 'The arm waits for a separate motor command, since a predicted angle by itself cannot drive the muscles.'
         feedback: |
           That is the classical picture, with a command signal distinct from the sensory prediction. Here the prediction of the sensory consequences of the movement is the command: the error it makes with the current data is what drives the muscles.
     explanation: |
@@ -93,18 +93,18 @@ cards:
   - type: mcq
     id: lmn-receives
     prompt: |
-      In this reflex circuit, what does the lower motor neuron receive from the error cells?
+      In this reflex circuit, what does the lower motor neuron receive?
     options:
-      - text: 'A proprioceptive prediction error: how much muscle contraction would be required to make the sensed position match the descending prediction.'
+      - text: 'A proprioceptive prediction error, the gap between the sensed position and the predicted one.'
         correct: true
-      - text: 'A motor command: a finished instruction saying which muscles to contract and by how much, computed in the motor cortex.'
+      - text: 'A finished motor command, listing the muscles to contract as computed in the motor cortex.'
         feedback: |
           Tempting, because that is how we usually describe motor control. In this proposal the cortex sends only a prediction of the proprioceptive data. The quantity that reaches the motor neuron is the *difference* between that prediction and the sensed data, and it vanishes when the movement is done.
-      - text: 'The sensed limb position $y$ itself.'
+      - text: 'The sensed limb position $y$ itself, passed on from the dorsal horn in the form it arrived.'
         feedback: |
           The raw data arrive in the dorsal horn, but the motor neuron must be driven by the mismatch with the prediction. Driven by $y$ alone it would contract whatever the cortex expects.
     explanation: |
-      The error $\tilde\epsilon_y=\tilde y-\tilde g$ is formed in the spinal cord. It drives the muscles, and the movement it causes removes it: the error suppresses itself. This is why "the only thing we need to generate a movement is a prediction of the sensory consequences of that movement".
+      The error $\tilde\epsilon_y=\tilde y-\tilde g$ is formed in the spinal cord. It says how much muscle contraction would be needed to make the sensed position match the descending prediction. It drives the muscles, and the movement it causes removes it: the error suppresses itself. This is why "the only thing we need to generate a movement is a prediction of the sensory consequences of that movement".
 
   - type: widget
     id: arm-widget
@@ -166,16 +166,18 @@ cards:
     prompt: |
       A student reads the two results above ($\Pi_y=4$: $\mu=0.2$, $\dot u=0.8$; $\Pi_y=0.25$: $\mu=0.8$, $\dot u=0.2$) and says: "attenuating the sensory precision makes the reflex faster, because the belief is closer to the intention". Which statement is correct?
     options:
-      - text: 'No: the initial rate $\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}(\eta-y)$ **rises** with $\Pi_y$, so attenuation makes the arm start more slowly. What attenuation protects is the belief "I am moving", which is what allows the movement to start at all.'
+      - text: 'No, the initial rate rises with $\Pi_y$, and attenuation serves to protect the belief "I am moving".'
         correct: true
-      - text: 'Yes: a belief close to $\eta$ means a large error, and a large error means a fast reflex.'
+      - text: 'Yes, a belief closer to $\eta$ leaves a larger error, and a larger error gives a faster reflex.'
         feedback: |
           The error that drives the reflex is multiplied by $\Pi_y$ and the product falls: here $\Pi_y\epsilon_y$ is $0.25\times0.8=0.2$, against $4\times0.2=0.8$. The error is larger when $\Pi_y$ is small, but the weight shrinks faster.
-      - text: 'No: the rate does not depend on $\Pi_y$ at all, only on $\eta-y$.'
+      - text: 'No, the initial rate stays the same for any $\Pi_y$, as it is set by the distance $\eta-y$ alone.'
         feedback: |
           It does depend on it, through the weight and through the belief. For $\Pi_y\to\infty$ the rate tends to $\Pi_v(\eta-y)$, for small $\Pi_y$ it tends to $\Pi_y(\eta-y)$.
     explanation: |
-      Attenuation is not about speed. If the data were trusted fully, the belief "I am moving" would be corrected by the still arm before the reflex could act. Turning the precision down lets the belief survive the first moments, and it is the surviving belief that the reflex then fulfils.
+      The initial rate is
+      $$\dot u=\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}\,(\eta-y),$$
+      which **rises** with $\Pi_y$, so attenuation makes the arm start more slowly. Attenuation is not about speed. If the data were trusted fully, the belief "I am moving" would be corrected by the still arm before the reflex could act. Turning the precision down lets the belief survive the first moments, and it is the surviving belief that the reflex then fulfils.
 
   - type: text
     id: attenuation
@@ -192,12 +194,12 @@ cards:
     prompt: |
       The primary motor cortex has very few granular cells (the spiny stellate cells of layer IV, where ascending errors arrive). In the process theory of motor control by prediction, what is a possible reason?
     options:
-      - text: 'Proprioceptive prediction errors can always be resolved by reflexes (acting), not by updating beliefs, so motor cortex has little need for the cells that receive ascending errors.'
+      - text: 'Its proprioceptive errors can be resolved by acting, so it has little need to receive them.'
         correct: true
-      - text: 'Motor cortex sends no signals, so it needs no input layer.'
+      - text: 'Its job is to send commands down to the spinal cord, so ascending messages have little to tell it.'
         feedback: |
-          It sends a lot: the pyramidal tract starts there. The point is about what it *receives*: layer IV is the entry for the errors that drive belief updating, which the motor cortex can leave to the spinal reflex.
-      - text: 'Layer IV holds the expectations $\mu$, which motor cortex does not need.'
+          It does send a lot down the pyramidal tract, but what it sends is a prediction, not a command. The question is which errors come back up: proprioceptive ones can be settled by the spinal reflex.
+      - text: 'Layer IV holds the expectations $\mu$, and an area that works by reflex has little need to keep them.'
         feedback: |
           In the cortical column, layer IV holds the cells that receive ascending errors, not the expectations; those sit in the superficial and deep pyramidal cells (here: the Betz cells).
     explanation: |
@@ -226,12 +228,12 @@ cards:
     prompt: |
       In the discrete circuit of the cortical column, layer V holds the predicted outcomes $\mathbf o_\pi$ and the difference $\boldsymbol\varsigma_\pi=\ln\mathbf o_\pi-\ln\mathbf C$ between predicted and preferred outcomes ($\mathbf C$ = preferences, one entry per outcome), which together give the expected free energy $\mathbf G_\pi=\mathbf H\cdot\mathbf s_\pi+\mathbf o_\pi\cdot\boldsymbol\varsigma_\pi$ of a policy $\pi$. Which messages could layer V send to the striatum, and what would it compute?
     options:
-      - text: 'The predicted outcomes $\mathbf o_\pi$ and the differences $\boldsymbol\varsigma_\pi$; the striatum could combine them into the expected free energy $\mathbf G$ of each policy, which fits a role in planning.'
+      - text: 'The predicted outcomes $\mathbf o_\pi$ and differences $\boldsymbol\varsigma_\pi$, which the striatum combines into $\mathbf G$ for each policy.'
         correct: true
-      - text: 'The posterior over policies $\boldsymbol\pi$, which the striatum then uses to select the policy.'
+      - text: 'The posterior $\boldsymbol\pi$ over the policies, which the striatum then uses to pick the one to be carried out.'
         feedback: |
           In this mapping the posterior over policies is the *result*, placed in the output nucleus (the internal globus pallidus), not an input from the cortex. The input carries the ingredients of $\mathbf G$.
-      - text: 'Proprioceptive prediction errors, exactly as the spinal cord receives.'
+      - text: 'A prediction of limb position, as sent to the spinal cord, which the striatum turns into a chosen movement.'
         feedback: |
           The spinal projection carries a prediction of proprioceptive data. The striatal projection carries the quantities needed to score policies, which are about outcomes and preferences, not about limb position.
     explanation: |
@@ -311,12 +313,12 @@ cards:
     prompt: |
       The indirect pathway has two inhibitory synapses and one excitatory one in a chain: striatum, external globus pallidus, subthalamic nucleus, output nucleus. Count the sign flips. What is the net sign of its effect on the output nucleus when the striatal D2 cells fire more?
     options:
-      - text: 'Net excitation: $(-)(-)(+)=+$. The output nucleus fires more, so the behaviour it holds down is suppressed.'
+      - text: 'Net excitation, so the output nucleus fires more and the behaviour it holds down is suppressed.'
         correct: true
-      - text: 'Net inhibition: two inhibitory synapses out of three make the chain inhibitory.'
+      - text: 'Net inhibition, so the output nucleus fires less and releases the behaviour it was holding down.'
         feedback: |
           Signs multiply, they are not voted on. Striatum inhibits GPe (GPe falls), GPe no longer inhibits STN (STN rises), STN excites the output (the output rises): two flips and one plus give $+$.
-      - text: 'No net effect: inhibition and excitation cancel.'
+      - text: 'No net change, so the output nucleus fires as before and the behaviour is left as it was.'
         feedback: |
           A chain does not cancel; each synapse transmits the change of the previous one. The only thing that matters is the product of the signs.
     explanation: |
@@ -359,13 +361,13 @@ cards:
     prompt: |
       Select **all** the statements that are *not* claimed by the proposal (they are misreadings of it).
     options:
-      - text: 'The striatum has been shown to compute $\mathbf G$ with the formulas of the model.'
+      - text: 'Recordings have shown that the striatum computes $\mathbf G$ with the formulas of the model.'
         correct: true
-      - text: '"Direct pathway = go, indirect pathway = stop": the indirect pathway only suppresses movement and carries no information about policies.'
+      - text: 'The indirect pathway could serve as a stop signal for movement, carrying no information about policies.'
         correct: true
-      - text: 'Habitual ($\mathbf E$) and goal-directed ($\mathbf G$) drives are called "model-free" and "model-based" systems, so the habit system works without any model.'
+      - text: 'The habit prior $\mathbf E$ could be a "model-free" system, one that runs without any model of the task.'
         correct: true
-      - text: 'Layer V could send a prediction to the spinal cord and the ingredients of $\mathbf G$ to the striatum, and the basal ganglia could be involved in planning.'
+      - text: 'Layer V could send a prediction to the spinal cord and, to the striatum, what is needed to compute $\mathbf G$.'
         feedback: |
           This is what *is* proposed: a possible mapping, consistent with the anatomy and with the role of the basal ganglia in planning.
     explanation: |
@@ -383,18 +385,18 @@ cards:
     prompt: |
       The **thalamus** is a deep structure on the route between the senses and the cortex. It is divided into **primary** nuclei (for instance the lateral geniculate nucleus, the relay between the eye and the visual cortex) and **secondary** nuclei (the pulvinar, linked to the posterior cortex, and the mediodorsal nucleus, linked to the frontal cortex). Select **all** statements that agree with the proposal.
     options:
-      - text: 'A primary nucleus could play the role of a lower cortical region: it targets layer IV and receives backward projections from deep pyramidal cells, which could be construed as predictions.'
+      - text: 'A primary nucleus could act like a lower cortical region, targeting layer IV and receiving predictions back.'
         correct: true
-      - text: 'Secondary nuclei could have a role in predicting second order statistics (precision, variance), consistent with figure-ground discrimination tasks. This is speculative.'
+      - text: 'Secondary nuclei could help to predict second order statistics, such as the precision of the data.'
         correct: true
-      - text: 'The thalamus is only a passive relay and does not matter for message passing.'
+      - text: 'The thalamus is a passive relay for the senses, passing input to the cortex outside the message passing.'
         feedback: |
           The lateral geniculate nucleus is often *thought of* as a relay. But it receives both sensory input and cortical predictions, which is exactly what an error-holding population does.
-      - text: 'Primary nuclei target layer V, because they carry predictions.'
+      - text: 'A primary nucleus could carry the predictions of the cortex, delivering them to layer V of its target.'
         feedback: |
           Primary nuclei target **layer IV**, the layer that receives ascending messages, as a lower cortical area does.
     explanation: |
-      Primary nuclei behave like a low level of the hierarchy (they hold, in effect, first order statistics: the data). Secondary nuclei could be the place for **second order** statistics, precision and variance. The division of the thalamus into primary and secondary nuclei would then mirror the division into first and second order statistics. This is a simplified suggestion: a guess to be tested.
+      Primary nuclei behave like a low level of the hierarchy (they hold, in effect, first order statistics: the data), and the backward projections they receive from deep pyramidal cells could be construed as predictions. Secondary nuclei could be the place for **second order** statistics, precision and variance, which is consistent with what is seen in figure-ground discrimination tasks. The division of the thalamus into primary and secondary nuclei would then mirror the division into first and second order statistics. This is a simplified suggestion: a guess to be tested.
 
   - type: text
     id: summary

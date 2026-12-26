@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-25 Option rewrite Level 5: 7 lessons rewritten and reviewed; form-cues longest correct about 0.29 after (before: up to 0.92 in one block), most cautious about 0.38. Conventions fixed here: none.
+
 - 2026-12-25 Option rewrite Level 4: 12 lessons rewritten and reviewed; form-cues longest correct about 0.27 after (before: up to 0.88 in one block), most cautious about 0.35. Conventions fixed here: none.
 
 - 2026-12-25 Option rewrite Level 3: 10 lessons rewritten and reviewed; form-cues longest correct about 0.31 after (before: up to 0.95 in one block), most cautious about 0.40. Three defensible wrong options found by the review and replaced. Conventions fixed here: none.

@@ -24,11 +24,11 @@ nodes:
       - body: |
           In a hierarchy of levels $(i)$, belief updating has two kinds of unit. **Error units** hold a reward signal, how much better than expected the outcome was; **expectation units** hold the belief $\tilde\mu$ and are driven by precision-weighted errors:
 
-          $$\begin{gathered}\epsilon_v^{(i)}=\mu_v^{(i)}-g^{(i+1)}(\cdot)\\\dot{\tilde\mu}-D\tilde\mu=-\nabla_{\tilde\mu}F\end{gathered}$$
+          $$\begin{gathered}\epsilon_v^{(i)}=\mu_v^{(i)}-g^{(i+1)}(\cdot)\\\dot{\tilde\mu}-D\tilde\mu=+\nabla_{\tilde\mu}F\end{gathered}$$
         feedback: |
-          An error is a mismatch about **any** quantity the model predicts (a pixel, an arm angle, a hidden cause). Its sign says above or below the prediction. It has nothing to do with reward as such.
+          An error is a mismatch about **any** quantity the model predicts (a pixel, an arm angle, a hidden cause), with no special tie to reward. The sign of the update is wrong too: beliefs go **down** the gradient of $F$.
       - body: |
-          In a hierarchy of levels $(i)$, belief updating has two kinds of unit. **Error units** hold a mismatch, an expectation minus a prediction; **expectation units** hold the belief $\tilde\mu$ and are driven by precision-weighted errors:
+          In a hierarchy of levels $(i)$, belief updating has two kinds of unit. **Error units** hold the prediction that the level above sends down; **expectation units** hold the belief $\tilde\mu$ and are driven by precision-weighted errors:
 
           $$\begin{gathered}\epsilon_v^{(i)}=g^{(i+1)}(\cdot)\\\dot{\tilde\mu}-D\tilde\mu=+\nabla_{\tilde\mu}F\end{gathered}$$
         feedback: |
@@ -48,15 +48,15 @@ nodes:
       - body: |
           On a cortical column (layers I to VI from the surface) the errors and expectations could sit in different layers. **Ascending messages are predictions, descending messages are prediction errors.** The prediction enters the spiny stellate cells of layer IV and leaves the superficial pyramidal cells of layer III; errors live in layer II and the deep layers, and the deep pyramidal cells send the errors down.
 
-          An inhibitory arrow need not be one synapse: it can go through an interneuron.
+          Every inhibitory arrow is a single direct synapse, so the wiring can be read straight off the arrows.
         feedback: |
-          The direction is reversed. The level above holds the more abstract belief and sends it down as a prediction; the level below sends up what it could not explain, the error.
+          The direction is reversed: the level above sends its belief down as a prediction, and the level below sends up the error it could not explain. Also, an arrow is a **message**, not a synapse; a descending inhibition can be disynaptic.
       - body: |
           On a cortical column (layers I to VI from the surface) the errors and expectations could sit in different layers. **Ascending messages are prediction errors, descending messages are predictions.** The error enters the spiny stellate cells of layer IV and leaves the superficial pyramidal cells of layer III; expectations live in layer II and the deep layers, and the deep pyramidal cells send the predictions down.
 
-          Every inhibitory arrow in the figure is a single direct synapse, and the mapping is established anatomy.
+          Every inhibitory arrow is a single direct synapse, so the wiring can be read straight off the arrows.
         feedback: |
-          An arrow is a **message**, not a synapse; a descending inhibition can be disynaptic (an excitatory fibre onto an inhibitory interneuron). And the mapping is a hypothesis that makes testable predictions.
+          An arrow is a **message**, not a synapse. A descending inhibition can be disynaptic: an excitatory fibre onto an inhibitory interneuron, which then inhibits.
     explanation: |
       The hierarchy of the previous level becomes a stack of areas, each with the same six-layer wiring.
 
@@ -76,7 +76,7 @@ nodes:
 
           $$\sin^2\theta=\tfrac12\,(1-\cos2\theta)$$
 
-          doubles it. So ascending errors are predicted to be **slower** (alpha and beta) than descending predictions (gamma).
+          doubles it. So ascending errors are predicted to be **slower** (alpha and beta, about 8 to 30 Hz) than descending predictions (gamma, about 30 to 100 Hz): an empirical prediction, consistent with measured spectra, not a theorem.
         feedback: |
           The nonlinearity sits in the prediction $g$, and what it distorts is the error built from it. The cosine of $2\theta$ has twice the frequency, so the errors are the faster signal.
       - body: |
@@ -84,9 +84,9 @@ nodes:
 
           $$\sin^2\theta=\tfrac12\,(1-\cos2\theta)$$
 
-          doubles it. So ascending errors are **proven** to be faster than descending predictions, because the measured spectra confirm it.
+          doubles it. So ascending errors are **proven** to be slower (alpha and beta, about 8 to 30 Hz) than descending predictions (gamma, about 30 to 100 Hz): a theorem, which the measured spectra settle beyond further testing.
         feedback: |
-          Finding the pattern is consistent with the proposal but does not prove it: other theories can also place fast and slow rhythms in different directions. It is an empirical prediction that could fail.
+          Two slips. Doubling the frequency makes the errors the **faster** signal. And a matching spectrum is consistent with the proposal without proving it, since it is an empirical prediction that could fail.
     explanation: |
       The theory therefore ties a frequency to the direction of a message, a rare testable link between the equations and recordings.
 
@@ -100,13 +100,13 @@ nodes:
       $$\mathbf s=\sum_\pi \pi\;\mathbf s_\pi$$
     decoys:
       - body: |
-          For a model with states $\mathbf s$, outcomes $\mathbf o$ and policies $\pi$, the architecture is the same, and what travels between areas is, as in the continuous case, a **prediction error**:
+          For a model with states $\mathbf s$, outcomes $\mathbf o$ and policies $\pi$, the architecture is the same, and what travels between areas is, as in the continuous case, a **prediction error**, built from a plain sum over policies. With $\mathbf s_\pi$ the beliefs given a policy $\pi$ and $\pi$ also the posterior probability of that policy:
 
-          $$\boldsymbol\varepsilon=\mathbf s-\sum_\pi \pi\;\mathbf s_\pi$$
+          $$\boldsymbol\varepsilon=\mathbf s-\sum_\pi \mathbf s_\pi$$
         feedback: |
-          Errors stay inside the area (layer IV). What passes between areas is the expectation itself, averaged over policies. Not all message passing is error passing.
+          Errors stay inside the area (layer IV); what passes between areas is the expectation itself. And the average over policies is weighted by the posterior probability $\pi$ of each one.
       - body: |
-          For a model with states $\mathbf s$, outcomes $\mathbf o$ and policies $\pi$, the architecture is the same, but what travels between areas is a **mixture of expectations**, with the policies as a plain sum:
+          For a model with states $\mathbf s$, outcomes $\mathbf o$ and policies $\pi$, the architecture is the same, but what travels between areas is a **mixture of expectations**, a plain sum over the policies. With $\mathbf s_\pi$ the beliefs given a policy $\pi$ and $\pi$ also the posterior probability of that policy:
 
           $$\mathbf s=\sum_\pi \mathbf s_\pi$$
         feedback: |
@@ -136,11 +136,11 @@ nodes:
       - body: |
           Only the proprioceptive error depends directly on the muscle activity $u$ (the active state, which changes the data $\tilde y(u)$), so the reflex arc is
 
-          $$\dot u=-\nabla_u\tilde y(u)\cdot\tilde\Pi_y\,\tilde\epsilon_y$$
+          $$\dot u=-\nabla_{\tilde\mu}F$$
 
-          It could be mapped to layer IV of motor cortex receiving the proprioceptive error, as in sensory areas.
+          It could be mapped to layer IV of motor cortex receiving the proprioceptive error, as in sensory areas, and updating the belief there.
         feedback: |
-          Layer IV is scarce in motor cortex: proprioceptive errors are resolved by the reflex in the spinal cord, not by updating beliefs in the cortex.
+          Action descends the gradient with respect to $u$, not the belief $\tilde\mu$. And layer IV is scarce in motor cortex: proprioceptive errors are resolved by the reflex in the spinal cord.
     explanation: |
       A motor command is a prediction (the arm will be there), and the reflex arc makes it true.
 
@@ -160,13 +160,13 @@ nodes:
 
           $$\dot u=\frac{\Pi_v}{\Pi_y+\Pi_v}\,(\eta-y)$$
         feedback: |
-          The rate $\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}$ is smaller, not larger, when $\Pi_y$ falls. Attenuation lets the movement start (the belief is not overruled by the still arm); it never makes the reflex quicker.
+          The rate is $\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}$, which is smaller, not larger, when $\Pi_y$ falls. Attenuation lets the movement start; it does not make the reflex quicker.
       - body: |
-          In the one-level arm model (arm angle $y$, descending prediction $\eta$, prior precision $\Pi_v$, sensory precision $\Pi_y$), raising $\Pi_y$ keeps the belief near $\eta$, so "I am moving" survives while the arm is still. It does **not** speed the reflex up:
+          In the one-level arm model (arm angle $y$, descending prediction $\eta$, prior precision $\Pi_v$, sensory precision $\Pi_y$), raising $\Pi_y$ keeps the belief near $\eta$, so "I am moving" survives while the arm is still. It also makes the reflex **faster**, since the rate grows with it:
 
           $$\dot u=\frac{\Pi_y\Pi_v}{\Pi_y+\Pi_v}\,(\eta-y)$$
         feedback: |
-          Raising $\Pi_y$ does the opposite: the belief is dragged to the data (the arm is still) and the movement never starts. It is the lowering of $\Pi_y$ that protects the prediction.
+          Raising $\Pi_y$ drags the belief to the data (the arm is still), so the movement does not start. It is the **lowering** of $\Pi_y$ that protects the prediction.
     explanation: |
       Saccadic suppression is an example. Failures to attenuate are hypothesised to contribute to passivity phenomena and catatonia.
 
@@ -180,17 +180,17 @@ nodes:
       $$\boldsymbol\pi=\sigma(\ln\mathbf E-\mathbf F-\mathbf G)$$
     decoys:
       - body: |
-          The posterior over policies could be mapped to the output nucleus of the basal ganglia. The direct pathway is the "go" signal that selects a policy and the indirect pathway is the "stop" signal that always vetoes it:
+          The posterior over policies, with $\mathbf F$ the variational free energy, $\mathbf G$ the expected free energy and $\mathbf E$ the habit prior, could be mapped to the output nucleus of the basal ganglia. The direct pathway is the "go" signal that selects a policy and the indirect pathway is the "stop" signal that vetoes it:
 
-          $$\boldsymbol\pi=\sigma(\ln\mathbf E-\mathbf F-\mathbf G)$$
+          $$\boldsymbol\pi=\sigma(\ln\mathbf E+\mathbf F+\mathbf G)$$
         feedback: |
-          "Go" and "stop" is a rough shorthand. In the proposal the two pathways are two **terms of the policy score**: $-\mathbf G$ (goal-directed) and $+\ln\mathbf E$ (habit), two drives on the same $\boldsymbol\pi$.
+          "Go" and "stop" is a rough shorthand: the two pathways carry two **terms of the policy score**. And $\mathbf F$ and $\mathbf G$ are costs, so they enter with a minus sign.
       - body: |
           The posterior over policies, with $\mathbf F$ the variational free energy, $\mathbf G$ the expected free energy and $\mathbf E$ the habit prior, could be mapped to the output nucleus of the basal ganglia. The direct pathway (one inhibition) carries $\mathbf G$ with net sign $-$; the indirect one, $(-)(-)(+)=+$, the habit prior:
 
           $$\boldsymbol\pi=\sigma(\ln\mathbf E+\mathbf F+\mathbf G)$$
         feedback: |
-          $\mathbf F$ and $\mathbf G$ are costs: a policy with a large cost must lose weight, so they enter with a minus sign, and only the habit prior enters with a plus.
+          $\mathbf F$ and $\mathbf G$ are costs: a policy with a large cost must lose weight, so they enter with a minus sign, and the habit prior enters with a plus.
     explanation: |
       The signs of the synapses reproduce the signs in the equation, which is the point of the mapping.
 
@@ -202,13 +202,13 @@ nodes:
       The thalamus is speculative in this picture. Primary nuclei could play the role of a lower cortical area, feeding layer IV like the data of an ascending message. Secondary nuclei (pulvinar, mediodorsal) **could** handle second-order statistics, the precision $\Pi=\Sigma^{-1}$ of the data (the inverse of their variance $\Sigma$).
     decoys:
       - body: |
-          The thalamus is established in this picture. Primary nuclei play the role of a lower cortical area, feeding layer IV. Secondary nuclei (pulvinar, mediodorsal) compute the precision $\Pi=\Sigma^{-1}$ of the data (the inverse of their variance $\Sigma$).
+          The thalamus is established in this picture. Primary nuclei play the role of a lower cortical area, feeding layer IV like the data of an ascending message. Secondary nuclei (pulvinar, mediodorsal) **do** handle first-order statistics, the mean of the data, and leave the precision $\Pi=\Sigma^{-1}$ (the inverse of the variance $\Sigma$) to the primary nuclei.
         feedback: |
-          Nothing here is established: it is a hypothesis, with testable consequences. The pulvinar's role is an open question.
+          Nothing here is established: it is a hypothesis with testable consequences. And the roles are swapped: the primary nuclei would hold the data, the secondary ones their precision.
       - body: |
-          The thalamus is speculative in this picture. Primary nuclei could play the role of a lower cortical area, feeding layer IV like the data of an ascending message. Secondary nuclei (pulvinar, mediodorsal) **could** handle second-order statistics, the covariance $\Sigma=\Pi^{-1}$ (the inverse of the precision $\Pi$) of the data.
+          The thalamus is speculative in this picture. Primary nuclei could play the role of a lower cortical area, feeding layer IV like the data of an ascending message. Secondary nuclei (pulvinar, mediodorsal) **could** handle first-order statistics, the mean of the data, and leave the precision $\Pi=\Sigma^{-1}$ (the inverse of the variance $\Sigma$) to the primary nuclei.
         feedback: |
-          The precision is the inverse of the covariance, so $\Pi=\Sigma^{-1}$. Swapping them reverses which data are trusted.
+          The roles are swapped. Primary nuclei, which receive the sensory input, would hold the data (first-order statistics); the secondary nuclei could handle second-order statistics, such as the precision.
     explanation: |
       If it holds, the thalamus is more than a relay: it would supply the weights that scale the errors.
 
@@ -228,17 +228,17 @@ nodes:
 
           $$\mu^*=\frac{\Pi_y\,\eta+\Pi_v\,y}{\Pi_y+\Pi_v}$$
 
-          A larger $\Pi_y$ drags $\mu^*$ toward the data.
+          A larger $\Pi_y$ drags $\mu^*$ toward the prior mean. Changing a precision is **slow**: it rewrites how the signal is interpreted.
         feedback: |
-          The weights are on the wrong terms: here a larger $\Pi_y$ would pull toward the prior. Each source is weighted by its own precision. Check: $\Pi_y\to\infty$ must give $\mu^*=y$.
+          Each source is weighted by its own precision, so $\Pi_y\to\infty$ must give $\mu^*=y$. And changing a precision is fast; the slow change of interpretation is learning.
       - body: |
           One level, data $y$ with precision $\Pi_y$, prior mean $\eta$ with precision $\Pi_v$. The error travels with weight $\Pi\,\epsilon$, and the best belief is the precision-weighted compromise
 
           $$\mu^*=\frac{\Pi_y\,y+\Pi_v\,\eta}{\Pi_y+\Pi_v}$$
 
-          Changing a precision is **slow** and rewrites how the signal is interpreted.
+          A larger $\Pi_y$ drags $\mu^*$ toward the data. Changing a precision is **slow**: it rewrites how the signal is interpreted.
         feedback: |
-          That describes learning. A precision only rescales a signal, quickly; the interpretation (the model itself) changes slowly, by learning.
+          That describes learning. A precision rescales a signal, quickly; the interpretation (the model itself) changes slowly, by learning.
     explanation: |
       With $y=2$, $\eta=0$ and $\Pi=(4,1)$ the belief is $1.6$; with $\Pi_y=1$ it is $1$: same stimulus, smaller response.
 
@@ -254,21 +254,21 @@ nodes:
       A large $\gamma$ makes the policy with the lowest $\mathbf G$ nearly certain; $\gamma=0$ makes all policies equal.
     decoys:
       - body: |
-          Each distribution has its own precision. For policies, the expected free energy $\mathbf G$ is scaled by a precision $\gamma>0$:
+          One precision is shared by all the distributions. For policies, the expected free energy $\mathbf G$ is scaled by that precision $\gamma>0$:
 
           $$P(\pi)=\sigma(\gamma\,\mathbf G)$$
 
-          A large $\gamma$ makes the policy with the lowest $\mathbf G$ nearly certain.
+          A large $\gamma$ makes the policy with the highest $\mathbf G$ nearly certain; $\gamma=0$ makes all policies equal.
         feedback: |
-          With $+\gamma\mathbf G$ the highest cost would win. The minus sign stays, and $\gamma$ only sharpens the choice.
+          Each distribution has its **own** precision. And $\mathbf G$ is a cost, so it enters with a minus sign: with $+\gamma\mathbf G$ the highest cost would win.
       - body: |
-          Each distribution has its own precision. For policies, the expected free energy $\mathbf G$ is scaled by a precision $\gamma>0$:
+          One precision is shared by all the distributions. For policies, the expected free energy $\mathbf G$ is scaled by that precision $\gamma>0$:
 
           $$P(\pi)=\sigma(-\gamma\,\mathbf G)$$
 
-          A large $\gamma$ makes all policies equal; $\gamma=0$ makes the lowest $\mathbf G$ certain.
+          A large $\gamma$ makes the policy with the lowest $\mathbf G$ nearly certain; $\gamma=0$ makes all policies equal.
         feedback: |
-          Reversed. At $\gamma=0$ the exponent vanishes and every policy has the same probability; as $\gamma$ grows the differences in $\mathbf G$ are amplified.
+          Each distribution has its **own** precision: one can trust the senses and be unsure of the plan. $\gamma$ is the one for policies.
     explanation: |
       Example: $\mathbf G=(1,0.8)$ gives the second policy $0.550$ at $\gamma=1$ and $0.690$ at $\gamma=4$.
 
@@ -292,13 +292,13 @@ nodes:
         feedback: |
           Acetylcholine and noradrenaline are swapped: acetylcholine could be mapped to the likelihood precision $\zeta$, noradrenaline to the transition precision $\omega$.
       - body: |
-          A neuromodulator is a chemical that rescales how strongly many neurons respond. Each could be mapped to a quantity of the model:
+          A neuromodulator is a chemical that rescales how strongly many neurons respond. Each could be mapped to one quantity of the model (a hypothesis):
 
-          $$\begin{gathered}\zeta\ (\text{likelihood})\leftrightarrow\text{acetylcholine}\\\omega\ (\text{transitions})\leftrightarrow\text{noradrenaline}\\-\mathbf G\ (\text{value})\leftrightarrow\text{dopamine}\end{gathered}$$
+          $$\begin{gathered}\zeta\ (\text{likelihood})\leftrightarrow\text{noradrenaline}\\\omega\ (\text{transitions})\leftrightarrow\text{acetylcholine}\\-\mathbf G\ (\text{value})\leftrightarrow\text{dopamine}\end{gathered}$$
 
-          A dopamine burst is the reward itself.
+          A dopamine burst is the reward itself. Serotonin ($\chi$) is the least settled.
         feedback: |
-          Dopamine could be mapped to the **confidence** $\gamma$ that sharpens the choice between policies, not to $\mathbf G$ and not to reward as such.
+          Acetylcholine goes with $\zeta$ and noradrenaline with $\omega$. And dopamine could be mapped to the **confidence** $\gamma$, not to $\mathbf G$ or to reward as such.
     explanation: |
       Each modulator turns one precision up or down, which is why one chemical can change a whole circuit at once.
 
@@ -316,11 +316,11 @@ nodes:
       - body: |
           **Learning is fast and only rescales the signal.** The slowly varying parameters, such as the likelihood matrix $\mathbf A$, are beliefs too, and their substrate would be neuromodulators. With counts $\mathbf a$ of the shape of $\mathbf A$, after a one-hot outcome $\mathbf o$ and state belief $\mathbf s$:
 
-          $$\mathbf a\leftarrow\mathbf a+\mathbf o\otimes\mathbf s$$
+          $$\mathbf a\leftarrow\mathbf a+\mathbf s\otimes\mathbf s$$
 
           and $\mathbf A$ is each column of $\mathbf a$ divided by its sum.
         feedback: |
-          Mixed up with gain. Neuromodulators change precisions, fast; learning changes the model parameters, slowly, and its substrate would be synaptic efficacy.
+          Mixed up with gain: learning changes the model parameters slowly, in synaptic efficacy. And the count needs the outcome, $\mathbf o\otimes\mathbf s$, since the rows of $\mathbf A$ are outcomes.
       - body: |
           **Learning is slow and changes the interpretation.** The slowly varying parameters, such as the likelihood matrix $\mathbf A$, are beliefs too, and their substrate would be synaptic efficacy. With counts $\mathbf a$ of the shape of $\mathbf A$, after a one-hot outcome $\mathbf o$ and state belief $\mathbf s$:
 
@@ -354,11 +354,11 @@ nodes:
       - body: |
           The lowest level is continuous (muscle lengths, luminances); higher levels tend to be categorical. A discrete state $s$ supplies the prior mean $\eta_s$ of a continuous cause, and with data precision $\Pi_y$ it gets the free energy and posterior
 
-          $$\begin{gathered}F_s=\tfrac12\,\Pi_y\,(y-\eta_s)^2\\Q(s)=\sigma(-F)_s\end{gathered}$$
+          $$\begin{gathered}F_s=\tfrac12\,\Pi_y\,(y-\eta_s)^2\\Q(s)=\sigma(F)_s\end{gathered}$$
 
           A decision sets the muscle directly, with no continuous level needed.
         feedback: |
-          A decision sets a **prior**, the descending prediction, and the continuous level fulfils it by reflex arcs. The discrete level does not speak in muscle numbers.
+          The posterior is $\sigma(-F)$, so that a badly fitting state loses weight. And a decision sets a **prior**, the descending prediction, which the continuous level fulfils by reflex arcs.
     explanation: |
       Toy numbers: $y=0.5$, $\Pi_y=2$, $\eta=\mp1$ give $Q(\text{right})=0.881$.
 
@@ -370,11 +370,11 @@ nodes:
       The continuous level does not send raw data up. From its posterior expectations $\tilde\mu$ and variances it computes the likelihood of its trajectory under each discrete outcome. This interface $\tilde{\mathbf o}^{(2)}$ combines with the prior from the policies, so the discrete level only ever sees categories.
     decoys:
       - body: |
-          The continuous level sends the raw data $y$ up to the discrete level, which reads it as an outcome $\tilde{\mathbf o}^{(2)}$ and ignores the variances.
+          The continuous level sends the raw data $y$ up to the discrete level, which reads it as an outcome $\tilde{\mathbf o}^{(2)}$ and ignores the variances. This reading replaces the prior from the policies, so the discrete level simply adopts what arrives from below.
         feedback: |
-          The discrete level only sees categories. The message is a likelihood over outcomes, built from the posterior expectations **and** variances of the continuous level.
+          The discrete level sees categories: the message is a likelihood over outcomes, built from the posterior expectations **and** variances. It is then combined with the prior from the policies.
       - body: |
-          The continuous level computes a likelihood over outcomes $\tilde{\mathbf o}^{(2)}$ and sends it up; the discrete level discards its own prior and simply adopts it.
+          The continuous level does not send raw data up. From its posterior expectations $\tilde\mu$ and variances it computes the likelihood of its trajectory under each discrete outcome. This interface $\tilde{\mathbf o}^{(2)}$ replaces the prior from the policies, so the discrete level simply adopts it.
         feedback: |
           The likelihood is combined with the prior from the policies, not substituted for it. Posterior = prior times likelihood, as at every level.
     explanation: |
