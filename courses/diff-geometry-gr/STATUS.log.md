@@ -1,5 +1,6 @@
 # Status log
 
+- 2026-12-26: option audit Level 2: all blocks rewritten and reviewed; fixed a false decoy feedback in the map, stock openers and an unsourced quotation. Conventions fixed here: none.
 - 2026-12-26: option audit Level 1: 15 questions rewritten (yes/no cue removed), reviewed; correct-is-longest 12/16 before, 3/16 after. Conventions fixed here: none.
 
 - 2026-12-14 Open items: web-checked the caption facts logged UNVERIFIED (ch05, ch08, ch10). Removed Hilbert "printed in 1916" (not found); Lorentz "earlier versions in 1895 and 1899" now "from 1892 on". Conventions fixed here: none.

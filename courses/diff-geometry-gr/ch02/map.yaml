@@ -26,11 +26,21 @@ nodes:
       Nothing about lengths or angles.
     decoys:
       - body: |
-          A set of arrows in which any two have a **length and an angle between them**, closed under adding arrows tip to tail and under stretching them.
+          A set $V$ of arrows with a tip-to-tail addition and a stretching by real numbers such that
+
+          - any two arrows have a **length and an angle between them**;
+          - sums and stretched arrows stay in $V$, which holds a zero arrow and the reverse of each arrow.
+
+          Sizes and directions are part of the definition.
         feedback: |
           Lengths and angles are *extra* structure, a metric, which comes much later in the course. The axioms only ask that you can add and scale. That is why polynomials and functions are vector spaces too, even though they are not arrows.
       - body: |
-          Lists of numbers $(x^1,\dots,x^d)$ that transform **contravariantly** when you change basis.
+          A set $V$ of lists of numbers $(x^1,\dots,x^d)$, added and scaled entry by entry, such that
+
+          - each list gives the entries of one object in a chosen basis;
+          - the entries transform **contravariantly** when you change basis.
+
+          The transformation rule is what makes a list a vector.
         feedback: |
           That describes *components*, and components only exist after you choose a basis. The vector space comes first, with no basis at all. A vector is an element of $V$; its components are one description of it.
     explanation: |
@@ -52,9 +62,9 @@ nodes:
 
           - **injective**: every $n\in\mathcal{N}$ equals $\phi(p)$ for some $p\in\mathcal{M}$;
           - **surjective**: $\phi(p_1) = \phi(p_2) \Rightarrow p_1 = p_2$;
-          - **bijective**: both. Exactly then $\phi^{-1}$ exists, and $(\varphi\circ\phi)^{-1} = \phi^{-1}\circ\varphi^{-1}$.
+          - **bijective**: both. Exactly then $\phi^{-1}$ exists, and $(\varphi\circ\phi)^{-1} = \varphi^{-1}\circ\phi^{-1}$.
         feedback: |
-          The two definitions are swapped. *Injective* (one-to-one) means no two points share an image. *Surjective* (onto) means every point of the target $\mathcal{N}$ is hit.
+          The two definitions are swapped. *Injective* (one-to-one) means no two points share an image. *Surjective* (onto) means every point of the target $\mathcal{N}$ is hit. The inverse of a composition is also in the wrong order: it is $\phi^{-1}\circ\varphi^{-1}$.
       - body: |
           For a map $\phi: \mathcal{M}\to\mathcal{N}$:
 
@@ -86,9 +96,9 @@ nodes:
       - body: |
           $\phi: V\to W$ is **linear** if it has the form
           $$\phi(\mathcal{X}) = A\,\mathcal{X} + b$$
-          for a matrix $A$ and a fixed vector $b$. The set $\mathrm{Hom}(V,W)$ of linear maps is **itself a vector space**.
+          for a matrix $A$ and a fixed vector $b$. The set $\mathrm{Hom}(V,W)$ of linear maps is **just a set**: maps cannot be added or scaled.
         feedback: |
-          With $b\neq 0$ that map is *affine*, not linear: $\phi(0) = b\neq 0$, and $\phi(\mathcal{X}\oplus\mathcal{Y})\neq\phi(\mathcal{X})\oplus\phi(\mathcal{Y})$. Also, linearity is defined without matrices. A matrix only appears once you pick bases.
+          With $b\neq 0$ that map is *affine*, not linear: $\phi(0) = b\neq 0$, and $\phi(\mathcal{X}\oplus\mathcal{Y})\neq\phi(\mathcal{X})\oplus\phi(\mathcal{Y})$. Also, linearity is defined without matrices, which only appear once you pick bases. And linear maps can be added and scaled point by point, so $\mathrm{Hom}(V,W)$ is a vector space.
     explanation: |
       Linear maps are the maps that respect the two operations of the vector space. Because they form a vector space themselves, choosing $W = \mathbb{R}$ immediately gives a new vector space, the dual.
 
@@ -124,11 +134,13 @@ nodes:
     decoys:
       - body: |
           $$V^* := \{\text{all maps } V\to\mathbb{R}\},$$
-          linear or not. Its elements $\mathsf{X},\mathsf{Y}$ are **covectors**: each eats a vector and returns a number.
+          linear or not. Its elements $\mathsf{X},\mathsf{Y}$ are **covectors**: each eats a vector and returns a number. $V^*$ is a vector space because such maps can be added and scaled.
         feedback: |
           Only **linear** maps are covectors. A function like "the square of the first component" eats a vector and returns a number, but it is not linear, so it is not in $V^*$.
       - body: |
-          $V^*$ is the set of vectors of $V$ written as **rows instead of columns**. Its elements $\mathsf{X},\mathsf{Y}$ are **covectors**.
+          $V^*$ is the set of vectors of $V$ written as **rows instead of columns**,
+          $$V^* := \{\mathcal{X}^{\mathsf{T}} : \mathcal{X}\in V\}.$$
+          Its elements $\mathsf{X},\mathsf{Y}$ are **covectors**: each row multiplies a column and returns a number. $V^*$ is a vector space because rows can be added and scaled.
         feedback: |
           Rows and columns are ways to write *components*, which need a basis. A covector is a different kind of object, a linear machine $V\to\mathbb{R}$. Without a metric there is no preferred way to turn a vector into a covector.
     explanation: |
@@ -194,11 +206,11 @@ nodes:
       - body: |
           Vector components are covariant,
           $$y^i = \sum_j (J^{-1})_j^i\, x^j ,$$
-          and so are covector components,
-          $$\mathtt{x}_j = \sum_i J^i_j\,\mathtt{y}_i .$$
-          Both follow the basis.
+          and covector components contravariant,
+          $$\mathtt{y}_i = \sum_j J_j^i\,\mathtt{x}_j .$$
+          So $\sum_i \mathtt{x}_i\, x^i$ is the same in every basis.
         feedback: |
-          Vector components run **against** the basis. Substituting $\hat{x}_i = \sum_j J_i^j\cdot\hat{y}_j$ into $\mathcal{X} = \sum_i x^i\cdot\hat{x}_i$ gives $y^j = \sum_i J_i^j\, x^i$, with $J$, not $J^{-1}$. If the basis doubles, the components halve.
+          The two laws are swapped. Substituting $\hat{x}_i = \sum_j J_i^j\cdot\hat{y}_j$ into $\mathcal{X} = \sum_i x^i\cdot\hat{x}_i$ gives $y^j = \sum_i J_i^j\, x^i$, with $J$, not $J^{-1}$: vector components run **against** the basis, and covector components follow it. The last line fails too: with these two laws the matrices do not cancel for a shear, so the pairing would change with the basis.
       - body: |
           Vector components obey
           $$y^i = \sum_j J_j^i\, x^j ,$$
@@ -233,11 +245,11 @@ nodes:
       - body: |
           An $(r,s)$-tensor is a map with $r$ covector slots and $s$ vector slots,
           $$\begin{aligned}T: {}&\underbrace{V^*\times\cdots\times V^*}_{r}\\ &\times\underbrace{V\times\cdots\times V}_{s}\to\mathbb{R},\end{aligned}$$
-          that is **multilinear**: linear in each slot separately. Every tensor is a **single** tensor product of $r$ vectors and $s$ covectors,
+          that is **linear on the whole list of inputs at once**: $T(2\,\text{inputs}) = 2\,T(\text{inputs})$. Every tensor is a **single** tensor product of $r$ vectors and $s$ covectors,
           $$T = v_1\otimes\cdots\otimes v_r\otimes\mathsf{v}^1\otimes\cdots\otimes\mathsf{v}^s,$$
           so $\dim T^{(r,s)} = d^{\,r+s}$. Each upper index transforms like a vector component and each lower index like a covector component.
         feedback: |
-          Single products are special: the signed area $x^1y^2 - x^2y^1$ is no product of two covectors (a product's components satisfy $T_{11}T_{22} - T_{12}T_{21} = 0$, the area's give $1$). It is the **sum** $\hat{\mathfrak{x}}^1\otimes\hat{\mathfrak{x}}^2 - \hat{\mathfrak{x}}^2\otimes\hat{\mathfrak{x}}^1$. Every tensor is a sum of products, not one product.
+          Multilinear means linear in **each slot separately**, so doubling both inputs of a $(1,1)$-tensor multiplies the result by $4$. And single products are special: the signed area $x^1y^2 - x^2y^1$ is no product of two covectors (a product's components satisfy $T_{11}T_{22} - T_{12}T_{21} = 0$, the area's give $1$). It is the **sum** $\hat{\mathfrak{x}}^1\otimes\hat{\mathfrak{x}}^2 - \hat{\mathfrak{x}}^2\otimes\hat{\mathfrak{x}}^1$. Every tensor is a sum of products, not one product.
       - body: |
           An $(r,s)$-tensor is an **array of numbers** with $r$ upper and $s$ lower indices. It is the same array in every basis.
         feedback: |
