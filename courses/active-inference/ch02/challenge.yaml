@@ -183,19 +183,19 @@ cards:
     prompt: |
       For the tap model (surprise $0.968$ nats), a student reports a guess $Q(x)$ with free energy $F=0.90$ nats. What can you conclude?
     options:
-      - text: 'There is an error: $F=-\ln P(y)+D_{KL}[Q\parallel P(x\mid y)]\ge0.968$ for every $Q$, so $0.90$ is impossible.'
+      - text: 'It is a calculation error: every guess $Q$ has an $F$ at or above the surprise.'
         correct: true
-      - text: 'It is possible: $Q$ would then be even better than the exact posterior.'
+      - text: 'It is a better guess than the exact posterior, so the lowest $F$ lies elsewhere.'
         feedback: |
           Tempting, since lower $F$ is better. But the exact posterior already has the lowest $F$ there is, equal to the surprise ($0.968$), because its divergence is $0$. No $Q$ can go below it.
-      - text: 'It is possible if $Q$ puts zero probability on some cause, because those terms drop out.'
+      - text: 'It is a valid $F$ if $Q$ gives one cause zero weight, so that its terms drop out.'
         feedback: |
           Dropping a cause removes its terms, but it also leaves the other terms with larger weight. E.g. $Q=(0,\,0.5,\,0.5)$ gives $F=1.316$, worse than the prior. Zeros never push $F$ below the surprise.
-      - text: 'It is possible when the divergence is negative, which happens when $Q$ is very different from the posterior.'
+      - text: 'It is a valid $F$ if $Q$ is far from the posterior, where the gap turns negative.'
         feedback: |
           A $KL$ divergence is never negative, and it is $0$ only when the two distributions are equal. A very different $Q$ gives a *large* positive divergence, so a larger $F$.
     explanation: |
-      Because $D_{KL}\ge0$, the free energy is a bound: $F\ge-\ln P(y)$, with equality only at the exact posterior. A reported $F$ below the surprise is a calculation error (check the signs, or a missing term). The bound is also why minimising $F$ is a safe way to learn about the posterior and about the surprise at once.
+      Because $D_{KL}\ge0$, the free energy is a bound: $F\ge-\ln P(y)$ (here $0.968$ nats) for every $Q$, with equality only at the exact posterior. A reported $F$ below the surprise is a calculation error (check the signs, or a missing term). The bound is also why minimising $F$ is a safe way to learn about the posterior and about the surprise at once.
 
   # ---------------------------------------------------------------- Problem 3
   - type: text
@@ -290,17 +290,17 @@ cards:
     prompt: |
       In the second form, $G=-\text{information gain}-\text{pragmatic value}$. The robin's policies have these (in nats): Lawn gain $0.368$, pragmatic value $-0.916$; Mud gain $0.053$, pragmatic value $-0.750$; Bed gain $0.341$, pragmatic value $-1.291$. A friend ranks the policies by information gain alone (highest first): Lawn, Bed, Mud. What is wrong with that as a ranking by $G$?
     options:
-      - text: 'It ignores the pragmatic value. Adding it gives $G=0.548$ (Lawn), $0.697$ (Mud), $0.950$ (Bed): Mud beats Bed, because Mud''s outcomes are closer to the preferences.'
+      - text: 'It leaves out the pragmatic value, and adding it in puts Mud above Bed.'
         correct: true
-      - text: 'Information gain should be subtracted twice, so Mud is even better.'
+      - text: 'It reads the gain with the wrong sign, since a larger gain raises $G$.'
         feedback: |
-          Gain enters $G$ once, with a minus sign. The problem is not its weight but that the pragmatic value is left out: Bed learns a lot, but what it expects to see is far from what the robin wants.
-      - text: 'Nothing is wrong: the policy that learns most always has the lowest $G$.'
+          Gain enters $G$ with a minus sign, so a larger gain lowers $G$. What is wrong is that the pragmatic value is left out: Bed learns a lot, but what it expects to see is far from what the robin wants.
+      - text: 'It is a sound ranking, since the policy that learns more has the lower $G$.'
         feedback: |
           Here it does happen at the top (Lawn is first in both rankings), which makes the claim tempting. But $G$ also contains the pragmatic value, and for the second place the two rankings disagree: Bed learns more than Mud, yet has the larger $G$.
     explanation: |
       $$\begin{aligned}G_{\text{Lawn}}&=-0.368+0.916=0.548\\ G_{\text{Mud}}&=-0.053+0.750=0.697\\ G_{\text{Bed}}&=-0.341+1.291=0.950\end{aligned}$$
-      These agree with the other form (ambiguity plus risk). Exploring and exploiting are not two modes: a single number $G$ contains both, and a policy with large information gain can still be poor if it expects to see what the creature does not want.
+      These agree with the other form (ambiguity plus risk). Once the pragmatic value is in, Mud beats Bed, because Mud's outcomes are closer to the preferences. Exploring and exploiting are not two modes: a single number $G$ contains both, and a policy with large information gain can still be poor if it expects to see what the creature does not want.
 
   - type: numeric
     id: p3-softmax
@@ -363,15 +363,15 @@ cards:
     prompt: |
       In the porch light, a creature lowers $F=\sum_x Q(x)[\ln Q(x)-\ln P(y,x)]$ either by perception or by action. Which description is right?
     options:
-      - text: 'Perception changes $Q$, so $F$ falls toward a fixed floor $-\ln P(y)$; action changes $y$ in the world, which moves the floor itself (here from $1.171$ to $0.371$).'
+      - text: 'Perception changes $Q$ to lower $F$ toward the surprise, and action changes $y$, which moves the surprise.'
         correct: true
-      - text: 'Action changes $Q$ and perception changes $y$.'
+      - text: 'Perception changes $y$, which moves the surprise, and action changes $Q$ to lower $F$ toward it.'
         feedback: |
           Reversed. Perception is inference: it only updates the guess $Q$. Action acts on the world and changes what is observed, $y$ (the light goes from off to on).
-      - text: 'Both only change $Q$; the floor $-\ln P(y)$ depends on the model alone, so it never moves.'
+      - text: 'Perception and action both change $Q$, and the surprise keeps the one value that the model gives it.'
         feedback: |
           The floor $-\ln P(y)$ depends on the model **and on which $y$ occurs**: $P(\text{off})=0.31$ but $P(\text{on})=0.69$. Action changes $y$, so it moves the floor, and a creature can lower $F$ below what any belief change could reach.
-      - text: 'Perception can push $F$ below the surprise if $Q$ is chosen well.'
+      - text: 'Perception changes $Q$ and can take $F$ below the surprise, and action changes $y$ to match the guess.'
         feedback: |
           No: $F=-\ln P(y)+D_{KL}[Q\parallel P(x\mid y)]\ge-\ln P(y)$. The best perception reaches the floor ($1.171$) and stops; to go lower, the observation itself must change, and that takes action.
     explanation: |
@@ -427,19 +427,19 @@ cards:
     prompt: |
       Policies have expected free energies $G=0.548,\ 0.697,\ 0.950$ and are chosen with $P(\pi)=\sigma(-\gamma G)$. Which statement is correct?
     options:
-      - text: 'At $\gamma=0$ all policies are equally likely; as $\gamma$ grows the lowest-$G$ policy approaches probability $1$; and for every $\gamma>0$ the order of the probabilities is the order of $-G$.'
+      - text: 'At $\gamma=0$ the policies tie, and a larger $\gamma$ sharpens the choice without reordering them.'
         correct: true
-      - text: 'A large $\gamma$ can reorder the policies: for $\gamma=10$ the policy with the highest $G$ can overtake the others.'
+      - text: 'At $\gamma=1$ the policies rank by $G$, and a large $\gamma$ can lift the highest $G$ to the top.'
         feedback: |
           $e^{-\gamma G}$ decreases with $G$ for every $\gamma>0$, so a lower $G$ always has a higher probability. $\gamma$ only stretches the differences: the ranking is fixed by $G$.
-      - text: 'As $\gamma\to\infty$ every exponential $e^{-\gamma G}$ goes to $0$, so the choice becomes uniform.'
+      - text: 'At large $\gamma$ each $e^{-\gamma G}$ goes to zero, and the choice among the policies turns uniform.'
         feedback: |
           They all vanish, but at different speeds: the ratio of the first two is $e^{0.149\gamma}$, which grows. At $\gamma=10$ the probabilities are already about $0.80,\ 0.18,\ 0.01$.
-      - text: 'A negative $\gamma$ changes nothing, because the softmax normalises the probabilities anyway.'
+      - text: 'At $\gamma<0$ the softmax normalises the sign away, and the ranking of the policies stays as before.'
         feedback: |
           Normalising does not remove the sign. With $\gamma=-1$ the exponents flip and the probabilities are $0.274,\ 0.318,\ 0.409$: the **worst** policy is favoured. $\gamma$ is a positive precision.
     explanation: |
-      At $\gamma=0$ the exponent vanishes and $P(\pi)=1/3$ each. At $\gamma=0.5$ it is $0.364,\ 0.338,\ 0.298$; at $1$, $0.395,\ 0.341,\ 0.264$; at $2$, $0.457,\ 0.339,\ 0.204$; at $10$, about $0.80,\ 0.18,\ 0.01$. The precision sets the **sharpness** (how decisively the lowest $G$ wins), never the **ranking**, which only $G$ decides.
+      At $\gamma=0$ the exponent vanishes and $P(\pi)=1/3$ each. At $\gamma=0.5$ it is $0.364,\ 0.338,\ 0.298$; at $1$, $0.395,\ 0.341,\ 0.264$; at $2$, $0.457,\ 0.339,\ 0.204$; at $10$, about $0.80,\ 0.18,\ 0.01$. As $\gamma$ grows further, the lowest-$G$ policy approaches probability $1$. The precision sets the **sharpness** (how decisively the lowest $G$ wins), never the **ranking**, which only $G$ decides.
 
   - type: text
     id: summary

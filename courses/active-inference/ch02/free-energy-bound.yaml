@@ -66,12 +66,12 @@ cards:
     prompt: |
       The term $\mathbb{E}_{Q(x)}[\ln P(y)]=\sum_x Q(x)\,\ln P(y)$ has a quantity, $\ln P(y)$, that is the same for every cause $x$. What is this average equal to?
     options:
-      - text: '$\ln P(y)$ itself: it factors out of the sum, and $\sum_x Q(x)=1$.'
+      - text: '$\ln P(y)$, because the weights $Q(x)$ add up to $1$.'
         correct: true
-      - text: '$0$, because $\ln P(y)$ does not depend on $x$.'
+      - text: '$0$, because a term with no $x$ in it averages away.'
         feedback: |
           Not depending on $x$ means it is a constant, not that it vanishes. The constant comes out of the sum and is multiplied by $\sum_x Q(x)=1$, so it stays. Here it is $\ln0.36\approx-1.02$.
-      - text: '$\ln P(y)\cdot P(y)$, because the average is also weighted by the evidence.'
+      - text: '$P(y)\ln P(y)$, because the evidence weights the average.'
         feedback: |
           The weights of this average are the numbers $Q(x)$, our guess. The evidence is not a weight. Only the $Q(x)$ appear, and they add to $1$.
     explanation: |
@@ -107,15 +107,15 @@ cards:
     prompt: |
       **Step 4.** To conclude $F\ge-\ln P(y)$ we need $D_{KL}[Q(x)\,\|\,P(x\mid y)]\ge0$. Which argument proves it?
     options:
-      - text: 'Write $-D_{KL}=\sum_x Q\ln\frac{P(x\mid y)}{Q}$ and use $\ln u\le u-1$: this is at most $\sum_x Q\big(\frac{P(x\mid y)}{Q}-1\big)=1-1=0$.'
+      - text: 'Apply $\ln u\le u-1$ to $u=\frac{P(x\mid y)}{Q}$ and average under $Q$, which bounds $-D_{KL}$ by $0$.'
         correct: true
-      - text: 'Probabilities are at most $1$, so every logarithm of a probability is negative and the average is positive.'
+      - text: 'Each probability is at most $1$, so each term $\ln Q-\ln P(x\mid y)$ is positive, and so is the average.'
         feedback: |
           Tempting, but the divergence is a difference of logs, $\ln Q-\ln P(x\mid y)$, and a single term can have either sign (in the earlier example one of the two terms was negative). Only the **average under $Q$** is guaranteed non-negative, and this needs the normalisation of both distributions.
-      - text: 'It is a distance, and distances are never negative.'
+      - text: '$D_{KL}$ is a distance between $Q$ and $P(x\mid y)$, and a distance is at least $0$.'
         feedback: |
           A KL divergence is not a distance: swapping its arguments changes its value, and it breaks the triangle inequality too. Its non-negativity is a separate fact that needs its own proof.
-      - text: 'Because $Q(x)\ge P(x\mid y)$ for every $x$.'
+      - text: 'Each $Q(x)$ is at least $P(x\mid y)$, so each logarithm $\ln\frac{Q}{P(x\mid y)}$ in the average is at least $0$.'
         feedback: |
           Both $Q$ and $P(x\mid y)$ add up to $1$, so if one were larger for every $x$ they could not both be normalised. They can differ in either direction at different causes.
     hint: |
@@ -143,15 +143,15 @@ cards:
     prompt: |
       Now $F=D_{KL}[Q\,\|\,P(x\mid y)]-\ln P(y)\ge-\ln P(y)$. For which guess $Q$ does $F$ equal the surprise $-\ln P(y)$ exactly?
     options:
-      - text: 'Exactly when $Q(x)=P(x\mid y)$ for every $x$: the exact posterior.'
+      - text: 'When $Q$ is the exact posterior $P(x\mid y)$ at every cause.'
         correct: true
-      - text: 'When $Q$ is the prior $P(x)$.'
+      - text: 'When $Q$ is the prior $P(x)$, held before the rustle.'
         feedback: |
           In the garden the prior $(0.6,0.3,0.1)$ gives $F\approx1.18$ against a surprise of $1.02$: the gap is $0.16$, not $0$. The prior ignores the rustle.
       - text: 'When $Q$ puts all its weight on the most probable cause.'
         feedback: |
           In the garden the most probable cause is the dog ($42\%$). All on the dog gives $F=-\ln0.15\approx1.90$, a gap of about $0.88$. A certain guess is not an exact one.
-      - text: 'Never: the bound is strict for every $Q$.'
+      - text: 'For no $Q$, as some gap above the surprise is left over.'
         feedback: |
           The divergence is $0$ at $Q=P(x\mid y)$ (equality case of $\ln u\le u-1$ at $u=1$), so the bound is reached there.
     explanation: |
@@ -227,16 +227,16 @@ cards:
     prompt: |
       Computing $-\ln P(y)$ needs the sum over all causes, $P(y)=\sum_x P(y,x)$, which for a brain is too costly. Why is the bound $F\ge-\ln P(y)$ still useful?
     options:
-      - text: '$F$ needs only $Q$ and the joint $P(y,x)=P(x)\,P(y\mid x)$, with no sum over all causes. Lowering $F$ pushes it towards the surprise and shrinks the divergence to the exact posterior.'
+      - text: '$F$ needs only $Q$ and the joint, and lowering it shrinks the gap to the exact posterior.'
         correct: true
-      - text: 'Because $F$ is always equal to the surprise, so we can use either.'
+      - text: '$F$ equals the surprise for each choice of $Q$, so computing one of them gives the other.'
         feedback: |
           Equality holds only at the exact posterior. For other guesses $F$ is strictly larger by the divergence, which is what makes lowering it meaningful.
-      - text: 'Because the divergence $D_{KL}[Q\,\|\,P(x\mid y)]$ is easy to compute directly.'
+      - text: 'The divergence in $F$ is cheap to compute on its own, and the rest follows from it.'
         feedback: |
           It is not: it contains $P(x\mid y)=P(y,x)/P(y)$, hence the evidence $P(y)$ and the costly sum. Only the combination $F$ avoids it.
     explanation: |
-      Each step of the proof turned a quantity we cannot compute (the divergence, which needs $P(y)$) into one we can ($F$, which needs only $Q$ and the generative model), at the price of an inequality. Minimising $F$ over $Q$ is therefore a workable stand-in for exact inference, and the bound tells us how far we still are: $F-(-\ln P(y))$.
+      Each step of the proof turned a quantity we cannot compute (the divergence, which needs $P(y)$) into one we can ($F$, which needs only $Q$ and the generative model), at the price of an inequality. The costly evidence sum $P(y)=\sum_x P(y,x)$ is not needed, and lowering $F$ brings it closer to the surprise while shrinking the divergence. Minimising $F$ over $Q$ is therefore a workable stand-in for exact inference, and the bound tells us how far we still are: $F-(-\ln P(y))$.
 
   - type: numeric
     id: divergence-from-f

@@ -55,15 +55,15 @@ cards:
     prompt: |
       In the garden (priors cat/dog/fox $0.6/0.3/0.1$, a rustle is produced with probability $0.2/0.5/0.9$ by each), which guess $Q$ about the cause of the rustle gets the lowest free energy $F$?
     options:
-      - text: 'The exact posterior from Bayes'' rule: $33\%$ cat, $42\%$ dog, $25\%$ fox.'
+      - text: 'The exact posterior, $33\%$ cat, $42\%$ dog and $25\%$ fox.'
         correct: true
-      - text: 'All weight on the dog, the single most probable cause.'
+      - text: 'The single likeliest cause, $0\%$ cat, $100\%$ dog and $0\%$ fox.'
         feedback: |
           The dog is the most probable cause, so this is tempting. But a score that rewards certainty about a single cause is overconfident: $F=-\ln(0.15)\approx1.90$ nats, well above the best value of about $1.02$.
-      - text: 'The prior, $60\%$ / $30\%$ / $10\%$.'
+      - text: 'The prior belief, $60\%$ cat, $30\%$ dog and $10\%$ fox.'
         feedback: |
           The prior ignores the rustle completely. It scores $F\approx1.18$ nats, not the lowest.
-      - text: 'Equal weights, $\tfrac13$ each, the "no opinion" guess.'
+      - text: 'The even spread, one third each for cat, dog and fox.'
         feedback: |
           This one is close ($F\approx1.04$ nats) which is why it is tempting, but it is still a little above the exact posterior's $1.02$.
     explanation: |
@@ -75,16 +75,16 @@ cards:
     prompt: |
       In the widget, the free energy $F$ can be pushed down but the bar never ends to the left of the dashed tick (the surprise $-\ln P(y)=-\ln 0.36\approx1.02$ nats). What do you conclude?
     options:
-      - text: '$F$ never goes below the surprise: for every guess $Q$, $F\ge-\ln P(y)$.'
+      - text: 'The surprise is a floor for $F$, whichever guess $Q$ you set.'
         correct: true
-      - text: '$F$ can reach $0$, the widget just has a limited slider range.'
+      - text: '$F$ could reach $0$ for some guess $Q$ outside the range of the sliders.'
         feedback: |
           The sliders cover every possible guess $Q$ and the bar still stops at the tick. The floor is a property of the score, not of the slider.
-      - text: 'The tick moves to the left when $Q$ is good.'
+      - text: 'The surprise tick would move left if you found a better guess $Q$.'
         feedback: |
           The tick depends only on the model and the data ($P(y)=0.36$), not on $Q$. It stays put.
     explanation: |
-      This is the central fact of the lesson: free energy is an **upper bound on surprise**. The score can only get *down to* the surprise, never below it, and it reaches it exactly at the exact posterior. We now build the formula and prove why.
+      This is the central fact of the lesson: free energy is an **upper bound on surprise**, $F\ge-\ln P(y)$ for every guess $Q$. The score can only get *down to* the surprise, never below it, and it reaches it exactly at the exact posterior. We now build the formula and prove why.
 
   - type: text
     id: define-f
@@ -224,12 +224,12 @@ cards:
     prompt: |
       In $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$, what happens to $F$ when $Q$ is exactly the exact posterior $P(x\mid y)$?
     options:
-      - text: '$F$ equals the surprise $-\ln P(y)$: the divergence is $0$.'
+      - text: '$F$ drops to the surprise, since the divergence is zero.'
         correct: true
-      - text: '$F$ becomes $0$.'
+      - text: '$F$ drops to zero, since a correct guess has no error left.'
         feedback: |
           The divergence becomes $0$, but the $-\ln P(y)$ term is still there (here about $1.02$ nats). $F$ falls to the surprise, not to zero.
-      - text: '$F$ becomes larger than the surprise, since the exact posterior is the most complex guess.'
+      - text: '$F$ stays above the surprise, since this guess is more complex than the prior.'
         feedback: |
           The divergence is never negative and is exactly $0$ at the exact posterior, so $F$ cannot exceed the surprise there.
     explanation: |
@@ -267,12 +267,12 @@ cards:
     prompt: |
       A model gives an observation the evidence $P(y)=0.36$ (surprise $\approx1.02$ nats). An approximate posterior $Q$ has free energy $F=1.5$ nats. Which statement is guaranteed?
     options:
-      - text: 'The surprise is at most $1.5$ nats, since $F$ is an upper bound on it.'
+      - text: 'The surprise is at most $1.5$ nats.'
         correct: true
       - text: 'The surprise is at least $1.5$ nats.'
         feedback: |
           That reverses the bound. $F\ge-\ln P(y)$: free energy sits **above** the surprise, never below.
-      - text: 'The surprise equals $1.5$ nats, since $F$ measures surprise.'
+      - text: 'The surprise is equal to $1.5$ nats.'
         feedback: |
           Equality only holds at the exact posterior. Here the gap, $1.5-1.02\approx0.48$ nats, is the divergence of $Q$ from it.
     explanation: |
@@ -283,48 +283,48 @@ cards:
     prompt: |
       $F[Q,y]$ is built from the generative model, the guess $Q$ and an observation $y$. Which statement about time is right?
     options:
-      - text: 'It is **retrospective**: it uses past and present observations, not future ones.'
+      - text: '$F$ draws on past and present data, and so looks back rather than ahead.'
         correct: true
-      - text: 'It already scores which future observations a plan would bring about.'
+      - text: '$F$ draws on the data a plan would bring, and so ranks plans for the future.'
         feedback: |
           $F$ is a function of the data $y$ received so far. Judging plans by the data they are *expected* to bring needs another quantity, the **expected free energy**, still ahead.
-      - text: 'It can only be computed once the exact posterior is known.'
+      - text: '$F$ draws on the exact posterior, and so is ready once that is known.'
         feedback: |
           The whole point is the opposite: $F$ needs only $Q$ and the joint $P(y,x)$, never the exact posterior or the evidence.
     explanation: |
-      $F$ evaluates a guess about what happened, given data already in hand. It helps inferences about the future from past data, but it does not rank future-looking plans. That job is taken up later by the expected free energy.
+      $F$ evaluates a guess about what happened, given data already in hand, not future observations: it is **retrospective**. It helps inferences about the future from past data, but it does not rank future-looking plans. That job is taken up later by the expected free energy.
 
   - type: mcq
     id: perception-term
     prompt: |
       In $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$, **perception** changes the guess $Q$ and leaves the data $y$ alone. What is the most it can do to $F$?
     options:
-      - text: 'Lower the divergence down to $0$, so that $F$ comes down to the surprise $-\ln P(y)$ but not below.'
+      - text: 'Bring $F$ down as far as the surprise, by closing the divergence.'
         correct: true
-      - text: 'Lower $F$ all the way to $0$.'
+      - text: 'Bring $F$ down as far as zero, by making the guess certain.'
         feedback: |
           The evidence term $-\ln P(y)$ does not depend on $Q$, so perception cannot touch it. $F$ stops at the surprise.
-      - text: 'Lower the surprise itself.'
+      - text: 'Bring the surprise itself down, by making $Q$ expect the data more.'
         feedback: |
           The surprise is a property of the model and the data, not of $Q$. Perception adjusts only the guess.
     explanation: |
-      Perception acts on the divergence: it moves $Q$ towards the exact posterior. Once it has done so, $F\approx$ surprise, and the divergence cannot shrink further.
+      Perception acts on the divergence: it moves $Q$ towards the exact posterior. Once it has done so, $F\approx$ surprise, and the divergence cannot shrink further, so $F$ cannot go below the surprise.
 
   - type: mcq
     id: action-term
     prompt: |
       Perception has done its best, so $F$ is close to the surprise $-\ln P(y)$, which is large because the data $y$ do not fit what the model expects. In $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$, which term can **action** still change, and how?
     options:
-      - text: 'The evidence term: by changing the world, action changes the data $y$ to ones with higher $P(y)$ (lower surprise).'
+      - text: 'The evidence term, since action can change which $y$ arrives.'
         correct: true
-      - text: 'The divergence term: action refines $Q$ further.'
+      - text: 'The divergence term, since action can refine $Q$ further.'
         feedback: |
           Refining $Q$ is what perception does, and it has already reached its limit. Action works on the other term, by changing what is observed.
-      - text: 'Neither: after perception $F$ cannot be lowered any more.'
+      - text: 'Neither term, since perception has left $F$ at its lowest.'
         feedback: |
           Perception can only bring $F$ down to the surprise. The surprise itself can still change if the data change, which is what action does.
     explanation: |
-      The two terms map onto the two jobs: **perception** minimises the divergence by changing $Q$; **action** raises the evidence $P(y)$ by changing the data. Both lower the same $F$, which is the single objective promised by the previous lesson.
+      The two terms map onto the two jobs: **perception** minimises the divergence by changing $Q$; **action** changes the world so that the data $y$ become ones with a higher evidence $P(y)$, that is, a lower surprise. Both lower the same $F$, which is the single objective promised by the previous lesson.
 
   - type: text
     id: summary

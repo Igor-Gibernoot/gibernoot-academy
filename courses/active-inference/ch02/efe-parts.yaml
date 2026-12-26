@@ -34,12 +34,12 @@ cards:
     prompt: |
       A creature prefers to see jumps (about $80\%$ of its looks). Going to the **pond** predicts a jump with probability $0.74$; going to the **orchard** predicts it with probability $0.18$. In both places a frog jumps with probability $0.9$ and an apple with probability $0.1$, and the pond is $80\%$ frog while the orchard is $90\%$ apple. Which policy should get the **lower** (better) expected free energy $G$?
     options:
-      - text: 'The pond: its predicted outcomes are close to the preferred ones, and the creature also expects to learn something there.'
+      - text: 'The pond: it predicts outcomes near the preferred ones, and a look there can also teach the creature something.'
         correct: true
-      - text: 'The orchard: it is the least likely to show a jump, so there is more to learn there.'
+      - text: 'The orchard: a jump is rarer there, so each look is a bigger surprise and teaches more.'
         feedback: |
           Tempting: a surprise teaches more. But expected learning is about how much the observation will change the belief about the state, not about how unlikely the observation is, and the orchard also predicts outcomes far from what the creature wants. Both pieces will be measured soon.
-      - text: 'They tie, since the same likelihood is used in both places.'
+      - text: 'Either one: frogs and apples behave alike in both places, so the two scores tie.'
         feedback: |
           The likelihood is the same, but the policy changes which states are probable, and so changes both the predicted outcomes and the learning. They cannot tie here.
     explanation: |
@@ -88,15 +88,15 @@ cards:
     prompt: |
       The preferences are $P(\text{jumps}\mid C)=0.8$, $P(\text{still}\mid C)=0.2$. The **risk** is the KL divergence $D_{KL}[Q(\tilde{y}\mid\pi)\,\|\,P(\tilde{y}\mid C)]$, which is $0$ only when the two distributions are equal. Which predicted outcome distribution $(Q(\text{jumps}),\,Q(\text{still}))$ has **zero risk**?
     options:
-      - text: '$(0.8,\;0.2)$: the prediction equals the preference.'
+      - text: '$(0.8,\;0.2)$: a copy of the preference numbers.'
         correct: true
-      - text: '$(1,\;0)$: always the preferred outcome.'
+      - text: '$(1,\;0)$: the favourite outcome every single time.'
         feedback: |
           Tempting: "jumps" is what the creature likes most. But the preferences are a whole **distribution** ($80\%$ jumps), and risk measures the divergence between distributions. Predicting a jump for sure is not equal to $(0.8,\,0.2)$, and its risk is $\ln(1/0.8)\approx0.223>0$.
-      - text: '$(0.5,\;0.5)$: no outcome favoured.'
+      - text: '$(0.5,\;0.5)$: neither outcome favoured over the other.'
         feedback: |
           This is not equal to the preferences, so the divergence is positive: it is $0.5\ln\frac{0.5}{0.8}+0.5\ln\frac{0.5}{0.2}\approx0.223$.
-      - text: '$(0.2,\;0.8)$: the opposite of the preferences.'
+      - text: '$(0.2,\;0.8)$: the preferences swapped around.'
         feedback: |
           The most mismatched of the four: its risk is $0.2\ln\frac{0.2}{0.8}+0.8\ln\frac{0.8}{0.2}=0.6\ln4\approx0.832$.
     explanation: |
@@ -148,15 +148,15 @@ cards:
     prompt: |
       **Ambiguity** is the expected entropy of the outcomes given the state, $\mathbb{E}_{Q(\tilde{x}\mid\pi)}H[P(\tilde{y}\mid\tilde{x})]$, where the entropy $H[p]=-\sum p\ln p$ measures how spread out a distribution is. A fair coin is flipped each day, whatever the weather: $P(\text{heads}\mid\text{sunny})=P(\text{heads}\mid\text{rain})=0.5$. You know for certain that it is sunny. What is the ambiguity of this situation?
     options:
-      - text: 'Maximal ($\ln2\approx0.69$ nats): even with the state known, the outcome is a 50-50 chance, so it says nothing about the weather.'
+      - text: '$\ln2\approx0.69$ nats: knowing the weather still leaves both faces of the coin equally likely.'
         correct: true
-      - text: 'Zero, because you know the state with complete confidence.'
+      - text: '$0$ nats: the weather is known for sure, so all the uncertainty is already gone.'
         feedback: |
           Knowing the state removes uncertainty about the state, not about the outcome. Ambiguity asks how dispersed the outcomes are **given** the state, and for a coin they stay at 50-50.
-      - text: 'Zero, because heads and tails are equally good.'
+      - text: '$\ln2\approx0.69$ nats: heads and tails are equally preferred, and ambiguity measures that balance.'
         feedback: |
-          Whether outcomes are preferred belongs to the risk, not to ambiguity. Ambiguity is only about how blurry the state-to-outcome mapping is.
-      - text: 'It depends on the preferences $C$.'
+          The number is right, the reason is not. Whether outcomes are preferred belongs to the risk. Ambiguity is only about how blurry the state-to-outcome mapping is.
+      - text: 'It varies with $C$: the outcomes get more ambiguous the less the creature wants them.'
         feedback: |
           Ambiguity uses only the likelihood $P(\tilde{y}\mid\tilde{x})$ and the belief about the states. The preferences enter the risk.
     explanation: |
@@ -206,12 +206,12 @@ cards:
     prompt: |
       Two policies have the same pragmatic value, but policy A has information gain $0.25$ nats and policy B has information gain $0.15$ nats. With $G=-\text{information gain}-\text{pragmatic value}$, which has the **lower** (better) $G$?
     options:
-      - text: 'A: its larger gain is subtracted, so $G$ is $0.10$ nats lower.'
+      - text: 'A: its gain is larger by $0.10$ nats, and subtracting it makes $G$ that much lower.'
         correct: true
-      - text: 'B: more information gain means a larger $G$, which is a penalty.'
+      - text: 'B: its smaller gain means that less is added to $G$, so its cost is lower.'
         feedback: |
           This would be right if the gain were added. In $G$ the information gain carries a **minus sign**: a policy that is expected to teach more has a lower $G$, and lower is better.
-      - text: 'They tie: only the pragmatic value matters for choosing.'
+      - text: 'Neither: their pragmatic values are equal, and that value settles $G$.'
         feedback: |
           Schemes that keep only the pragmatic value exist (they cannot handle uncertainty), but $G$ contains both terms, and the gain breaks the tie.
     explanation: |
@@ -222,19 +222,19 @@ cards:
     prompt: |
       In the widget, each policy shows bars labelled risk, ambiguity and $G$. A reader says: "The orchard has the tallest $G$ bar ($1.21$ against $0.34$), so the orchard is the better policy." What is wrong?
     options:
-      - text: '$G$ is a cost that is minimised: the taller bar is worse. The pond ($0.34$) is the better policy, with the higher probability.'
+      - text: '$G$ is a cost, so the shorter bar wins: the pond is the better policy.'
         correct: true
-      - text: 'Nothing: the policy with the largest $G$ has the highest probability.'
+      - text: 'Nothing is wrong: the policy with the largest $G$ also gets the highest probability.'
         feedback: |
           The probability is $P(\pi)\propto e^{-\gamma G(\pi)}$: the **minus** sign makes a large $G$ improbable. The negative, $-G$, is the quality score.
-      - text: '$G$ should be negated before the bars are drawn, so that higher is better.'
+      - text: 'The drawing is at fault: $G$ is a quality, and the bars show it with the wrong sign.'
         feedback: |
-          Negating $G$ would flip the direction of the whole scale, but $G$ is defined as the quantity to minimise, like the free energy $F$. The bars of risk, ambiguity and $G$ are costs; only $-G$ is a quality.
-      - text: 'The bars of risk and ambiguity should be subtracted, not added, to give $G$.'
+          $G$ is defined as the quantity to minimise, like the free energy $F$, so the bars have the right sign. Risk, ambiguity and $G$ are costs; only $-G$ is a quality.
+      - text: 'The total is off: $G$ is the risk bar minus the ambiguity bar, so the heights mislead.'
         feedback: |
           $G=\text{ambiguity}+\text{risk}$: two costs add up. The subtraction appears only in the other reading, where the **values** (information gain and pragmatic value) are subtracted.
     explanation: |
-      Cost bars (risk, ambiguity, $G$): lower is better. Value terms (gain, pragmatic value): higher is better, which is why they appear with a minus sign. $G$ is never shown negated.
+      The pond has the shorter $G$ bar, so it is the better policy and gets the higher probability. Cost bars (risk, ambiguity, $G$): lower is better. Value terms (gain, pragmatic value): higher is better, which is why they appear with a minus sign. $G$ is never shown negated.
 
   - type: text
     id: cafe
@@ -249,12 +249,12 @@ cards:
     prompt: |
       A person wants an espresso. One cafe is open only Monday to Friday, the other only on the weekend, and he does not know the day. Which of these is the **epistemic** action (the one valued for the information it brings)?
     options:
-      - text: 'Looking at the calendar: it resolves the uncertainty about the day, and only then can he pick the right cafe.'
+      - text: 'Looking at the calendar: it tells him which day it is.'
         correct: true
-      - text: 'Walking to the weekday cafe: this brings the coffee, if it is open.'
+      - text: 'Walking to the weekday cafe: this is the move that can put a coffee in his hand.'
         feedback: |
           Walking to a cafe is **pragmatic**: its value is the preferred outcome (coffee). Here it is also a gamble, since the cafe may be closed.
-      - text: 'Drinking the espresso.'
+      - text: 'Drinking the espresso: this is the outcome that his whole search is after.'
         feedback: |
           That is the preferred outcome itself, the pragmatic payoff, not an action valued for what it teaches.
     explanation: |

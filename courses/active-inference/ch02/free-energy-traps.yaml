@@ -18,12 +18,12 @@ cards:
     prompt: |
       In the garden (surprise $-\ln P(y)\approx1.02$ nats), you use the prior as your guess, $Q=(0.6,\,0.3,\,0.1)$, and find $F\approx1.18$ nats. A friend says: "Free energy is just another name for surprise, so something is wrong with your computation." What is true?
     options:
-      - text: '$F$ is an upper bound on surprise: $F\ge-\ln P(y)$, equal only when $Q$ is the exact posterior $P(x\mid y)$. Here $F-1.02\approx0.16$ is the leftover divergence.'
+      - text: '$F$ is an upper bound on surprise, tight at the exact posterior, and $0.16$ is the gap for this $Q$.'
         correct: true
-      - text: 'Your computation is wrong: $F$ must equal $1.02$ for any $Q$.'
+      - text: 'The computation has a slip, since $F$ must come out as $1.02$ for each choice of $Q$.'
         feedback: |
           $F$ depends on the guess $Q$, the surprise does not (it depends only on the model and the data). They coincide at one special $Q$, the exact posterior, and only there.
-      - text: '$F$ and the surprise are unrelated quantities.'
+      - text: '$F$ and the surprise are separate quantities, so $1.18$ and $1.02$ are close by chance.'
         feedback: |
           They are tightly related: $F=D_{KL}[Q\,\|\,P(x\mid y)]-\ln P(y)$, so $F$ is the surprise plus a divergence that is never negative.
     explanation: |
@@ -35,12 +35,12 @@ cards:
     prompt: |
       In the garden, the surprise of the rustle is $-\ln P(y)\approx1.02$ nats. You improve your guess $Q$ until it is very close to the exact posterior. Where does $F$ end up?
     options:
-      - text: 'Just above $1.02$, approaching it from above and never below.'
+      - text: 'Just above $1.02$, as the gap to the surprise closes.'
         correct: true
-      - text: 'Below $1.02$: a good guess "explains away" some of the surprise.'
+      - text: 'Below $1.02$, as a good guess explains away part of it.'
         feedback: |
           A guess cannot make the rustle less surprising; surprise is fixed by the model and the data. Since $F=D_{KL}[Q\,\|\,P(x\mid y)]-\ln P(y)$ and the divergence is at least $0$, $F\ge1.02$ for every $Q$.
-      - text: 'Close to $0$: the better the guess, the smaller $F$ becomes without limit.'
+      - text: 'Near $0$, as a better guess keeps lowering $F$.'
         feedback: |
           Improving $Q$ lowers only the divergence term, and that stops at $0$. The term $-\ln P(y)\approx1.02$ stays, so $F$ has a floor.
     explanation: |
@@ -70,16 +70,16 @@ cards:
     prompt: |
       For $Q=(0.5,\,0.5)$ and $P=(0.25,\,0.75)$, the divergence $D_{KL}[Q\,\|\,P]=\mathbb{E}_Q[\ln Q-\ln P]\approx0.144$ nats. A student says "the KL divergence is a distance, so $D_{KL}[P\,\|\,Q]$ is also $0.144$." What is $D_{KL}[P\,\|\,Q]$ and what does this show?
     options:
-      - text: '$\approx0.131$ nats: swapping the arguments changes the value, so KL is a divergence, not a distance.'
+      - text: '$\approx0.131$ nats, so swapping the arguments changes the value.'
         correct: true
-      - text: '$0.144$ nats: KL is symmetric, as every distance is.'
+      - text: '$0.144$ nats, so KL is symmetric in the way a distance is.'
         feedback: |
           A distance must be symmetric, but KL averages under its first argument. Here $0.25\ln\frac{0.25}{0.5}+0.75\ln\frac{0.75}{0.5}\approx0.131\ne0.144$.
-      - text: '$-0.144$ nats: swapping flips the sign.'
+      - text: '$-0.144$ nats, so swapping the arguments flips the sign.'
         feedback: |
           KL is never negative, whichever way round. Swapping changes the weights of the average (now $P$, not $Q$), not the sign.
     explanation: |
-      $D_{KL}[P\,\|\,Q]=0.25\ln\frac{0.25}{0.5}+0.75\ln\frac{0.75}{0.5}=-0.173+0.304\approx0.131$ nats. That is why free energy uses the specific order $D_{KL}[Q\,\|\,P(x\mid y)]$, averaging under our guess $Q$.
+      $D_{KL}[P\,\|\,Q]=0.25\ln\frac{0.25}{0.5}+0.75\ln\frac{0.75}{0.5}=-0.173+0.304\approx0.131$ nats. So KL is a divergence and not a distance. That is why free energy uses the specific order $D_{KL}[Q\,\|\,P(x\mid y)]$, averaging under our guess $Q$.
 
   - type: mcq
     id: perception-floor
@@ -87,12 +87,12 @@ cards:
     prompt: |
       A model tries to lower $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$ by changing only its guess $Q$ (perception), with the data $y$ fixed at the rustle ($-\ln P(y)\approx1.02$ nats). A student says: "with enough computation, perception can bring $F$ to $0$." What is true?
     options:
-      - text: 'Perception can lower $F$ only to the surprise, about $1.02$ nats (at $Q=P(x\mid y)$).'
+      - text: 'It can bring $F$ down to the surprise, about $1.02$ nats, where it stops.'
         correct: true
-      - text: 'Yes: setting $Q$ to the exact posterior makes $F=0$.'
+      - text: 'It can bring $F$ down to $0$, by setting $Q$ to the exact posterior.'
         feedback: |
           At the exact posterior the divergence is $0$, but $-\ln P(y)$ remains: $F=1.02$, not $0$.
-      - text: 'No, because the divergence is always positive, so $F$ cannot be lowered at all.'
+      - text: 'It leaves $F$ where it is, since the divergence stays positive for each $Q$.'
         feedback: |
           The divergence is non-negative and equals $0$ at $Q=P(x\mid y)$, so $F$ can be lowered down to the surprise.
     explanation: |
@@ -104,16 +104,16 @@ cards:
     prompt: |
       In $F=D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$, a creature moves its head and now hears a different sound $y_2$ that its model finds much less surprising. Which term did the action change directly?
     options:
-      - text: "The data changes from $y$ to a new $y_2$, hence the evidence term $-\\ln P(y)$ (and with it the exact posterior). Updating $Q$ is a separate step, perception."
+      - text: 'The evidence term $-\ln P(y)$, because the data have changed.'
         correct: true
-      - text: 'The approximate posterior $Q$: acting is a way of updating beliefs.'
+      - text: 'The guess $Q(x)$, because acting is a way of updating beliefs.'
         feedback: |
           Changing $Q$ is perception. Action changes the world, and with it the observation $y$ that the model receives; $Q$ is then updated by perception.
-      - text: 'The generative model $P(y,x)$: the creature rewrites its own priors to fit what it hears.'
+      - text: 'The model $P(y,x)$, because its priors are rewritten to fit the sound.'
         feedback: |
           Here the model is held fixed. The creature moves the world (and its sensors) to bring observations closer to what the model predicts.
     explanation: |
-      Perception changes $Q$ (divergence term); action changes $y$ (evidence term). Both lower the same $F$.
+      Perception changes $Q$ (divergence term); action changes $y$ (evidence term). Both lower the same $F$. The new data $y_2$ also change the exact posterior $P(x\mid y_2)$, and updating $Q$ to follow it is a separate step, perception.
 
   - type: mcq
     id: retrospective
@@ -121,12 +121,12 @@ cards:
     prompt: |
       A creature must choose between two actions, each leading to a different future observation. It computes $F[Q,y]$ for each action's anticipated observation $y$ and picks the lower. Is this what the variational free energy $F$ is designed for?
     options:
-      - text: 'No: $F$ is a function of past and present data, so it is retrospective. Scoring plans needs a quantity defined on future outcomes, the expected free energy.'
+      - text: 'No, since $F$ scores data already received, and plans need a score over outcomes to come.'
         correct: true
-      - text: 'Yes: $F$ depends on $y$, so plugging in a predicted $y$ scores the future like any observation.'
+      - text: 'Yes, since $F$ depends on $y$, and a predicted $y$ can be plugged in as if it had been observed.'
         feedback: |
           Plugging in a prediction would treat a guess about the future as if it had happened, ignoring that the outcome is not yet known and may differ between plans. Planning needs an average over the outcomes a policy is expected to bring about.
-      - text: 'Yes: free energy is minimised by action, and action is always about the future.'
+      - text: 'Yes, since action lowers $F$, and choosing an action is a choice about the future.'
         feedback: |
           Action does lower $F$ by changing the data, but the value scored is the data actually received. How to choose among future courses of action needs a further quantity, the expected free energy.
     explanation: |
@@ -138,12 +138,12 @@ cards:
     prompt: |
       Write $F=D_{KL}[Q(x)\,\|\,P(x)]-\mathbb{E}_{Q(x)}[\ln P(y\mid x)]$, where $P(x)$ is the prior. The first term is called **complexity**. A student says: "complexity measures how complicated the world is, i.e. how many causes the model has." What is it?
     options:
-      - text: 'How far the guess $Q$ has moved away from the prior $P(x)$: how much you changed your mind.'
+      - text: 'How far the guess $Q$ has moved from the prior $P(x)$.'
         correct: true
-      - text: 'The number of possible causes $x$ in the model.'
+      - text: 'How many possible causes $x$ the model has to keep track of.'
         feedback: |
           The number of causes is fixed by the model. The complexity term changes with the guess $Q$: with $Q=P(x)$ it is $0$, whatever the number of causes.
-      - text: 'How uncertain the guess $Q$ is, i.e. its entropy.'
+      - text: 'How unsure the guess $Q$ is, measured by its entropy.'
         feedback: |
           Entropy is a different term (energy minus entropy is another reading of $F$). Complexity is a divergence from the prior; a very certain guess that equals the prior has zero complexity.
     explanation: |
@@ -155,12 +155,12 @@ cards:
     prompt: |
       In the garden, the exact posterior is $Q=(0.33,\,0.42,\,0.25)$ for the rustle $y$. Its accuracy is $\mathbb{E}_{Q}[\ln P(y\mid x)]\approx-0.85$ nats, and the log evidence is $\ln P(y)=\ln0.36\approx-1.02$. A student says "accuracy is the same thing as the log evidence". What is the correct relation at this $Q$?
     options:
-      - text: 'They differ: accuracy $-$ complexity $=\ln P(y)$, here $-0.85-0.17\approx-1.02$.'
+      - text: 'Accuracy exceeds $\ln P(y)$ by the complexity, here about $0.17$.'
         correct: true
-      - text: 'They are the same: both measure how well the model predicts the rustle, so $-0.85\approx-1.02$ is rounding.'
+      - text: 'Accuracy equals $\ln P(y)$, and $-0.85$ against $-1.02$ is rounding.'
         feedback: |
           The gap is real, not rounding. Accuracy ignores the price of moving the guess away from the prior; the evidence is accuracy after paying the complexity.
-      - text: 'Accuracy is larger than the evidence by the surprise $1.02$.'
+      - text: 'Accuracy exceeds $\ln P(y)$ by the surprise, here about $1.02$.'
         feedback: |
           The difference is the complexity $\approx0.17$, not the surprise. At the exact posterior, $F=\text{complexity}-\text{accuracy}=-\ln P(y)$.
     explanation: |

@@ -42,7 +42,7 @@ cards:
         correct: true
       - text: 'complexity $-$ accuracy: $\;D_{KL}[Q(x)\,\|\,P(x)]-\mathbb{E}_{Q}[\ln P(y\mid x)]$'
         correct: true
-      - text: 'divergence from the posterior, plus surprise: $\;D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$'
+      - text: 'divergence plus surprise: $\;D_{KL}[Q(x)\,\|\,P(x\mid y)]-\ln P(y)$'
         correct: true
       - text: 'complexity $+$ accuracy: $\;D_{KL}[Q(x)\,\|\,P(x)]+\mathbb{E}_{Q}[\ln P(y\mid x)]$'
         feedback: |
@@ -50,7 +50,7 @@ cards:
       - text: 'entropy $-$ energy: $\;H[Q(x)]+\mathbb{E}_{Q}[\ln P(y,x)]$'
         feedback: |
           That is $-F$. It has the right pieces but the wrong overall sign. $F$ is energy minus entropy, and $F$ is the quantity that is minimised.
-      - text: 'divergence minus evidence: $\;D_{KL}[Q(x)\,\|\,P(x\mid y)]+\ln P(y)$'
+      - text: 'divergence minus surprise: $\;D_{KL}[Q(x)\,\|\,P(x\mid y)]+\ln P(y)$'
         feedback: |
           The surprise is $-\ln P(y)$, which is positive for a probability below $1$. Adding $\ln P(y)$ would subtract the surprise, and then the bound $F\ge-\ln P(y)$ could not hold.
     explanation: |
@@ -86,15 +86,15 @@ cards:
     prompt: |
       In the rustle garden the evidence is $P(y)=0.36$, so the surprise is $-\ln 0.36\approx1.02$ nats. Now let the guess $Q(x)$ equal the exact posterior $P(x\mid y)$. What do $F$ and the gap between $F$ and the surprise become?
     options:
-      - text: '$F$ equals the surprise, $1.02$; the gap is $0$.'
+      - text: '$F$ falls to the surprise, $1.02$, and the gap is $0$.'
         correct: true
-      - text: '$F=0$; the gap is $1.02$.'
+      - text: '$F$ falls to $0$, and the gap to the surprise is $1.02$.'
         feedback: |
           $F$ is not zero for a perfect guess: it still pays the surprise of the data. Only the divergence part goes to $0$.
-      - text: '$F$ equals the surprise, $1.02$; the gap is still positive because the data are noisy.'
+      - text: '$F$ stays above $1.02$, and the noise in the data keeps a gap.'
         feedback: |
           The gap is exactly the divergence $D_{KL}[Q\,\|\,P(x\mid y)]$, which is $0$ when $Q=P(x\mid y)$, whatever the noise.
-      - text: '$F$ is below the surprise, because the exact posterior is the best possible guess.'
+      - text: '$F$ drops below $1.02$, and the gap turns negative.'
         feedback: |
           $F$ can never go below the surprise: $F\ge-\ln P(y)$. The best guess reaches the bound, not below it.
     explanation: |
@@ -105,15 +105,15 @@ cards:
     prompt: |
       In $F=\text{energy}-\text{entropy}$, the energy is $-\mathbb{E}_{Q}[\ln P(y,x)]$ and the entropy is $H[Q(x)]$. Start from a guess $Q$ that puts all its weight on the single best-explaining cause, and spread it out (keep some weight on the other causes). What happens to the two terms?
     options:
-      - text: 'The entropy goes up and the energy goes up; $F$ falls only if the entropy gain wins.'
+      - text: 'Both rise, and $F$ falls only if the entropy gains more than the energy.'
         correct: true
-      - text: 'The entropy goes up and the energy goes down, so $F$ always falls.'
+      - text: 'Entropy rises and energy falls, and $F$ drops for each amount of spreading.'
         feedback: |
           Moving weight off the best cause puts it on causes that explain the data worse, so $-\ln P(y,x)$ is larger there and the energy goes **up**, not down.
-      - text: 'The entropy goes down and the energy goes up, so $F$ always rises.'
+      - text: 'Entropy falls and energy rises, and $F$ climbs for each amount of spreading.'
         feedback: |
           A spread-out $Q$ has **more** entropy than a point mass (a point mass has entropy $0$).
-      - text: 'Neither term changes; only the mean of $Q$ matters.'
+      - text: 'Both stay the same, and $F$ moves only if the mean of $Q$ is shifted.'
         feedback: |
           Both change: $F$ depends on the whole distribution $Q$, not on a summary of it.
     explanation: |
@@ -204,20 +204,20 @@ cards:
       Select **every** statement that is true for the expected free energy $G(\pi)$ (preferences $C$ define $P(\tilde{y}\mid C)$ over $n$ possible outcomes).
     multiple: true
     options:
-      - text: 'A policy after which the hidden state is certain has information gain $0$ (there is nothing left to learn).'
+      - text: 'If the state a policy leads to is already certain, its information gain is $0$.'
         correct: true
-      - text: 'If $C$ is flat (every outcome equally preferred), the pragmatic value is the same constant, $-\ln n$, for every policy.'
+      - text: 'If $C$ is flat, the pragmatic value is $-\ln n$ for every policy.'
         correct: true
-      - text: 'If there is no ambiguity (each state gives one definite outcome), $G$ equals the risk.'
+      - text: 'If there is no ambiguity, $G$ equals the risk.'
         correct: true
       - text: 'If $C$ is flat, the risk is $0$ for every policy.'
         feedback: |
           The risk is $0$ only when the predicted outcomes $Q(\tilde{y}\mid\pi)$ equal the preferences. With a flat $C$ it is $0$ for a policy that predicts a flat outcome distribution, and positive otherwise (for a sure outcome it is $\ln n$).
-      - text: 'If the state is certain, $G$ is $0$.'
+      - text: 'If the state a policy leads to is already certain, its $G$ is $0$.'
         feedback: |
           Certainty removes the information gain, but $G$ still contains the pragmatic value (or equivalently the ambiguity and risk). A certain state with disliked outcomes has a large $G$.
     explanation: |
-      Each statement is a limit of $G=-\text{gain}-\text{pragmatic value}=\text{ambiguity}+\text{risk}$. Flat $C$: the pragmatic term cannot tell policies apart, so only the information gain matters ($G=\ln n-\text{gain}$ in the decomposition). No ambiguity: the first term of $G$ vanishes.
+      Each statement is a limit of $G=-\text{gain}-\text{pragmatic value}=\text{ambiguity}+\text{risk}$. A certain state leaves nothing to learn. Flat $C$ (every outcome equally preferred): the pragmatic term cannot tell policies apart, so only the information gain matters ($G=\ln n-\text{gain}$ in the decomposition). No ambiguity (each state gives one definite outcome): the first term of $G$ vanishes.
 
   - type: numeric
     id: numeric-risk
@@ -261,7 +261,7 @@ cards:
         correct: true
       - text: 'For very large $\gamma$ almost all probability sits on the policy with the lowest $G$.'
         correct: true
-      - text: 'Only the differences of $G$ between policies matter: adding the same constant to every $G$ changes nothing.'
+      - text: 'Adding the same constant to every $G$ leaves all the probabilities unchanged.'
         correct: true
       - text: 'For very large $\gamma$ almost all probability sits on the policy with the highest $G$.'
         feedback: |
@@ -270,7 +270,7 @@ cards:
         feedback: |
           $\gamma$ is the confidence in the scores. At $\gamma=0$ the scores are ignored altogether.
     explanation: |
-      Scaling test: $\gamma\to0$ gives the uniform distribution; $\gamma\to\infty$ gives a hard minimum of $G$. A constant added to all $G$ cancels between numerator and denominator.
+      Scaling test: $\gamma\to0$ gives the uniform distribution; $\gamma\to\infty$ gives a hard minimum of $G$. A constant added to all $G$ cancels between numerator and denominator, so only the differences of $G$ matter.
 
   - type: text
     id: summary

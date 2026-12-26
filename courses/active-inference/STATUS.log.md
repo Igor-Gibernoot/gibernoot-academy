@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-25 Option rewrite Level 2: 12 lessons rewritten and reviewed; form-cues longest correct 0.20 after (before: up to 0.94 in one block), most cautious about 0.35 (chance 0.29). Also fixed a literal \n in the efe-decomposition summary. Conventions fixed here: none.
+
 - 2026-12-25 Option rewrite Level 1: options of all five lessons rewritten and reviewed; form-cues longest correct 0.86 to 0.30, most cautious about 0.41. Conventions fixed here: none.
 
 ## 2026-12-14 Open items
