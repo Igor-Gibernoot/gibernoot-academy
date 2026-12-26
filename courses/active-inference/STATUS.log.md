@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-26 Small fixes after the option audit: stock "before any theory" openers removed (ch01 guessing, ch03 least-action, ch10 action-theories); ch01 map error card no longer equates a large gap with large surprise; ch03 self-evidencing now says only action changes P(y); ch03 map intro no longer gives away a decoy. Conventions fixed here: none.
+
 - 2026-12-26 Option rewrite exams: partial and final option wording rewritten and reviewed; exam-check 10/10 at phone and desktop width. Wording pass only, not the card-by-card exam audit of docs/EXAMS.md. Audit of the course complete. Conventions fixed here: none.
 
 - 2026-12-26 Option rewrite Level 10: 7 lessons rewritten and reviewed; form-cues longest correct 0.31 after (before: up to 1.00 in one block), most cautious 0.40, map longest card 16/16 -> about 7/16. Also fixed: valence card credited Joffily and Coricelli with more than the source does, p4-error called seeking water an autonomic reflex. Conventions fixed here: none.
