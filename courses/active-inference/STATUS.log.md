@@ -1,5 +1,7 @@
 # Status log
 
+- 2026-12-26 Option rewrite Level 6: 7 lessons rewritten and reviewed; form-cues longest correct about 0.35 after (before: 1.00 in two blocks), most cautious about 0.45 (borderline). Also fixed older errors: belief after the cue 0.9 not 0.85, two feedback texts, a "whole book" mention, two swapped/stale feedbacks. Conventions fixed here: cue-choice belief is .9.
+
 - 2026-12-25 Option rewrite Level 5: 7 lessons rewritten and reviewed; form-cues longest correct about 0.29 after (before: up to 0.92 in one block), most cautious about 0.38. Conventions fixed here: none.
 
 - 2026-12-25 Option rewrite Level 4: 12 lessons rewritten and reviewed; form-cues longest correct about 0.27 after (before: up to 0.88 in one block), most cautious about 0.35. Conventions fixed here: none.

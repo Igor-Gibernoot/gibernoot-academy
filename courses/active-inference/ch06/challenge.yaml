@@ -28,15 +28,15 @@ cards:
     prompt: |
       **Problem 1.** A thermostat keeps a room warm. It has a thermometer that gives a reading, and a switch that sets the power of a heater. The agent is the thermostat; the room's air temperature is outside it. Which assignment of Markov-blanket states is correct?
     options:
-      - text: 'Sensory $y$ = the thermometer reading; active $u$ = the heater command; external $x$ = the room temperature; internal $\mu$ = the thermostat''s belief about the temperature.'
+      - text: 'Reading $y$ is sensory, heater command $u$ active, room temperature $x$ external, belief $\mu$ internal.'
         correct: true
-      - text: 'Sensory $y$ = the room temperature; active $u$ = the thermometer reading; internal $\mu$ = the heater.'
+      - text: 'Room temperature $y$ is sensory, thermometer reading $u$ active, weather $x$ external, heater $\mu$ internal.'
         feedback: |
           The room temperature is **external**: the thermostat never touches it directly, it only gets a reading through the thermometer. And the reading comes **in**, so it is sensory, not active.
-      - text: 'Sensory $y$ = the heater command; active $u$ = the thermometer reading.'
+      - text: 'Heater command $y$ is sensory, thermometer reading $u$ active, room temperature $x$ external, belief $\mu$ internal.'
         feedback: |
           The two are swapped. Sensory states are what the world does **to** the agent (the reading); active states are what the agent does **to** the world (the command).
-      - text: 'There are no active states: a thermostat only measures.'
+      - text: 'Reading $y$ is sensory, room temperature $x$ external, belief $\mu$ internal, and there is no active state $u$.'
         feedback: |
           It also acts: the heater command changes the room, and that is what closes the loop. Without active states the thermostat could only watch the temperature, never regulate it.
     explanation: |
@@ -61,17 +61,17 @@ cards:
     prompt: |
       The blanket is now redrawn to include the **heater** in the agent (the heater element is part of the thermostat). The room's air stays outside. What changes?
     options:
-      - text: 'The heater power becomes an internal state, and the active states are now the heat flowing from the heater''s surface into the air. The loop is still $x\to y\to\mu\to u\to x$.'
+      - text: 'The heat leaving the heater becomes the active state, since the command is now an internal state.'
         correct: true
-      - text: 'Nothing changes: the active state is still the heater command.'
+      - text: 'The heater command stays the active state, since the thermostat still decides it in the same way.'
         feedback: |
           The command now lies **inside** the blanket, so it is internal. Active states are the ones on the boundary that act on the outside; with the heater included, that is the heat leaving its surface.
-      - text: 'The loop disappears, because the heater and the agent are now one object.'
+      - text: 'The loop breaks at its last step, since the heater and the thermostat now form one single object.'
         feedback: |
           The loop is a statement about the blanket, not about objects. Whatever the boundary, the inside only reaches the outside through $u$ and receives from it through $y$.
-      - text: 'The whole room becomes internal, since the heater touches all of the air.'
+      - text: 'The room temperature turns into a sensory state, since the heater now touches the air directly.'
         feedback: |
-          Touching is not enough. The air is not part of the agent and still has dynamics the thermostat does not control; it stays external.
+          Touching is not the test. The air is not part of the agent, and the thermostat still learns its temperature through the reading, so the temperature stays external.
     explanation: |
       Moving the blanket changes **which variables are $u$ and $y$**, never the structure. Including a tool (here the heater) moves the active states from the tool's command to the tool's effect on the world, and what was a command becomes internal.
 
@@ -83,10 +83,10 @@ cards:
     options:
       - text: 'The thermostat''s expectation that running the heater raises the temperature by about a degree per hour.'
         correct: true
-      - text: 'The actual heat exchange between the room, the walls and the weather.'
+      - text: 'The actual exchange of heat among the room, its walls and the weather outside, which sets how it warms.'
         feedback: |
           That is the **process**: the real physics that produces the temperature and hence the reading. The thermostat may know nothing about the weather.
-      - text: 'The true temperature of the air at this moment.'
+      - text: 'The true temperature of the room air at this moment, which the thermometer samples.'
         feedback: |
           It is an external state $x$, a part of the process. The model holds a **belief** about it, $\mu$.
     explanation: |
@@ -99,19 +99,19 @@ cards:
     prompt: |
       **Problem 2.** A watering robot decides, once per hour, which of 3 garden beds to water or skip. Its moisture sensor gives one of a few categories (dry, fine, wet), and it must plan several hours ahead to avoid overwatering. Which form fits best?
     options:
-      - text: 'Discrete time and discrete states, one timescale (shallow), with temporal depth: policies are sequences of actions evaluated through $\mathbf G$.'
+      - text: 'Discrete time and states, on one level, with temporal depth for planning action sequences.'
         correct: true
-      - text: 'Continuous time with generalized coordinates, since moisture is a physical quantity.'
+      - text: 'Continuous time with generalized coordinates, since soil moisture is a smoothly varying physical quantity.'
         feedback: |
           Tempting, since moisture is continuous in reality. But the robot decides once per hour among a few choices and receives categories: that is a discrete problem, and continuous time suits smooth, fast quantities such as a limb moving.
-      - text: 'A deep model with a fast continuous level and a slow discrete level.'
+      - text: 'A deep model, with a fast continuous level for moisture under a slow discrete level for choices.'
         feedback: |
           A hybrid needs a reason: a discrete choice that sets the targets of a continuous movement. Here there is only an hourly choice and no fast continuous signal to control.
-      - text: 'Discrete time without temporal depth: one step ahead is enough.'
+      - text: 'Discrete time and states, without temporal depth, since each hour brings its own fresh decision.'
         feedback: |
           Planning several hours ahead is exactly what temporal depth means. A one-step model would water now whenever the moisture is low and could not see overwatering coming.
     explanation: |
-      The choice follows the system: discrete decisions and categorical data give a discrete POMDP; one timescale makes it shallow; planning over action sequences gives temporal depth.
+      The choice follows the system: discrete decisions and categorical data give a discrete POMDP; one timescale makes it shallow; planning over action sequences, scored through $\mathbf G$, gives temporal depth.
 
   - type: numeric
     id: p2-joint
@@ -147,15 +147,15 @@ cards:
     prompt: |
       Splitting the hidden states into independent factors (position and moisture, each with its own $\mathbf B$) assumes that, given the action, each factor evolves by itself. Which fact would make this split wrong?
     options:
-      - text: 'Watering changes the moisture of the bed where the robot stands, so the next moisture depends on the current position as well.'
+      - text: 'Watering wets the bed the robot stands in, so the next moisture depends on its position too.'
         correct: true
-      - text: 'Moisture has five levels while position has three.'
+      - text: 'Moisture has five levels and position three, so the two factors cannot each keep a matrix.'
         feedback: |
           Different sizes are no obstacle: each factor simply has its own matrix.
-      - text: 'The robot has two actions, water and skip.'
+      - text: 'The robot has two actions, water and skip, so the two factors would have to share them.'
         feedback: |
           Actions are handled by one set of matrices per action; the number of actions says nothing about whether the factors interact.
-      - text: 'The moisture sensor is noisy.'
+      - text: 'The moisture sensor is noisy, so a reading blurs what the two factors are doing.'
         feedback: |
           Sensor noise lives in the likelihood $\mathbf A$, not in the transitions $\mathbf B$, and does not couple the factors.
     explanation: |
@@ -168,14 +168,14 @@ cards:
     prompt: |
       **Problem 3.** A creature walks along a corridor of 6 cells and smells one of 3 odours (none, weak, strong). It has 2 policies over $T=2$ time steps (so one transition): *right* and *stay*. Which sizes are correct for its model?
     options:
-      - text: '$\mathbf A$ is $3\times6$; each $\mathbf B$ is $6\times6$; $\mathbf C$ has 3 entries (odours); $\mathbf D$ has 6; $\mathbf E$ has 2.'
+      - text: '$\mathbf A$ is $3\times6$, $\mathbf B$ is $6\times6$, $\mathbf C$ has 3 entries, $\mathbf D$ has 6, $\mathbf E$ has 2.'
         correct: true
-      - text: '$\mathbf A$ is $6\times3$; $\mathbf C$ has 6 entries; $\mathbf E$ has 6.'
+      - text: '$\mathbf A$ is $6\times3$, $\mathbf B$ is $6\times6$, $\mathbf C$ has 6 entries, $\mathbf D$ has 6, $\mathbf E$ has 6.'
         feedback: |
           $\mathbf A$ maps states to outcomes: one row per outcome (3), one column per state (6). Preferences $\mathbf C$ are over outcomes, and the habit prior $\mathbf E$ is over policies.
-      - text: '$\mathbf A$ is $3\times6$; $\mathbf B$ is $3\times3$; $\mathbf D$ has 3.'
+      - text: '$\mathbf A$ is $6\times3$, $\mathbf B$ is $3\times3$, $\mathbf C$ has 6 entries, $\mathbf D$ has 3, $\mathbf E$ has 2.'
         feedback: |
-          $\mathbf B$ and $\mathbf D$ live on the hidden states, of which there are 6, not on the 3 outcomes.
+          $\mathbf B$ and $\mathbf D$ live on the hidden states, of which there are 6, not on the 3 outcomes. And $\mathbf A$ has one row per outcome, so it is $3\times6$. Preferences $\mathbf C$ are over the 3 outcomes.
     explanation: |
       Outcomes (3) index the rows of $\mathbf A$ and the entries of $\mathbf C$. Hidden states (6) index the columns of $\mathbf A$, both sides of each $\mathbf B$, and $\mathbf D$. Policies (2) index $\mathbf E$.
 
@@ -252,19 +252,19 @@ cards:
     prompt: |
       **Problem 4.** A drone hovers and measures its sideways drift speed $y$ (m/s) with a sensor. Inside, its generative model says: "the drift $v$ is zero, give or take a little", a Gaussian prior $\mathcal N(\eta,\Pi_v^{-1})$ with mean $\eta=0$ and precision $\Pi_v$. Outside, a steady wind really pushes the drone sideways at $3$ m/s. Which statement separates **model** from **process** correctly?
     options:
-      - text: 'The model is the drone''s belief "no drift" (prior mean $\eta=0$); the process is the real world with the wind, which produces the readings $y$. The two differ, and the drone only ever sees $y$.'
+      - text: 'The model is the belief "no drift", and the process is the windy world that produces $y$.'
         correct: true
-      - text: 'The wind is part of the model, because it affects the drone.'
+      - text: 'The model includes the wind, since it pushes the drone, and the process is the sensor.'
         feedback: |
-          The model is what the agent **assumes**, and this agent assumes no wind. The wind belongs to the process, the real mechanism that generates the data, whether or not the agent represents it.
-      - text: 'The process is the drone''s prior $\mathcal N(0,\Pi_v^{-1})$, since it is what generates its predictions.'
+          The model is what the agent **assumes**, and this agent assumes no wind. The wind belongs to the process, the real mechanism that generates the data, whether or not the agent represents it. The sensor is only one part of that process.
+      - text: 'The process is the prior $\mathcal N(0,\Pi_v^{-1})$, and the model is the world that produces $y$.'
         feedback: |
           Predictions come from the model. The process is outside the blanket: the physics of wind, drone and sensor that really produces $y$.
-      - text: 'Model and process must be the same, otherwise the drone cannot infer anything.'
+      - text: 'Model and process have to agree on the drift, or the drone cannot infer anything from $y$.'
         feedback: |
           They are often different: inference runs on the model, the data come from the process. A mismatch does not stop inference; it biases the result, which is exactly what the next questions measure.
     explanation: |
-      The generative model sits inside the agent; the process sits outside and generates the observations. Here the process has a $3$ m/s drift and the model believes $0$ with precision $\Pi_v$.
+      The generative model sits inside the agent; the process sits outside and generates the observations. The drone only ever sees those readings. Here the process has a $3$ m/s drift and the model believes $0$ with precision $\Pi_v$.
 
   - type: numeric
     id: p4-mu
@@ -303,23 +303,23 @@ cards:
     id: p4-fix
     tag: Problem 4 · Process against model
     prompt: |
-      The wind drifts the drone at $3$ m/s. **Drone A** has a drift variable $v$ in its model, with prior $\mathcal N(0,\Pi_v^{-1})$, $\Pi_v=2$ (a wrong **prior**). **Drone B** has no drift variable at all: its model only describes the drone's position error, with no way to say "a steady push exists" (a wrong **model**). Sensor precision $\Pi_y=4$, reading $y=3$. Which statement is right?
+      The wind drifts the drone at $3$ m/s. **Drone A** has a drift variable $v$ in its model, with prior $\mathcal N(0,\Pi_v^{-1})$, $\Pi_v=2$ (a wrong **prior**). **Drone B** has no drift variable at all: its model only describes the drone's position error, with no way to say "a steady push exists" (a wrong **model**). Sensor precision $\Pi_y=4$, reading $y=3$. Which repair lets both drones estimate the real wind?
     options:
-      - text: 'For A, weakening the prior to $\Pi_v=0.5$ moves the estimate to $\mu=2.67$, closer to $3$; B needs its model form changed, since no precision setting can represent a variable it does not have.'
+      - text: 'Give A a weaker prior, so its estimate nears $3$; give B a new form with a drift variable.'
         correct: true
-      - text: 'For A, tightening the prior to $\Pi_v=8$ moves the estimate closer to $3$.'
+      - text: 'Give A a tighter prior of $\Pi_v=8$, so its estimate nears $3$; give B a sharper sensor.'
         feedback: |
-          Tightening gives $\mu=1$ (prior mean $0$ weighs more). Only weakening, or moving the prior mean, brings $\mu$ toward $3$.
-      - text: 'Both drones have a wrong model, so both need a new form.'
+          Tightening gives $\mu=1$ (prior mean $0$ weighs more). Only weakening, or moving the prior mean, brings $\mu$ toward $3$. A sharper sensor would still give B no variable for the wind.
+      - text: 'Give A and B a new model form each, since both of them start out believing that no wind pushes.'
         feedback: |
           A has the right form (a drift variable) and only a wrong value for it, which is a wrong prior: a parameter fix. B lacks the variable, which is a wrong model.
-      - text: 'Acting repairs both: if the drone thrusts against the wind, its model becomes correct.'
+      - text: 'Let A and B thrust against the wind, so the readings fall to $0$ and both models turn correct.'
         feedback: |
           Acting changes the data, not the model. Thrusting against the drift can bring $y$ to the preferred value $0$ and the drone hovers, but the model still says "no wind" and the push stays unexplained; the persistent error (the wind the model cannot account for) is hidden, not removed.
     explanation: |
       For A, with $\Pi_v=0.5$:
       $$\mu=\frac{4\cdot3+0.5\cdot0}{4+0.5}=2.67$$
-      A wrong prior is a value to fix (weaker precision, or a better prior mean). A wrong model is a missing structure. Action is a third route: it makes the data match the model's prediction ($y\to0$), which is useful for hovering but is not inference about the wind.
+      A wrong prior is a value to fix (weaker precision, or a better prior mean). A wrong model is a missing structure: B needs its model form changed, since no precision setting can represent a variable it does not have. Action is a third route: it makes the data match the model's prediction ($y\to0$), which is useful for hovering but is not inference about the wind.
 
   # ---------------------------------------------------------------- Problem 5
   - type: numeric
@@ -360,21 +360,21 @@ cards:
     prompt: |
       The sensor's datasheet says that when it rains the sensor reads *wet* about $80\%$ of the time, with a little uncertainty. Which prior counts for the *rain* column of $\mathbf a$ (readings *wet*, *not wet*) express this best?
     options:
-      - text: '$(8,\,2)$: the right proportions with a total of $10$, so the first observations refine the datasheet without overwriting it.'
+      - text: '$(8,\,2)$, the datasheet''s proportions held with a modest total.'
         correct: true
-      - text: '$(1,\,1)$: flat counts, since learning should start with no assumptions.'
+      - text: '$(1,\,1)$, flat counts that let learning start free of assumptions.'
         feedback: |
           Flat counts throw away what is known, and a single observation moves them a lot (from $0.5$ to $0.643$ above). They suit a sensor about which nothing is known.
-      - text: '$(800,\,200)$: the right proportions with a very large total.'
+      - text: '$(800,\,200)$, the datasheet''s proportions held with a very large total.'
         feedback: |
           The proportions are right but the strength is huge: thousands of observations would be needed to change it, so it is practically fixed. That is fine only if the datasheet is certain.
-      - text: '$(0,\,0)$: zero counts, so only data count.'
+      - text: '$(0,\,0)$, zero counts that let the data speak alone.'
         feedback: |
           A zero column cannot be normalised (division by $0$) and a count of exactly $0$ makes a reading impossible forever. Counts start above $0$.
     explanation: |
       Counts $(8,2)$ give $0.8$ for *wet* with strength $10$. After one observation of *wet* with posterior $(.8,.2)$:
       $$\frac{8+0.8}{8+0.8+2}=0.815$$
-      The prior shape says what we believe; the total says how firmly.
+      The first observations refine the datasheet without overwriting it. The prior shape says what we believe; the total says how firmly.
 
   - type: numeric
     id: p5-slow
@@ -397,15 +397,15 @@ cards:
     prompt: |
       A designer builds a generative model for a greenhouse robot. Which choice is the best use of learning?
     options:
-      - text: 'Fix the parts known well (the model form, the calibrated $\mathbf A$ of a trusted sensor, the preferences $\mathbf C$) and learn only a quantity that is unknown, such as the leak rate in one transition matrix $\mathbf B$, with informative prior counts.'
+      - text: 'Fix the form, the trusted $\mathbf A$ and $\mathbf C$, and learn the unknown leak rate in $\mathbf B$ from informative counts.'
         correct: true
-      - text: 'Learn everything from flat counts, including the form: the robot will discover its states and matrices alone.'
+      - text: 'Learn all of it from flat counts, the model form included, and let the robot discover its states.'
         feedback: |
           Counts only fill in the entries of matrices whose **shape** is given. The set of states, outcomes and policies (the model form) must be chosen before any learning, and learning every entry from flat counts is slow (about 80 observations to reach 0.9 from counts of 10).
-      - text: 'Learn the preferences $\mathbf C$ as well, so the robot wants whatever it observes most often.'
+      - text: 'Fix the form and the trusted $\mathbf A$, and learn $\mathbf C$ so the robot wants what it sees most often.'
         feedback: |
           Preferences define what the designer wants. Learning them from experience would make the robot prefer what is common, not what is good.
-      - text: 'Fix everything, including quantities never measured, so there are no free parameters.'
+      - text: 'Fix all of it, the unmeasured leak rate in $\mathbf B$ included, so that no parameter is left free.'
         feedback: |
           A fixed wrong value stays wrong (a wrong prior with infinite strength). Fixing is right only for what is known; an unknown quantity should be learned from data.
     explanation: |

@@ -20,15 +20,15 @@ cards:
     prompt: |
       A creature has a model with two hidden states, *apple* and *frog*, and two observations, *red* and *green*. It first sees one red thing and becomes more sure that it is an apple. Then it sees **many** red apples, and afterwards the model itself says "red goes with apple" more strongly than before. Which statement is the best guess?
     options:
-      - text: 'The first change (this thing is an apple) is inference on a hidden state; the second (red goes with apple more strongly) is learning, a change in a parameter of the model.'
+      - text: 'The first change is inference on a hidden state, and the second is learning, a change in a parameter of the model.'
         correct: true
-      - text: 'Both are the same thing: inference and learning are just two names for updating beliefs.'
+      - text: 'Both are the same thing, since inference and learning are two names for updating any belief in the model.'
         feedback: |
           Tempting, because we will see that they use the same kind of update. But they act on different things (a state of the world now, against a rule of the model) and at different speeds, and that difference matters when we design a model.
-      - text: 'Neither: a model with a fixed likelihood cannot change at all.'
+      - text: 'The first change is learning, a new parameter for this thing, and the second is inference on a longer-lasting state.'
         feedback: |
-          A fixed likelihood stays fixed, but whether it is fixed is a design choice. A model can also be given beliefs about its own parameters.
-      - text: 'The second change is inference too, since seeing red apples again and again is only more data about the same apple.'
+          Reversed. What this thing is, is a state of the world now. How strongly red goes with apple holds for all apples, so it is a parameter of the model.
+      - text: 'The second change is inference too, on the same hidden state, as each red apple adds more data about one apple.'
         feedback: |
           Each red thing is a new apple (a new state), but the strength of the red-apple link is a property of the model, shared by all of them. That is what stays after the apples are gone.
     explanation: |
@@ -76,15 +76,15 @@ cards:
     prompt: |
       In the frog model, the creature sees something green and jumpy ($o_1$), but hears nothing yet. Each observation is produced from the cause $c$ by its own table. How does the sight help the creature to expect a **croak** ($o_2$)?
     options:
-      - text: 'The sight raises the belief that the cause is a frog, and the frog table $A_2$ then predicts a croak.'
+      - text: 'The sight raises the belief that the cause is a frog, and the sound table $A_2$ then predicts a croak.'
         correct: true
-      - text: 'The sight directly changes the table $A_2$, so that croaks become more likely.'
+      - text: 'The sight changes the table $A_2$ itself, raising the chance of a croak for each possible cause $c$.'
         feedback: |
           The tables are the rules of the model and do not change with a single observation. What changes is the belief about the cause $c$, and the prediction of the croak comes through it.
-      - text: 'It does not: the three modalities are separate models with nothing in common.'
+      - text: 'The sight sends a message straight to $o_2$ through the table $A_1$, without passing through a belief about $c$.'
         feedback: |
-          Then the creature could not combine sight and sound. The cause $c$ is the shared variable that links them.
-      - text: 'It helps only if the creature also touches the frog.'
+          $A_1$ links the cause to sight, and no table links sight to sound. The two are connected through the belief about the cause $c$.
+      - text: 'The sight helps once touch has confirmed the frog, since the sound table needs a second modality before it acts.'
         feedback: |
           Touch is a third consequence of the same cause. The link from sight to sound already goes through $c$, with no touch needed.
     explanation: |
@@ -126,14 +126,14 @@ cards:
     prompt: |
       In a model with sight and hearing, why can it be useful to **factorise** it by modality (keep the sight and hearing parts of the model separate)?
     options:
-      - text: 'Because some actions have effects in one modality only: an eye movement (saccade) changes what is seen, not what is heard.'
+      - text: 'Because some actions affect one modality only, as a saccade changes what is seen and not what is heard.'
         correct: true
-      - text: 'Because sight and hearing can never be caused by the same hidden state.'
+      - text: 'Because sight and hearing do not share hidden causes, so each of them needs hidden states of its own.'
         feedback: |
-          They can: the frog is exactly one cause of both. Factorising the observation side keeps the parts that are independent apart; it does not forbid a shared cause.
-      - text: 'Because factorising makes the model more accurate than the real world.'
+          They can share one: the frog is a single cause of both. Factorising the observation side keeps the independent parts apart; it does not forbid a shared cause.
+      - text: 'Because each split adds new detail to the model, so its predictions come closer to how the world works.'
         feedback: |
-          It only removes combinations that are not needed. It cannot add accuracy; it saves effort.
+          Factorising only removes combinations that are not needed. It adds no detail; it saves effort.
     explanation: |
       A saccade has visual but not auditory consequences, so the model does not need a link between the saccade and the sound.
 
@@ -160,13 +160,13 @@ cards:
     options:
       - text: '$\mathbf C$, the preferred observations.'
         correct: true
-      - text: '$\mathbf A$, the likelihood.'
+      - text: '$\mathbf A$, the likelihood of each observation.'
         feedback: |
           $\mathbf A$ says how states generate observations, that is, how the creature perceives. Changing it would change what it believes, not what it wants.
-      - text: '$\mathbf D$, the initial prior.'
+      - text: '$\mathbf D$, the prior over the initial state.'
         feedback: |
           $\mathbf D$ says where the creature thinks it begins (for instance, what state it believes it is in). It is a belief, not a preference.
-      - text: '$\mathbf E$, the habit prior.'
+      - text: '$\mathbf E$, the habit prior over the policies.'
         feedback: |
           $\mathbf E$ biases the choice of policy towards habits, whatever the outcome. It does not say which observations are desirable (that is $\mathbf C$, through $G$).
     explanation: |
@@ -177,15 +177,15 @@ cards:
     prompt: |
       Which matrix would you change to make a creature **slower to trust its senses**: the same sensory input should move its belief about the hidden state less?
     options:
-      - text: '$\mathbf A$: make the observations less informative about the state (more ambiguous).'
+      - text: '$\mathbf A$: make the observations less informative about the state.'
         correct: true
-      - text: '$\mathbf B$: make the transitions more random.'
+      - text: '$\mathbf B$: make the transitions between states more random at each step.'
         feedback: |
           That changes how much the creature expects the world to change, not how informative the sensory data are. (It has a different effect: beliefs forget the past faster.)
-      - text: '$\mathbf C$: lower the preferences.'
+      - text: '$\mathbf C$: lower the preferences for every one of the possible observations.'
         feedback: |
           Preferences say which outcomes are wanted. They do not alter how a given observation updates a belief about the state.
-      - text: '$\mathbf E$: flatten the habit prior.'
+      - text: '$\mathbf E$: flatten the habit prior over the policies that it may follow.'
         feedback: |
           $\mathbf E$ is a prior over policies. It does not enter how observations update beliefs about states.
     explanation: |
@@ -216,14 +216,14 @@ cards:
     prompt: |
       When is it **safe** to factorise object identity and location into two separate variables?
     options:
-      - text: 'When they can be treated as independent of each other: what the object is does not depend on where it is (the "what" and "where" streams of perception).'
+      - text: 'When they can be treated as independent: what the object is does not depend on where it is.'
         correct: true
-      - text: 'Always: factorising never loses anything.'
+      - text: 'In any model: the two short lists can be combined back into pairs, so splitting them loses no information.'
         feedback: |
           It does lose something when the variables are linked. If, say, a particular object can only be at one location, the factorised model cannot say so.
-      - text: 'Only if the number of states is below 10.'
+      - text: 'When there are few combined states, so that a link between the two would make little difference.'
         feedback: |
-          Size alone is not the criterion. Factorisation is valid because of a structural independence, which is helpful more as the state space grows.
+          Size alone is not the criterion. Factorisation is valid because of a structural independence, and it saves more as the state space grows.
     explanation: |
       Object identity and location are largely invariant to each other (a mug is a mug wherever it is), which is why perception can use separate "what" and "where" variables and keep the model small.
 
@@ -244,19 +244,19 @@ cards:
     prompt: |
       A creature's model has an initial prior $\mathbf D=(0.5,0.5)$ over two states, but the experimenter's process always starts in state 1. Which statement is correct?
     options:
-      - text: 'The creature is wrong about where it begins, but this is allowed: the model is the creature''s belief, which can differ from the process that actually generates the data. How well it fares is a separate question.'
+      - text: 'It is allowed: the model is the creature''s belief, and it can differ from the process that makes the data.'
         correct: true
-      - text: 'This is impossible: the active inference scheme requires the model to be identical to the generating process.'
+      - text: 'It is ruled out: the scheme needs the model to match the process that makes the data, table by table.'
         feedback: |
           Not required. The similarity is only a design pressure (good regulation needs a good model), not an identity.
-      - text: 'The creature will then be unable to infer anything.'
+      - text: 'It breaks inference: with a prior that disagrees with the process, Bayes'' rule has no posterior to give.'
         feedback: |
           Inference is still well defined: it combines the model's priors with the observations. A wrong prior may slow it down or bias it, but inference runs.
-      - text: 'The experimenter must change the process to match $\mathbf D$.'
+      - text: 'It must be repaired from outside: the experimenter has to change the process until it agrees with $\mathbf D$.'
         feedback: |
           Neither has to change. A mismatch between the two is exactly what is studied when a creature has a mistaken belief.
     explanation: |
-      Model (inside the agent) and process (outside) are different objects. Matching them is the best design default, and a deliberate mismatch is a way to model beliefs that are wrong.
+      Model (inside the agent) and process (outside) are different objects; how well the creature then fares is a separate question. Matching them is the best design default, and a deliberate mismatch is a way to model beliefs that are wrong.
 
   - type: text
     id: fixed-or-learned
@@ -271,17 +271,17 @@ cards:
     prompt: |
       Both inference and learning are Bayesian updates. In what way do they differ for the cognitive model?
     options:
-      - text: 'Inference changes beliefs about states, and is fast (what is in front of me now?). Learning changes beliefs about parameters, and is slow (what does an apple usually look like?).'
+      - text: 'Inference updates beliefs about states and is fast, and learning updates beliefs about parameters and is slow.'
         correct: true
-      - text: 'Inference uses Bayes'' rule and learning does not.'
+      - text: 'Inference updates beliefs by Bayes'' rule and is fast, and learning adjusts parameters by another rule and is slow.'
         feedback: |
-          Both do. Learning is inference on parameters, with priors over parameters and posteriors after data. The difference is what is updated and how fast.
-      - text: 'Inference is slow, learning is fast, since learning has to react to each new observation.'
+          Both use Bayes' rule. Learning is inference on parameters, with priors over parameters and posteriors after data. The difference is what is updated and how fast.
+      - text: 'Inference updates beliefs about parameters and is slow, and learning updates beliefs about states and is fast.'
         feedback: |
           The other way round. Beliefs about parameters change slowly, usually only after the states have been inferred; beliefs about states change at once.
-      - text: 'They are the same, and the distinction between a state and a parameter is always clear.'
+      - text: 'The difference is one of name, as each of the two can update states or parameters whenever new data arrive.'
         feedback: |
-          The two use the same kind of update, so the choice of what to model as a state and what as a parameter can be hard. For cognitive models, though, the speed makes the difference clear.
+          They use the same kind of update, but they act on different things. For cognitive models, beliefs about states change fast and beliefs about parameters slowly, which makes the difference clear.
     explanation: |
       Fast: belief that there is an apple, after seeing red. Slow: the strength of the red-apple link, after seeing many red apples.
 
@@ -290,12 +290,12 @@ cards:
     prompt: |
       The two timescales suggest a mapping from the model to the brain. Which is the natural one?
     options:
-      - text: 'Inference corresponds to neuronal dynamics (fast changes of activity), learning to synaptic plasticity (slow changes of connection strength).'
+      - text: 'Inference is carried by neuronal activity, which changes fast, and learning by synaptic strength, which changes slowly.'
         correct: true
-      - text: 'Inference corresponds to synaptic plasticity, and learning to neuronal firing.'
+      - text: 'Inference is carried by synaptic strength, which reacts to each input, and learning by neuronal activity, which stores it.'
         feedback: |
           Reversed. Firing changes in milliseconds and tracks the current state; synapses change slowly and hold what was learned.
-      - text: 'Both are changes in neuronal firing rates only.'
+      - text: 'Both are carried by neuronal activity, with quick bursts of firing for inference and slow drifts in firing for learning.'
         feedback: |
           Learning needs something that outlasts the current stimulus, such as the strength of the connections. Plasticity is the natural candidate.
     explanation: |
@@ -353,19 +353,19 @@ cards:
     prompt: |
       In the door model of the widget the prior probability that the door is open at step 2 is $0.18$, and the door **looks open**. With a sensor that reports the true state with probability $0.8$, the posterior that it is open is about $0.47$. What is it with a sensor right with probability $0.55$, and with one right with probability $0.95$?
     options:
-      - text: 'About $0.21$ for the $0.55$ sensor (barely above the prior of $0.18$) and about $0.81$ for the $0.95$ sensor.'
+      - text: 'About $0.21$ for the $0.55$ sensor and about $0.81$ for the $0.95$ sensor.'
         correct: true
-      - text: 'About $0.47$ for both: the posterior depends only on the prior and the observation.'
+      - text: 'About $0.47$ for the $0.55$ sensor and about $0.47$ for the $0.95$ sensor.'
         feedback: |
           It depends on the likelihood too. The same model with a different $\mathbf A$ weighs the same observation differently.
-      - text: 'About $0.55$ and $0.95$: the posterior equals the sensor reliability.'
+      - text: 'About $0.55$ for the $0.55$ sensor and about $0.95$ for the $0.95$ sensor.'
         feedback: |
           The reliability would be the posterior only with a flat prior. Here the prior is strongly against "open" ($0.18$), which pulls the posterior down.
-      - text: 'About $0.21$ for the $0.95$ sensor and $0.81$ for the $0.55$ one.'
+      - text: 'About $0.81$ for the $0.55$ sensor and about $0.21$ for the $0.95$ sensor.'
         feedback: |
           Reversed: the more reliable sensor should move the belief further from the prior, not less.
     explanation: |
-      Bayes: $\dfrac{0.18\cdot0.8}{0.18\cdot0.8+0.82\cdot0.2}\approx0.47$, with $0.55$: $\dfrac{0.18\cdot0.55}{0.18\cdot0.55+0.82\cdot0.45}\approx0.21$, with $0.95$: $\dfrac{0.18\cdot0.95}{0.18\cdot0.95+0.82\cdot0.05}\approx0.81$. These are the widget's thick ticks (exact posterior); its moving bars use a cruder approximation that treats neighbouring steps as independent, so they end near but not at these values. The numbers are fixed by the table $\mathbf A$, which is why it matters whether $\mathbf A$ is fixed by design or learned.
+      The $0.55$ sensor leaves the belief barely above the prior of $0.18$. Bayes: $\dfrac{0.18\cdot0.8}{0.18\cdot0.8+0.82\cdot0.2}\approx0.47$, with $0.55$: $\dfrac{0.18\cdot0.55}{0.18\cdot0.55+0.82\cdot0.45}\approx0.21$, with $0.95$: $\dfrac{0.18\cdot0.95}{0.18\cdot0.95+0.82\cdot0.05}\approx0.81$. These are the widget's thick ticks (exact posterior); its moving bars use a cruder approximation that treats neighbouring steps as independent, so they end near but not at these values. The numbers are fixed by the table $\mathbf A$, which is why it matters whether $\mathbf A$ is fixed by design or learned.
 
   - type: text
     id: complete-class
@@ -383,19 +383,19 @@ cards:
     prompt: |
       A researcher finds that a patient keeps checking a door that is clearly locked. The researcher asks, "Is this behaviour Bayes optimal?" What is the better question?
     options:
-      - text: 'Which prior beliefs (about the door, about the lock, about the cost of a mistake) would make the checking Bayes optimal, and do the data prefer those priors over the alternatives?'
+      - text: 'Which prior beliefs would make the checking Bayes optimal, and do the data favour them over other priors?'
         correct: true
-      - text: 'Is the behaviour irrational? If so, active inference does not apply.'
+      - text: 'Is the checking irrational, and if so, which theory other than active inference should be used to describe it?'
         feedback: |
           Active inference applies to any behaviour; it describes it through priors. Calling the behaviour "irrational" skips the real question of which beliefs explain it.
-      - text: 'Can the behaviour be made optimal by removing the priors?'
+      - text: 'Which priors can be taken out of the patient''s model so that the checking becomes optimal on its own?'
         feedback: |
           There is no prior-free model: every model has priors, and removing them changes the hypothesis, it does not make it more neutral.
-      - text: 'Nothing: the behaviour cannot be explained without changing the process that generates the door.'
+      - text: 'Which features of the door make checking it optimal, given that the model copies the process behind the door?'
         feedback: |
-          The model can differ from the generating process. The behaviour may well be explained by the creature's beliefs, not by the door.
+          The model can differ from the generating process. The behaviour may well be explained by the beliefs of the patient, not by the door.
     explanation: |
-      Since some prior always renders a behaviour optimal, "is it optimal?" is meaningless; "which priors make it optimal?" is testable.
+      Since some prior always renders a behaviour optimal, "is it optimal?" is meaningless; "which priors make it optimal?" is testable. Here these would be beliefs about the door, about the lock and about the cost of a mistake.
 
   - type: text
     id: summary
