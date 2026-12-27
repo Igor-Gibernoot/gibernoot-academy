@@ -50,19 +50,19 @@ cards:
     prompt: |
       Take a guess: The circle $S^1$ is covered by the angle charts $\theta\in(0,2\pi)$ (missing $(1,0)$) and $\varphi\in(-\pi,\pi)$ (missing $(-1,0)$), which overlap on the circle minus those two points. Which recipe for integrating a function over $S^1$ could work on any manifold?
     options:
-      - text: 'Split the function into pieces, each vanishing outside a region well inside one chart; integrate each piece in its chart and add'
+      - text: 'Cut the function into pieces that each live inside one chart, then add their integrals'
         correct: true
-      - text: 'Integrate over the whole domain of each chart and add the results'
+      - text: 'Integrate the function over the whole domain of each chart, then add up those results'
         feedback: |
           For the constant $1$ that gives $2\pi + 2\pi = 4\pi$: every point of the overlap is counted twice. Adding chart integrals only works if the pieces do not overlap.
-      - text: 'Use the chart that covers the most and ignore the points it misses'
+      - text: 'Pick the chart that covers the most, integrate there, and ignore the points it misses'
         feedback: |
           On the circle the missing point has zero length, so it works there. In general a chart can miss a lot (a half-circle chart misses half the circle), and the recipe has to decide which leftovers are negligible: exactly what we wanted to avoid.
-      - text: 'Average the integrals of the different charts'
+      - text: 'Integrate over the whole domain of each chart, then take the average of the results'
         feedback: |
           Averaging $2\pi$ over $\mathcal{U}$ and $2\pi$ over $\mathcal{V}$ happens to give $2\pi$, but with a third chart, say a half-circle, the average changes. A definition must not depend on which charts you happen to list.
     explanation: |
-      Cut the function into pieces that each live inside one chart. The tool that does the cutting smoothly is a **partition of unity**, the second half of this lesson. First: the integral of a piece that lives inside one chart.
+      Cut the function into pieces, each vanishing outside a region well inside one chart, integrate each piece in its chart and add. The tool that does the cutting smoothly is a **partition of unity**, the second half of this lesson. First: the integral of a piece that lives inside one chart.
 
   - type: numeric
     id: circle-density
@@ -154,16 +154,16 @@ cards:
     prompt: |
       Plane with points $(a,b)$, polar chart $\mathscr{Y} = (r,\theta)$, $\theta\in(-\pi,\pi)$, defined off the cut $\{b = 0,\ a\le0\}$ (which includes the origin). Can the integral over the unit disc $a^2+b^2<1$ be computed by the one-chart definition in this chart, which needs the closure of the region compact and inside the chart domain?
     options:
-      - text: 'No: the closed disc contains points of the cut, including the origin, where the polar chart is not defined'
+      - text: 'No: the closed disc meets the cut, which lies outside the chart domain'
         correct: true
-      - text: 'Yes: the cut is a segment of zero area, so it does not matter'
+      - text: 'Yes: the closed unit disc is compact, and the cut has zero area'
         feedback: |
-          Zero area is why the hook's polar computation $\iint r\,dr\,d\theta = \pi$ gave the right number. But the definition asks for the closure inside the chart domain, so that no "negligible" set has to be dropped by hand.
-      - text: 'Yes, because the closed unit disc is compact'
+          Compact is half the condition. The other half, closure inside the chart domain, fails. Zero area is why the polar computation $\iint r\,dr\,d\theta = \pi$ gives the right number, but the definition asks that no "negligible" set be dropped by hand.
+      - text: 'No: the density $r$ tends to $0$ at the origin, which makes the integral diverge'
         feedback: |
-          Compact is half the condition. The other half, closure inside the chart domain, fails: the closed disc meets the cut.
+          A small or vanishing integrand does no harm to an integral: $\int_0^1 r\,dr = \tfrac12$. The trouble is where the closed disc sits: it meets the cut.
     explanation: |
-      The disc is fine in the cartesian chart. In the polar chart it has to be cut into pieces away from the cut, exactly the gluing problem of the circle.
+      The closed disc contains points of the cut, including the origin, where the polar chart is not defined. The disc is fine in the cartesian chart. In the polar chart it has to be cut into pieces away from the cut, exactly the gluing problem of the circle.
 
   - type: text
     id: independence-setup
@@ -208,14 +208,14 @@ cards:
     prompt: |
       Computing $\int_\mathcal{D}\Omega f$ in a chart $\mathscr{X}$ and changing variables to a chart $\mathscr{Y}$ (coordinates $\beta$) gives the definition in $\mathscr{Y}$ times the factor $|\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}|/\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}$, where $(\text{ᛞ}_{\mathcal{U}\mathcal{V}})^i_j = \partial\mathscr{X}^i/\partial\mathscr{Y}^j$. Why is this factor $+1$?
     options:
-      - text: 'Both charts belong to an oriented atlas, so $\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}>0$ on the overlap'
+      - text: 'The two charts lie in one oriented atlas, so $\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}>0$ on the overlap'
         correct: true
-      - text: 'A Jacobian determinant of a change of chart is never zero'
+      - text: 'The transition map is invertible, so $\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}$ cannot be negative on the overlap'
         feedback: |
-          Never zero makes the ratio defined, $+1$ or $-1$. Which one depends on the sign: the mirror chart $(a,-b)$ against the cartesian chart has determinant $-1$, and the ratio is $-1$.
-      - text: 'The absolute value and the determinant are equal for every matrix'
+          Invertible only means never zero. That makes the ratio defined, $+1$ or $-1$. Which one depends on the sign: the mirror chart $(a,-b)$ against the cartesian chart has determinant $-1$, and the ratio is $-1$.
+      - text: '$\Omega$ is nowhere zero, so $\omega_\mathscr{X}$ and $\omega_\mathscr{Y}$ have equal signs in any two charts'
         feedback: |
-          $|\det|$ and $\det$ differ in sign whenever the determinant is negative, e.g. for the reflection $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, determinant $-1$.
+          Nowhere zero makes each density nonzero, but the signs can differ: the area form $dx^1\otimes dx^2 - dx^2\otimes dx^1$ has density $1$ in the cartesian chart and $-1$ in the mirror chart $(a,-b)$.
     explanation: |
       In an oriented atlas every transition has $\det\text{ᛞ}_{\mathcal{U}\mathcal{V}}>0$, so the ratio is $+1$ and
       $$\begin{aligned}\int_\mathcal{D}\Omega f =&\int_{\mathscr{Y}(\mathcal{D})}d^d\beta\,(\omega_\mathscr{Y}\circ\mathscr{Y}^{-1})\\ &\qquad\cdot(f\circ\mathscr{Y}^{-1}),\end{aligned}$$
@@ -254,16 +254,16 @@ cards:
     prompt: |
       On the circle $S^1$ (points $q = (q_1,q_2)$), the function $\text{ᚹ}(q) := \tfrac12(1-q_1)$ is zero exactly at $(1,0)$, the point missed by the angle chart $\theta\in(0,2\pi)$ on $\mathcal{U} = S^1\setminus\{(1,0)\}$. Is $\mathrm{supp}\,\text{ᚹ}$, the closure of $\{\text{ᚹ}\neq0\}$, contained in $\mathcal{U}$?
     options:
-      - text: 'No: $\{\text{ᚹ}\neq0\}$ is the circle minus one point, whose closure is the whole circle'
+      - text: 'No: $(1,0)$ is a limit of points with $\text{ᚹ}\neq0$, so the closure contains it too'
         correct: true
-      - text: 'Yes: $\text{ᚹ}$ vanishes at the only point outside $\mathcal{U}$'
+      - text: 'Yes: $\text{ᚹ}$ vanishes at the one point that $\mathcal{U}$ leaves out'
         feedback: |
           Tempting, but the support is a closure: points arbitrarily close to $(1,0)$ have $\text{ᚹ}\neq0$, so $(1,0)$ is a boundary point of $\{\text{ᚹ}\neq0\}$ and belongs to the support.
-      - text: 'It depends on the chart used to compute it'
+      - text: 'It depends on the angle chart used to take the closure'
         feedback: |
           The support is defined from the values of the function and the topology of $S^1$ alone; no chart enters.
     explanation: |
-      $\mathrm{supp}\,\text{ᚹ} = S^1\not\subseteq\mathcal{U}$. To live inside $\mathcal{U}$, a function must vanish on a whole **neighbourhood** of $(1,0)$, not just at it. Polynomials in $q_1,q_2$ cannot do that; smooth functions can.
+      The set $\{\text{ᚹ}\neq0\}$ is the circle minus one point, so $\mathrm{supp}\,\text{ᚹ} = S^1\not\subseteq\mathcal{U}$. To live inside $\mathcal{U}$, a function must vanish on a whole **neighbourhood** of $(1,0)$, not just at it. Polynomials in $q_1,q_2$ cannot do that; smooth functions can.
 
   - type: text
     id: partition
@@ -363,12 +363,12 @@ cards:
     prompt: |
       $\int_\mathcal{M}\Omega f := \sum_n\int_{\mathcal{U}_n}\Omega\,\text{ᚹ}_nf$, for $f$ with compact support and $\{\text{ᚹ}_n\}$ a partition of unity (possibly infinitely many functions), locally finite: every point has a neighbourhood meeting only finitely many $\mathrm{supp}\,\text{ᚹ}_n$. Why are only finitely many terms nonzero?
     options:
-      - text: 'Finitely many of those neighbourhoods cover the compact $\mathrm{supp}\,f$, and together they meet only finitely many supports'
+      - text: 'The compact set $\mathrm{supp}\,f$ can meet just finitely many of the supports $\mathrm{supp}\,\text{ᚹ}_n$'
         correct: true
-      - text: 'Every partition of unity has finitely many functions'
+      - text: 'Every partition of unity on a manifold is made of a finite number of functions'
         feedback: |
           Not in general: a partition of unity of the plane subordinate to a cover by discs of radius $1$ needs infinitely many functions, since each support lies in one disc and finitely many discs cannot cover the plane. Finiteness comes from $f$, not from the partition.
-      - text: 'Because each integral $\int\Omega\,\text{ᚹ}_nf$ is finite'
+      - text: 'Each integral $\int\Omega\,\text{ᚹ}_nf$ is finite, so their sum has a finite number of terms'
         feedback: |
           Finite terms can still form an infinite, divergent sum: take $f = 1$ on the real line, cut into pieces of length $1$. What saves us is that almost all terms are exactly $0$.
     explanation: |
@@ -390,12 +390,12 @@ cards:
     prompt: |
       Two partitions of unity $\{\text{ᚹ}_n\}$ (supports in charts $\mathscr{X}_n$) and $\{\text{ᚼ}_m\}$ (supports in charts $\mathscr{X}'_m$) of an oriented atlas give the same $\int_\mathcal{M}\Omega f$, because both totals equal $\sum_{n,m}\int\Omega\,\text{ᚹ}_n\text{ᚼ}_mf$. Which fact lets each term be computed in either $\mathscr{X}_n$ or $\mathscr{X}'_m$ with the same result?
     options:
-      - text: 'Chart independence of the one-chart integral, which needs the charts in one oriented atlas'
+      - text: 'Chart independence of the one-chart integral within an oriented atlas'
         correct: true
-      - text: '$\text{ᚹ}_n\text{ᚼ}_m$ is a partition of unity'
+      - text: 'Each product $\text{ᚹ}_n\text{ᚼ}_m$ equals $1$ on its own support'
         feedback: |
-          The products do add to $1$, but that is not the point here: the question is whether two charts give the same value for one term. That is chart independence.
-      - text: 'The supports of $\text{ᚹ}_n$ and $\text{ᚼ}_m$ are disjoint'
+          The products add to $1$ only when summed over all $n$ and $m$, not one by one. And the question is whether two charts give the same value for one term: that is chart independence.
+      - text: 'The supports of $\text{ᚹ}_n$ and $\text{ᚼ}_m$ are disjoint from each other'
         feedback: |
           They generally overlap; if they were disjoint the term would simply be $0$. Where they overlap, the term lives in $\mathcal{U}_n\cap\mathcal{U}'_m$, and chart independence compares the two charts.
     explanation: |
