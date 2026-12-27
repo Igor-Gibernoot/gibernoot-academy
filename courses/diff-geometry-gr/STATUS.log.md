@@ -1,5 +1,6 @@
 # Status log
 
+- 2026-12-27: option audit exams: all three rewritten and reviewed; fixed leaks between cards and two form cues; correct-is-longest 43% before, 20% after. Audit complete for the course. Conventions fixed here: none.
 - 2026-12-27: option audit Level 10: all blocks rewritten; review found a lone-"No" cue, guessable map boxes, titles that gave the answer and typos, fixed; correct-is-longest 69% before, 24% after. Conventions fixed here: none.
 - 2026-12-27: option audit Level 9: all blocks rewritten; review found an answer printed in a prompt, a lone-"No" cue, guessable map boxes and smaller faults, fixed and re-reviewed; correct-is-longest 60% before, 30% after. Conventions fixed here: none.
 - 2026-12-26: option audit Level 8: all blocks rewritten; review found map boxes guessable from title or arrow label and smaller faults, fixed and re-reviewed; correct-is-longest 60% before, 36% after. Conventions fixed here: none.
