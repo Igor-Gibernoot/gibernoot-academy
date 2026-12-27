@@ -1,5 +1,6 @@
 # Status log
 
+- 2026-12-27: option audit Level 9: all blocks rewritten; review found an answer printed in a prompt, a lone-"No" cue, guessable map boxes and smaller faults, fixed and re-reviewed; correct-is-longest 60% before, 30% after. Conventions fixed here: none.
 - 2026-12-26: option audit Level 8: all blocks rewritten; review found map boxes guessable from title or arrow label and smaller faults, fixed and re-reviewed; correct-is-longest 60% before, 36% after. Conventions fixed here: none.
 - 2026-12-26: option audit Level 7: all blocks rewritten; review found a false map feedback, a true distractor, map leaks and stale card text, fixed and re-reviewed; correct-is-longest 51% before, 28% after. Conventions fixed here: none.
 - 2026-12-26: option audit Level 6: all blocks rewritten; review found one false correct option (flat connection with torsion) and small faults, fixed and re-reviewed; correct-is-longest 58% before, 22% after. Conventions fixed here: none.
